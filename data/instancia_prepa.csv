@@ -1,0 +1,62 @@
+Materia,Grupo,Turno,Docente,Aula,Edificio,Día,Bloque,Hora,Duración,Matrícula,Origen
+Álgebra y Trigonometría,G01,M,Docente 01,Aula A-101,A,Lun,0,07:00-07:50,1,26,base
+Álgebra y Trigonometría,G01,M,Docente 01,Aula A-102,A,Lun,0,07:00-07:50,1,26,base
+Álgebra y Trigonometría,G01,M,Docente 01,Aula A-103,A,Lun,0,07:00-07:50,1,26,base
+Química I,G02,M,Docente 04,Aula A-104,A,Lun,0,07:00-08:50,2,23,base
+Química I,G02,M,Docente 04,Aula B-201,B,Lun,0,07:00-07:50,1,23,base
+Taller de Lectura y Redacción,G03,M,Docente 09,Aula B-202,B,Lun,0,07:00-07:50,1,28,base
+Taller de Lectura y Redacción,G03,M,Docente 09,Aula B-203,B,Lun,0,07:00-07:50,1,28,base
+Taller de Lectura y Redacción,G03,M,Docente 09,Laboratorio de Química,L,Lun,0,07:00-07:50,1,28,base
+Introducción a la Computación,G04,M,Docente 12,Laboratorio de Cómputo,L,Lun,0,07:00-08:50,2,22,base
+Introducción a la Computación,G04,M,Docente 12,Aula L-103,L,Lun,0,07:00-07:50,1,22,base
+Geometría Analítica,G05,M,Docente 02,Aula B-201,B,Lun,1,08:00-08:50,1,26,base
+Geometría Analítica,G05,M,Docente 02,Aula B-202,B,Lun,1,08:00-08:50,1,26,base
+Física I,G06,M,Docente 05,Aula B-203,B,Lun,1,08:00-08:50,1,27,base
+Física I,G06,M,Docente 05,Laboratorio de Química,L,Lun,1,08:00-08:50,1,27,base
+Biología General,G07,M,Docente 07,Aula A-101,A,Lun,1,08:00-08:50,1,22,base
+Biología General,G07,M,Docente 07,Aula L-103,L,Lun,1,08:00-09:50,2,22,base
+Historia de México,G08,M,Docente 10,Aula A-102,A,Lun,1,08:00-08:50,1,25,base
+Historia de México,G08,M,Docente 10,Aula A-103,A,Lun,1,08:00-08:50,1,25,base
+Cálculo Diferencial,G09,M,Docente 03,Aula A-101,A,Lun,2,09:00-09:50,1,26,base
+Cálculo Diferencial,G09,M,Docente 03,Laboratorio de Química,L,Lun,2,09:00-09:50,1,26,base
+Cálculo Diferencial,G09,M,Docente 03,Laboratorio de Cómputo,L,Lun,2,09:00-09:50,1,26,base
+Física II,G10,M,Docente 06,Aula A-102,A,Lun,2,09:00-09:50,1,27,base
+Física II,G10,M,Docente 06,Aula A-103,A,Lun,2,09:00-09:50,1,27,base
+Física II,G10,M,Docente 06,Aula A-104,A,Lun,2,09:00-09:50,1,27,base
+Ética y Ciudadanía,G11,M,Docente 11,Aula B-201,B,Lun,2,09:00-09:50,1,28,base
+Ética y Ciudadanía,G11,M,Docente 11,Aula B-202,B,Lun,2,09:00-09:50,1,28,base
+Ética y Ciudadanía,G11,M,Docente 11,Aula B-203,B,Lun,2,09:00-09:50,1,28,base
+Programación en Python,G23,M,Docente 14,Aula A-101,A,Lun,3,10:00-10:50,1,22,base
+Estadística Aplicada,G25,M,Docente 01,Aula A-103,A,Lun,3,10:00-10:50,1,24,base
+Estadística Aplicada,G25,M,Docente 01,Aula A-104,A,Lun,3,10:00-10:50,1,24,base
+Álgebra y Trigonometría,G12,V,Docente 01,Aula A-101,A,Lun,5,13:00-13:50,1,25,base
+Álgebra y Trigonometría,G12,V,Docente 01,Aula A-102,A,Lun,5,13:00-13:50,1,25,base
+Álgebra y Trigonometría,G12,V,Docente 01,Aula A-103,A,Lun,5,13:00-13:50,1,25,base
+Química I,G13,V,Docente 04,Aula B-201,B,Lun,5,13:00-14:50,2,22,base
+Química I,G13,V,Docente 04,Aula B-202,B,Lun,5,13:00-13:50,1,22,base
+Taller de Lectura y Redacción,G14,V,Docente 09,Aula B-203,B,Lun,5,13:00-13:50,1,27,base
+Taller de Lectura y Redacción,G14,V,Docente 09,Aula B-204,B,Lun,5,13:00-13:50,1,27,base
+Introducción a la Computación,G15,V,Docente 13,Laboratorio de Química,L,Lun,5,13:00-14:50,2,21,base
+Introducción a la Computación,G15,V,Docente 13,Laboratorio de Cómputo,L,Lun,5,13:00-13:50,1,21,base
+Geometría Analítica,G16,V,Docente 02,Aula L-103,L,Lun,5,13:00-13:50,1,25,base
+Geometría Analítica,G16,V,Docente 02,Aula B-202,B,Lun,6,14:00-14:50,1,25,base
+Física I,G17,V,Docente 05,Aula B-203,B,Lun,6,14:00-14:50,1,26,base
+Física I,G17,V,Docente 05,Aula B-204,B,Lun,6,14:00-14:50,1,26,base
+Biología General,G18,V,Docente 08,Laboratorio de Cómputo,L,Lun,6,14:00-15:50,2,21,base
+Biología General,G18,V,Docente 08,Aula L-103,L,Lun,6,14:00-14:50,1,21,base
+Historia de México,G19,V,Docente 10,Aula A-101,A,Lun,6,14:00-14:50,1,28,base
+Historia de México,G19,V,Docente 10,Aula A-102,A,Lun,6,14:00-14:50,1,28,base
+Historia de México,G19,V,Docente 10,Aula A-103,A,Lun,6,14:00-14:50,1,28,base
+Cálculo Diferencial,G20,V,Docente 03,Aula A-101,A,Lun,7,15:00-15:50,1,25,base
+Cálculo Diferencial,G20,V,Docente 03,Laboratorio de Química,L,Lun,7,15:00-15:50,1,25,base
+Cálculo Diferencial,G20,V,Docente 03,Aula L-103,L,Lun,7,15:00-15:50,1,25,base
+Física II,G21,V,Docente 06,Aula A-102,A,Lun,7,15:00-15:50,1,26,base
+Física II,G21,V,Docente 06,Aula A-103,A,Lun,7,15:00-15:50,1,26,base
+Física II,G21,V,Docente 06,Aula B-201,B,Lun,7,15:00-15:50,1,26,base
+Ética y Ciudadanía,G22,V,Docente 11,Aula B-202,B,Lun,7,15:00-15:50,1,27,base
+Ética y Ciudadanía,G22,V,Docente 11,Aula B-203,B,Lun,7,15:00-15:50,1,27,base
+Programación en Python,G24,V,Docente 12,Aula B-204,B,Lun,7,15:00-16:50,2,23,base
+Programación en Python,G24,V,Docente 12,Aula A-102,A,Lun,8,16:00-16:50,1,23,base
+Inglés para Ciencias,G26,V,Docente 09,Aula B-201,B,Lun,8,16:00-16:50,1,22,base
+Inglés para Ciencias,G26,V,Docente 09,Aula B-202,B,Lun,8,16:00-16:50,1,22,base
+Programación en Python,G23,M,Docente 14,Aula A-101,A,Mar,0,07:00-08:50,2,22,base

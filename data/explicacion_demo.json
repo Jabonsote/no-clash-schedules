@@ -1,0 +1,101 @@
+{
+  "titulo": "Explicación verificada · Preparatoria Sintética de Dos Turnos · Horarios-Pareto",
+  "parrafos": [
+    "Se resolvió la asignación de 61 sesiones de 26 grupos para 220 alumnos y 14 docentes en 11 aulas, cumpliendo 30 reglas duras de traslapes, aforos, laboratorios, turnos, disponibilidad y eventos, con un pronóstico de matrícula apoyado en 140 registros históricos. Todo proviene de la instancia sintética prepa-sintetica-42, reproducible con semilla 42: ninguna cifra pertenece a una escuela real.",
+    "Antes, el horario artesanal simulado acumulaba 485 violaciones de esas reglas; después, la mejor solución (estrategia lns_day) quedó en 0 violaciones, es decir 485 menos, una reducción del 100 por ciento. No hay un óptimo único: el frente de Pareto conserva 42 horarios válidos para que la coordinadora elija según lo que más le convenga.",
+    "Los seis objetivos se minimizan y compiten entre sí. Respecto al horario artesanal, las preferencias de los docentes pasan de 33.5 a 2.5, los traslados de 462 a 142 y la fragilidad de 0.4628 a 0.2666, mientras los huecos de los alumnos pasan de 0.0495 a 0.399 y el desperdicio de aforo de 2.0015 a 1.9161. La tabla de compromisos muestra el antes y el después de cada objetivo: mejorar unas medidas exige ceder en otras.",
+    "Decisión de ML: para estimar la matrícula esperada se entrenó un modelo tabular con corte temporal y se comparó contra la baseline honesta del último valor conocido. El error medio absoluto (MAE) fue 0.8043 para el modelo frente a 1 de la baseline. Por eso se adoptó el modelo para pronosticar la matrícula, informando su error sin disfrazarlo.",
+    "Decisión de DL: también se probó una red neuronal (MLP) para estimar los objetivos a partir de 320 horarios candidatos, frente a LightGBM y a la media. Los MAE medidos fueron 0.00493 para el MLP, 0.0046 para LightGBM y 0.00547 para la media. Como el MLP no superó a LightGBM en esta medición, se descartó con honestidad y se conservó el cómputo exacto de los objetivos.",
+    "Advertencias para la decisión: los datos son sintéticos y reproducibles; el frente de Pareto reúne compromisos entre objetivos en conflicto, no una respuesta única correcta; y estas cifras describen solo esta instancia y semilla, por lo que antes de aplicarlas en un plantel real se deben revalidar reglas, aulas y matrículas. El código calcula y verifica; el modelo solo pronostica matrículas; el LLM solo narra lo ya validado."
+  ],
+  "trade_offs": [
+    {
+      "objetivo": "huecos_alumno",
+      "etiqueta": "huecos entre clases para los alumnos",
+      "antes": "0.0495",
+      "despues": "0.399",
+      "delta": "0.3495"
+    },
+    {
+      "objetivo": "preferencias_docente",
+      "etiqueta": "preferencias de horario de los docentes",
+      "antes": "33.5",
+      "despues": "2.5",
+      "delta": "-31"
+    },
+    {
+      "objetivo": "traslados",
+      "etiqueta": "traslados entre edificios",
+      "antes": "462",
+      "despues": "142",
+      "delta": "-320"
+    },
+    {
+      "objetivo": "equidad_carga",
+      "etiqueta": "reparto equitativo de la carga docente",
+      "antes": "4.6779",
+      "despues": "2.675",
+      "delta": "-2.0029"
+    },
+    {
+      "objetivo": "eficiencia_salas",
+      "etiqueta": "desperdicio de aforo",
+      "antes": "2.0015",
+      "despues": "1.9161",
+      "delta": "-0.0854"
+    },
+    {
+      "objetivo": "fragilidad",
+      "etiqueta": "fragilidad del horario ante cambios",
+      "antes": "0.4628",
+      "despues": "0.2666",
+      "delta": "-0.1962"
+    }
+  ],
+  "advertencias": [
+    "Los datos son sintéticos y reproducibles: no representan a ninguna institución ni a personas reales.",
+    "El frente de Pareto es un conjunto de compromisos entre objetivos en conflicto; no existe un óptimo único.",
+    "Estas cifras describen solo esta instancia y semilla: antes de usarlas en un plantel real hay que revalidar reglas, aulas y matrículas.",
+    "El surrogate neuronal se descartó por no superar a LightGBM en la medición real; se conservó el cómputo exacto de los objetivos."
+  ],
+  "facts_used": [
+    "prepa-sintetica-42",
+    "42",
+    "lns_day",
+    "26",
+    "61",
+    "14",
+    "11",
+    "220",
+    "30",
+    "140",
+    "485",
+    "0",
+    "100",
+    "320",
+    "0.8043",
+    "1",
+    "0.00493",
+    "0.0046",
+    "0.00547",
+    "0.0495",
+    "0.399",
+    "0.3495",
+    "33.5",
+    "2.5",
+    "-31",
+    "462",
+    "142",
+    "-320",
+    "4.6779",
+    "2.675",
+    "-2.0029",
+    "2.0015",
+    "1.9161",
+    "-0.0854",
+    "0.4628",
+    "0.2666",
+    "-0.1962"
+  ],
+  "provider": "plantilla"
+}

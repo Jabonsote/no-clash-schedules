@@ -1,0 +1,386 @@
+{
+  "meta": {
+    "fecha_utc": "2026-12-29T06:43:02+00:00",
+    "python": "3.12.2",
+    "ortools": "9.15.6755",
+    "pymoo": "0.6.1.6",
+    "numpy": "2.4.6",
+    "plataforma": "Linux-6.14.0-33-generic-x86_64-with-glibc2.39",
+    "instancia": "prepa-sintetica-42",
+    "instance_id": "prepa-sintetica-42",
+    "seed": 42,
+    "repeticiones": 3,
+    "presupuesto_evaluaciones": 160,
+    "time_limit_reloj_s": 25.0,
+    "hv_objectives": [
+      "eficiencia_salas",
+      "fragilidad"
+    ],
+    "hv_ref": [
+      1.1,
+      1.1
+    ],
+    "objective_names": [
+      "huecos_alumno",
+      "preferencias_docente",
+      "traslados",
+      "equidad_carga",
+      "eficiencia_salas",
+      "fragilidad"
+    ],
+    "hard_rules": 30,
+    "semilla_deterministic_time": 1.0,
+    "semilla_max_cut_rounds": 12,
+    "semilla_cache_activa": 1,
+    "metodo_evaluaciones": "Presupuesto fijo de 160 evaluaciones (cada evaluación = una llamada distinta a validate() sobre H01-H30); semilla CP-SAT canónica con max_deterministic_time=1.0, num_workers=1 y cacheada en el módulo; LNS determinista con random.Random(seed) sin time.monotonic() en el bucle.",
+    "metodo_reloj": "optimizer.optimize(instance, seed=42, time_limit=25.0) sin cambios; CP-SAT con max_time_in_seconds, LNS y NSGA-II cortados por time.monotonic().",
+    "limitacion": "Una sola instancia sintética (prepa-sintetica-42) con 61 sesiones y 30 reglas duras; la repetibilidad exacta se garantiza para la misma versión de Python/OR-Tools y el mismo presupuesto, no para otras versiones de los solvers ni para instancias distintas."
+  },
+  "corridas": [
+    {
+      "modo": "evaluaciones",
+      "repeticion": 1,
+      "seed": 42,
+      "evaluaciones": 160,
+      "front_size": 18,
+      "hv_2d": 0.5155098321033789,
+      "runtime_s": 3.274,
+      "identical_to_first": true,
+      "nota": "Presupuesto fijo de 160 evaluaciones (cada evaluación = una llamada distinta a validate() sobre H01-H30); semilla CP-SAT canónica con max_deterministic_time=1.0, num_workers=1 y cacheada en el módulo; LNS determinista con random.Random(seed) sin time.monotonic() en el bucle. Semilla CP-SAT obtenida por max_deterministic_time (rondas de corte acotadas, sin reloj) y reutilizada desde la caché; validas=52, violaciones_front=0."
+    },
+    {
+      "modo": "evaluaciones",
+      "repeticion": 2,
+      "seed": 42,
+      "evaluaciones": 160,
+      "front_size": 18,
+      "hv_2d": 0.5155098321033789,
+      "runtime_s": 1.226,
+      "identical_to_first": true,
+      "nota": "Presupuesto fijo de 160 evaluaciones (cada evaluación = una llamada distinta a validate() sobre H01-H30); semilla CP-SAT canónica con max_deterministic_time=1.0, num_workers=1 y cacheada en el módulo; LNS determinista con random.Random(seed) sin time.monotonic() en el bucle. Semilla CP-SAT obtenida por max_deterministic_time (rondas de corte acotadas, sin reloj) y reutilizada desde la caché; validas=52, violaciones_front=0."
+    },
+    {
+      "modo": "evaluaciones",
+      "repeticion": 3,
+      "seed": 42,
+      "evaluaciones": 160,
+      "front_size": 18,
+      "hv_2d": 0.5155098321033789,
+      "runtime_s": 1.232,
+      "identical_to_first": true,
+      "nota": "Presupuesto fijo de 160 evaluaciones (cada evaluación = una llamada distinta a validate() sobre H01-H30); semilla CP-SAT canónica con max_deterministic_time=1.0, num_workers=1 y cacheada en el módulo; LNS determinista con random.Random(seed) sin time.monotonic() en el bucle. Semilla CP-SAT obtenida por max_deterministic_time (rondas de corte acotadas, sin reloj) y reutilizada desde la caché; validas=52, violaciones_front=0."
+    },
+    {
+      "modo": "reloj",
+      "repeticion": 1,
+      "seed": 42,
+      "evaluaciones": 13,
+      "front_size": 3,
+      "hv_2d": 0.5133802278121329,
+      "runtime_s": 24.73,
+      "identical_to_first": true,
+      "nota": "Comparador reloj: optimizer.optimize(seed=42, time_limit=25.0) con time.monotonic() en CP-SAT/LNS/NSGA-II/baselines; CP-SAT=BASELINE_REPAIR, LNS=6, NSGA-II=2, violaciones_front=0."
+    },
+    {
+      "modo": "reloj",
+      "repeticion": 2,
+      "seed": 42,
+      "evaluaciones": 72,
+      "front_size": 14,
+      "hv_2d": 0.5248781111735071,
+      "runtime_s": 24.663,
+      "identical_to_first": false,
+      "nota": "Comparador reloj: optimizer.optimize(seed=42, time_limit=25.0) con time.monotonic() en CP-SAT/LNS/NSGA-II/baselines; CP-SAT=FEASIBLE, LNS=5, NSGA-II=5, violaciones_front=0."
+    },
+    {
+      "modo": "reloj",
+      "repeticion": 3,
+      "seed": 42,
+      "evaluaciones": 48,
+      "front_size": 7,
+      "hv_2d": 0.5305841792454344,
+      "runtime_s": 24.589,
+      "identical_to_first": false,
+      "nota": "Comparador reloj: optimizer.optimize(seed=42, time_limit=25.0) con time.monotonic() en CP-SAT/LNS/NSGA-II/baselines; CP-SAT=FEASIBLE, LNS=4, NSGA-II=4, violaciones_front=0."
+    }
+  ],
+  "runs": [
+    {
+      "modo": "evaluaciones",
+      "repeticion": 1,
+      "seed": 42,
+      "evaluaciones": 160,
+      "front_size": 18,
+      "hv_2d": 0.5155098321033789,
+      "runtime_s": 3.274,
+      "identical_to_first": true,
+      "nota": "Presupuesto fijo de 160 evaluaciones (cada evaluación = una llamada distinta a validate() sobre H01-H30); semilla CP-SAT canónica con max_deterministic_time=1.0, num_workers=1 y cacheada en el módulo; LNS determinista con random.Random(seed) sin time.monotonic() en el bucle. Semilla CP-SAT obtenida por max_deterministic_time (rondas de corte acotadas, sin reloj) y reutilizada desde la caché; validas=52, violaciones_front=0."
+    },
+    {
+      "modo": "evaluaciones",
+      "repeticion": 2,
+      "seed": 42,
+      "evaluaciones": 160,
+      "front_size": 18,
+      "hv_2d": 0.5155098321033789,
+      "runtime_s": 1.226,
+      "identical_to_first": true,
+      "nota": "Presupuesto fijo de 160 evaluaciones (cada evaluación = una llamada distinta a validate() sobre H01-H30); semilla CP-SAT canónica con max_deterministic_time=1.0, num_workers=1 y cacheada en el módulo; LNS determinista con random.Random(seed) sin time.monotonic() en el bucle. Semilla CP-SAT obtenida por max_deterministic_time (rondas de corte acotadas, sin reloj) y reutilizada desde la caché; validas=52, violaciones_front=0."
+    },
+    {
+      "modo": "evaluaciones",
+      "repeticion": 3,
+      "seed": 42,
+      "evaluaciones": 160,
+      "front_size": 18,
+      "hv_2d": 0.5155098321033789,
+      "runtime_s": 1.232,
+      "identical_to_first": true,
+      "nota": "Presupuesto fijo de 160 evaluaciones (cada evaluación = una llamada distinta a validate() sobre H01-H30); semilla CP-SAT canónica con max_deterministic_time=1.0, num_workers=1 y cacheada en el módulo; LNS determinista con random.Random(seed) sin time.monotonic() en el bucle. Semilla CP-SAT obtenida por max_deterministic_time (rondas de corte acotadas, sin reloj) y reutilizada desde la caché; validas=52, violaciones_front=0."
+    },
+    {
+      "modo": "reloj",
+      "repeticion": 1,
+      "seed": 42,
+      "evaluaciones": 13,
+      "front_size": 3,
+      "hv_2d": 0.5133802278121329,
+      "runtime_s": 24.73,
+      "identical_to_first": true,
+      "nota": "Comparador reloj: optimizer.optimize(seed=42, time_limit=25.0) con time.monotonic() en CP-SAT/LNS/NSGA-II/baselines; CP-SAT=BASELINE_REPAIR, LNS=6, NSGA-II=2, violaciones_front=0."
+    },
+    {
+      "modo": "reloj",
+      "repeticion": 2,
+      "seed": 42,
+      "evaluaciones": 72,
+      "front_size": 14,
+      "hv_2d": 0.5248781111735071,
+      "runtime_s": 24.663,
+      "identical_to_first": false,
+      "nota": "Comparador reloj: optimizer.optimize(seed=42, time_limit=25.0) con time.monotonic() en CP-SAT/LNS/NSGA-II/baselines; CP-SAT=FEASIBLE, LNS=5, NSGA-II=5, violaciones_front=0."
+    },
+    {
+      "modo": "reloj",
+      "repeticion": 3,
+      "seed": 42,
+      "evaluaciones": 48,
+      "front_size": 7,
+      "hv_2d": 0.5305841792454344,
+      "runtime_s": 24.589,
+      "identical_to_first": false,
+      "nota": "Comparador reloj: optimizer.optimize(seed=42, time_limit=25.0) con time.monotonic() en CP-SAT/LNS/NSGA-II/baselines; CP-SAT=FEASIBLE, LNS=4, NSGA-II=4, violaciones_front=0."
+    }
+  ],
+  "resumen": {
+    "evaluaciones_identicas_primera": 3,
+    "evaluaciones_total": 3,
+    "reloj_identicas_primera": 1,
+    "reloj_total": 3,
+    "evaluaciones_por_repeticion": [
+      160,
+      160,
+      160
+    ],
+    "evaluaciones_front_size": [
+      18,
+      18,
+      18
+    ],
+    "evaluaciones_hv_2d": [
+      0.5155098321033789,
+      0.5155098321033789,
+      0.5155098321033789
+    ],
+    "reloj_evaluaciones_por_repeticion": [
+      13,
+      72,
+      48
+    ],
+    "reloj_front_size": [
+      3,
+      14,
+      7
+    ],
+    "reloj_hv_2d": [
+      0.5133802278121329,
+      0.5248781111735071,
+      0.5305841792454344
+    ],
+    "violaciones_front_todas": 0
+  },
+  "frentes_auditoria": {
+    "evaluaciones": [
+      [
+        0.04647160068846815,
+        0.2318840579710145,
+        0.14942528735632185,
+        0.052446841924528934,
+        0.49302609021750776,
+        0.26178571428571423
+      ],
+      [
+        0.04647160068846815,
+        0.2318840579710145,
+        0.14942528735632185,
+        0.051308021657377884,
+        0.4992760902175078,
+        0.26043831168831166
+      ],
+      [
+        0.04647160068846815,
+        0.23671497584541062,
+        0.14942528735632185,
+        0.051308021657377884,
+        0.5055260902175078,
+        0.25696608946608945
+      ],
+      [
+        0.053069420539300055,
+        0.2318840579710145,
+        0.15373563218390804,
+        0.051308021657377884,
+        0.4935270009643201,
+        0.26386904761904756
+      ],
+      [
+        0.053069420539300055,
+        0.2318840579710145,
+        0.15660919540229884,
+        0.051308021657377884,
+        0.49327654559091394,
+        0.26178571428571423
+      ],
+      [
+        0.05622489959839357,
+        0.2318840579710145,
+        0.16163793103448276,
+        0.052446841924528934,
+        0.49260821815064826,
+        0.25936507936507935
+      ],
+      [
+        0.05622489959839357,
+        0.2318840579710145,
+        0.16091954022988506,
+        0.052446841924528934,
+        0.4929269795349834,
+        0.2614484126984127
+      ],
+      [
+        0.05565117613310384,
+        0.23671497584541062,
+        0.16163793103448276,
+        0.051308021657377884,
+        0.49260821815064826,
+        0.26075396825396824
+      ],
+      [
+        0.05421686746987952,
+        0.2318840579710145,
+        0.16954022988505746,
+        0.052446841924528934,
+        0.49260821815064826,
+        0.25936507936507935
+      ],
+      [
+        0.0563973063973064,
+        0.2318840579710145,
+        0.1724137931034483,
+        0.052446841924528934,
+        0.49260821815064826,
+        0.25761904761904764
+      ],
+      [
+        0.06598984771573604,
+        0.23671497584541062,
+        0.16163793103448276,
+        0.052446841924528934,
+        0.4922894567663131,
+        0.257281746031746
+      ],
+      [
+        0.061447811447811446,
+        0.2318840579710145,
+        0.1724137931034483,
+        0.052446841924528934,
+        0.49260821815064826,
+        0.2567261904761905
+      ],
+      [
+        0.060128429655575015,
+        0.23349436392914655,
+        0.17313218390804597,
+        0.051308021657377884,
+        0.49260821815064826,
+        0.26075396825396824
+      ],
+      [
+        0.07111477210323998,
+        0.24154589371980675,
+        0.1781609195402299,
+        0.052446841924528934,
+        0.4919934640522876,
+        0.25519841269841265
+      ],
+      [
+        0.06628787878787878,
+        0.24154589371980675,
+        0.18318965517241378,
+        0.06051800409166196,
+        0.49168608700310723,
+        0.2525595238095238
+      ],
+      [
+        0.07111477210323998,
+        0.24154589371980675,
+        0.1781609195402299,
+        0.06051800409166196,
+        0.49168608700310723,
+        0.25450396825396826
+      ],
+      [
+        0.07240437158469945,
+        0.23832528180354268,
+        0.1824712643678161,
+        0.06051800409166196,
+        0.49168608700310723,
+        0.2531150793650793
+      ],
+      [
+        0.07884399551066218,
+        0.23349436392914655,
+        0.1932471264367816,
+        0.06051800409166196,
+        0.49168608700310723,
+        0.2550595238095238
+      ]
+    ],
+    "reloj": [
+      [
+        0.05123568414707655,
+        0.22544283413848631,
+        0.1724137931034483,
+        0.051308021657377884,
+        0.4911054859102111,
+        0.2581150793650794
+      ],
+      [
+        0.050901687027341484,
+        0.23510466988727857,
+        0.17385057471264367,
+        0.05895871545176089,
+        0.4911054859102111,
+        0.258989898989899
+      ],
+      [
+        0.04695652173913043,
+        0.23027375201288244,
+        0.1939655172413793,
+        0.05895871545176089,
+        0.4911054859102111,
+        0.25686507936507935
+      ]
+    ]
+  }
+}

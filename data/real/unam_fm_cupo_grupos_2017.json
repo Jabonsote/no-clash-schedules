@@ -1,0 +1,577 @@
+{
+  "formato": "horarios-pareto/capacidad-real",
+  "version": 1,
+  "Procedencia": {
+    "fuente_url": "https://www.facmed.unam.mx/registro/regresa/docs/GrupoAsignHoraFecha.pdf",
+    "institucion": "Universidad Nacional Autónoma de México — Facultad de Medicina (Secretaría de Servicios Escolares)",
+    "documento": "'RELACIÓN DE GRUPOS' (encabezado: BLOQUE HORARIO GRUPO CLAVE ASIGNATURA CUPO Fecha), PDF público de la Secretaría de Servicios Escolares, Facultad de Medicina, UNAM. Fechas impresas en el documento: 26/09/2017 y 27/09/2017. Fragmento de las 60 primeras filas, transcritas literalmente sin normalizar el rango horario.",
+    "fecha_consulta": "2026-12-29",
+    "licencia_o_nota": "Documento institucional público de consulta académica; no declara licencia de reutilización. Se incluye un fragmento pequeño (60 filas) únicamente con fines de demostración académica y atribución explícita, sin fines comerciales. No contiene nombres de personas ni datos de alumnos: solo bloque horario, grupo, clave, asignatura, cupo y fecha del documento. El campo CUPO es el cupo autorizado por grupo (40 en todas las filas del fragmento), NO matrícula observada ni aforo de salón; la fuente no incluye día de la semana ni aula."
+  },
+  "campos_fuente": [
+    "BLOQUE HORARIO",
+    "GRUPO",
+    "CLAVE",
+    "ASIGNATURA",
+    "CUPO",
+    "Fecha"
+  ],
+  "conteos": {
+    "filas": 60,
+    "grupos_distintos": 60,
+    "asignaturas_distintas": 13,
+    "cupo_min": 40,
+    "cupo_max": 40,
+    "cupos_distintos": [
+      40
+    ]
+  },
+  "registros": [
+    {
+      "bloque": "1",
+      "rango_horario": "7-9",
+      "grupo": "1101",
+      "clave_asignatura": "1122",
+      "asignatura": "BIOQUIMICA Y BIOLOGIA MOLECULAR",
+      "cupo": 40,
+      "fecha_documento": "26/09/2017"
+    },
+    {
+      "bloque": "1",
+      "rango_horario": "7-9",
+      "grupo": "2201",
+      "clave_asignatura": "1224",
+      "asignatura": "FARMACOLOGIA",
+      "cupo": 40,
+      "fecha_documento": "26/09/2017"
+    },
+    {
+      "bloque": "1",
+      "rango_horario": "7-9",
+      "grupo": "1102",
+      "clave_asignatura": "1122",
+      "asignatura": "BIOQUIMICA Y BIOLOGIA MOLECULAR",
+      "cupo": 40,
+      "fecha_documento": "26/09/2017"
+    },
+    {
+      "bloque": "1",
+      "rango_horario": "7-9",
+      "grupo": "2202",
+      "clave_asignatura": "1225",
+      "asignatura": "FISIOLOGIA",
+      "cupo": 40,
+      "fecha_documento": "26/09/2017"
+    },
+    {
+      "bloque": "1",
+      "rango_horario": "7-9",
+      "grupo": "1103",
+      "clave_asignatura": "1122",
+      "asignatura": "BIOQUIMICA Y BIOLOGIA MOLECULAR",
+      "cupo": 40,
+      "fecha_documento": "26/09/2017"
+    },
+    {
+      "bloque": "1",
+      "rango_horario": "7-9",
+      "grupo": "2203",
+      "clave_asignatura": "1225",
+      "asignatura": "FISIOLOGIA",
+      "cupo": 40,
+      "fecha_documento": "26/09/2017"
+    },
+    {
+      "bloque": "1",
+      "rango_horario": "7-9",
+      "grupo": "1104",
+      "clave_asignatura": "1122",
+      "asignatura": "BIOQUIMICA Y BIOLOGIA MOLECULAR",
+      "cupo": 40,
+      "fecha_documento": "26/09/2017"
+    },
+    {
+      "bloque": "1",
+      "rango_horario": "7-9",
+      "grupo": "2204",
+      "clave_asignatura": "1226",
+      "asignatura": "INTEGRACION BASICO CLINICA II",
+      "cupo": 40,
+      "fecha_documento": "26/09/2017"
+    },
+    {
+      "bloque": "2",
+      "rango_horario": "9-11",
+      "grupo": "1106",
+      "clave_asignatura": "1123",
+      "asignatura": "EMBRIOLOGIA HUMANA",
+      "cupo": 40,
+      "fecha_documento": "26/09/2017"
+    },
+    {
+      "bloque": "2",
+      "rango_horario": "9-11",
+      "grupo": "2205",
+      "clave_asignatura": "1226",
+      "asignatura": "INTEGRACION BASICO CLINICA II",
+      "cupo": 40,
+      "fecha_documento": "26/09/2017"
+    },
+    {
+      "bloque": "2",
+      "rango_horario": "9-11",
+      "grupo": "1107",
+      "clave_asignatura": "1120",
+      "asignatura": "ANATOMIA",
+      "cupo": 40,
+      "fecha_documento": "26/09/2017"
+    },
+    {
+      "bloque": "2",
+      "rango_horario": "9-11",
+      "grupo": "2206",
+      "clave_asignatura": "1230",
+      "asignatura": "INFORMATICA BIOMEDICA II",
+      "cupo": 40,
+      "fecha_documento": "26/09/2017"
+    },
+    {
+      "bloque": "2",
+      "rango_horario": "9-11",
+      "grupo": "1108",
+      "clave_asignatura": "1122",
+      "asignatura": "BIOQUIMICA Y BIOLOGIA MOLECULAR",
+      "cupo": 40,
+      "fecha_documento": "26/09/2017"
+    },
+    {
+      "bloque": "2",
+      "rango_horario": "9-11",
+      "grupo": "2207",
+      "clave_asignatura": "1230",
+      "asignatura": "INFORMATICA BIOMEDICA II",
+      "cupo": 40,
+      "fecha_documento": "26/09/2017"
+    },
+    {
+      "bloque": "2",
+      "rango_horario": "9-11",
+      "grupo": "1109",
+      "clave_asignatura": "1120",
+      "asignatura": "ANATOMIA",
+      "cupo": 40,
+      "fecha_documento": "26/09/2017"
+    },
+    {
+      "bloque": "2",
+      "rango_horario": "9-11",
+      "grupo": "2208",
+      "clave_asignatura": "1224",
+      "asignatura": "FARMACOLOGIA",
+      "cupo": 40,
+      "fecha_documento": "26/09/2017"
+    },
+    {
+      "bloque": "3",
+      "rango_horario": "11-13",
+      "grupo": "1110",
+      "clave_asignatura": "1126",
+      "asignatura": "SALUD PUBLICA Y COMUNIDAD",
+      "cupo": 40,
+      "fecha_documento": "26/09/2017"
+    },
+    {
+      "bloque": "3",
+      "rango_horario": "11-13",
+      "grupo": "2210",
+      "clave_asignatura": "1225",
+      "asignatura": "FISIOLOGIA",
+      "cupo": 40,
+      "fecha_documento": "26/09/2017"
+    },
+    {
+      "bloque": "3",
+      "rango_horario": "11-13",
+      "grupo": "1111",
+      "clave_asignatura": "1123",
+      "asignatura": "EMBRIOLOGIA HUMANA",
+      "cupo": 40,
+      "fecha_documento": "26/09/2017"
+    },
+    {
+      "bloque": "3",
+      "rango_horario": "11-13",
+      "grupo": "2211",
+      "clave_asignatura": "1225",
+      "asignatura": "FISIOLOGIA",
+      "cupo": 40,
+      "fecha_documento": "26/09/2017"
+    },
+    {
+      "bloque": "3",
+      "rango_horario": "11-13",
+      "grupo": "2212",
+      "clave_asignatura": "1226",
+      "asignatura": "INTEGRACION BASICO CLINICA II",
+      "cupo": 40,
+      "fecha_documento": "26/09/2017"
+    },
+    {
+      "bloque": "3",
+      "rango_horario": "11-13",
+      "grupo": "1115",
+      "clave_asignatura": "1121",
+      "asignatura": "BIOLOG. CELULAR E HISTOLOGIA MEDICA",
+      "cupo": 40,
+      "fecha_documento": "26/09/2017"
+    },
+    {
+      "bloque": "3",
+      "rango_horario": "11-13",
+      "grupo": "2213",
+      "clave_asignatura": "1224",
+      "asignatura": "FARMACOLOGIA",
+      "cupo": 40,
+      "fecha_documento": "26/09/2017"
+    },
+    {
+      "bloque": "4",
+      "rango_horario": "13-15",
+      "grupo": "1117",
+      "clave_asignatura": "1123",
+      "asignatura": "EMBRIOLOGIA HUMANA",
+      "cupo": 40,
+      "fecha_documento": "26/09/2017"
+    },
+    {
+      "bloque": "4",
+      "rango_horario": "13-15",
+      "grupo": "2209",
+      "clave_asignatura": "1225",
+      "asignatura": "FISIOLOGIA",
+      "cupo": 40,
+      "fecha_documento": "26/09/2017"
+    },
+    {
+      "bloque": "4",
+      "rango_horario": "13-15",
+      "grupo": "1118",
+      "clave_asignatura": "1121",
+      "asignatura": "BIOLOG. CELULAR E HISTOLOGIA MEDICA",
+      "cupo": 40,
+      "fecha_documento": "26/09/2017"
+    },
+    {
+      "bloque": "4",
+      "rango_horario": "13-15",
+      "grupo": "1119",
+      "clave_asignatura": "1125",
+      "asignatura": "INTRODUCCION A LA SALUD MENTAL",
+      "cupo": 40,
+      "fecha_documento": "26/09/2017"
+    },
+    {
+      "bloque": "4",
+      "rango_horario": "13-15",
+      "grupo": "2215",
+      "clave_asignatura": "1229",
+      "asignatura": "INMUNOLOGIA",
+      "cupo": 40,
+      "fecha_documento": "26/09/2017"
+    },
+    {
+      "bloque": "4",
+      "rango_horario": "13-15",
+      "grupo": "1121",
+      "clave_asignatura": "1122",
+      "asignatura": "BIOQUIMICA Y BIOLOGIA MOLECULAR",
+      "cupo": 40,
+      "fecha_documento": "26/09/2017"
+    },
+    {
+      "bloque": "4",
+      "rango_horario": "13-15",
+      "grupo": "2217",
+      "clave_asignatura": "1231",
+      "asignatura": "MICROBIOLOGIA Y PARASITOLOGIA",
+      "cupo": 40,
+      "fecha_documento": "26/09/2017"
+    },
+    {
+      "bloque": "4",
+      "rango_horario": "13-15",
+      "grupo": "1122",
+      "clave_asignatura": "1122",
+      "asignatura": "BIOQUIMICA Y BIOLOGIA MOLECULAR",
+      "cupo": 40,
+      "fecha_documento": "26/09/2017"
+    },
+    {
+      "bloque": "4",
+      "rango_horario": "13-15",
+      "grupo": "2218",
+      "clave_asignatura": "1231",
+      "asignatura": "MICROBIOLOGIA Y PARASITOLOGIA",
+      "cupo": 40,
+      "fecha_documento": "26/09/2017"
+    },
+    {
+      "bloque": "5",
+      "rango_horario": "15-17",
+      "grupo": "1132",
+      "clave_asignatura": "1120",
+      "asignatura": "ANATOMIA",
+      "cupo": 40,
+      "fecha_documento": "26/09/2017"
+    },
+    {
+      "bloque": "5",
+      "rango_horario": "15-17",
+      "grupo": "2219",
+      "clave_asignatura": "1231",
+      "asignatura": "MICROBIOLOGIA Y PARASITOLOGIA",
+      "cupo": 40,
+      "fecha_documento": "26/09/2017"
+    },
+    {
+      "bloque": "5",
+      "rango_horario": "15-17",
+      "grupo": "1134",
+      "clave_asignatura": "1120",
+      "asignatura": "ANATOMIA",
+      "cupo": 40,
+      "fecha_documento": "26/09/2017"
+    },
+    {
+      "bloque": "5",
+      "rango_horario": "15-17",
+      "grupo": "2220",
+      "clave_asignatura": "1231",
+      "asignatura": "MICROBIOLOGIA Y PARASITOLOGIA",
+      "cupo": 40,
+      "fecha_documento": "26/09/2017"
+    },
+    {
+      "bloque": "5",
+      "rango_horario": "15-17",
+      "grupo": "2221",
+      "clave_asignatura": "1227",
+      "asignatura": "INTRODUCCION A LA CIRUGIA",
+      "cupo": 40,
+      "fecha_documento": "26/09/2017"
+    },
+    {
+      "bloque": "5",
+      "rango_horario": "15-17",
+      "grupo": "1136",
+      "clave_asignatura": "1120",
+      "asignatura": "ANATOMIA",
+      "cupo": 40,
+      "fecha_documento": "26/09/2017"
+    },
+    {
+      "bloque": "5",
+      "rango_horario": "15-17",
+      "grupo": "2229",
+      "clave_asignatura": "1229",
+      "asignatura": "INMUNOLOGIA",
+      "cupo": 40,
+      "fecha_documento": "26/09/2017"
+    },
+    {
+      "bloque": "5",
+      "rango_horario": "15-17",
+      "grupo": "1137",
+      "clave_asignatura": "1120",
+      "asignatura": "ANATOMIA",
+      "cupo": 40,
+      "fecha_documento": "26/09/2017"
+    },
+    {
+      "bloque": "5",
+      "rango_horario": "15-17",
+      "grupo": "1147",
+      "clave_asignatura": "1122",
+      "asignatura": "BIOQUIMICA Y BIOLOGIA MOLECULAR",
+      "cupo": 40,
+      "fecha_documento": "26/09/2017"
+    },
+    {
+      "bloque": "6",
+      "rango_horario": "17-19",
+      "grupo": "2230",
+      "clave_asignatura": "1227",
+      "asignatura": "INTRODUCCION A LA CIRUGIA",
+      "cupo": 40,
+      "fecha_documento": "26/09/2017"
+    },
+    {
+      "bloque": "6",
+      "rango_horario": "17-19",
+      "grupo": "1139",
+      "clave_asignatura": "1121",
+      "asignatura": "BIOLOG. CELULAR E HISTOLOGIA MEDICA",
+      "cupo": 40,
+      "fecha_documento": "26/09/2017"
+    },
+    {
+      "bloque": "6",
+      "rango_horario": "17-19",
+      "grupo": "2231",
+      "clave_asignatura": "1231",
+      "asignatura": "MICROBIOLOGIA Y PARASITOLOGIA",
+      "cupo": 40,
+      "fecha_documento": "26/09/2017"
+    },
+    {
+      "bloque": "6",
+      "rango_horario": "17-19",
+      "grupo": "1140",
+      "clave_asignatura": "1126",
+      "asignatura": "SALUD PUBLICA Y COMUNIDAD",
+      "cupo": 40,
+      "fecha_documento": "26/09/2017"
+    },
+    {
+      "bloque": "6",
+      "rango_horario": "17-19",
+      "grupo": "2232",
+      "clave_asignatura": "1231",
+      "asignatura": "MICROBIOLOGIA Y PARASITOLOGIA",
+      "cupo": 40,
+      "fecha_documento": "26/09/2017"
+    },
+    {
+      "bloque": "6",
+      "rango_horario": "17-19",
+      "grupo": "1141",
+      "clave_asignatura": "1123",
+      "asignatura": "EMBRIOLOGIA HUMANA",
+      "cupo": 40,
+      "fecha_documento": "26/09/2017"
+    },
+    {
+      "bloque": "6",
+      "rango_horario": "17-19",
+      "grupo": "2233",
+      "clave_asignatura": "1227",
+      "asignatura": "INTRODUCCION A LA CIRUGIA",
+      "cupo": 40,
+      "fecha_documento": "26/09/2017"
+    },
+    {
+      "bloque": "6",
+      "rango_horario": "17-19",
+      "grupo": "1142",
+      "clave_asignatura": "1123",
+      "asignatura": "EMBRIOLOGIA HUMANA",
+      "cupo": 40,
+      "fecha_documento": "26/09/2017"
+    },
+    {
+      "bloque": "6",
+      "rango_horario": "17-19",
+      "grupo": "1148",
+      "clave_asignatura": "1121",
+      "asignatura": "BIOLOG. CELULAR E HISTOLOGIA MEDICA",
+      "cupo": 40,
+      "fecha_documento": "26/09/2017"
+    },
+    {
+      "bloque": "7",
+      "rango_horario": "19-21",
+      "grupo": "1135",
+      "clave_asignatura": "1120",
+      "asignatura": "ANATOMIA",
+      "cupo": 40,
+      "fecha_documento": "26/09/2017"
+    },
+    {
+      "bloque": "7",
+      "rango_horario": "19-21",
+      "grupo": "2234",
+      "clave_asignatura": "1231",
+      "asignatura": "MICROBIOLOGIA Y PARASITOLOGIA",
+      "cupo": 40,
+      "fecha_documento": "26/09/2017"
+    },
+    {
+      "bloque": "7",
+      "rango_horario": "19-21",
+      "grupo": "2235",
+      "clave_asignatura": "1225",
+      "asignatura": "FISIOLOGIA",
+      "cupo": 40,
+      "fecha_documento": "26/09/2017"
+    },
+    {
+      "bloque": "7",
+      "rango_horario": "19-21",
+      "grupo": "1144",
+      "clave_asignatura": "1120",
+      "asignatura": "ANATOMIA",
+      "cupo": 40,
+      "fecha_documento": "26/09/2017"
+    },
+    {
+      "bloque": "7",
+      "rango_horario": "19-21",
+      "grupo": "2236",
+      "clave_asignatura": "1231",
+      "asignatura": "MICROBIOLOGIA Y PARASITOLOGIA",
+      "cupo": 40,
+      "fecha_documento": "26/09/2017"
+    },
+    {
+      "bloque": "7",
+      "rango_horario": "19-21",
+      "grupo": "1146",
+      "clave_asignatura": "1122",
+      "asignatura": "BIOQUIMICA Y BIOLOGIA MOLECULAR",
+      "cupo": 40,
+      "fecha_documento": "26/09/2017"
+    },
+    {
+      "bloque": "7",
+      "rango_horario": "19-21",
+      "grupo": "2237",
+      "clave_asignatura": "1229",
+      "asignatura": "INMUNOLOGIA",
+      "cupo": 40,
+      "fecha_documento": "26/09/2017"
+    },
+    {
+      "bloque": "7",
+      "rango_horario": "19-21",
+      "grupo": "2238",
+      "clave_asignatura": "1224",
+      "asignatura": "FARMACOLOGIA",
+      "cupo": 40,
+      "fecha_documento": "26/09/2017"
+    },
+    {
+      "bloque": "8",
+      "rango_horario": "7-9",
+      "grupo": "1113",
+      "clave_asignatura": "1122",
+      "asignatura": "BIOQUIMICA Y BIOLOGIA MOLECULAR",
+      "cupo": 40,
+      "fecha_documento": "27/09/2017"
+    },
+    {
+      "bloque": "8",
+      "rango_horario": "7-9",
+      "grupo": "2214",
+      "clave_asignatura": "1225",
+      "asignatura": "FISIOLOGIA",
+      "cupo": 40,
+      "fecha_documento": "27/09/2017"
+    }
+  ],
+  "limitaciones": [
+    "CUPO es el cupo autorizado por grupo en el documento (40 en todas las filas extraídas), no matrícula observada ni aforo de aula.",
+    "La fuente no publica día de la semana, salón/aula, docente, disponibilidad docente ni equipamiento.",
+    "BLOQUE HORARIO es un número de bloque con rango horario (p. ej. '1' / '7-9'); se conserva literalmente, sin inferir días.",
+    "Documento con fecha impresa 26/09/2017 y 27/09/2017; no refleja la oferta vigente en 2026."
+  ]
+}

@@ -1,0 +1,81 @@
+{
+  "incidente": {
+    "tipo": "docente_ausente",
+    "dia": 0,
+    "bloque": 0,
+    "objetivo_id": "P06",
+    "duracion": 1,
+    "descripcion": "Licencia médica de P06 el Lun (1 bloque desde B0)"
+  },
+  "resumen": {
+    "movimientos": 1,
+    "afectados": {
+      "alumnos": [
+        "S078",
+        "S080",
+        "S081",
+        "S082",
+        "S083",
+        "S084",
+        "S086",
+        "S087",
+        "S088",
+        "S089",
+        "S090",
+        "S091",
+        "S092",
+        "S094",
+        "S095",
+        "S096",
+        "S097",
+        "S098",
+        "S099",
+        "S100",
+        "S103",
+        "S106",
+        "S108",
+        "S109",
+        "S110",
+        "S111",
+        "S112"
+      ],
+      "docentes": [
+        "P06"
+      ],
+      "aulas": [
+        "A-103",
+        "B-202"
+      ],
+      "sesiones": 1
+    },
+    "valida": true,
+    "tiempo_s": 2.015,
+    "tiempo": 2.015,
+    "sesiones_cubiertas": 61,
+    "estrategia": "reparacion_minima_perturbacion",
+    "docente_incidente": "P06"
+  },
+  "cambios": [
+    {
+      "session_id": "G10-S3",
+      "group_id": "G10",
+      "antes": {
+        "dia": "Lun",
+        "dia_indice": 0,
+        "bloque": 0,
+        "aula": "B-202",
+        "docente": "P06",
+        "hora": "07:00-07:50"
+      },
+      "despues": {
+        "dia": "Jue",
+        "dia_indice": 3,
+        "bloque": 2,
+        "aula": "A-103",
+        "docente": "P06",
+        "hora": "09:00-09:50"
+      }
+    }
+  ],
+  "nota": "CP-SAT probó la mínima perturbación global con 1 movimientos."
+}

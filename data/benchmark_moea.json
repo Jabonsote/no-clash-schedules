@@ -1,0 +1,169 @@
+{
+  "meta": {
+    "fecha_utc": "2026-12-29T06:45:37+00:00",
+    "fecha": "2026-12-29T06:45:37+00:00",
+    "python": "3.12.2",
+    "pymoo": "0.6.1.6",
+    "ortools": "9.15.6755",
+    "numpy": "2.4.6",
+    "plataforma": "Linux-6.14.0-33-generic-x86_64-with-glibc2.39",
+    "seed": 42,
+    "budget": 120,
+    "time_limit_s": 30.0,
+    "pop_size": 21,
+    "ref_dirs": "das-dennis, 6 objetivos, n_partitions=2, 21 direcciones",
+    "objetivos": [
+      "huecos_alumno",
+      "preferencias_docente",
+      "traslados",
+      "equidad_carga",
+      "eficiencia_salas",
+      "fragilidad"
+    ],
+    "hv_pares": [
+      "eficiencia_salas",
+      "fragilidad"
+    ],
+    "hv_ref": [
+      1.1,
+      1.1
+    ],
+    "algoritmos": [
+      "NSGA-II",
+      "NSGA-III",
+      "RVEA",
+      "MOEA/D"
+    ],
+    "metodo": "Misma instancia generate_instance(seed=42), misma semilla común de individuos factibles (CP-SAT + LNS breve) verificada con validate(), misma representación entera por sesión y mismo presupuesto de evaluaciones por algoritmo; clases reales de pymoo 0.6.1.",
+    "limitacion": "Una sola instancia sintética (generate_instance, preparatoria de dos turnos, 61 sesiones, 11 aulas, 14 docentes), presupuesto corto de evaluaciones y un solo par de objetivos para HV (eficiencia_salas, fragilidad). El resultado no se generaliza a otras instancias ni a presupuestos largos. Para seed=42 se reutiliza un conjunto de 9 individuos factibles cacheado (producido por CP-SAT + LNS breve y revalidado con validate() en cada corrida), de modo que todas las métricas salvo runtime_s son reproducibles entre procesos; otras semillas calculan la semilla en vivo y pueden variar por el reloj de CP-SAT.",
+    "runtime_total_s": 11.58
+  },
+  "corridas": [
+    {
+      "algoritmo": "NSGA-II",
+      "seed": 42,
+      "evaluaciones": 120,
+      "front_size": 8,
+      "hv_2d": 0.530573,
+      "hv_6d": null,
+      "spacing": 0.004168,
+      "改进_lns": 10,
+      "runtime_s": 2.925,
+      "todas_validas": true,
+      "violaciones_max": 0,
+      "nota": "NSGA-II sin referencias (pop=21, 6 objetivos normalizados, genes enteros de dominio (day, block, room), UniformCrossover(0.75), mutación elemento a elemento (prob=0.85, prob_var=0.10), RankAndCrowding 6D). Semilla común: 9 factibles verificados (semilla CP-SAT + LNS breve cacheada y validada, 10 mejoras LNS). Evaluaciones del MOEA: 111 (reparaciones por reversión a factible: 102, validaciones internas de reparación: 713); total 120/120 (cortado por presupuesto de evaluaciones). Frente sobre vectores factibles únicos no dominados; hv_6d=None (HV 6D no calculado: sin punto de referencia 6D acordado y coste exponencial, se reporta hv_2d sobre el par fijo ('eficiencia_salas', 'fragilidad') con ref (1.1, 1.1)). Penalizaciones de individuos inválidos solo guían la búsqueda y nunca entran al frente; todas las soluciones del frente pasan validate() con 0 violaciones."
+    },
+    {
+      "algoritmo": "NSGA-III",
+      "seed": 42,
+      "evaluaciones": 120,
+      "front_size": 6,
+      "hv_2d": 0.530573,
+      "hv_6d": null,
+      "spacing": 0.003352,
+      "改进_lns": 10,
+      "runtime_s": 2.912,
+      "todas_validas": true,
+      "violaciones_max": 0,
+      "nota": "NSGA-III (pop=21, 6 objetivos normalizados, genes enteros de dominio (day, block, room), UniformCrossover(0.75), mutación elemento a elemento (prob=0.85, prob_var=0.10), ref_dirs=Das-Dennis 6D n_partitions=2 → 21 direcciones, ReferenceDirectionSurvival). Semilla común: 9 factibles verificados (semilla CP-SAT + LNS breve cacheada y validada, 10 mejoras LNS). Evaluaciones del MOEA: 111 (reparaciones por reversión a factible: 101, validaciones internas de reparación: 690); total 120/120 (cortado por presupuesto de evaluaciones). Frente sobre vectores factibles únicos no dominados; hv_6d=None (HV 6D no calculado: sin punto de referencia 6D acordado y coste exponencial, se reporta hv_2d sobre el par fijo ('eficiencia_salas', 'fragilidad') con ref (1.1, 1.1)). Penalizaciones de individuos inválidos solo guían la búsqueda y nunca entran al frente; todas las soluciones del frente pasan validate() con 0 violaciones."
+    },
+    {
+      "algoritmo": "RVEA",
+      "seed": 42,
+      "evaluaciones": 120,
+      "front_size": 8,
+      "hv_2d": 0.530572,
+      "hv_6d": null,
+      "spacing": 0.001031,
+      "改进_lns": 10,
+      "runtime_s": 2.854,
+      "todas_validas": true,
+      "violaciones_max": 0,
+      "nota": "RVEA (pop=21, 6 objetivos normalizados, genes enteros de dominio (day, block, room), UniformCrossover(0.75), mutación elemento a elemento (prob=0.85, prob_var=0.10), mismas 21 ref_dirs Das-Dennis 6D, alpha=2.0, adapt_freq=0.1, APDSurvival). Semilla común: 9 factibles verificados (semilla CP-SAT + LNS breve cacheada y validada, 10 mejoras LNS). Evaluaciones del MOEA: 111 (reparaciones por reversión a factible: 102, validaciones internas de reparación: 685); total 120/120 (cortado por presupuesto de evaluaciones). Frente sobre vectores factibles únicos no dominados; hv_6d=None (HV 6D no calculado: sin punto de referencia 6D acordado y coste exponencial, se reporta hv_2d sobre el par fijo ('eficiencia_salas', 'fragilidad') con ref (1.1, 1.1)). Penalizaciones de individuos inválidos solo guían la búsqueda y nunca entran al frente; todas las soluciones del frente pasan validate() con 0 violaciones."
+    },
+    {
+      "algoritmo": "MOEA/D",
+      "seed": 42,
+      "evaluaciones": 120,
+      "front_size": 5,
+      "hv_2d": 0.530573,
+      "hv_6d": null,
+      "spacing": 0.003582,
+      "改进_lns": 10,
+      "runtime_s": 2.674,
+      "todas_validas": true,
+      "violaciones_max": 0,
+      "nota": "MOEA/D (pop=21, 6 objetivos normalizados, genes enteros de dominio (day, block, room), UniformCrossover(0.75), mutación elemento a elemento (prob=0.85, prob_var=0.10), mismas 21 ref_dirs Das-Dennis 6D, descomposición PBI(theta=5.0), n_neighbors=7, prob_neighbor_mating=0.9; pymoo 0.6.1 exige ref_dirs explícitas para >3 objetivos). Semilla común: 9 factibles verificados (semilla CP-SAT + LNS breve cacheada y validada, 10 mejoras LNS). Evaluaciones del MOEA: 111 (reparaciones por reversión a factible: 89, validaciones internas de reparación: 617); total 120/120 (cortado por presupuesto de evaluaciones). Frente sobre vectores factibles únicos no dominados; hv_6d=None (HV 6D no calculado: sin punto de referencia 6D acordado y coste exponencial, se reporta hv_2d sobre el par fijo ('eficiencia_salas', 'fragilidad') con ref (1.1, 1.1)). Penalizaciones de individuos inválidos solo guían la búsqueda y nunca entran al frente; todas las soluciones del frente pasan validate() con 0 violaciones."
+    }
+  ],
+  "runs": [
+    {
+      "algoritmo": "NSGA-II",
+      "seed": 42,
+      "evaluaciones": 120,
+      "front_size": 8,
+      "hv_2d": 0.530573,
+      "hv_6d": null,
+      "spacing": 0.004168,
+      "改进_lns": 10,
+      "runtime_s": 2.925,
+      "todas_validas": true,
+      "violaciones_max": 0,
+      "nota": "NSGA-II sin referencias (pop=21, 6 objetivos normalizados, genes enteros de dominio (day, block, room), UniformCrossover(0.75), mutación elemento a elemento (prob=0.85, prob_var=0.10), RankAndCrowding 6D). Semilla común: 9 factibles verificados (semilla CP-SAT + LNS breve cacheada y validada, 10 mejoras LNS). Evaluaciones del MOEA: 111 (reparaciones por reversión a factible: 102, validaciones internas de reparación: 713); total 120/120 (cortado por presupuesto de evaluaciones). Frente sobre vectores factibles únicos no dominados; hv_6d=None (HV 6D no calculado: sin punto de referencia 6D acordado y coste exponencial, se reporta hv_2d sobre el par fijo ('eficiencia_salas', 'fragilidad') con ref (1.1, 1.1)). Penalizaciones de individuos inválidos solo guían la búsqueda y nunca entran al frente; todas las soluciones del frente pasan validate() con 0 violaciones."
+    },
+    {
+      "algoritmo": "NSGA-III",
+      "seed": 42,
+      "evaluaciones": 120,
+      "front_size": 6,
+      "hv_2d": 0.530573,
+      "hv_6d": null,
+      "spacing": 0.003352,
+      "改进_lns": 10,
+      "runtime_s": 2.912,
+      "todas_validas": true,
+      "violaciones_max": 0,
+      "nota": "NSGA-III (pop=21, 6 objetivos normalizados, genes enteros de dominio (day, block, room), UniformCrossover(0.75), mutación elemento a elemento (prob=0.85, prob_var=0.10), ref_dirs=Das-Dennis 6D n_partitions=2 → 21 direcciones, ReferenceDirectionSurvival). Semilla común: 9 factibles verificados (semilla CP-SAT + LNS breve cacheada y validada, 10 mejoras LNS). Evaluaciones del MOEA: 111 (reparaciones por reversión a factible: 101, validaciones internas de reparación: 690); total 120/120 (cortado por presupuesto de evaluaciones). Frente sobre vectores factibles únicos no dominados; hv_6d=None (HV 6D no calculado: sin punto de referencia 6D acordado y coste exponencial, se reporta hv_2d sobre el par fijo ('eficiencia_salas', 'fragilidad') con ref (1.1, 1.1)). Penalizaciones de individuos inválidos solo guían la búsqueda y nunca entran al frente; todas las soluciones del frente pasan validate() con 0 violaciones."
+    },
+    {
+      "algoritmo": "RVEA",
+      "seed": 42,
+      "evaluaciones": 120,
+      "front_size": 8,
+      "hv_2d": 0.530572,
+      "hv_6d": null,
+      "spacing": 0.001031,
+      "改进_lns": 10,
+      "runtime_s": 2.854,
+      "todas_validas": true,
+      "violaciones_max": 0,
+      "nota": "RVEA (pop=21, 6 objetivos normalizados, genes enteros de dominio (day, block, room), UniformCrossover(0.75), mutación elemento a elemento (prob=0.85, prob_var=0.10), mismas 21 ref_dirs Das-Dennis 6D, alpha=2.0, adapt_freq=0.1, APDSurvival). Semilla común: 9 factibles verificados (semilla CP-SAT + LNS breve cacheada y validada, 10 mejoras LNS). Evaluaciones del MOEA: 111 (reparaciones por reversión a factible: 102, validaciones internas de reparación: 685); total 120/120 (cortado por presupuesto de evaluaciones). Frente sobre vectores factibles únicos no dominados; hv_6d=None (HV 6D no calculado: sin punto de referencia 6D acordado y coste exponencial, se reporta hv_2d sobre el par fijo ('eficiencia_salas', 'fragilidad') con ref (1.1, 1.1)). Penalizaciones de individuos inválidos solo guían la búsqueda y nunca entran al frente; todas las soluciones del frente pasan validate() con 0 violaciones."
+    },
+    {
+      "algoritmo": "MOEA/D",
+      "seed": 42,
+      "evaluaciones": 120,
+      "front_size": 5,
+      "hv_2d": 0.530573,
+      "hv_6d": null,
+      "spacing": 0.003582,
+      "改进_lns": 10,
+      "runtime_s": 2.674,
+      "todas_validas": true,
+      "violaciones_max": 0,
+      "nota": "MOEA/D (pop=21, 6 objetivos normalizados, genes enteros de dominio (day, block, room), UniformCrossover(0.75), mutación elemento a elemento (prob=0.85, prob_var=0.10), mismas 21 ref_dirs Das-Dennis 6D, descomposición PBI(theta=5.0), n_neighbors=7, prob_neighbor_mating=0.9; pymoo 0.6.1 exige ref_dirs explícitas para >3 objetivos). Semilla común: 9 factibles verificados (semilla CP-SAT + LNS breve cacheada y validada, 10 mejoras LNS). Evaluaciones del MOEA: 111 (reparaciones por reversión a factible: 89, validaciones internas de reparación: 617); total 120/120 (cortado por presupuesto de evaluaciones). Frente sobre vectores factibles únicos no dominados; hv_6d=None (HV 6D no calculado: sin punto de referencia 6D acordado y coste exponencial, se reporta hv_2d sobre el par fijo ('eficiencia_salas', 'fragilidad') con ref (1.1, 1.1)). Penalizaciones de individuos inválidos solo guían la búsqueda y nunca entran al frente; todas las soluciones del frente pasan validate() con 0 violaciones."
+    }
+  ],
+  "resumen": {
+    "total": 4,
+    "todas_validas": true,
+    "mejor_hv_2d": 0.530573,
+    "mejor_algoritmo_hv_2d": "NSGA-II",
+    "presupuestos": [
+      120,
+      120,
+      120,
+      120
+    ]
+  }
+}

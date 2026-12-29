@@ -1,0 +1,903 @@
+{
+  "fuentes": [
+    {
+      "institucion": "Universidad Nacional Autónoma de México — Facultad de Ingeniería (SSA)",
+      "pais": "México",
+      "url": "https://www.ssa.ingenieria.unam.mx/horarios.html",
+      "documento": "Horarios de asignaturas, semestre 2027-1; tablas HTML públicas de https://www.ssa.ingenieria.unam.mx/cj/tmp/programacion_horarios/1433.html (ANÁLISIS NUMÉRICO), https://www.ssa.ingenieria.unam.mx/cj/tmp/programacion_horarios/1644.html (BASES DE DATOS y LAB. BASES DE DATOS 6644), https://www.ssa.ingenieria.unam.mx/cj/tmp/programacion_horarios/406.html (INTELIGENCIA ARTIFICIAL) e índice https://www.ssa.ingenieria.unam.mx/cj/tmp/programacion_horarios/listaAsignatura.js; sello en la fuente: 'Horario Actualizado: 20:00:02 11-12-2026'. Fragmento de 57 filas, días Lun-Vie, con 'Mie' normalizado a 'Mié' y rangos 'HH:MM a HH:MM' normalizados a 'HH:MM-HH:MM'.",
+      "fecha_consulta": "2026-12-28",
+      "campos": {
+        "codigo_asignatura": "verificado",
+        "asignatura": "verificado",
+        "grupo": "verificado",
+        "dia": "verificado",
+        "bloque": "verificado",
+        "aula": "verificado",
+        "docente_anonimizado": "verificado",
+        "cupo_grupo_numerico": "no_disponible_en_fuente",
+        "cupo_grupo_indicador": "no_disponible_en_fuente",
+        "aforo_espacios": "no_disponible_en_fuente",
+        "matricula": "no_disponible_en_fuente",
+        "disponibilidad_docente": "no_disponible_en_fuente",
+        "equipamiento": "no_disponible_en_fuente",
+        "prerrequisitos": "no_disponible_en_fuente",
+        "turno": "no_disponible_en_fuente"
+      },
+      "filas": 57,
+      "archivo_local": "data/real/unam_fi_2027_1.csv",
+      "hallazgos": [
+        {
+          "tipo": "auditoria_informativa",
+          "detalle": "57/57 filas válidas y 0 descartadas; 0 hallazgos de simultaneidad de aula, docente anonimizado o grupo y de rango horario fuera de 07:00-22:00 (auditoría informativa sobre la fuente pública, no validación institucional ni fallo del optimizador).",
+          "resumen": {
+            "sala_simultanea": 0,
+            "docente_simultaneo": 0,
+            "grupo_simultaneo": 0,
+            "hora_fuera_de_rango": 0,
+            "total": 0
+          }
+        },
+        {
+          "tipo": "verificacion_cruzada",
+          "detalle": "CSV, JSON de ingesta y JSON de auditoría coinciden al recalcularlos "
+        },
+        {
+          "tipo": "alcance_campos",
+          "detalle": "Verifica codigo_asignatura, asignatura, grupo, dia, bloque, aula y docente anonimizado a DOC-###. No publica cupo, matrícula, aforo, disponibilidad docente, equipamiento ni prerrequisitos."
+        }
+      ],
+      "nota": "Fragmento real de 57 filas, semestre 2027-1, extraído de tablas HTML públicas (HTTP 200) y validado con ingesta_real.validar_registros y auditoria_real.auditar_registros. Los nombres de profesores de la fuente se anonimizan de forma determinista a DOC-### antes de guardarse; no hay datos de alumnos. Fuente institucional pública de consulta académica; la página no declara una licencia de reutilización, por lo que se usa un fragmento pequeño con fines de demostración académica y atribución explícita, sin fines comerciales. Sin datos personales de alumnos; docentes anonimizados de forma determinista a DOC-###. Consultar la fuente antes de cualquier uso posterior: las Divisiones Académicas pueden modificar los grupos en cualquier momento."
+    },
+    {
+      "institucion": "Universidad Nacional Autónoma de México — Facultad de Medicina (Secretaría de Servicios Escolares)",
+      "pais": "México",
+      "url": "https://www.facmed.unam.mx/registro/regresa/docs/GrupoAsignHoraFecha.pdf",
+      "documento": "'RELACIÓN DE GRUPOS' (encabezado: BLOQUE HORARIO GRUPO CLAVE ASIGNATURA CUPO Fecha), PDF público de la Secretaría de Servicios Escolares, Facultad de Medicina, UNAM. Fechas impresas en el documento: 26/09/2017 y 27/09/2017. Fragmento de las 60 primeras filas, transcritas literalmente sin normalizar el rango horario.",
+      "fecha_consulta": "2026-12-29",
+      "campos": {
+        "codigo_asignatura": "verificado",
+        "asignatura": "verificado",
+        "grupo": "verificado",
+        "dia": "no_disponible_en_fuente",
+        "bloque": "verificado",
+        "aula": "no_disponible_en_fuente",
+        "docente_anonimizado": "no_disponible_en_fuente",
+        "cupo_grupo_numerico": "verificado",
+        "cupo_grupo_indicador": "no_disponible_en_fuente",
+        "aforo_espacios": "no_disponible_en_fuente",
+        "matricula": "no_disponible_en_fuente",
+        "disponibilidad_docente": "no_disponible_en_fuente",
+        "equipamiento": "no_disponible_en_fuente",
+        "prerrequisitos": "no_disponible_en_fuente",
+        "turno": "no_disponible_en_fuente"
+      },
+      "filas": 60,
+      "archivo_local": "data/real/unam_fm_cupo_grupos_2017.csv",
+      "hallazgos": [
+        {
+          "tipo": "auditoria_no_aplicable",
+          "detalle": "No se ejecuta ingesta_real.validar_registros ni auditoria_real.auditar_registros porque el esquema no encaja: este CSV no tiene columna 'dia' de la semana (solo BLOQUE HORARIO numérico 1..11 con rango '7-9', que no es 'B0'..'B8' ni 'HH:MM-HH:MM'), ni 'aula', ni 'docente'. Forzar el parser inventaría día y salón; por eso solo se verifican los campos realmente presentes y la semántica del cupo."
+        },
+        {
+          "tipo": "semantica_cupo",
+          "detalle": "CUPO = 40 en las 60 filas del fragmento (bloques 1, 2, 3, 4, 5, 6, 7, 8, fechas 26/09/2017, 27/09/2017, 60 grupos y 13 claves de asignatura). Es cupo autorizado por grupo, NO matrícula observada ni aforo físico de aula; no se infiere matrícula ni día de la semana."
+        },
+        {
+          "tipo": "verificacion_cruzada",
+          "detalle": "CSV y JSON de capacidad coinciden al recalcularlos"
+        }
+      ],
+      "nota": "Corresponde a F1 en data/real/fuentes_capacidad.md. Fragmento literal de 60 filas de un PDF de 2017 (HTTP 200): no se normaliza el rango horario ni se infiere día, salón o docente. Sin PII: solo códigos de bloque, grupo, clave, asignatura, cupo y fecha del documento. Documento institucional público de consulta académica; no declara licencia de reutilización. Se incluye un fragmento pequeño (60 filas) únicamente con fines de demostración académica y atribución explícita, sin fines comerciales. No contiene nombres de personas ni datos de alumnos: solo bloque horario, grupo, clave, asignatura, cupo y fecha del documento. El campo CUPO es el cupo autorizado por grupo (40 en todas las filas del fragmento), NO matrícula observada ni aforo de salón; la fuente no incluye día de la semana ni aula."
+    },
+    {
+      "institucion": "UNAM, Facultad de Ingeniería",
+      "pais": "México",
+      "url": "https://www.ingenieria.unam.mx/sistemas/docs/2026II/Horarios.pdf",
+      "documento": "«Horarios del programa de Posgrado» (Plan 4108), sello `9/1/26, 2:20 p.m.`, 16 páginas",
+      "fecha_consulta": "2026-12-29",
+      "campos": {
+        "codigo_asignatura": "verificado",
+        "asignatura": "verificado",
+        "grupo": "verificado",
+        "dia": "verificado",
+        "bloque": "verificado",
+        "aula": "verificado",
+        "docente_anonimizado": "no_disponible_en_fuente",
+        "cupo_grupo_numerico": "no_disponible_en_fuente",
+        "cupo_grupo_indicador": "verificado",
+        "aforo_espacios": "no_disponible_en_fuente",
+        "matricula": "no_disponible_en_fuente",
+        "disponibilidad_docente": "no_disponible_en_fuente",
+        "equipamiento": "no_disponible_en_fuente",
+        "prerrequisitos": "no_disponible_en_fuente",
+        "turno": "no_disponible_en_fuente"
+      },
+      "filas": 0,
+      "archivo_local": "data/real/fuentes_capacidad.md",
+      "hallazgos": [
+        {
+          "tipo": "campos_observados",
+          "id_fuente": "F2",
+          "http": "200",
+          "detalle": "Posgrado de FI (Plan 4108, sello 9/1/26, 16 páginas): «¿Cupo? Si hay cupo» es un indicador booleano por color de renglón, no un número de lugares; muchos Salón son «COMÚN ACUERDO» o vacíos. La fuente publica nombres completos de profesores (PII): no se transcriben al repositorio, por lo que docente_anonimizado se marca como no_disponible_en_fuente."
+        },
+        {
+          "tipo": "limite_y_ausencias",
+          "detalle": "Campos ausentes o limitación declarados en la ficha: No da el valor numérico de cupo ni matrícula; muchos Salón: COMÚN ACUERDO o vacío; sin disponibilidad docente ni equipamiento. Los nombres de profesor no se transcriben al repositorio."
+        },
+        {
+          "tipo": "auditoria_no_aplicable",
+          "detalle": "No se ejecuta auditoria_real.auditar_registros: el documento no fue transcrito a filas normalizadas codigo,asignatura,grupo,dia,bloque,aula,docente en data/real/, y forzar ese esquema inventaría valores (por ejemplo docente_anonimizado o día). Solo se declaran los campos observados en la ficha verificada."
+        }
+      ],
+      "nota": "Entrada F2 de data/real/fuentes_capacidad.md (HTTP 200, consultada el 2026-12-29). filas=0 indica que no se transcribieron filas de este documento al repositorio; los valores citados en hallazgos se leen literalmente de la ficha verificada. Cada documento se analiza por separado: sus campos no se combinan con los de otros planteles."
+    },
+    {
+      "institucion": "IPN, CECyT 6 «Miguel Othón de Mendizábal»",
+      "pais": "México",
+      "url": "https://www.cecyt6.ipn.mx/assets/files/cecyt6/docs/estudiantes/25-2/horarios/grupo-completo-vespertino.pdf",
+      "documento": "«RELACIÓN DE HORARIOS POR GRUPO», ciclo 2025_2, sello `miércoles, 5 de febrero de 2025` (93 páginas)",
+      "fecha_consulta": "2026-12-29",
+      "campos": {
+        "codigo_asignatura": "no_disponible_en_fuente",
+        "asignatura": "verificado",
+        "grupo": "verificado",
+        "dia": "verificado",
+        "bloque": "verificado",
+        "aula": "verificado",
+        "docente_anonimizado": "no_disponible_en_fuente",
+        "cupo_grupo_numerico": "no_disponible_en_fuente",
+        "cupo_grupo_indicador": "no_disponible_en_fuente",
+        "aforo_espacios": "no_disponible_en_fuente",
+        "matricula": "no_disponible_en_fuente",
+        "disponibilidad_docente": "no_disponible_en_fuente",
+        "equipamiento": "no_disponible_en_fuente",
+        "prerrequisitos": "no_disponible_en_fuente",
+        "turno": "verificado"
+      },
+      "filas": 0,
+      "archivo_local": "data/real/fuentes_capacidad.md",
+      "hallazgos": [
+        {
+          "tipo": "campos_observados",
+          "id_fuente": "F3",
+          "http": "200",
+          "detalle": "IPN CECyT 6, ciclo 2025_2 (93 páginas): columnas Lunes–Viernes con rangos horarios, Salón y grupo; publica nombres completos de profesores (PII) que no se transcriben. Los códigos L-* sugieren laboratorio, pero no se infiere equipamiento a partir del nombre."
+        },
+        {
+          "tipo": "limite_y_ausencias",
+          "detalle": "Campos ausentes o limitación declarados en la ficha: Sin cupo, matrícula, disponibilidad docente ni lista de equipamiento (los códigos L-* sugieren laboratorio, pero no se infiere equipo a partir del nombre)."
+        },
+        {
+          "tipo": "auditoria_no_aplicable",
+          "detalle": "No se ejecuta auditoria_real.auditar_registros: el documento no fue transcrito a filas normalizadas codigo,asignatura,grupo,dia,bloque,aula,docente en data/real/, y forzar ese esquema inventaría valores (por ejemplo docente_anonimizado o día). Solo se declaran los campos observados en la ficha verificada."
+        }
+      ],
+      "nota": "Entrada F3 de data/real/fuentes_capacidad.md (HTTP 200, consultada el 2026-12-29). filas=0 indica que no se transcribieron filas de este documento al repositorio; los valores citados en hallazgos se leen literalmente de la ficha verificada. Cada documento se analiza por separado: sus campos no se combinan con los de otros planteles."
+    },
+    {
+      "institucion": "UNAM, CCH Naucalpan",
+      "pais": "México",
+      "url": "https://www.cch-naucalpan.unam.mx/mensajes/HorariosETES2027-1.pdf",
+      "documento": "«Horarios y salones para Estudios Técnicos Especializados», ciclo 2027-1",
+      "fecha_consulta": "2026-12-29",
+      "campos": {
+        "codigo_asignatura": "no_disponible_en_fuente",
+        "asignatura": "no_disponible_en_fuente",
+        "grupo": "verificado",
+        "dia": "verificado",
+        "bloque": "verificado",
+        "aula": "verificado",
+        "docente_anonimizado": "no_disponible_en_fuente",
+        "cupo_grupo_numerico": "no_disponible_en_fuente",
+        "cupo_grupo_indicador": "no_disponible_en_fuente",
+        "aforo_espacios": "no_disponible_en_fuente",
+        "matricula": "no_disponible_en_fuente",
+        "disponibilidad_docente": "no_disponible_en_fuente",
+        "equipamiento": "no_disponible_en_fuente",
+        "prerrequisitos": "no_disponible_en_fuente",
+        "turno": "no_disponible_en_fuente"
+      },
+      "filas": 0,
+      "archivo_local": "data/real/fuentes_capacidad.md",
+      "hallazgos": [
+        {
+          "tipo": "campos_observados",
+          "id_fuente": "F4",
+          "http": "200",
+          "detalle": "UNAM CCH Naucalpan, ciclo 2027-1: horarios por grupo con día, horas y salón de Estudios Técnicos Especializados; sin cupo, matrícula, docente ni equipamiento declarado."
+        },
+        {
+          "tipo": "limite_y_ausencias",
+          "detalle": "Campos ausentes o limitación declarados en la ficha: Sin cupo, matrícula, docente, disponibilidad ni equipamiento declarado."
+        },
+        {
+          "tipo": "auditoria_no_aplicable",
+          "detalle": "No se ejecuta auditoria_real.auditar_registros: el documento no fue transcrito a filas normalizadas codigo,asignatura,grupo,dia,bloque,aula,docente en data/real/, y forzar ese esquema inventaría valores (por ejemplo docente_anonimizado o día). Solo se declaran los campos observados en la ficha verificada."
+        }
+      ],
+      "nota": "Entrada F4 de data/real/fuentes_capacidad.md (HTTP 200, consultada el 2026-12-29). filas=0 indica que no se transcribieron filas de este documento al repositorio; los valores citados en hallazgos se leen literalmente de la ficha verificada. Cada documento se analiza por separado: sus campos no se combinan con los de otros planteles."
+    },
+    {
+      "institucion": "UNAM, Dirección General de Difusión Cultural",
+      "pais": "México",
+      "url": "https://www.dgdc.unam.mx/assets/pdfs/renta-de-espacios.pdf",
+      "documento": "«renta de espacios»",
+      "fecha_consulta": "2026-12-29",
+      "campos": {
+        "codigo_asignatura": "no_disponible_en_fuente",
+        "asignatura": "no_disponible_en_fuente",
+        "grupo": "no_disponible_en_fuente",
+        "dia": "no_disponible_en_fuente",
+        "bloque": "no_disponible_en_fuente",
+        "aula": "no_disponible_en_fuente",
+        "docente_anonimizado": "no_disponible_en_fuente",
+        "cupo_grupo_numerico": "no_disponible_en_fuente",
+        "cupo_grupo_indicador": "no_disponible_en_fuente",
+        "aforo_espacios": "verificado",
+        "matricula": "no_disponible_en_fuente",
+        "disponibilidad_docente": "no_disponible_en_fuente",
+        "equipamiento": "verificado",
+        "prerrequisitos": "no_disponible_en_fuente",
+        "turno": "no_disponible_en_fuente"
+      },
+      "filas": 0,
+      "archivo_local": "data/real/fuentes_capacidad.md",
+      "hallazgos": [
+        {
+          "tipo": "campos_observados",
+          "id_fuente": "F5",
+          "http": "200",
+          "detalle": "UNAM DGDC «renta de espacios»: 11 espacios de evento/renta con capacidades 63, 25, 232, 110, 60, 50, 40, 25, 25, 12 y 250 de pie, más metros cuadrados y equipamiento (AUDIO 5.1, pantallas, WI-FI, iluminación, aire acondicionado). No son aulas de docencia: no se trasladan a los salones de los horarios."
+        },
+        {
+          "tipo": "limite_y_ausencias",
+          "detalle": "Campos ausentes o limitación declarados en la ficha: Son 11 espacios de evento/renta (auditorios, foros, salas de maestría), no aulas de docencia; sin grupo, matrícula ni horarios de clase."
+        },
+        {
+          "tipo": "auditoria_no_aplicable",
+          "detalle": "No se ejecuta auditoria_real.auditar_registros: el documento no fue transcrito a filas normalizadas codigo,asignatura,grupo,dia,bloque,aula,docente en data/real/, y forzar ese esquema inventaría valores (por ejemplo docente_anonimizado o día). Solo se declaran los campos observados en la ficha verificada."
+        }
+      ],
+      "nota": "Entrada F5 de data/real/fuentes_capacidad.md (HTTP 200, consultada el 2026-12-29). filas=0 indica que no se transcribieron filas de este documento al repositorio; los valores citados en hallazgos se leen literalmente de la ficha verificada. Cada documento se analiza por separado: sus campos no se combinan con los de otros planteles."
+    },
+    {
+      "institucion": "UNAM, Facultad de Ciencias",
+      "pais": "México",
+      "url": "https://www.fciencias.unam.mx/vida-en-ciencias/instalaciones/cu/espacios/auditorios-y-salas",
+      "documento": "«Auditorios y salas» (Ciudad Universitaria)",
+      "fecha_consulta": "2026-12-29",
+      "campos": {
+        "codigo_asignatura": "no_disponible_en_fuente",
+        "asignatura": "no_disponible_en_fuente",
+        "grupo": "no_disponible_en_fuente",
+        "dia": "no_disponible_en_fuente",
+        "bloque": "no_disponible_en_fuente",
+        "aula": "no_disponible_en_fuente",
+        "docente_anonimizado": "no_disponible_en_fuente",
+        "cupo_grupo_numerico": "no_disponible_en_fuente",
+        "cupo_grupo_indicador": "no_disponible_en_fuente",
+        "aforo_espacios": "verificado",
+        "matricula": "no_disponible_en_fuente",
+        "disponibilidad_docente": "no_disponible_en_fuente",
+        "equipamiento": "no_disponible_en_fuente",
+        "prerrequisitos": "no_disponible_en_fuente",
+        "turno": "no_disponible_en_fuente"
+      },
+      "filas": 0,
+      "archivo_local": "data/real/fuentes_capacidad.md",
+      "hallazgos": [
+        {
+          "tipo": "campos_observados",
+          "id_fuente": "F6",
+          "http": "200",
+          "detalle": "UNAM Facultad de Ciencias «Auditorios y salas»: 8 espacios con aforo numérico (420, 190, 169, 87, 50 y 34×3; aforo total declarado 1033 personas) y ubicación. Son auditorios y salas de actividades académicas y culturales, no aulas de los grupos."
+        },
+        {
+          "tipo": "limite_y_ausencias",
+          "detalle": "Campos ausentes o limitación declarados en la ficha: Sin equipamiento, horarios, grupos, matrícula ni disponibilidad. Son auditorios/salas de actividades académicas y culturales, no aulas de grupos."
+        },
+        {
+          "tipo": "auditoria_no_aplicable",
+          "detalle": "No se ejecuta auditoria_real.auditar_registros: el documento no fue transcrito a filas normalizadas codigo,asignatura,grupo,dia,bloque,aula,docente en data/real/, y forzar ese esquema inventaría valores (por ejemplo docente_anonimizado o día). Solo se declaran los campos observados en la ficha verificada."
+        }
+      ],
+      "nota": "Entrada F6 de data/real/fuentes_capacidad.md (HTTP 200, consultada el 2026-12-29). filas=0 indica que no se transcribieron filas de este documento al repositorio; los valores citados en hallazgos se leen literalmente de la ficha verificada. Cada documento se analiza por separado: sus campos no se combinan con los de otros planteles."
+    },
+    {
+      "institucion": "IPN, Dirección de Difusión Cultural",
+      "pais": "México",
+      "url": "https://www.ipn.mx/cultura/espacios/",
+      "documento": "«Nuestros Espacios»",
+      "fecha_consulta": "2026-12-29",
+      "campos": {
+        "codigo_asignatura": "no_disponible_en_fuente",
+        "asignatura": "no_disponible_en_fuente",
+        "grupo": "no_disponible_en_fuente",
+        "dia": "no_disponible_en_fuente",
+        "bloque": "no_disponible_en_fuente",
+        "aula": "no_disponible_en_fuente",
+        "docente_anonimizado": "no_disponible_en_fuente",
+        "cupo_grupo_numerico": "no_disponible_en_fuente",
+        "cupo_grupo_indicador": "no_disponible_en_fuente",
+        "aforo_espacios": "verificado",
+        "matricula": "no_disponible_en_fuente",
+        "disponibilidad_docente": "no_disponible_en_fuente",
+        "equipamiento": "verificado",
+        "prerrequisitos": "no_disponible_en_fuente",
+        "turno": "no_disponible_en_fuente"
+      },
+      "filas": 0,
+      "archivo_local": "data/real/fuentes_capacidad.md",
+      "hallazgos": [
+        {
+          "tipo": "campos_observados",
+          "id_fuente": "F7",
+          "http": "200",
+          "detalle": "IPN Dirección de Difusión Cultural «Nuestros Espacios»: capacidades 864, 304, 48 y cupo de 20 a 30 personas, dimensión en m² y equipamiento de audio, iluminación y red inalámbrica. El horario publicado (9:00–15:00 y 16:00–19:00, Lun–Vie) es de atención de solicitudes, no disponibilidad docente."
+        },
+        {
+          "tipo": "limite_y_ausencias",
+          "detalle": "Campos ausentes o limitación declarados en la ficha: Espacios culturales, no aulas; el horario indicado es de ventanilla, no disponibilidad docente."
+        },
+        {
+          "tipo": "auditoria_no_aplicable",
+          "detalle": "No se ejecuta auditoria_real.auditar_registros: el documento no fue transcrito a filas normalizadas codigo,asignatura,grupo,dia,bloque,aula,docente en data/real/, y forzar ese esquema inventaría valores (por ejemplo docente_anonimizado o día). Solo se declaran los campos observados en la ficha verificada."
+        }
+      ],
+      "nota": "Entrada F7 de data/real/fuentes_capacidad.md (HTTP 200, consultada el 2026-12-29). filas=0 indica que no se transcribieron filas de este documento al repositorio; los valores citados en hallazgos se leen literalmente de la ficha verificada. Cada documento se analiza por separado: sus campos no se combinan con los de otros planteles."
+    },
+    {
+      "institucion": "SEP, Dirección General del Bachillerato",
+      "pais": "México",
+      "url": "https://dgb.sep.gob.mx/storage/recursos/2025/01/FOvLdkK1Uv-Formato_Anexo_instalaciones_RVOE_2025.doc",
+      "documento": "Anexo «Instalaciones, Equipamiento y Material Didáctico» para RVOE (DGB/DO/SSCE/DIRE/2025)",
+      "fecha_consulta": "2026-12-29",
+      "campos": {
+        "codigo_asignatura": "no_disponible_en_fuente",
+        "asignatura": "no_disponible_en_fuente",
+        "grupo": "no_disponible_en_fuente",
+        "dia": "no_disponible_en_fuente",
+        "bloque": "no_disponible_en_fuente",
+        "aula": "no_disponible_en_fuente",
+        "docente_anonimizado": "no_disponible_en_fuente",
+        "cupo_grupo_numerico": "no_disponible_en_fuente",
+        "cupo_grupo_indicador": "no_disponible_en_fuente",
+        "aforo_espacios": "no_disponible_en_fuente",
+        "matricula": "no_disponible_en_fuente",
+        "disponibilidad_docente": "no_disponible_en_fuente",
+        "equipamiento": "no_disponible_en_fuente",
+        "prerrequisitos": "no_disponible_en_fuente",
+        "turno": "no_disponible_en_fuente"
+      },
+      "filas": 0,
+      "archivo_local": "data/real/fuentes_capacidad.md",
+      "hallazgos": [
+        {
+          "tipo": "campos_observados",
+          "id_fuente": "F8",
+          "http": "200",
+          "detalle": "SEP DGB, Anexo RVOE 2025: plantilla oficial VACÍA con encabezados «Número de aula | Capacidad | Dimensiones (m2 totales) | Tipo de ventilación | Tipo de iluminación», tablas de laboratorios/talleres y reglas m2/1.35, m2/2.16 y m2/2.6. Documenta el esquema que un plantel podría llenar, no datos reales: filas=0 y ningún campo verificado."
+        },
+        {
+          "tipo": "limite_y_ausencias",
+          "detalle": "Campos ausentes o limitación declarados en la ficha: Plantilla sin datos reales de ningún plantel: todas las celdas están vacías. Documenta el esquema oficial, no un dataset."
+        },
+        {
+          "tipo": "sin_filas_de_datos",
+          "detalle": "filas=0: este documento no aporta registros numéricos ni tabla transcrita al repositorio; solo se documenta su contenido/plantilla en fuentes_capacidad.md, por lo que no se ejecuta ninguna auditoría de traslapes."
+        }
+      ],
+      "nota": "Entrada F8 de data/real/fuentes_capacidad.md (HTTP 200, consultada el 2026-12-29). filas=0 indica que no se transcribieron filas de este documento al repositorio; los valores citados en hallazgos se leen literalmente de la ficha verificada. Cada documento se analiza por separado: sus campos no se combinan con los de otros planteles."
+    },
+    {
+      "institucion": "UNAM, Facultad de Ingeniería, SSA",
+      "pais": "México",
+      "url": "https://www.ssa.ingenieria.unam.mx/rsc/salones/Croquis_FI.pdf",
+      "documento": "«Ubicación Salones y Laboratorios»",
+      "fecha_consulta": "2026-12-29",
+      "campos": {
+        "codigo_asignatura": "no_disponible_en_fuente",
+        "asignatura": "no_disponible_en_fuente",
+        "grupo": "no_disponible_en_fuente",
+        "dia": "no_disponible_en_fuente",
+        "bloque": "no_disponible_en_fuente",
+        "aula": "no_disponible_en_fuente",
+        "docente_anonimizado": "no_disponible_en_fuente",
+        "cupo_grupo_numerico": "no_disponible_en_fuente",
+        "cupo_grupo_indicador": "no_disponible_en_fuente",
+        "aforo_espacios": "no_disponible_en_fuente",
+        "matricula": "no_disponible_en_fuente",
+        "disponibilidad_docente": "no_disponible_en_fuente",
+        "equipamiento": "no_disponible_en_fuente",
+        "prerrequisitos": "no_disponible_en_fuente",
+        "turno": "no_disponible_en_fuente"
+      },
+      "filas": 0,
+      "archivo_local": "data/real/fuentes_capacidad.md",
+      "hallazgos": [
+        {
+          "tipo": "campos_observados",
+          "id_fuente": "F9",
+          "http": "200",
+          "detalle": "UNAM FI SSA «Ubicación Salones y Laboratorios»: convención de códigos de salón (NB103, B103), listado de Salas de Cómputo 1..4, edificios, auditorios y laboratorios por división. Sin capacidad, aforo, equipamiento por aula ni horarios: filas=0, ningún campo verificado."
+        },
+        {
+          "tipo": "limite_y_ausencias",
+          "detalle": "Campos ausentes o limitación declarados en la ficha: Sin capacidad, aforo, equipamiento por aula ni horarios."
+        },
+        {
+          "tipo": "sin_filas_de_datos",
+          "detalle": "filas=0: este documento no aporta registros numéricos ni tabla transcrita al repositorio; solo se documenta su contenido/plantilla en fuentes_capacidad.md, por lo que no se ejecuta ninguna auditoría de traslapes."
+        }
+      ],
+      "nota": "Entrada F9 de data/real/fuentes_capacidad.md (HTTP 200, consultada el 2026-12-29). filas=0 indica que no se transcribieron filas de este documento al repositorio; los valores citados en hallazgos se leen literalmente de la ficha verificada. Cada documento se analiza por separado: sus campos no se combinan con los de otros planteles."
+    },
+    {
+      "institucion": "UNAM, Facultad de Ingeniería, Coordinación de Administración Escolar",
+      "pais": "México",
+      "url": "https://escolar.ingenieria.unam.mx/ctp/",
+      "documento": "CTP intersemestral 2027-1",
+      "fecha_consulta": "2026-12-29",
+      "campos": {
+        "codigo_asignatura": "no_disponible_en_fuente",
+        "asignatura": "no_disponible_en_fuente",
+        "grupo": "no_disponible_en_fuente",
+        "dia": "no_disponible_en_fuente",
+        "bloque": "no_disponible_en_fuente",
+        "aula": "no_disponible_en_fuente",
+        "docente_anonimizado": "no_disponible_en_fuente",
+        "cupo_grupo_numerico": "no_disponible_en_fuente",
+        "cupo_grupo_indicador": "no_disponible_en_fuente",
+        "aforo_espacios": "no_disponible_en_fuente",
+        "matricula": "no_disponible_en_fuente",
+        "disponibilidad_docente": "no_disponible_en_fuente",
+        "equipamiento": "no_disponible_en_fuente",
+        "prerrequisitos": "no_disponible_en_fuente",
+        "turno": "no_disponible_en_fuente"
+      },
+      "filas": 0,
+      "archivo_local": "data/real/fuentes_capacidad.md",
+      "hallazgos": [
+        {
+          "tipo": "campos_observados",
+          "id_fuente": "F10",
+          "http": "200",
+          "detalle": "UNAM FI Coordinación de Administración Escolar, CTP intersemestral 2027-1: regla de «cupo máximo autorizado por las divisiones académicas» y «cupo mínimo de 10 alumnos(as) registrados(as)». Normativa general de CTP, no cupos numéricos por grupo ordinario: filas=0."
+        },
+        {
+          "tipo": "limite_y_ausencias",
+          "detalle": "Campos ausentes o limitación declarados en la ficha: Normativa general, sin cupos numéricos por grupo; aplica a CTP, no a grupos ordinarios ni a FM."
+        },
+        {
+          "tipo": "sin_filas_de_datos",
+          "detalle": "filas=0: este documento no aporta registros numéricos ni tabla transcrita al repositorio; solo se documenta su contenido/plantilla en fuentes_capacidad.md, por lo que no se ejecuta ninguna auditoría de traslapes."
+        }
+      ],
+      "nota": "Entrada F10 de data/real/fuentes_capacidad.md (HTTP 200, consultada el 2026-12-29). filas=0 indica que no se transcribieron filas de este documento al repositorio; los valores citados en hallazgos se leen literalmente de la ficha verificada. Cada documento se analiza por separado: sus campos no se combinan con los de otros planteles."
+    }
+  ],
+  "cobertura_agregada": {
+    "codigo_asignatura": [
+      "UNAM, Facultad de Ingeniería",
+      "Universidad Nacional Autónoma de México — Facultad de Ingeniería (SSA)",
+      "Universidad Nacional Autónoma de México — Facultad de Medicina (Secretaría de Servicios Escolares)"
+    ],
+    "asignatura": [
+      "IPN, CECyT 6 «Miguel Othón de Mendizábal»",
+      "UNAM, Facultad de Ingeniería",
+      "Universidad Nacional Autónoma de México — Facultad de Ingeniería (SSA)",
+      "Universidad Nacional Autónoma de México — Facultad de Medicina (Secretaría de Servicios Escolares)"
+    ],
+    "grupo": [
+      "IPN, CECyT 6 «Miguel Othón de Mendizábal»",
+      "UNAM, CCH Naucalpan",
+      "UNAM, Facultad de Ingeniería",
+      "Universidad Nacional Autónoma de México — Facultad de Ingeniería (SSA)",
+      "Universidad Nacional Autónoma de México — Facultad de Medicina (Secretaría de Servicios Escolares)"
+    ],
+    "dia": [
+      "IPN, CECyT 6 «Miguel Othón de Mendizábal»",
+      "UNAM, CCH Naucalpan",
+      "UNAM, Facultad de Ingeniería",
+      "Universidad Nacional Autónoma de México — Facultad de Ingeniería (SSA)"
+    ],
+    "bloque": [
+      "IPN, CECyT 6 «Miguel Othón de Mendizábal»",
+      "UNAM, CCH Naucalpan",
+      "UNAM, Facultad de Ingeniería",
+      "Universidad Nacional Autónoma de México — Facultad de Ingeniería (SSA)",
+      "Universidad Nacional Autónoma de México — Facultad de Medicina (Secretaría de Servicios Escolares)"
+    ],
+    "aula": [
+      "IPN, CECyT 6 «Miguel Othón de Mendizábal»",
+      "UNAM, CCH Naucalpan",
+      "UNAM, Facultad de Ingeniería",
+      "Universidad Nacional Autónoma de México — Facultad de Ingeniería (SSA)"
+    ],
+    "docente_anonimizado": [
+      "Universidad Nacional Autónoma de México — Facultad de Ingeniería (SSA)"
+    ],
+    "cupo_grupo_numerico": [
+      "Universidad Nacional Autónoma de México — Facultad de Medicina (Secretaría de Servicios Escolares)"
+    ],
+    "cupo_grupo_indicador": [
+      "UNAM, Facultad de Ingeniería"
+    ],
+    "aforo_espacios": [
+      "IPN, Dirección de Difusión Cultural",
+      "UNAM, Dirección General de Difusión Cultural",
+      "UNAM, Facultad de Ciencias"
+    ],
+    "matricula": [],
+    "disponibilidad_docente": [],
+    "equipamiento": [
+      "IPN, Dirección de Difusión Cultural",
+      "UNAM, Dirección General de Difusión Cultural"
+    ],
+    "prerrequisitos": [],
+    "turno": [
+      "IPN, CECyT 6 «Miguel Othón de Mendizábal»"
+    ]
+  },
+  "brecha_para_school_instance": [
+    "Un solo plantel con identificadores coherentes: las fuentes verificadas pertenecen a dependencias distintas (UNAM FM, UNAM FI, IPN CECyT 6, UNAM CCH Naucalpan, UNAM DGDC, UNAM FCiencias, IPN Difusión Cultural, SEP DGB) y sus filas nunca se mezclan como si fueran el mismo plantel.",
+    "Group.enrollment (matrícula real por grupo = alumnos inscritos): ninguna fuente pública verificada la publica. CUPO=40 de UNAM FM es cupo autorizado, NO matrícula observada, y no se infiere uno del otro.",
+    "Group.min_enrollment (mínimo real por grupo): la regla de 10 alumnos de F10 aplica al CTP intersemestral de UNAM FI, no a grupos ordinarios ni a UNAM FM.",
+    "Group.sessions / Meeting(day, block, duration) y turno: el PDF de UNAM FM da solo BLOQUE HORARIO numérico (1..11) con rango '7-9' y sin día de la semana; las fuentes con día y salón pertenecen a otros planteles.",
+    "Room.capacity (aforo por aula de docencia del mismo plantel): F5, F6 y F7 documentan auditorios y salas de eventos/renta, no aulas de los horarios; no se trasladan a esos salones ni se copia CUPO=40 como capacidad de aula.",
+    "Room.equipment y Room.accessible por aula de docencia: F5 y F7 solo describen espacios culturales/de renta; F8 (SEP DGB) es una plantilla vacía con los encabezados oficiales, sin valores de ningún plantel.",
+    "Professor.unavailable, preferred, avoided, max_blocks_day, max_blocks_week, home_building y seniority: no hay declaración pública de disponibilidad docente (las fichas de CONALEP dieron HTTP 403/404); no se deriva unavailable de horarios ya asignados.",
+    "Professor.id sin PII para las fuentes con día y salón: F2 y F3 publican nombres completos de profesores que no se transcriben al repositorio; habría que anonimizarlos a DOC-### con autorización institucional antes de cualquier mapeo.",
+    "Course.semester, area, is_elective, prerequisites, requires_lab y equipment: no declarados de forma verificable para los grupos de un mismo plantel (no se infieren del nombre de la asignatura ni de un código de salón).",
+    "Student (needs_accessible, works), SchoolEvent, HistoricalRecord y baseline (Schedule): sin datos públicos verificables y sin PII; Group.student_ids debe permanecer vacío ()."
+  ],
+  "esquema_importacion": {
+    "Room.id": {
+      "origen_requerido": "Código de salón/aula en horarios de un único plantel",
+      "estado": "disponible_en_algunos_documentos",
+      "fuentes": [
+        "data/real/unam_fi_2027_1.csv",
+        "F2",
+        "F3",
+        "F4"
+      ],
+      "ejemplo_real": "J205"
+    },
+    "Room.name": {
+      "origen_requerido": "Nombre o clave pública del aula/salón del mismo plantel",
+      "estado": "disponible_en_algunos_documentos",
+      "fuentes": [
+        "data/real/unam_fi_2027_1.csv",
+        "F3",
+        "F4"
+      ],
+      "ejemplo_real": "J205"
+    },
+    "Room.capacity": {
+      "origen_requerido": "Aforo por aula de docencia del mismo plantel",
+      "estado": "falta",
+      "fuentes": [],
+      "observacion": "F5/F6/F7 son auditorios y salas de eventos, no aulas de docencia; CUPO no es aforo."
+    },
+    "Room.equipment": {
+      "origen_requerido": "Equipamiento declarado por aula de docencia (esquema F8 lleno)",
+      "estado": "falta",
+      "fuentes": [],
+      "observacion": "F5/F7 solo documentan espacios culturales; F8 es una plantilla vacía."
+    },
+    "Room.accessible": {
+      "origen_requerido": "Accesibilidad declarada por aula de docencia",
+      "estado": "falta",
+      "fuentes": []
+    },
+    "Room.building": {
+      "origen_requerido": "Edificio del aula en catálogo del plantel (F9 da convención de códigos)",
+      "estado": "falta",
+      "fuentes": []
+    },
+    "Room.turno": {
+      "origen_requerido": "Turno asignado al aula por la dependencia",
+      "estado": "falta",
+      "fuentes": [],
+      "observacion": "F3 declara VESPERTINO para su propio plantel, no para UNAM FI."
+    },
+    "Course.id": {
+      "origen_requerido": "Clave de asignatura del plantel",
+      "estado": "disponible_en_algunos_documentos",
+      "fuentes": [
+        "data/real/unam_fi_2027_1.csv",
+        "data/real/unam_fm_cupo_grupos_2017.csv"
+      ],
+      "ejemplo_real": "1433"
+    },
+    "Course.name": {
+      "origen_requerido": "Nombre de asignatura publicado por el plantel",
+      "estado": "disponible_en_algunos_documentos",
+      "fuentes": [
+        "data/real/unam_fi_2027_1.csv",
+        "data/real/unam_fm_cupo_grupos_2017.csv"
+      ],
+      "ejemplo_real": "ANALISIS NUMERICO"
+    },
+    "Course.semester": {
+      "origen_requerido": "Semestre o plan de estudios por asignatura",
+      "estado": "falta",
+      "fuentes": []
+    },
+    "Course.area": {
+      "origen_requerido": "Área académica declarada por el plantel",
+      "estado": "falta",
+      "fuentes": []
+    },
+    "Course.is_elective": {
+      "origen_requerido": "Carácter obligatorio/optativo declarado",
+      "estado": "falta",
+      "fuentes": []
+    },
+    "Course.prerequisites": {
+      "origen_requerido": "Seriación oficial de asignaturas",
+      "estado": "falta",
+      "fuentes": []
+    },
+    "Course.requires_lab": {
+      "origen_requerido": "Requerimiento de laboratorio declarado (no inferir del nombre)",
+      "estado": "falta",
+      "fuentes": []
+    },
+    "Course.equipment": {
+      "origen_requerido": "Equipamiento requerido por asignatura",
+      "estado": "falta",
+      "fuentes": []
+    },
+    "Group.id": {
+      "origen_requerido": "Clave única <curso>-<grupo> dentro de un plantel",
+      "estado": "disponible_en_algunos_documentos",
+      "fuentes": [
+        "data/real/unam_fi_2027_1.csv",
+        "data/real/unam_fm_cupo_grupos_2017.csv"
+      ],
+      "ejemplo_real": "1433-1"
+    },
+    "Group.course_id": {
+      "origen_requerido": "Clave de asignatura del mismo plantel",
+      "estado": "disponible_en_algunos_documentos",
+      "fuentes": [
+        "data/real/unam_fi_2027_1.csv"
+      ],
+      "ejemplo_real": "1433"
+    },
+    "Group.turno": {
+      "origen_requerido": "Turno del grupo declarado por el plantel",
+      "estado": "falta",
+      "fuentes": []
+    },
+    "Group.professor_id": {
+      "origen_requerido": "Profesor anonimizado DOC-### en horarios del plantel",
+      "estado": "disponible_en_algunos_documentos",
+      "fuentes": [
+        "data/real/unam_fi_2027_1.csv"
+      ],
+      "ejemplo_real": "DOC-001"
+    },
+    "Group.enrollment": {
+      "origen_requerido": "Matrícula real (alumnos inscritos) por grupo",
+      "estado": "falta",
+      "fuentes": [],
+      "observacion": "Nunca usar CUPO=40 de UNAM FM como matrícula."
+    },
+    "Group.min_enrollment": {
+      "origen_requerido": "Matrícula mínima real por grupo",
+      "estado": "falta",
+      "fuentes": []
+    },
+    "Group.student_ids": {
+      "origen_requerido": "Prohibido: () para evitar PII de alumnos",
+      "estado": "falta",
+      "fuentes": []
+    },
+    "Group.sessions": {
+      "origen_requerido": "Sesiones (day, block) con día de la semana en un mismo plantel",
+      "estado": "disponible_en_algunos_documentos",
+      "fuentes": [
+        "data/real/unam_fi_2027_1.csv"
+      ],
+      "ejemplo_real": {
+        "dia": "Lun",
+        "bloque": "07:00-09:00"
+      },
+      "observacion": "Únicamente para el plantel de UNAM FI; UNAM FM no publica día."
+    },
+    "Professor.id": {
+      "origen_requerido": "Seudónimo determinista DOC-### (sin nombre real)",
+      "estado": "disponible_en_algunos_documentos",
+      "fuentes": [
+        "data/real/unam_fi_2027_1.csv"
+      ],
+      "ejemplo_real": "DOC-001"
+    },
+    "Professor.name": {
+      "origen_requerido": "No almacenar nombre real; usar DOC-### o cadena vacía",
+      "estado": "falta",
+      "fuentes": []
+    },
+    "Professor.department": {
+      "origen_requerido": "Departamento/academia declarada por el plantel",
+      "estado": "falta",
+      "fuentes": []
+    },
+    "Professor.unavailable": {
+      "origen_requerido": "Declaración explícita de disponibilidad/indisponibilidad docente",
+      "estado": "falta",
+      "fuentes": []
+    },
+    "Professor.preferred": {
+      "origen_requerido": "Preferencias horarias declaradas por docente",
+      "estado": "falta",
+      "fuentes": []
+    },
+    "Professor.avoided": {
+      "origen_requerido": "Bloques evitados declarados por docente",
+      "estado": "falta",
+      "fuentes": []
+    },
+    "Professor.max_blocks_day": {
+      "origen_requerido": "Carga máxima diaria declarada por la dependencia",
+      "estado": "falta",
+      "fuentes": []
+    },
+    "Professor.max_blocks_week": {
+      "origen_requerido": "Carga máxima semanal declarada por la dependencia",
+      "estado": "falta",
+      "fuentes": []
+    },
+    "Professor.home_building": {
+      "origen_requerido": "Edificio de adscripción declarado",
+      "estado": "falta",
+      "fuentes": []
+    },
+    "Professor.seniority": {
+      "origen_requerido": "Antigüedad declarada (sin PII)",
+      "estado": "falta",
+      "fuentes": []
+    },
+    "Student": {
+      "origen_requerido": "Necesidades de accesibilidad/turno/empleo sin PII",
+      "estado": "falta",
+      "fuentes": []
+    },
+    "SchoolEvent": {
+      "origen_requerido": "Calendario de eventos institucionales del plantel",
+      "estado": "falta",
+      "fuentes": []
+    },
+    "HistoricalRecord": {
+      "origen_requerido": "Series históricas de oferta y matrícula por grupo",
+      "estado": "falta",
+      "fuentes": []
+    },
+    "baseline": {
+      "origen_requerido": "Horario vigente completo de un solo plantel como línea base",
+      "estado": "falta",
+      "fuentes": [],
+      "observacion": "El fragmento de 57 filas de UNAM FI es parcial, no un horario completo."
+    },
+    "ejemplo_fila_real": {
+      "archivo_local": "data/real/unam_fi_2027_1.csv",
+      "institucion": "Universidad Nacional Autónoma de México — Facultad de Ingeniería (SSA)",
+      "fila_cruda_sin_pii": {
+        "codigo": "1433",
+        "asignatura": "ANALISIS NUMERICO",
+        "grupo": "1",
+        "dia": "Lun",
+        "bloque": "07:00-09:00",
+        "aula": "J205",
+        "docente": "DOC-001"
+      },
+      "mapeo_ilustrativo": {
+        "Course.id": "1433",
+        "Course.name": "ANALISIS NUMERICO",
+        "Group.id": "1433-1",
+        "Group.professor_id": "DOC-001",
+        "Room.id": "J205",
+        "dia": "Lun",
+        "bloque": "07:00-09:00"
+      },
+      "no_se_llena_sin_fuente": [
+        "Room.capacity",
+        "Room.equipment",
+        "Group.enrollment",
+        "Professor.unavailable"
+      ],
+      "advertencia": "Ejemplo de mapeo de una fila real, NO de una SchoolInstance válida: faltan aforo, matrícula y disponibilidad docente del mismo plantel."
+    }
+  },
+  "resumen": {
+    "fuentes": 11,
+    "instituciones_distintas": 11,
+    "archivos_locales_analizados": [
+      "README.md",
+      "auditoria_unam_fi.json",
+      "fuentes_capacidad.md",
+      "puente_mexico.json",
+      "unam_fi_2027_1.csv",
+      "unam_fi_2027_1.json",
+      "unam_fm_cupo_grupos_2017.csv",
+      "unam_fm_cupo_grupos_2017.json"
+    ],
+    "filas_fragmentos_tabulares": 117,
+    "hallazgos_totales": 33,
+    "auditoria_unam_fi": {
+      "sala_simultanea": 0,
+      "docente_simultaneo": 0,
+      "grupo_simultaneo": 0,
+      "hora_fuera_de_rango": 0,
+      "total": 0
+    },
+    "coherencia_csv_json": {
+      "unam_fi_2027_1": true,
+      "unam_fm_cupo_grupos_2017": true
+    },
+    "campos_verificados_por_al_menos_una_fuente": [
+      "codigo_asignatura",
+      "asignatura",
+      "grupo",
+      "dia",
+      "bloque",
+      "aula",
+      "docente_anonimizado",
+      "cupo_grupo_numerico",
+      "cupo_grupo_indicador",
+      "aforo_espacios",
+      "equipamiento",
+      "turno"
+    ],
+    "campos_sin_verificacion": [
+      "matricula",
+      "disponibilidad_docente",
+      "prerrequisitos"
+    ],
+    "brecha_items": 10,
+    "intentos_no_verificables": [
+      {
+        "url": "https://www.siged.sep.gob.mx/SIGED/escuelas.html",
+        "http": "521"
+      },
+      {
+        "url": "https://www.siged.sep.gob.mx/SIGED/estadistica_educativa.html",
+        "http": "521"
+      },
+      {
+        "url": "https://sigedqa.sep.gob.mx/SIGED/escuelas.html?cct=%7B%7BcapacidadEscuela.clave%7D%7D",
+        "http": "521"
+      },
+      {
+        "url": "http://consulta.siiau.udg.mx/wco/sspseca.forma_consulta",
+        "http": "504"
+      },
+      {
+        "url": "http://webserver1.siiaa.siu.buap.mx/autoservicios/bwckschd.p_disp_dyn_sched",
+        "http": "504"
+      },
+      {
+        "url": "http://conaleptlahuac230.eninfinitum.mx/c7fd9d553a/activos/10580/DISPONIBILIDAD%20DE%20HORARIO%20MAESTROS.pdf",
+        "http": "403"
+      },
+      {
+        "url": "http://187.216.229.244/modulos/estructuras/docentes/fichas_disponibilidad/E301650074/E301650074.pdf",
+        "http": "404"
+      },
+      {
+        "url": "http://187.216.229.244/modulos/desempeno/motor.php?CASO=ficha_horarios",
+        "http": "404"
+      },
+      {
+        "url": "https://www.planeacion.sep.gob.mx/Doc/estadistica_e_indicadores/principales_cifras/principales_cifras_2024_2025.pdf",
+        "http": "504"
+      }
+    ],
+    "school_instance_construida": false,
+    "lectura_adicional": "data/real/README.md"
+  },
+  "nota": "México sí publica horarios, cupos y aforos, pero en pedazos y en documentos distintos. Aquí está lo que se verificó, de qué institución y qué falta: cada documento de data/real/ se analiza por separado, se conserva su procedencia y se declaran los campos ausentes en lugar de rellenarlos. La única auditoría de traslapes se ejecuta sobre el CSV de UNAM FI, donde el esquema encaja; en UNAM FM (sin día ni salón) y en las fichas de capacidad se explica por qué no se fuerza el parser. Nunca se mezclan filas de dependencias distintas como si fueran un mismo plantel y nunca se infiere matrícula de un cupo (CUPO=40 es cupo autorizado, no inscritos). No se construye una SchoolInstance falsa: la instancia que ejecuta optimizer.optimize() sigue siendo 100 % sintética hasta que un solo plantel entregue matrícula, aforo por aula de docencia, equipamiento y disponibilidad docente con identificadores coherentes."
+}
