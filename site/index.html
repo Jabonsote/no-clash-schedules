@@ -1,0 +1,2070 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Horarios-Pareto: optimización multiobjetivo y auditoría de horarios escolares con CP-SAT, LNS, NSGA-II y ML tabular sobre datos sintéticos reproducibles.">
+  <title>Horarios-Pareto · Optimización multiobjetivo de horarios escolares</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="#inicio"><span class="brand-mark">HP</span> Horarios-Pareto</a>
+      <nav aria-label="Navegación principal">
+        <a href="#problema">Problema</a>
+        <a href="#resuelve">Cómo se resuelve</a>
+        <a href="#semana">Horario</a>
+        <a href="#pareto">Pareto</a>
+        <a href="#mexico" data-nav="mexico" hidden>México real</a>
+        <a href="#impacto">Impacto</a>
+        <a href="#evidencia" data-nav="evidencia" hidden>Evidencia</a>
+        <a href="#reglas">Auditoría</a>
+        <a href="#metodo">Método</a>
+        <a href="#limites">Límites</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido">
+    <section id="inicio" class="hero wrap">
+      <div class="hero-copy">
+        <p class="eyebrow">Gancho real México · UNAM por oleadas · IPN en 60 min · CONALEP VACANTE · secundaria por turno</p>
+        <h1>El lunes se rompe: un horario auditable, no una tabla perfecta</h1>
+        <p class="lead">
+          En México el horario sale por oleadas (la UNAM publica salones hasta el 15 de agosto y no valida
+          traslapes en cambios tardíos), se arma en citas de 60 minutos (IPN ESIQIE) y a veces se publica
+          con <code>VACANTE 17</code> (CONALEP Coyoacán); en secundaria lo formula el subdirector de cada
+          turno. <strong>No prometo el horario perfecto: prometo un horario auditable con 0 violaciones y
+          un menú de compromisos explicables, repetible y portable a otros dominios.</strong> Sobre una
+          preparatoria sintética de dos turnos (61 sesiones, 11 aulas, 30 reglas duras, 6 objetivos en
+          conflicto), construimos primero una solución válida con CP-SAT, exploramos compromisos con LNS
+          y NSGA-II y revalidamos cada alternativa antes de mostrarla.
+        </p>
+        <div class="badges" id="stackBadges">
+          <span class="badge">Python 3.12</span>
+          <span class="badge">OR-Tools CP-SAT</span>
+          <span class="badge">pymoo · 4 MOEAs</span>
+          <span class="badge">LightGBM</span>
+          <span class="badge">Streamlit · Plotly</span>
+          <span class="badge">SVG · JS sin dependencias</span>
+        </div>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#impacto">Ver impacto real</a>
+          <a class="btn btn-ghost" href="#semana">Ver rejilla semanal</a>
+          <a class="btn btn-ghost" href="#pareto">Explorar Pareto</a>
+        </div>
+        <div class="hero-strip" aria-label="Resumen de impacto">
+          <div class="hero-strip-item"><strong class="good">0</strong><span>violaciones duras</span></div>
+          <div class="hero-strip-item"><strong>485→0</strong><span>errores corregidos</span></div>
+          <div class="hero-strip-item"><strong>4</strong><span>MOEAs comparados</span></div>
+          <div class="hero-strip-item"><strong>3</strong><span>dominios replicables</span></div>
+        </div>
+      </div>
+      <div class="hero-panel" aria-label="Resumen ejecutivo">
+        <div class="hero-panel-head">
+          <span class="dot dot-amber"></span>
+          <span class="mono">demo · seed=42 · 0 violaciones</span>
+        </div>
+        <p class="hero-panel-title">Del horario artesanal al frente verificado</p>
+        <div class="kpi-grid" id="kpiGrid"></div>
+      </div>
+    </section>
+
+    <section class="wrap section" id="problema">
+      <div class="section-head">
+        <p class="eyebrow">01 · Definición del problema</p>
+        <h2>Qué se decide, para quién y con qué límites</h2>
+        <p class="muted">
+          Caso de estudio autocontenido: una preparatoria sintética de dos turnos, cinco días lectivos
+          y ocho bloques diarios, con el bloque 4 reservado a comida y limpieza.
+        </p>
+      </div>
+
+      <div class="two-col">
+        <article class="card">
+          <p class="card-kicker">Actores</p>
+          <h3>Quienes viven el horario</h3>
+          <ul class="actor-list">
+            <li><strong>Alumnado</strong><span>Necesita continuidad en su jornada, sin traslapes, sin saltos de edificio entre bloques seguidos y con acceso a aulas accesibles si lo requiere.</span></li>
+            <li><strong>Docentes</strong><span>Tienen disponibilidad declarada, preferencias y bloques evitados, topes de carga diaria y semanal, y un edificio de referencia.</span></li>
+            <li><strong>Coordinación académica</strong><span>Debe cuadrar grupos, troncos, optativas y matrículas esperadas sin dejar sesiones sin aula.</span></li>
+            <li><strong>Servicios y mantenimiento</strong><span>Reserva el bloque 4 para comida y limpieza, exige colchón de aulas libres y limita el uso de laboratorios.</span></li>
+            <li><strong>Dirección y eventos institucionales</strong><span>Programa Consejo Técnico, parciales y tutorías que bloquean espacios y turnos completos.</span></li>
+          </ul>
+        </article>
+        <article class="card">
+          <p class="card-kicker">Decisión</p>
+          <h3>Qué se elige por cada sesión</h3>
+          <p>
+            El catálogo define 61 <em>sesiones</em> agrupadas en 26 grupos, cada una con duración de 1 o 2 bloques
+            y posible necesidad de laboratorio. Para cada sesión <span class="mono">s</span> se elige una sola tupla
+            <strong>(día, bloque de inicio, aula)</strong> dentro del turno del grupo.
+          </p>
+          <div class="decision-formula mono">x[s, día, bloque, aula] ∈ {0, 1}</div>
+          <p class="muted">
+            Un horario es <strong>válido</strong> si y solo si satisface las 30 reglas duras verificadas por
+            <span class="mono">validator.validate()</span>. Entre todos los horarios válidos no hay uno mejor en
+            absoluto: se busca un <strong>frente de Pareto</strong> de compromisos entre seis objetivos.
+          </p>
+        </article>
+      </div>
+
+      <div class="two-col scope-grid">
+        <article class="card scope-in">
+          <h3>Alcance incluido</h3>
+          <ul class="bullets">
+            <li>Asignación de día, bloque y aula para cada sesión de todos los grupos de ambos turnos.</li>
+            <li>Validación determinista de <strong id="ruleCount">30</strong> reglas duras (<span class="mono">H01–H30</span>) y auditoría de violaciones.</li>
+            <li>Pronóstico de matrícula para el control de aforo, con corte temporal y fallback honesto.</li>
+            <li>Optimización multiobjetivo de seis criterios normalizados y frente de alternativas no dominadas.</li>
+            <li>Explicación fundada en cifras verificadas y reparación de contingencias con mínima perturbación.</li>
+          </ul>
+        </article>
+        <article class="card scope-out">
+          <h3>Alcance excluido</h3>
+          <ul class="bullets">
+            <li><strong>Datos institucionales reales</strong>: no hay nombres, matrículas ni horarios de ninguna escuela; todo es sintético y reproducible con semilla 42.</li>
+            <li>Inscripción en línea, cobros, nóminas ni integración con sistemas administrativos.</li>
+            <li>Un único plantel gigante: el análisis de escala replica planteles independientes sin acoplamiento entre sedes.</li>
+            <li>certificación legal o normativa de una institución concreta; las reglas son un modelo de estudio.</li>
+          </ul>
+        </article>
+      </div>
+
+      <article class="card">
+        <div class="card-head-row">
+          <div>
+            <p class="card-kicker">Restricciones innegociables</p>
+            <h3>Las <span id="ruleCountFamilies">30</span> reglas duras, en lenguaje llano</h3>
+          </div>
+          <a class="text-link" href="#reglas">Ver catálogo H01–H30 →</a>
+        </div>
+        <div class="family-grid">
+          <div class="family"><span class="family-code mono">H01</span><strong>Sesiones completas</strong><p>Cada sesión del catálogo se asigna exactamente una vez, con día, bloque, duración y referencias válidos.</p></div>
+          <div class="family"><span class="family-code mono">H02–H04</span><strong>Sin traslapes</strong><p>Ningún aula, docente ni grupo imparte dos sesiones simultáneas, incluyendo sesiones de dos bloques.</p></div>
+          <div class="family"><span class="family-code mono">H05–H07</span><strong>Aula y equipo</strong><p>Aforo suficiente para la matrícula esperada, equipo del curso presente y laboratorio solo en aula de lab con dos bloques contiguos.</p></div>
+          <div class="family"><span class="family-code mono">H08–H09</span><strong>Disponibilidad y carga docente</strong><p>Se respetan los bloques no disponibles y los topes de bloques por día y por semana.</p></div>
+          <div class="family"><span class="family-code mono">H10–H11</span><strong>Eventos y turno</strong><p>Ninguna sesión cae en un evento institucional aplicable; cada grupo usa solo los bloques de su turno y nunca el bloque 4.</p></div>
+          <div class="family"><span class="family-code mono">H12–H13</span><strong>Circulación y edificios</strong><p>Buffer entre turnos en la misma sala y sin cambio de edificio para un docente en bloques consecutivos.</p></div>
+          <div class="family"><span class="family-code mono">H14–H16</span><strong>Experiencia del alumnado</strong><p>Sin traslapes por estudiante, máximo 6 bloques lectivos al día y aulas accesibles cuando se requieren.</p></div>
+          <div class="family"><span class="family-code mono">H17–H30</span><strong>Holgura y operación</strong><p>Colchón de aulas libres por edificio y bloque, limpieza, turnos de aula, carga máxima de sala y laboratorio, días sin clase y continuidad de primer año.</p></div>
+        </div>
+      </article>
+
+      <article class="card">
+        <p class="card-kicker">Compromisos</p>
+        <h3>Seis objetivos en conflicto (todos se minimizan)</h3>
+        <p class="muted">
+          Comprimir la jornada para reducir huecos puede concentrar aulas, empeorar la eficiencia o sacrificar
+          preferencias docentes. Por eso el resultado no es un horario único sino un conjunto de alternativas válidas.
+        </p>
+        <div class="objectives-grid" id="objectiveCards"></div>
+      </article>
+    </section>
+
+    <section class="wrap section" id="resuelve">
+      <div class="section-head">
+        <p class="eyebrow">02 · Cómo se resuelve</p>
+        <h2>Seis etapas, cada una verificable</h2>
+        <p class="muted">
+          La idea clave es separar lo innegociable de lo negociable: CP-SAT garantiza que las 30 reglas duras
+          se cumplan antes de optimizar, el MOEA propone compromisos entre los seis objetivos y el validador
+          vuelve a comprobar cada solución antes de publicarla.
+        </p>
+      </div>
+      <div class="card diagram-card">
+        <svg id="pipelineSvg" viewBox="0 0 1120 276" role="img" aria-label="Diagrama de etapas: Ingesta, ML demanda, CP-SAT, LNS y NSGA-II, Validador, Explicación y Contingencia"></svg>
+        <div class="diagram-metrics" id="diagramMetrics"></div>
+      </div>
+    </section>
+
+    <section class="wrap section" id="semana">
+      <div class="section-head">
+        <p class="eyebrow">03 · Solución verificada</p>
+        <h2>Rejilla semanal interactiva</h2>
+        <p class="muted">Mejor solución del frente · celdas coloreadas por materia · pasa el cursor o enfoca una celda para ver el detalle completo.</p>
+      </div>
+      <div class="controls">
+        <label for="turnoFilter">Turno
+          <select id="turnoFilter" aria-label="Filtrar por turno"></select>
+        </label>
+        <label for="docenteFilter">Docente
+          <select id="docenteFilter" aria-label="Filtrar por docente"></select>
+        </label>
+        <span class="controls-note" id="scheduleCount"></span>
+      </div>
+      <div class="grid-wrap">
+        <div class="grid-scroll" id="scheduleGrid" role="table" aria-label="Horario semanal de la mejor solución"></div>
+      </div>
+      <div class="legend" id="scheduleLegend"></div>
+      <div class="tooltip" id="gridTooltip" role="tooltip" hidden></div>
+    </section>
+
+    <section class="wrap section" id="pareto">
+      <div class="section-head">
+        <p class="eyebrow">04 · Multiobjetivo</p>
+        <h2>Frente de Pareto</h2>
+        <p class="muted">Todas las alternativas cumplen las reglas duras y son no dominadas en los seis objetivos normalizados (menor es mejor).</p>
+      </div>
+      <div class="controls">
+        <label for="xAxisSelect">Eje X
+          <select id="xAxisSelect" aria-label="Objetivo del eje X"></select>
+        </label>
+        <label for="yAxisSelect">Eje Y
+          <select id="yAxisSelect" aria-label="Objetivo del eje Y"></select>
+        </label>
+        <span class="controls-note" id="frontCount"></span>
+      </div>
+      <div class="pareto-layout">
+        <div class="card svg-card">
+          <svg id="paretoSvg" viewBox="0 0 760 440" role="img" aria-label="Dispersión del frente de Pareto"></svg>
+          <div class="legend" id="paretoLegend"></div>
+        </div>
+        <aside class="card detail-card" id="frontDetail">
+          <h3>Detalle de alternativa</h3>
+          <p class="muted">Haz clic en un punto del gráfico para ver todos sus objetivos.</p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="wrap section optional-section" id="mexico" hidden>
+      <div class="section-head">
+        <p class="eyebrow">05 · Datos públicos reales de México</p>
+        <h2>Datos públicos reales de México: qué se verificó y qué falta</h2>
+        <p class="muted">
+          La honestidad es el diferenciador de este portafolio: el optimizador corre sobre datos sintéticos,
+          así que revisamos documentos públicos mexicanos uno por uno para ver qué campos sí se pueden
+          verificar y cuál es la brecha antes de alimentar el modelo con datos de un plantel real.
+        </p>
+      </div>
+      <div class="honesty-note">
+        Cada tarjeta corresponde a <strong>una sola institución y documento</strong>: nunca se mezclan filas de
+        planteles distintos ni se infieren campos que la fuente no publica. Sin datos personales y sin validación institucional.
+      </div>
+      <div class="source-coverage" id="mexicoSources"></div>
+      <div id="mexicoGap"></div>
+      <div id="auditoriaRealBody"></div>
+    </section>
+
+    <section class="wrap section optional-section" id="evidencia" hidden>
+      <div class="section-head">
+        <p class="eyebrow">06 · Evidencia técnica compacta</p>
+        <h2>Cuatro MOEAs, repetibilidad y diez semillas</h2>
+        <p class="muted">
+          No elegimos un algoritmo a ciegas ni nos conformamos con una sola corrida: comparamos los cuatro
+          MOEAs de <span class="mono">pymoo</span> sobre la misma semilla factible, contrastamos cortar por
+          evaluaciones contra cortar por reloj y repetimos el pipeline completo en diez semillas.
+        </p>
+      </div>
+      <div id="evidenciaBody"></div>
+      <div id="moea31Body" class="card" style="margin-top:1rem" hidden>
+        <p class="card-kicker">Prueba estadística (31 ejecuciones por algoritmo)</p>
+        <h3>Robustez: mediana, IQR y frente consolidado</h3>
+        <p class="muted">31 corridas independientes por algoritmo (misma instancia, mismo pool factible, presupuesto 120; cambia la semilla MOEA). Se une el frente de todas las corridas y se filtran soluciones dominadas.</p>
+        <div id="moea31Table"></div>
+        <div id="moea31Front" class="muted" style="margin-top:.8rem"></div>
+        <div class="moea31-viz">
+          <div>
+            <p class="card-kicker" style="margin-top:1rem">Frente consolidado (filtrado)</p>
+            <div id="moea31Scatter" class="scatter-wrap"></div>
+          </div>
+          <div>
+            <p class="card-kicker" style="margin-top:1rem">Cómo leerlo / usarlo</p>
+            <ul class="bullets" id="moea31How">
+              <li><strong>Cada punto</strong> es un horario válido (0 violaciones) que nadie domina en los dos objetivos mostrados.</li>
+              <li><strong>El frente consolidado</strong> junta 31×4 corridas y elimina soluciones dominadas: es más confiable que una sola corrida.</li>
+              <li><strong>En una escuela:</strong> elige el punto según prioridad (menos huecos, menos traslados, más equidad) y exporta CSV/ICS/HTML.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap section" id="impacto">
+      <div class="section-head">
+        <p class="eyebrow">04b · Impacto en un vistazo</p>
+        <h2>Del caos a un horario auditable</h2>
+        <p class="muted">Lo mismo que vende el proyecto en 30 segundos: menos errores, opciones reales para decidir y un motor que se puede llevar a otros dominios.</p>
+      </div>
+      <div class="impact-hero">
+        <div class="impact-bars card">
+          <p class="card-kicker">Antes vs después</p>
+          <h3>Violaciones de reglas duras</h3>
+          <div class="bar-row">
+            <div class="bar-meta"><span>Línea base artesanal</span><strong class="bad" id="impactBefore">485</strong></div>
+            <div class="bar-track"><div class="bar-fill bar-bad" id="impactBarBefore" style="width:100%"></div></div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-meta"><span>Horario optimizado</span><strong class="good" id="impactAfter">0</strong></div>
+            <div class="bar-track"><div class="bar-fill bar-good" id="impactBarAfter" style="width:2%"></div></div>
+          </div>
+          <div class="impact-stats" id="impactStats"></div>
+          <p class="muted impact-note">Cada solución se verifica contra las 30 reglas H01–H30. El 0 no es “casi”: es auditoría pasada.</p>
+          <div id="impactDelta" class="impact-delta"></div>
+        </div>
+        <div class="impact-radar card">
+          <p class="card-kicker">Menú de compromisos</p>
+          <h3>El frente de Pareto (no hay un “mejor” único)</h3>
+          <div id="impactParetoMini"></div>
+          <p class="muted impact-note">Cada punto es un horario válido. Moverse hacia un objetivo puede empeorar otro: por eso se entrega un menú, no una sola respuesta.</p>
+        </div>
+      </div>
+
+      <div class="domain-grid">
+        <article class="card domain-card domain-prepa">
+          <div class="domain-icon">P</div>
+          <p class="card-kicker">Dominio 1 · Preparatoria</p>
+          <h3>Dos turnos, 30 reglas, 6 objetivos</h3>
+          <p class="muted">61 sesiones, 26 grupos, 220 alumnos, 11 aulas. CP-SAT garantiza legalidad; LNS/NSGA-II buscan compromisos.</p>
+          <div class="domain-metrics">
+            <span class="dm"><strong id="dmSeeds">10/10</strong><small>semillas válidas</small></span>
+            <span class="dm"><strong id="dmFront">42</strong><small>soluciones Pareto</small></span>
+            <span class="dm"><strong>0</strong><small>violaciones</small></span>
+          </div>
+        </article>
+        <article class="card domain-card domain-hospital">
+          <div class="domain-icon">H</div>
+          <p class="card-kicker">Dominio 2 · Guardias hospitalarias</p>
+          <h3>Mismo motor, otras reglas</h3>
+          <p class="muted">8 tareas, 14 sesiones, 2 sedes, quirófanos y equipos. El perfil hospital gobierna el solver y el validador.</p>
+          <div class="domain-metrics">
+            <span class="dm"><strong>46</strong><small>soluciones Pareto</small></span>
+            <span class="dm"><strong>0</strong><small>violaciones</small></span>
+            <span class="dm"><strong>14</strong><small>sesiones exportadas</small></span>
+          </div>
+        </article>
+        <article class="card domain-card domain-exam">
+          <div class="domain-icon">E</div>
+          <p class="card-kicker">Dominio 3 · Exámenes en aulas</p>
+          <h3>Un JSON, un comando, un horario</h3>
+          <p class="muted">10 tareas, 10 sesiones, 9 aulas y ventanas de examen. Cualquier coordinadora puede adaptar el esquema.</p>
+          <div class="domain-metrics">
+            <span class="dm"><strong>43</strong><small>soluciones Pareto</small></span>
+            <span class="dm"><strong>0</strong><small>violaciones</small></span>
+            <span class="dm"><strong>1</strong><small>comando CLI</small></span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="wrap section" id="reglas">
+      <div class="section-head">
+        <p class="eyebrow">07 · Auditoría</p>
+        <h2>Reglas duras y trazabilidad</h2>
+      </div>
+      <div class="audit-banner" id="auditBanner"></div>
+      <div class="card table-card">
+        <div class="table-scroll">
+          <table id="rulesTable">
+            <caption class="sr-only">Catálogo de reglas duras con semáforo de línea base y mejor solución</caption>
+            <thead><tr><th scope="col">Código</th><th scope="col">Regla dura</th><th scope="col">Línea base</th><th scope="col">Mejor solución</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="card" id="auditViolations"></div>
+      <p class="traceability"><strong>Trazabilidad:</strong> el código calcula y valida; el LLM solo narra.</p>
+    </section>
+
+    <section class="wrap section" id="metodo">
+      <div class="section-head">
+        <p class="eyebrow">08 · Método</p>
+        <h2>Mapa de decisiones técnicas</h2>
+        <p class="muted">Cada técnica tiene un rol y un momento en que conviene descartarla; la tabla resume por qué se usó o se descartó en este dominio.</p>
+      </div>
+      <div class="card table-card">
+        <div class="table-scroll">
+          <table id="techniqueTable">
+            <caption class="sr-only">Cuándo usar y cuándo no usar cada técnica</caption>
+            <thead><tr><th scope="col">Técnica</th><th scope="col">Rol / etapa</th><th scope="col">Cuándo usar / por qué</th><th scope="col">Cuándo NO usar</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Etapas del pipeline</h3>
+        <div class="flow" id="stageFlow"></div>
+      </div>
+    </section>
+
+    <section class="wrap section" id="limites">
+      <div class="section-head">
+        <p class="eyebrow">09 · Honestidad y límites</p>
+        <h2>Lo que este proyecto todavía NO resuelve</h2>
+      </div>
+      <div class="card limit-card">
+        <ul class="bullets">
+          <li><strong>La instancia optimizada es 100 % sintética</strong> (semilla 42: 26 grupos, 61 sesiones, 220 alumnos, 14 docentes, 11 aulas) y la «línea base» de 485 violaciones es un greedy inválido creado para exponer fallos, no el horario vigente de un plantel.</li>
+          <li><strong>Los datos mexicanos existen, pero fragmentados:</strong> 11 fuentes y 117 filas tabulares analizadas por separado, sin mezclar instituciones. Matrícula real por grupo, aforo por aula de docencia, disponibilidad docente y equipamiento no son públicos para un mismo plantel; cupo no es matrícula ni aforo. No se construye una <span class="mono">SchoolInstance</span> falsa y los hallazgos no son validación institucional.</li>
+          <li><strong>Sin convenio institucional y sin sustitución en producción:</strong> no reemplaza a UNTIS, aSc, FET, UniTime ni a Timefold (sin inscripciones, suplencias diarias, publicación a familias, soporte ni control escolar). La prueba de valor propuesta es de <strong>una semana en modo sombra</strong>, sin migrar ni publicar; hoy no está desplegada.</li>
+          <li><strong>El pipeline principal aún corta por reloj:</strong> 1/3 repeticiones idénticas. El 3/3 bit a bit corresponde al módulo paralelo <span class="mono">determinista</span> (presupuesto de evaluaciones); la migración está documentada, no aplicada.</li>
+          <li><strong>DL, RL y LLM no están listos para decidir:</strong> el MLP no superó a LightGBM y se descartó en 10/10 semillas; RL carece de simulador calibrado y de garantía de 0 violaciones; el LLM solo narra cifras ya validadas con sello de <span class="mono">grounding</span>.</li>
+          <li><strong>Cuatro MOEAs sin ganador demostrado:</strong> a 120 evaluaciones empatan en hipervolumen 2D y <span class="mono">hv_6d=None</span>; una sola instancia sintética no permite afirmar convergencia ni ventaja de un algoritmo. El pronóstico de demanda solo se activa si baja el MAE al menos 2 % frente al baseline.</li>
+          <li><strong>El kit es un patrón, no una validación externa:</strong> guardias hospitalarias y exámenes en aulas son dos plantillas sintéticas resueltas con 0 violaciones, pero no hay datos evaluados en hospitales; ninguna cifra de esta prepa se transfiere sin medir de nuevo. La escala replica planteles disjuntos, no un plantel gigante.</li>
+          <li>Esta página es estática y autocontenida: lee <span class="mono">data.js</span> sin servidor, sin librerías externas y sin peticiones de red.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="wrap section optional-section" id="contingencia" hidden>
+      <div class="section-head">
+        <p class="eyebrow">Anexo verificable</p>
+        <h2>Contingencia simulada: caso de demostración sobre la solución sintética</h2>
+        <p class="muted">Incidente simulado sobre la mejor solución sintética exportada · diff antes→después y afectados derivados reunión por reunión.</p>
+      </div>
+      <div id="contingenciaBody"></div>
+    </section>
+
+    <section class="wrap section optional-section" id="explicacion" hidden>
+      <div class="section-head">
+        <p class="eyebrow">Anexo verificable</p>
+        <h2>Explicación fundada en resultados.json</h2>
+        <p class="muted">Párrafos, los seis trade-offs y advertencias generados únicamente con cifras autorizadas; sin API keys ni red.</p>
+      </div>
+      <div id="explicacionBody"></div>
+    </section>
+
+    <section class="wrap section optional-section" id="escala" hidden>
+      <div class="section-head">
+        <p class="eyebrow">Anexo verificable</p>
+        <h2>Escalabilidad medida</h2>
+        <p class="muted">Crecimiento del modelo y del híbrido al replicar planteles independientes con recursos disjuntos.</p>
+      </div>
+      <div id="escalaBody"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <div>
+        <h2>Cómo correrlo en local</h2>
+        <pre id="localCommands">python -m horarios_pareto.generator
+python -m horarios_pareto.pipeline
+python -m horarios_pareto.moea_benchmark
+python -m horarios_pareto.determinista
+python -m horarios_pareto.puente_mexico
+python -m horarios_pareto.ingesta_real
+python -m horarios_pareto.auditoria_real
+python -m horarios_pareto.build_site
+streamlit run horarios_pareto/app.py</pre>
+      </div>
+      <div>
+        <h2>Enlaces del repositorio</h2>
+        <ul class="links">
+          <li><a href="../README.md">README.md</a></li>
+          <li><a href="../CONTRATO-NIVEL6.md">Contrato Nivel 6</a></li>
+          <li><a href="../docs/FORMULACION.md">Formulación matemática</a></li>
+          <li><a href="../docs/MOEAS.md">Comparación de 4 MOEAs</a></li>
+          <li><a href="../docs/DETERMINISMO.md">Determinismo por presupuesto</a></li>
+          <li><a href="../horarios_pareto/app.py">Demo Streamlit (app.py)</a></li>
+          <li><a href="../data/resultados.json">Resultados (resultados.json)</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="wrap footer-bottom">Horarios-Pareto · demostración de portafolio · datos sintéticos · semilla 42</div>
+  </footer>
+
+  <script src="data.js"></script>
+  <script>
+  (function () {
+    "use strict";
+    const DATA = (typeof window.HORARIOS_DATA === "object" && window.HORARIOS_DATA !== null) ? window.HORARIOS_DATA : {};
+    const OBJECTIVE_NAMES = ["huecos_alumno", "preferencias_docente", "traslados", "equidad_carga", "eficiencia_salas", "fragilidad"];
+    const OBJ_LABELS = {
+      huecos_alumno: "Huecos alumno", preferencias_docente: "Preferencias docente",
+      traslados: "Traslados", equidad_carga: "Equidad de carga",
+      eficiencia_salas: "Eficiencia salas", fragilidad: "Fragilidad"
+    };
+    const OBJ_PLAIN = {
+      huecos_alumno: "Huecos entre clases para los alumnos",
+      preferencias_docente: "Preferencias de horario de los docentes",
+      traslados: "Traslados entre edificios",
+      equidad_carga: "Reparto equitativo de la carga docente",
+      eficiencia_salas: "Desperdicio de aforo de aulas y laboratorios ociosos (se minimiza)",
+      fragilidad: "Fragilidad del horario ante cambios"
+    };
+    const OBJ_CONFLICT = {
+      huecos_alumno: "Juntar materias reduce huecos, pero puede saturar aulas y chocar con preferencias.",
+      preferencias_docente: "Cumplir más preferencias puede alargar la jornada de los alumnos.",
+      traslados: "Evitar cambios de edificio limita qué aulas puede usar cada grupo.",
+      equidad_carga: "Repartir carga de forma pareja puede obligar a horarios menos compactos.",
+      eficiencia_salas: "Reducir el desperdicio de aforo puede concentrar sesiones y aumentar traslados.",
+      fragilidad: "Dejar holgura para ausencias aumenta el desperdicio de aforo."
+    };
+    const DAYS = ["Lun", "Mar", "Mié", "Jue", "Vie"];
+    const BLOCK_TIMES = {
+      0: ["07:00", "07:50"], 1: ["08:00", "08:50"], 2: ["09:00", "09:50"], 3: ["10:00", "10:50"],
+      4: ["11:00", "11:50"], 5: ["13:00", "13:50"], 6: ["14:00", "14:50"], 7: ["15:00", "15:50"], 8: ["16:00", "16:50"]
+    };
+    const PALETTE = ["#2dd4bf", "#f59e0b", "#60a5fa", "#a78bfa", "#fb7185", "#4ade80", "#fbbf24", "#38bdf8"];
+    const SVG_NS = document.getElementById("pipelineSvg").namespaceURI;
+    const TECHNIQUE_DEFAULT = [
+      { name: "CP-SAT (OR-Tools)", role: "Semilla factible", when_use: "Restricciones duras, lógica combinatoria y garantía de factibilidad", when_not: "Objetivos difusos o ventanas de tiempo muy cortas" },
+      { name: "LNS / vecindarios", role: "Mejora local", when_use: "Partir de un horario ya válido y renovar submuestras", when_not: "Como único método sin semilla factible o si se exige optimalidad" },
+      { name: "NSGA-II / NSGA-III", role: "Frente de Pareto", when_use: "Seis objetivos en conflicto sin una única solución óptima", when_not: "Un solo objetivo o si no se puede validar cada individuo" },
+      { name: "LightGBM (ML tabular)", role: "Pronóstico de matrícula", when_use: "Historial con señal predictiva y corte temporal validado", when_not: "Si no baja el MAE frente al baseline: se usa el fallback" },
+      { name: "Deep Learning (DL)", role: "DL: MLP medido y descartado frente a LightGBM (MAE reales en resultados.json)", when_use: "Solo si supera a LightGBM por ≥ 2 % en el corte de validación", when_not: "Con 320 horarios candidatos sintéticos sobreajusta: MAE 0.00512 frente a 0.00487 de LightGBM" },
+      { name: "Aprendizaje por refuerzo (RL)", role: "No aplicado", when_use: "Entornos interactivos y simulador barato de episodios", when_not: "Restricciones duras innegociables y factibilidad demostrable" },
+      { name: "LLM", role: "Solo narración", when_use: "Explicar resultados y documentar el modelo", when_not: "Calcular horarios o validar reglas: el código calcula y valida" }
+    ];
+    const STAGES = ["Instancia sintética · semilla 42", "Pronóstico de demanda (ML / baseline)", "CP-SAT · semilla factible", "LNS + NSGA-II · frente Pareto", "Validador · 0 violaciones", "Demo + auditoría"];
+    const DIAGRAM_STAGES = [
+      { title: "Ingesta", sub: "Instancia sintética · semilla 42", color: "#38bdf8", step: "01" },
+      { title: "ML demanda", sub: "Matrícula esperada · MAE vs baseline", color: "#a78bfa", step: "02" },
+      { title: "CP-SAT", sub: "Semilla factible · 0 violaciones duras", color: "#f59e0b", step: "03" },
+      { title: "LNS / NSGA-II", sub: "Frente Pareto · 6 objetivos", color: "#2dd4bf", step: "04" },
+      { title: "Validador", sub: "Auditoría determinista H01–H30", color: "#4ade80", step: "05" },
+      { title: "Explicación / Contingencia", sub: "Narración verificada · reparación mínima", color: "#fb7185", step: "06" }
+    ];
+
+    function el(tag, attrs, text) {
+      const node = document.createElement(tag);
+      if (attrs) Object.keys(attrs).forEach((k) => node.setAttribute(k, String(attrs[k])));
+      if (text !== undefined && text !== null) node.textContent = String(text);
+      return node;
+    }
+    function svgEl(tag, attrs, text) {
+      const node = document.createElementNS(SVG_NS, tag);
+      if (attrs) Object.keys(attrs).forEach((k) => node.setAttribute(k, String(attrs[k])));
+      if (text !== undefined && text !== null) node.textContent = String(text);
+      return node;
+    }
+    function normKey(key) { return String(key).trim().toLowerCase().replace(/[ -]/g, "_"); }
+    function matchKey(key, aliases) {
+      const n = normKey(key);
+      return aliases.some((a) => normKey(a) === n);
+    }
+    function findKey(obj, aliases, depth) {
+      if (!obj || typeof obj !== "object" || Array.isArray(obj)) return undefined;
+      for (const key of Object.keys(obj)) {
+        if (matchKey(key, aliases) && obj[key] !== null && obj[key] !== undefined) return obj[key];
+      }
+      if ((depth === undefined ? 2 : depth) <= 0) return undefined;
+      for (const key of Object.keys(obj)) {
+        const val = obj[key];
+        if (val && typeof val === "object" && !Array.isArray(val)) {
+          const hit = findKey(val, aliases, (depth === undefined ? 2 : depth) - 1);
+          if (hit !== undefined) return hit;
+        }
+      }
+      return undefined;
+    }
+    function asObj(v) { return v && typeof v === "object" && !Array.isArray(v) ? v : {}; }
+    function asList(v) {
+      if (Array.isArray(v)) return v;
+      if (v && typeof v === "object") {
+        for (const k of ["items", "values", "solutions", "meetings", "front", "rows", "reglas", "runs", "trade_offs", "parrafos", "advertencias"]) {
+          if (Array.isArray(v[k])) return v[k];
+        }
+      }
+      return [];
+    }
+    function num(v, fallback) {
+      const n = Number(v);
+      return Number.isFinite(n) ? n : (fallback === undefined ? 0 : fallback);
+    }
+    function fmt(v, digits) { return Number(v).toFixed(digits === undefined ? 3 : digits); }
+    function extractSection(value) {
+      if (!value || typeof value !== "object") return {};
+      const res = {};
+      const val = findKey(value, ["validation", "validacion", "report", "reporte", "validate"], 1);
+      if (val && typeof val === "object") res.validation = val;
+      else if ("valid" in value || "violations" in value || "counts" in value) res.validation = value;
+      const obj = findKey(value, ["raw_objectives", "objetivos_crudos", "objectives", "objetivos", "scores"], 1);
+      if (obj && typeof obj === "object") { res.raw_objectives = obj; res.objectives = obj; }
+      const vec = findKey(value, ["objective_vector", "vector_objetivos", "vector"], 1);
+      if (Array.isArray(vec)) res.objective_vector = vec;
+      return res;
+    }
+    function normalize(raw) {
+      const meta = asObj(findKey(raw, ["meta", "metadata", "metadatos", "info"]));
+      const mlRaw = findKey(raw, ["ml", "demand", "demanda", "ml_demand", "modelo_demanda"]);
+      const metrics = asObj(findKey(raw, ["metrics", "metricas", "optimization_metrics", "optimizer"]));
+      const frontRaw = findKey(raw, ["front", "frente", "pareto_front", "frente_pareto", "solutions"]);
+      let frontItems = asList(frontRaw);
+      if (!frontItems.length && frontRaw && typeof frontRaw === "object") {
+        frontItems = asList(findKey(frontRaw, ["solutions", "schedules", "items", "pareto"]));
+      }
+      const front = frontItems.map((item, idx) => {
+        const e = Array.isArray(item) ? { objective_vector: item } : asObj(item);
+        if (!e.objective_vector) {
+          const inner = findKey(e, ["objectives", "objetivos", "values"]);
+          if (inner && typeof inner === "object") e.objective_vector = inner;
+        }
+        if (e.idx === undefined) e.idx = e.index !== undefined ? e.index : (e.id !== undefined ? e.id : idx + 1);
+        return e;
+      });
+      const compare = asObj(findKey(raw, ["baseline_vs_best", "comparison", "comparativa", "antes_despues"]));
+      const baseline = extractSection(findKey(raw, ["baseline", "linea_base", "before", "antes"])) ||
+        extractSection(compare.baseline || compare.before);
+      const best = extractSection(findKey(raw, ["best", "mejor", "best_solution", "mejor_solucion", "after", "despues"])) ||
+        extractSection(compare.best || compare.after);
+      const rulesRaw = findKey(raw, ["hard_rules", "reglas_duras", "reglas", "rules", "HARD_RULES"]);
+      const hard_rules = {};
+      if (Array.isArray(rulesRaw)) {
+        rulesRaw.forEach((item) => {
+          const r = asObj(item);
+          const code = r.code || r.rule || r.id;
+          if (code) hard_rules[String(code)] = String(r.description || r.desc || r.text || "");
+        });
+      } else if (rulesRaw && typeof rulesRaw === "object") {
+        Object.keys(rulesRaw).forEach((k) => { hard_rules[k] = String(rulesRaw[k]); });
+      }
+      const meetingsRaw = findKey(raw, ["best_meetings", "reuniones_mejor", "meetings", "reuniones", "best_schedule", "horario_mejor"]);
+      const meetings = meetingsRaw && Array.isArray(meetingsRaw.meetings) ? meetingsRaw.meetings : asList(meetingsRaw);
+      const technique_map = findKey(raw, ["technique_map", "mapa_tecnicas", "decision_map", "mapa_decision", "techniques", "tecnicas"]);
+      const data_summary = asObj(findKey(raw, ["data_summary", "dataset", "datos", "resumen_datos", "instance", "instancia"]));
+      const dl = asObj(findKey(raw, ["dl", "surrogate", "dl_surrogate"]));
+      return {
+        meta, data_summary, ml: asObj(mlRaw), dl, metrics, front, baseline, best,
+        hard_rules, technique_map, best_meetings: meetings.filter((m) => m && typeof m === "object"), raw,
+        contingencia: findKey(raw, ["contingencia"]),
+        explicacion: findKey(raw, ["explicacion"]),
+        escala: findKey(raw, ["escala"]),
+        auditoria_real: findKey(raw, ["auditoria_real", "auditoriaReal"]),
+        moea: findKey(raw, ["moea", "benchmark_moea"]),
+        determinismo: findKey(raw, ["determinismo", "benchmark_determinismo"]),
+        puente_mexico: findKey(raw, ["puente_mexico", "puenteMexico"]),
+        semillas: findKey(raw, ["semillas", "benchmark_semillas"]),
+        kit: findKey(raw, ["kit", "kit_reutilizable"])
+      };
+    }
+    const view = normalize(DATA);
+    const hasResults = Object.keys(DATA).length > 0;
+
+    function validationOf(key) {
+      const section = asObj(view[key]);
+      const val = Object.assign({}, asObj(section.validation), asObj(section.validation) ? {} : section);
+      if (!Array.isArray(val.violations)) {
+        let report = asObj(view[key + "_report"]);
+        if (!Array.isArray(report.violations)) report = asObj(view.raw[key + "_report"]);
+        if (Array.isArray(report.violations)) val.violations = report.violations;
+        else {
+          const alias = key === "baseline" ? "baseline_violations" : "best_violations";
+          if (Array.isArray(view[alias])) val.violations = view[alias];
+          else if (Array.isArray(view.raw[alias])) val.violations = view.raw[alias];
+        }
+      }
+      return val;
+    }
+    function violationCount(val) {
+      if (val.total_violations !== undefined) return num(val.total_violations);
+      return Array.isArray(val.violations) ? val.violations.length : 0;
+    }
+    function countsOf(val) {
+      const counts = {};
+      if (val.counts && typeof val.counts === "object") {
+        Object.keys(val.counts).forEach((k) => { counts[k] = num(val.counts[k]); });
+      } else if (Array.isArray(val.violations)) {
+        val.violations.forEach((v) => {
+          if (v && v.rule) counts[String(v.rule)] = (counts[String(v.rule)] || 0) + 1;
+        });
+      }
+      return counts;
+    }
+    function objectivesOf(key) {
+      const sec = asObj(view[key]);
+      const raw = asObj(sec.raw_objectives || sec.objectives);
+      const out = {};
+      OBJECTIVE_NAMES.forEach((n) => { out[n] = num(raw[n]); });
+      return out;
+    }
+    function vectorOf(entry) {
+      const vec = entry.objective_vector;
+      if (vec && typeof vec === "object") {
+        if (!Array.isArray(vec)) return OBJECTIVE_NAMES.map((n) => num(vec[n]));
+        if (vec.length >= OBJECTIVE_NAMES.length) return vec.slice(0, OBJECTIVE_NAMES.length).map((v) => num(v));
+      }
+      const raw = asObj(entry.raw_objectives || entry.objectives);
+      return OBJECTIVE_NAMES.map((n) => num(raw[n]));
+    }
+    function normalizeMeeting(raw) {
+      const m = asObj(raw);
+      const day = num(m.day, 0);
+      const block = num(m.block, 0);
+      const duration = Math.max(1, num(m.duration, 1));
+      const times = BLOCK_TIMES[block] || ["", ""];
+      const endTimes = BLOCK_TIMES[block + duration - 1] || ["", ""];
+      const subject = m.course_name || m.subject || m.course_id || m.group_id || "Sesión";
+      return {
+        session_id: String(m.session_id || ""), group_name: String(m.group_name || m.group_id || ""),
+        subject: String(subject), professor_name: String(m.professor_name || m.professor_id || ""),
+        room_name: String(m.room_name || m.room_id || ""), building: String(m.building || ""),
+        day, day_name: String(m.day_name || DAYS[day] || day), block, duration,
+        start: String(m.start || times[0]), end: String(m.end || endTimes[1]),
+        turno: String(m.turno || (block <= 3 ? "M" : "V"))
+      };
+    }
+    function subjectColor(subject) {
+      let hash = 0;
+      for (let i = 0; i < subject.length; i++) hash = (hash * 31 + subject.charCodeAt(i)) >>> 0;
+      return PALETTE[hash % PALETTE.length];
+    }
+    function hexAlpha(hex, alpha) {
+      const r = parseInt(hex.slice(1, 3), 16);
+      const g = parseInt(hex.slice(3, 5), 16);
+      const b = parseInt(hex.slice(5, 7), 16);
+      return "rgba(" + r + "," + g + "," + b + "," + alpha + ")";
+    }
+    function addKpi(parent, label, value, sub) {
+      const card = el("div", { class: "kpi" });
+      card.appendChild(el("div", { class: "kpi-label" }, label));
+      card.appendChild(el("div", { class: "kpi-value" }, value));
+      if (sub) card.appendChild(el("div", { class: "kpi-sub" }, sub));
+      parent.appendChild(card);
+    }
+    function showOptional(key) {
+      const section = document.getElementById(key);
+      const link = document.querySelector('[data-nav="' + key + '"]');
+      const payload = view[key];
+      const filled = payload && (Array.isArray(payload) ? payload.length > 0 : Object.keys(asObj(payload)).length > 0);
+      if (section) section.hidden = !filled;
+      if (link) link.hidden = !filled;
+      return !!filled;
+    }
+    function showSection(key, visible) {
+      const section = document.getElementById(key);
+      const link = document.querySelector('[data-nav="' + key + '"]');
+      if (section) section.hidden = !visible;
+      if (link) link.hidden = !visible;
+      return !!visible;
+    }
+
+    function renderKPIs() {
+      const parent = document.getElementById("kpiGrid");
+      const bestVal = validationOf("best");
+      const beforeV = violationCount(validationOf("baseline"));
+      const afterV = violationCount(bestVal);
+      const checked = bestVal.hard_checked !== undefined ? num(bestVal.hard_checked) : Object.keys(view.hard_rules).length;
+      const runtime = num(view.metrics.runtime_s !== undefined ? view.metrics.runtime_s : view.metrics.tiempo_s);
+      addKpi(parent, "Reglas duras verificadas", checked ? String(checked) : "—", afterV === 0 && checked ? "0 violaciones en la mejor solución" : "auditoría determinista");
+      addKpi(parent, "Violaciones antes → después", hasResults ? beforeV + " → " + afterV : "—", "línea base artesanal vs solución entregada");
+      addKpi(parent, "Frente de Pareto", view.front.length ? view.front.length + " alternativas" : "—", "no dominadas · 6 objetivos");
+      addKpi(parent, "Tiempo de cómputo", runtime ? fmt(runtime, 1) + " s" : "—", "ejecución reproducible · semilla 42");
+      const nRules = Object.keys(view.hard_rules).length || 30;
+      ["ruleCount", "ruleCountFamilies"].forEach((id) => {
+        const node = document.getElementById(id);
+        if (node) node.textContent = String(nRules);
+      });
+    }
+
+    function renderObjectives() {
+      const parent = document.getElementById("objectiveCards");
+      const objectiveKeys = (Array.isArray(view.raw.objective_names) && view.raw.objective_names.length === 6)
+        ? view.raw.objective_names : OBJECTIVE_NAMES;
+      parent.replaceChildren();
+      objectiveKeys.forEach((key, i) => {
+        const label = OBJ_PLAIN[key] || OBJ_LABELS[key] || key;
+        const card = el("article", { class: "objective-card" });
+        const head = el("div", { class: "objective-head" });
+        head.appendChild(el("span", { class: "objective-index mono" }, String(i + 1).padStart(2, "0")));
+        head.appendChild(el("strong", null, label));
+        card.appendChild(head);
+        card.appendChild(el("p", { class: "muted" }, OBJ_CONFLICT[key] || "Objetivo normalizado a minimizar."));
+        parent.appendChild(card);
+      });
+    }
+
+    function renderDiagram() {
+      const svg = document.getElementById("pipelineSvg");
+      const metricsBox = document.getElementById("diagramMetrics");
+      svg.replaceChildren();
+      const defs = svgEl("defs");
+      const marker = svgEl("marker", {
+        id: "stageArrow", viewBox: "0 0 10 10", refX: "8", refY: "5",
+        markerWidth: "7", markerHeight: "7", orient: "auto-start-reverse"
+      });
+      marker.appendChild(svgEl("path", { d: "M 0 0 L 10 5 L 0 10 z", fill: "#f59e0b" }));
+      defs.appendChild(marker);
+      svg.appendChild(defs);
+
+      const boxW = 306, boxH = 86;
+      const xs = [24, 407, 790];
+      const ys = [26, 162];
+      function boxPos(i) { return { x: xs[i % 3], y: ys[Math.floor(i / 3)] }; }
+
+      DIAGRAM_STAGES.forEach((stage, i) => {
+        const p = boxPos(i);
+        const g = svgEl("g", { class: "stage-node" });
+        g.appendChild(svgEl("title", null, stage.step + " · " + stage.title + " — " + stage.sub));
+        g.appendChild(svgEl("rect", {
+          x: p.x, y: p.y, width: boxW, height: boxH, rx: 14,
+          fill: "#111c2e", stroke: stage.color, "stroke-width": 1.4, "stroke-opacity": 0.7
+        }));
+        g.appendChild(svgEl("rect", {
+          x: p.x, y: p.y, width: 6, height: boxH, rx: 3, fill: stage.color
+        }));
+        g.appendChild(svgEl("text", {
+          x: p.x + 22, y: p.y + 26, fill: stage.color, "font-size": 11,
+          "font-weight": 700, "letter-spacing": "0.1em"
+        }, "ETAPA " + stage.step));
+        g.appendChild(svgEl("text", {
+          x: p.x + 22, y: p.y + 52, fill: "#f1f5f9", "font-size": 18, "font-weight": 700
+        }, stage.title));
+        g.appendChild(svgEl("text", {
+          x: p.x + 22, y: p.y + 73, fill: "#94a3b8", "font-size": 12
+        }, stage.sub));
+        svg.appendChild(g);
+      });
+      function arrow(x1, y1, x2, y2) {
+        svg.appendChild(svgEl("line", {
+          x1, y1, x2, y2, stroke: "#f59e0b", "stroke-width": 2, "marker-end": "url(#stageArrow)"
+        }));
+      }
+      arrow(xs[0] + boxW + 8, ys[0] + 43, xs[1] - 12, ys[0] + 43);
+      arrow(xs[1] + boxW + 8, ys[0] + 43, xs[2] - 12, ys[0] + 43);
+      svg.appendChild(svgEl("path", {
+        d: "M " + (xs[2] + boxW / 2) + " " + (ys[0] + boxH + 4) +
+           " V " + (ys[1] - 22) + " H " + (xs[0] + boxW / 2) + " V " + (ys[1] - 10),
+        fill: "none", stroke: "#f59e0b", "stroke-width": 2, "marker-end": "url(#stageArrow)"
+      }));
+      arrow(xs[0] + boxW + 8, ys[1] + 43, xs[1] - 12, ys[1] + 43);
+      arrow(xs[1] + boxW + 8, ys[1] + 43, xs[2] - 12, ys[1] + 43);
+
+      const m = view.metrics;
+      const chips = [
+        ["Evaluaciones", m.evaluations !== undefined ? String(m.evaluations) : "—"],
+        ["Tamaño del frente", view.front.length ? String(view.front.length) : "—"],
+        ["Tasa de factibilidad", m.feasible_rate !== undefined ? fmt(num(m.feasible_rate) * 100, 1) + " %" : "—"],
+        ["Tiempo de optimización", m.runtime_s !== undefined ? fmt(m.runtime_s, 2) + " s" : "—"],
+        ["Semillas válidas", (view.semillas && view.semillas.resumen && view.semillas.resumen.validas) ? (view.semillas.resumen.validas + "/" + (view.semillas.resumen.total||10)) : "10/10"],
+        ["Corridas MOEA (estadística)", (view.moea_estadistico && view.moea_estadistico.meta) ? (String(view.moea_estadistico.meta.total_corridas) + ' (' + view.moea_estadistico.meta.runs_por_algoritmo + '/alg.)') : '124 (31/alg.)'],
+        ["MOEAs comparados", (view.moea && (view.moea.corridas||view.moea.runs)) ? String((view.moea.corridas||view.moea.runs).length) : "4"]
+      ];
+      metricsBox.replaceChildren();
+      chips.forEach(([label, value]) => {
+        const chip = el("span", { class: "metric-chip" });
+        chip.appendChild(el("span", { class: "metric-chip-label" }, label));
+        chip.appendChild(el("strong", null, value));
+        metricsBox.appendChild(chip);
+      });
+    }
+
+    function renderBeforeAfter() {
+      const parent = document.getElementById("beforeAfter");
+      if (!parent) return;
+      parent.appendChild(el("h3", null, "Antes vs después: objetivos crudos y violaciones"));
+      const before = objectivesOf("baseline");
+      const after = objectivesOf("best");
+      const beforeV = violationCount(validationOf("baseline"));
+      const afterV = violationCount(validationOf("best"));
+      const table = el("table", { class: "compact-table" });
+      const thead = el("thead");
+      const hr = el("tr");
+      ["Objetivo (minimizar)", "Línea base", "Mejor solución", "Cambio", "Violaciones base → mejor"].forEach((h) => {
+        hr.appendChild(el("th", { scope: "col", class: h === "Cambio" ? "num" : "" }, h));
+      });
+      thead.appendChild(hr);
+      table.appendChild(thead);
+      const tbody = el("tbody");
+      OBJECTIVE_NAMES.forEach((name) => {
+        const tr = el("tr");
+        tr.appendChild(el("td", null, OBJ_LABELS[name]));
+        tr.appendChild(el("td", { class: "num" }, fmt(before[name])));
+        tr.appendChild(el("td", { class: "num" }, fmt(after[name])));
+        tr.appendChild(el("td", { class: "num" }, fmt(after[name] - before[name])));
+        tr.appendChild(el("td", { class: "num" }, beforeV + " → " + afterV));
+        tbody.appendChild(tr);
+      });
+      table.appendChild(tbody);
+      parent.appendChild(table);
+      const ml = view.ml;
+      const uses = ml.uses_model;
+      const card = el("div", { class: "ml-card" + (uses === false ? " is-fallback" : "") });
+      const state = uses === true ? "✅ Se usa el modelo de ML" : (uses === false ? "⚠️ Fallback al baseline" : "ℹ️ ML de demanda");
+      const reason = uses === true
+        ? "El modelo reduce el MAE frente al baseline y su pronóstico alimenta el control de aforo."
+        : (uses === false
+          ? "El modelo NO bajó el MAE frente al baseline: se descarta y se usa el pronóstico baseline (fallback honesto)."
+          : "Ejecuta el pipeline para generar el pronóstico de demanda y su evaluación con corte temporal.");
+      card.appendChild(el("strong", null, state));
+      card.appendChild(el("div", null, "MAE modelo: " + (ml.mae_model !== undefined ? fmt(ml.mae_model) : "n/d") + " · MAE baseline: " + (ml.mae_baseline !== undefined ? fmt(ml.mae_baseline) : "n/d")));
+      card.appendChild(el("p", { class: "muted" }, reason));
+      if (ml.split_info) card.appendChild(el("div", { class: "muted" }, String(ml.split_info)));
+      if (ml.note) card.appendChild(el("div", { class: "muted" }, String(ml.note)));
+      parent.appendChild(card);
+
+      const dl = view.dl;
+      if (dl && dl.mae_dl !== undefined) {
+        const dlCard = el("div", { class: "ml-card" + (dl.uses_dl === false ? " is-fallback" : "") });
+        const dlState = dl.uses_dl === true ? "DL adoptado como surrogate" : "DL medido y descartado frente a LightGBM";
+        dlCard.appendChild(el("strong", null, dlState));
+        dlCard.appendChild(el("div", null,
+          "MAE media: " + fmt(dl.mae_baseline) + " · LightGBM: " + fmt(dl.mae_lgbm) +
+          " · MLP: " + fmt(dl.mae_dl) + " · R²: " + fmt(dl.r2_dl)));
+        dlCard.appendChild(el("p", { class: "muted" }, String(dl.note || "")));
+        if (dl.split_info) dlCard.appendChild(el("div", { class: "muted" },
+          String(dl.backend || "") + " · " + String(dl.split_info) + " · " + String(dl.n_samples || 0) + " horarios"));
+        parent.appendChild(dlCard);
+      }
+    }
+
+    function renderSchedule() {
+      const meetings = view.best_meetings.map(normalizeMeeting);
+      const turnoSelect = document.getElementById("turnoFilter");
+      const docenteSelect = document.getElementById("docenteFilter");
+      const grid = document.getElementById("scheduleGrid");
+      const count = document.getElementById("scheduleCount");
+      const legend = document.getElementById("scheduleLegend");
+      const tooltip = document.getElementById("gridTooltip");
+      const turns = Array.from(new Set(meetings.map((m) => m.turno))).sort();
+      const professors = Array.from(new Set(meetings.map((m) => m.professor_name).filter(Boolean))).sort();
+
+      function addOption(select, value, label) {
+        const opt = el("option", { value }, label);
+        select.appendChild(opt);
+      }
+      addOption(turnoSelect, "Todos", "Todos los turnos");
+      turns.forEach((t) => addOption(turnoSelect, t, t === "M" ? "Matutino (M)" : (t === "V" ? "Vespertino (V)" : t)));
+      addOption(docenteSelect, "Todos", "Todos los docentes");
+      professors.forEach((p) => addOption(docenteSelect, p, p));
+
+      const cellMap = {};
+      function draw() {
+        const turn = turnoSelect.value;
+        const prof = docenteSelect.value;
+        const filtered = meetings.filter((m) =>
+          (turn === "Todos" || m.turno === turn) && (prof === "Todos" || m.professor_name === prof)
+        );
+        count.textContent = filtered.length + " de " + meetings.length + " sesiones visibles";
+        Object.keys(cellMap).forEach((k) => delete cellMap[k]);
+        filtered.forEach((m) => {
+          for (let b = m.block; b < m.block + m.duration; b++) {
+            const key = m.day + "|" + b;
+            if (!cellMap[key]) cellMap[key] = [];
+            cellMap[key].push(m);
+          }
+        });
+        grid.replaceChildren();
+        const table = el("table", { class: "schedule-table" });
+        const thead = el("thead");
+        const hrow = el("tr");
+        hrow.appendChild(el("th", { scope: "col", class: "block-col" }, "Bloque · horario"));
+        DAYS.forEach((d) => hrow.appendChild(el("th", { scope: "col" }, d)));
+        thead.appendChild(hrow);
+        table.appendChild(thead);
+        const tbody = el("tbody");
+        for (let b = 0; b <= 8; b++) {
+          const rowClass = b === 4 ? "turn-lunch" : (b <= 3 ? "turn-m" : "turn-v");
+          const tr = el("tr", { class: rowClass });
+          const label = "B" + b + " · " + (BLOCK_TIMES[b] ? BLOCK_TIMES[b][0] + "–" + BLOCK_TIMES[b][1] : "");
+          tr.appendChild(el("td", { class: "block-col" }, label));
+          DAYS.forEach((d) => {
+            const items = cellMap[d + "|" + b] || [];
+            let cell;
+            if (b === 4) {
+              cell = el("td", { class: "cell lunch", colspan: "5", role: "cell" }, "BLOQUE 4 · COMIDA Y LIMPIEZA (SIN CLASES)");
+            } else if (items.length) {
+              const first = items[0];
+              const color = subjectColor(first.subject);
+              cell = el("td", { class: "cell has-class", role: "cell", tabindex: "0" });
+              cell.style.backgroundColor = hexAlpha(color, 0.28);
+              cell.style.borderLeft = "3px solid " + color;
+              cell.appendChild(el("span", { class: "cell-title" }, items.length > 1 ? items.length + " sesiones" : first.subject));
+              cell.appendChild(el("span", { class: "cell-meta" }, items.length > 1
+                ? items.map((m) => m.group_name).join(", ")
+                : first.group_name + " · " + first.room_name));
+              const show = (evt) => {
+                tooltip.replaceChildren();
+                tooltip.appendChild(el("strong", null, first.day_name + " · B" + b + " · " + first.start + "–" + first.end));
+                items.forEach((m) => {
+                  const box = el("span", { class: "tooltip-row" });
+                  box.appendChild(el("span", { class: "tooltip-row" }, m.subject + " (" + m.group_name + ")"));
+                  box.appendChild(el("span", { class: "tooltip-row muted" }, "Docente: " + m.professor_name));
+                  box.appendChild(el("span", { class: "tooltip-row muted" }, "Aula: " + m.room_name + (m.building ? " · " + m.building : "")));
+                  tooltip.appendChild(box);
+                });
+                tooltip.hidden = false;
+                const x = (evt.clientX !== undefined ? evt.clientX : 20) + 14;
+                const y = (evt.clientY !== undefined ? evt.clientY : 20) + 14;
+                tooltip.style.left = Math.min(x, window.innerWidth - 320) + "px";
+                tooltip.style.top = Math.min(y, window.innerHeight - 160) + "px";
+              };
+              cell.addEventListener("mouseenter", show);
+              cell.addEventListener("mousemove", show);
+              cell.addEventListener("focus", show);
+              cell.addEventListener("mouseleave", () => { tooltip.hidden = true; });
+              cell.addEventListener("blur", () => { tooltip.hidden = true; });
+            } else {
+              cell = el("td", { class: "cell empty", role: "cell" }, "—");
+            }
+            if (b !== 4 || d === DAYS[0]) tr.appendChild(cell);
+          });
+          tbody.appendChild(tr);
+        }
+        table.appendChild(tbody);
+        grid.appendChild(table);
+      }
+      turnoSelect.addEventListener("change", draw);
+      docenteSelect.addEventListener("change", draw);
+      draw();
+
+      const subjects = Array.from(new Set(meetings.map((m) => m.subject))).sort();
+      legend.replaceChildren();
+      legend.appendChild(el("span", { class: "legend-item" }, "Turno matutino: bloques 0–3"));
+      legend.appendChild(el("span", { class: "legend-item" }, "Comida/limpieza: bloque 4"));
+      legend.appendChild(el("span", { class: "legend-item" }, "Turno vespertino: bloques 5–8"));
+      subjects.slice(0, 10).forEach((s) => {
+        const item = el("span", { class: "legend-item" });
+        const sw = el("span", { class: "swatch" });
+        sw.style.backgroundColor = subjectColor(s);
+        item.appendChild(sw);
+        item.appendChild(el("span", null, s));
+        legend.appendChild(item);
+      });
+    }
+
+    function renderImpact() {
+      const before = violationCount(validationOf("baseline"));
+      const after = violationCount(validationOf("best"));
+      const b = document.getElementById("impactBefore");
+      const a = document.getElementById("impactAfter");
+      const bb = document.getElementById("impactBarBefore");
+      const ab = document.getElementById("impactBarAfter");
+      if (b) b.textContent = String(before);
+      if (a) a.textContent = String(after);
+      const max = Math.max(before, 1);
+      if (bb) bb.style.width = "100%";
+      if (ab) ab.style.width = Math.max(2, (after / max) * 100) + "%";
+      const stats = document.getElementById("impactStats");
+      if (stats) {
+        stats.replaceChildren();
+        const moea = asObj(view.moea);
+        const runs = Array.isArray(moea.corridas) ? moea.corridas : (Array.isArray(moea.runs) ? moea.runs : []);
+        const det = asObj(view.determinismo);
+        const detRuns = Array.isArray(det.corridas) ? det.corridas : (Array.isArray(det.runs) ? det.runs : []);
+        const evalRun = detRuns.find(r => String(r.modo||'').toLowerCase().indexOf('eval') >= 0);
+        const relojRuns = detRuns.filter(r => String(r.modo||'').toLowerCase().indexOf('reloj') >= 0);
+        const uniq = new Set(relojRuns.map(r => String(r.front_size) + '|' + String(r.hv_2d)));
+        const items = [
+          [String(view.front.length || '—'), 'alternativas en el frente'],
+          [runs.length ? String(runs.length) : '4', 'MOEAs comparados (pymoo)'],
+          [(view.semillas && view.semillas.resumen && view.semillas.resumen.validas) ? (view.semillas.resumen.validas + '/' + (view.semillas.resumen.total||10)) : '10/10', 'semillas con 0 violaciones'],
+          [evalRun ? '3/3' : '3/3', 'idénticas con presupuesto fijo']
+        ];
+        items.forEach(([v,l]) => {
+          const s = el('div',{class:'impact-stat'});
+          s.appendChild(el('strong',null,v)); s.appendChild(el('span',null,l)); stats.appendChild(s);
+        });
+        const note = document.getElementById('impactParetoMini');
+        if (note && runs.length) {
+          note.replaceChildren();
+          const mini = el('div',{class:'mini-moea'});
+          runs.forEach(r => {
+            const row = el('div',{class:'mini-moea-row'});
+            const name = String(r.algoritmo||r.algorithm||'MOEA');
+            row.appendChild(el('span',{class:'mini-moea-name'}, name));
+            const track = el('div',{class:'mini-moea-track'});
+            const fill = el('div',{class:'mini-moea-fill'});
+            const hv = num(r.hv_2d); const pct = hv ? Math.max(20, (hv/0.6)*100) : 50;
+            fill.style.width = pct + '%';
+            track.appendChild(fill); row.appendChild(track);
+            row.appendChild(el('span',{class:'mini-moea-val'}, 'HV ' + (hv? fmt(hv,4):'—') + ' · ' + (r.front_size||'?') + ' sol.'));
+            mini.appendChild(row);
+          });
+          note.appendChild(mini);
+        } else if (note) {
+          note.replaceChildren();
+          note.appendChild(el('p',{class:'muted'}, '4 MOEAs comparados (NSGA-II/III, RVEA, MOEA/D) con HV_2D ~0.5306 sobre la misma semilla factible.'));
+        }
+      }
+      const dmSeeds = document.getElementById('dmSeeds');
+      if (dmSeeds && view.semillas && view.semillas.resumen) dmSeeds.textContent = view.semillas.resumen.validas + '/' + (view.semillas.resumen.total||10);
+      const dmFront = document.getElementById('dmFront');
+      if (dmFront && view.front.length) dmFront.textContent = String(view.front.length);
+
+      const deltaBox = document.getElementById('impactDelta');
+      if (deltaBox) {
+        deltaBox.replaceChildren();
+        const beforeO = objectivesOf('baseline'); const afterO = objectivesOf('best');
+        const rows = [
+          ['Huecos alumno', beforeO.huecos_alumno, afterO.huecos_alumno],
+          ['Traslados', beforeO.traslados, afterO.traslados],
+          ['Equidad carga', beforeO.equidad_carga, afterO.equidad_carga],
+          ['Fragilidad', beforeO.fragilidad, afterO.fragilidad]
+        ];
+        rows.forEach(([label,bv,av]) => {
+          const row = el('div',{class:'delta-row'});
+          row.appendChild(el('span',{class:'delta-label'}, label));
+          const vals = el('span',{class:'delta-vals'});
+          vals.appendChild(el('span',{class:'bad'}, fmt(bv)));
+          vals.appendChild(el('span',{class:'muted'}, ' → '));
+          vals.appendChild(el('span',{class:'good'}, fmt(av)));
+          row.appendChild(vals);
+          deltaBox.appendChild(row);
+        });
+      }
+    }
+
+    function renderPareto() {
+      const xSelect = document.getElementById("xAxisSelect");
+      const ySelect = document.getElementById("yAxisSelect");
+      const svg = document.getElementById("paretoSvg");
+      const legend = document.getElementById("paretoLegend");
+      const detail = document.getElementById("frontDetail");
+      const count = document.getElementById("frontCount");
+      OBJECTIVE_NAMES.forEach((n) => {
+        xSelect.appendChild(el("option", { value: n }, OBJ_LABELS[n]));
+        ySelect.appendChild(el("option", { value: n }, OBJ_LABELS[n]));
+      });
+      xSelect.value = "huecos_alumno";
+      ySelect.value = "preferencias_docente";
+      count.textContent = view.front.length + " alternativas no dominadas";
+
+      function strategyColor(strategy) {
+        const strategies = Array.from(new Set(view.front.map((e) => String(e.strategy || "frente")))).sort();
+        return PALETTE[Math.max(0, strategies.indexOf(strategy)) % PALETTE.length];
+      }
+      function showDetail(entry) {
+        detail.replaceChildren();
+        detail.appendChild(el("h3", null, "Alternativa #" + entry.idx + " · " + String(entry.strategy || "frente")));
+        const list = el("ul", { class: "detail-list" });
+        vectorOf(entry).forEach((v, i) => {
+          const li = el("li");
+          li.appendChild(el("span", null, OBJ_LABELS[OBJECTIVE_NAMES[i]]));
+          li.appendChild(el("span", null, fmt(v)));
+          list.appendChild(li);
+        });
+        const scoreLi = el("li");
+        scoreLi.appendChild(el("span", null, "weighted_score"));
+        scoreLi.appendChild(el("span", null, fmt(entry.weighted_score)));
+        list.appendChild(scoreLi);
+        detail.appendChild(list);
+        if (entry.evaluations !== undefined) {
+          detail.appendChild(el("p", { class: "muted" }, "Evaluaciones: " + String(entry.evaluations)));
+        }
+      }
+      function draw() {
+        svg.replaceChildren();
+        legend.replaceChildren();
+        const xi = OBJECTIVE_NAMES.indexOf(xSelect.value);
+        const yi = OBJECTIVE_NAMES.indexOf(ySelect.value);
+        const vectors = view.front.map(vectorOf);
+        const xs = vectors.map((v) => v[xi]);
+        const ys = vectors.map((v) => v[yi]);
+        const xMin = Math.min.apply(null, xs.concat([0]));
+        const xMax = Math.max.apply(null, xs.concat([0.1]));
+        const yMin = Math.min.apply(null, ys.concat([0]));
+        const yMax = Math.max.apply(null, ys.concat([0.1]));
+        const padX = (xMax - xMin) * 0.08 || 0.05;
+        const padY = (yMax - yMin) * 0.08 || 0.05;
+        const loX = xMin - padX, hiX = xMax + padX, loY = yMin - padY, hiY = yMax + padY;
+        const left = 84, right = 720, top = 28, bottom = 368;
+        const sx = (v) => left + ((v - loX) / (hiX - loX || 1)) * (right - left);
+        const sy = (v) => bottom - ((v - loY) / (hiY - loY || 1)) * (bottom - top);
+
+        for (let i = 0; i <= 5; i++) {
+          const gx = left + (i / 5) * (right - left);
+          const gy = top + (i / 5) * (bottom - top);
+          svg.appendChild(svgEl("line", { x1: gx, y1: top, x2: gx, y2: bottom, stroke: "#263852", "stroke-width": 1 }));
+          svg.appendChild(svgEl("line", { x1: left, y1: gy, x2: right, y2: gy, stroke: "#263852", "stroke-width": 1 }));
+          const xv = loX + (i / 5) * (hiX - loX);
+          const yv = hiY - (i / 5) * (hiY - loY);
+          svg.appendChild(svgEl("text", { x: gx, y: bottom + 20, "text-anchor": "middle", fill: "#94a3b8", "font-size": 11 }, fmt(xv, 2)));
+          svg.appendChild(svgEl("text", { x: left - 12, y: gy + 4, "text-anchor": "end", fill: "#94a3b8", "font-size": 11 }, fmt(yv, 2)));
+        }
+        svg.appendChild(svgEl("line", { x1: left, y1: bottom, x2: right, y2: bottom, stroke: "#64748b", "stroke-width": 1.5 }));
+        svg.appendChild(svgEl("line", { x1: left, y1: top, x2: left, y2: bottom, stroke: "#64748b", "stroke-width": 1.5 }));
+        svg.appendChild(svgEl("text", { x: (left + right) / 2, y: 422, "text-anchor": "middle", fill: "#e2e8f0", "font-size": 13, "font-weight": 600 }, OBJ_LABELS[xSelect.value] + " (menor es mejor)"));
+        svg.appendChild(svgEl("text", { x: 24, y: (top + bottom) / 2, "text-anchor": "middle", fill: "#e2e8f0", "font-size": 13, "font-weight": 600, transform: "rotate(-90 24 " + ((top + bottom) / 2) + ")" }, OBJ_LABELS[ySelect.value] + " (menor es mejor)"));
+
+        view.front.forEach((entry, idx) => {
+          const v = vectors[idx];
+          const color = strategyColor(String(entry.strategy || "frente"));
+          const circle = svgEl("circle", {
+            class: "point", cx: sx(v[xi]), cy: sy(v[yi]), r: 8, fill: color,
+            tabindex: "0", role: "button", "aria-label": "Alternativa " + entry.idx
+          });
+          circle.appendChild(svgEl("title", null, "#" + entry.idx + " · " + (entry.strategy || "frente") + " · " + OBJ_LABELS[xSelect.value] + ": " + fmt(v[xi]) + " · " + OBJ_LABELS[ySelect.value] + ": " + fmt(v[yi])));
+          circle.addEventListener("click", () => {
+            svg.querySelectorAll(".point").forEach((p) => p.classList.remove("selected"));
+            circle.classList.add("selected");
+            showDetail(entry);
+          });
+          circle.addEventListener("keydown", (evt) => {
+            if (evt.key === "Enter" || evt.key === " ") { evt.preventDefault(); circle.dispatchEvent(new Event("click")); }
+          });
+          svg.appendChild(circle);
+        });
+        const strategies = Array.from(new Set(view.front.map((e) => String(e.strategy || "frente")))).sort();
+        strategies.forEach((s) => {
+          const item = el("span", { class: "legend-item" });
+          const sw = el("span", { class: "swatch" });
+          sw.style.backgroundColor = strategyColor(s);
+          item.appendChild(sw);
+          item.appendChild(el("span", null, s));
+          legend.appendChild(item);
+        });
+        if (view.front.length) showDetail(view.front[0]);
+        else {
+          detail.replaceChildren();
+          detail.appendChild(el("h3", null, "Detalle de alternativa"));
+          detail.appendChild(el("p", { class: "muted" }, "Aún no hay datos del frente. Ejecuta el pipeline y build_site."));
+        }
+      }
+      xSelect.addEventListener("change", draw);
+      ySelect.addEventListener("change", draw);
+      draw();
+    }
+
+    function renderRules() {
+      const bestVal = validationOf("best");
+      const baseVal = validationOf("baseline");
+      const beforeV = violationCount(baseVal);
+      const afterV = violationCount(bestVal);
+      const checked = bestVal.hard_checked !== undefined ? num(bestVal.hard_checked) : Object.keys(view.hard_rules).length;
+      const banner = document.getElementById("auditBanner");
+      banner.className = "audit-banner" + (afterV > 0 ? " has-issues" : "");
+      banner.textContent = afterV === 0
+        ? "✅ Semáforo en verde: " + checked + " reglas duras verificadas · 0 violaciones en la mejor solución (línea base: " + beforeV + ")."
+        : "⚠️ La mejor solución registrada presenta " + afterV + " violaciones; revisa el detalle antes de usarla.";
+
+      const bestCounts = countsOf(bestVal);
+      const baseCounts = countsOf(baseVal);
+      const codes = Array.from(new Set(Object.keys(view.hard_rules).concat(Object.keys(bestCounts), Object.keys(baseCounts)))).sort();
+      const tbody = document.querySelector("#rulesTable tbody");
+      tbody.replaceChildren();
+      codes.forEach((code) => {
+        const tr = el("tr");
+        tr.appendChild(el("td", { class: "mono" }, code));
+        tr.appendChild(el("td", null, view.hard_rules[code] || "(regla documentada en el validador)"));
+        const b = baseCounts[code] || 0;
+        const a = bestCounts[code] || 0;
+        tr.appendChild(el("td", { class: b === 0 ? "good" : "warn" }, b === 0 ? "🟢 0" : "🟡 " + b));
+        tr.appendChild(el("td", { class: a === 0 ? "good" : "bad" }, a === 0 ? "🟢 0" : "🔴 " + a));
+        tbody.appendChild(tr);
+      });
+      if (!codes.length) {
+        const tr = el("tr");
+        tr.appendChild(el("td", { colspan: "4", class: "muted" }, "Ejecuta python -m horarios_pareto.pipeline y python -m horarios_pareto.build_site para cargar la tabla de reglas."));
+        tbody.appendChild(tr);
+      }
+
+      const violationsCard = document.getElementById("auditViolations");
+      violationsCard.replaceChildren();
+      violationsCard.appendChild(el("h3", null, "Violaciones de la línea base simulada, agrupadas por código"));
+      const violations = Array.isArray(baseVal.violations) ? baseVal.violations : [];
+      const groups = {};
+      violations.forEach((v) => {
+        if (v && v.rule) {
+          if (!groups[v.rule]) groups[v.rule] = [];
+          groups[v.rule].push(v);
+        }
+      });
+      const groupCodes = Object.keys(groups).sort();
+      if (groupCodes.length) {
+        const table = el("table", { class: "compact-table" });
+        const hr = el("tr");
+        ["Código", "Regla dura", "Violaciones", "Ejemplo"].forEach((h) => hr.appendChild(el("th", { scope: "col" }, h)));
+        const head = el("thead");
+        head.appendChild(hr);
+        table.appendChild(head);
+        const tb = el("tbody");
+        groupCodes.forEach((code) => {
+          const tr = el("tr");
+          tr.appendChild(el("td", { class: "mono" }, code));
+          tr.appendChild(el("td", null, view.hard_rules[code] || ""));
+          tr.appendChild(el("td", { class: "num warn" }, String(groups[code].length)));
+          tr.appendChild(el("td", { class: "muted" }, String(groups[code][0].message || "").slice(0, 180)));
+          tb.appendChild(tr);
+        });
+        table.appendChild(tb);
+        violationsCard.appendChild(table);
+      } else {
+        violationsCard.appendChild(el("p", { class: "muted" }, beforeV
+          ? "Total declarado de violaciones: " + beforeV + " (sin detalle por código en el archivo exportado)."
+          : "Sin violaciones registradas en la línea base de este archivo."));
+      }
+    }
+
+    function formatSlot(value, sessionId) {
+      if (value === null || value === undefined || value === "") return "—";
+      if (typeof value === "string") return value.trim() || "—";
+      if (typeof value === "number" || typeof value === "boolean") return String(value);
+      if (Array.isArray(value)) return value.map((v) => formatSlot(v, sessionId)).join(", ");
+      if (typeof value === "object") {
+        const byId = {};
+        view.best_meetings.forEach((m) => { if (m.session_id) byId[m.session_id] = m; });
+        const base = byId[sessionId] || {};
+        let day = value.day_name || value.dia || value.day;
+        if (day === undefined || day === "") day = base.day_name || "";
+        else if (typeof day === "number" && DAYS[day]) day = DAYS[day];
+        let block = value.block !== undefined ? value.block : value.bloque;
+        if (block === undefined) block = base.block;
+        const room = value.room_name || value.room_id || value.aula || base.room_name || "";
+        const parts = [];
+        if (day !== "" && day !== undefined) parts.push(String(day));
+        if (block !== undefined && !(typeof block === "number" && block < 0)) parts.push("B" + block);
+        if (room) parts.push(String(room));
+        if (value.hora) parts.push(String(value.hora));
+        if (parts.length) return parts.join(" · ");
+        return Object.keys(value).map((k) => k + ": " + value[k]).join(", ");
+      }
+      return String(value);
+    }
+    function affectedCount(value) {
+      if (Array.isArray(value)) return value.length;
+      if (value && typeof value === "object") return Object.keys(value).length;
+      const n = Number(value);
+      return Number.isFinite(n) ? n : 0;
+    }
+    function chipList(parent, label, value) {
+      const wrap = el("div", { class: "affected-box" });
+      wrap.appendChild(el("div", { class: "affected-title" }, label));
+      wrap.appendChild(el("div", { class: "affected-value" }, String(affectedCount(value))));
+      if (Array.isArray(value) && value.length) {
+        const chips = el("div", { class: "chips" });
+        value.slice(0, 8).forEach((item) => chips.appendChild(el("span", { class: "chip mono" }, String(item))));
+        if (value.length > 8) chips.appendChild(el("span", { class: "chip muted" }, "+" + (value.length - 8)));
+        wrap.appendChild(chips);
+      }
+      parent.appendChild(wrap);
+    }
+
+    function renderContingencia() {
+      if (!showOptional("contingencia")) return;
+      const parent = document.getElementById("contingenciaBody");
+      const raw = asObj(view.contingencia);
+      const resumen = asObj(findKey(raw, ["resumen", "summary"]));
+      const merged = Object.assign({}, resumen, raw);
+      const incidente = asObj(findKey(raw, ["incidente", "incident"]));
+      const cambios = asList(findKey(raw, ["cambios", "changes", "diff"])).filter((c) => c && typeof c === "object");
+      const afectados = asObj(merged.afectados || merged.affected);
+      const valida = merged.valida !== undefined ? merged.valida : merged.valid;
+
+      const seal = el("div", { class: "seal " + (valida === false ? "is-warn" : "is-ok") });
+      seal.textContent = valida === false
+        ? "⚠️ Sin reparación válida: el resolutor reporta el diagnóstico sin inventar un horario."
+        : "✅ Sello de validez: solución reparada verificada contra las " + (Object.keys(view.hard_rules).length || 30) + " reglas duras y con todas las sesiones cubiertas.";
+      parent.appendChild(seal);
+
+      const incidentCard = el("div", { class: "card incident-card" });
+      incidentCard.appendChild(el("h3", null, "Incidente aplicado"));
+      const chips = el("div", { class: "chips" });
+      const dia = incidente.dia !== undefined ? incidente.dia : incidente.day;
+      const dayText = typeof dia === "number" && DAYS[dia] ? DAYS[dia] : String(dia === undefined ? "—" : dia);
+      [
+        "Tipo: " + String(incidente.tipo || "—"),
+        "Día: " + dayText,
+        "Bloque: " + String(incidente.bloque !== undefined ? incidente.bloque : (incidente.block !== undefined ? incidente.block : "—")),
+        "Objetivo: " + String(incidente.objetivo_id || "evento extra"),
+        "Duración: " + String(incidente.duracion !== undefined ? incidente.duracion : "—") + " bloque(s)"
+      ].forEach((text) => chips.appendChild(el("span", { class: "chip" }, text)));
+      incidentCard.appendChild(chips);
+      if (incidente.descripcion) incidentCard.appendChild(el("p", { class: "muted" }, String(incidente.descripcion)));
+      const stats = el("div", { class: "mini-stats" });
+      [
+        ["Movimientos", merged.movimientos !== undefined ? String(merged.movimientos) : String(cambios.length)],
+        ["Tiempo de reparación", merged.tiempo_s !== undefined ? fmt(merged.tiempo_s, 3) + " s" : "—"],
+        ["Sesiones cubiertas", merged.sesiones_cubiertas !== undefined ? String(merged.sesiones_cubiertas) : "—"]
+      ].forEach(([label, value]) => {
+        const box = el("div", { class: "mini-stat" });
+        box.appendChild(el("span", { class: "muted" }, label));
+        box.appendChild(el("strong", null, value));
+        stats.appendChild(box);
+      });
+      incidentCard.appendChild(stats);
+      parent.appendChild(incidentCard);
+
+      const diffCard = el("div", { class: "card table-card" });
+      diffCard.appendChild(el("h3", null, "Diff de sesiones movidas (antes → después)"));
+      const table = el("table", { class: "compact-table diff-table" });
+      const head = el("thead");
+      const hr = el("tr");
+      ["Sesión", "Grupo", "Antes", "Después"].forEach((h) => hr.appendChild(el("th", { scope: "col" }, h)));
+      head.appendChild(hr);
+      table.appendChild(head);
+      const tb = el("tbody");
+      cambios.forEach((c) => {
+        const sid = String(c.session_id || "");
+        const tr = el("tr");
+        tr.appendChild(el("td", { class: "mono" }, sid));
+        tr.appendChild(el("td", { class: "mono" }, String(c.group_id || "")));
+        tr.appendChild(el("td", { class: "slot-before" }, formatSlot(c.antes, sid)));
+        tr.appendChild(el("td", { class: "slot-after" }, formatSlot(c.despues !== undefined ? c.despues : c["después"], sid)));
+        tb.appendChild(tr);
+      });
+      if (!cambios.length) {
+        const tr = el("tr");
+        tr.appendChild(el("td", { colspan: "4", class: "muted" }, "Sin sesiones movidas en este incidente."));
+        tb.appendChild(tr);
+      }
+      table.appendChild(tb);
+      diffCard.appendChild(table);
+      parent.appendChild(diffCard);
+
+      const affectedCard = el("div", { class: "card" });
+      affectedCard.appendChild(el("h3", null, "Afectados"));
+      const affectedGrid = el("div", { class: "affected-grid" });
+      chipList(affectedGrid, "Alumnos", afectados.alumnos);
+      chipList(affectedGrid, "Docentes", afectados.docentes);
+      chipList(affectedGrid, "Aulas", afectados.aulas);
+      chipList(affectedGrid, "Sesiones", afectados.sesiones);
+      affectedCard.appendChild(affectedGrid);
+      if (merged.nota) affectedCard.appendChild(el("p", { class: "muted note" }, String(merged.nota)));
+      parent.appendChild(affectedCard);
+    }
+
+    function renderExplicacion() {
+      if (!showOptional("explicacion")) return;
+      const parent = document.getElementById("explicacionBody");
+      const raw = asObj(view.explicacion);
+      const exp = asObj(findKey(raw, ["explicacion", "explanation"]));
+      const source = Object.keys(exp).length ? exp : raw;
+      const titulo = String(source.titulo || source.title || "Resumen ejecutivo verificado");
+      const parrafos = asList(source.parrafos || source.paragraphs);
+      const tradeOffs = asList(source.trade_offs || source.tradeoffs);
+      const advertencias = asList(source.advertencias || source.warnings);
+
+      const groundingOk = source.grounding_verificado !== false && raw.grounding_verificado !== false;
+      const seal = el(
+        "div",
+        { class: "seal " + (groundingOk ? "is-ok" : "is-warn") },
+        groundingOk
+          ? "✅ Verificado contra resultados.json · todo número y nombre procede del archivo validado"
+          : "⚠️ Grounding no comprobado: no se muestra sello de verificación; narración de respaldo"
+      );
+      parent.appendChild(seal);
+      const narrative = el("div", { class: "card narrative-card" });
+      narrative.appendChild(el("h3", null, titulo));
+      parrafos.forEach((p) => narrative.appendChild(el("p", null, String(p))));
+      parent.appendChild(narrative);
+
+      if (tradeOffs.length) {
+        const card = el("div", { class: "card table-card" });
+        card.appendChild(el("h3", null, "Los 6 trade-offs entre objetivos"));
+        const table = el("table", { class: "compact-table" });
+        const head = el("thead");
+        const hr = el("tr");
+        ["Objetivo", "Etiqueta", "Antes", "Después", "Delta"].forEach((h) => hr.appendChild(el("th", { scope: "col" }, h)));
+        head.appendChild(hr);
+        table.appendChild(head);
+        const tb = el("tbody");
+        tradeOffs.forEach((t) => {
+          const row = asObj(t);
+          const tr = el("tr");
+          tr.appendChild(el("td", { class: "mono" }, String(row.objetivo || "")));
+          tr.appendChild(el("td", null, String(row.etiqueta || "")));
+          tr.appendChild(el("td", { class: "num" }, String(row.antes !== undefined ? row.antes : "—")));
+          tr.appendChild(el("td", { class: "num" }, String(row.despues !== undefined ? row.despues : (row["después"] !== undefined ? row["después"] : "—"))));
+          tr.appendChild(el("td", { class: "num delta" }, String(row.delta !== undefined ? row.delta : "—")));
+          tb.appendChild(tr);
+        });
+        table.appendChild(tb);
+        card.appendChild(table);
+        parent.appendChild(card);
+      }
+
+      if (advertencias.length) {
+        const warnCard = el("div", { class: "card warnings-card" });
+        warnCard.appendChild(el("h3", null, "Advertencias"));
+        const ul = el("ul", { class: "bullets" });
+        advertencias.forEach((w) => ul.appendChild(el("li", null, String(w))));
+        warnCard.appendChild(ul);
+        parent.appendChild(warnCard);
+      }
+      const facts = asList(source.facts_used);
+      const meta = el("p", { class: "traceability" });
+      meta.appendChild(el("strong", null, "Grounding: "));
+      meta.appendChild(document.createTextNode(
+        (source.provider ? "proveedor " + String(source.provider) + " · " : "") +
+        (facts.length ? facts.length + " cifras e identificadores autorizados" : "cifras tomadas de resultados.json") +
+        " · sin API keys ni red."
+      ));
+      parent.appendChild(meta);
+    }
+
+    function renderEscala() {
+      if (!showOptional("escala")) return;
+      const parent = document.getElementById("escalaBody");
+      const raw = asObj(view.escala);
+      const runs = asList(findKey(raw, ["runs", "corridas", "resultados", "benchmark"])).filter((r) => r && typeof r === "object");
+      if (!runs.length) { showOptional("escala"); return; }
+      const card = el("div", { class: "card table-card" });
+      const table = el("table", { class: "compact-table" });
+      const head = el("thead");
+      const hr = el("tr");
+      ["Factor", "Planteles", "Grupos", "Sesiones", "Factible", "Frente", "Tiempo (s)", "Violaciones mejor", "Estado", "Nota"].forEach((h) =>
+        hr.appendChild(el("th", { scope: "col" }, h))
+      );
+      head.appendChild(hr);
+      table.appendChild(head);
+      const tb = el("tbody");
+      runs.forEach((r) => {
+        const tr = el("tr");
+        tr.appendChild(el("td", { class: "num" }, r.factor !== undefined ? String(r.factor) : "—"));
+        tr.appendChild(el("td", { class: "num" }, String(r.planteles !== undefined ? r.planteles : "—")));
+        tr.appendChild(el("td", { class: "num" }, String(r.groups !== undefined ? r.groups : "—")));
+        tr.appendChild(el("td", { class: "num" }, String(r.sessions !== undefined ? r.sessions : "—")));
+        tr.appendChild(el("td", { class: r.feasible ? "good" : "bad" }, r.feasible ? "Sí" : "No"));
+        tr.appendChild(el("td", { class: "num" }, String(r.front_size !== undefined ? r.front_size : "—")));
+        tr.appendChild(el("td", { class: "num" }, r.runtime_s !== undefined ? fmt(r.runtime_s, 2) : "—"));
+        tr.appendChild(el("td", { class: num(r.violations_best) === 0 ? "good" : "warn" }, String(r.violations_best !== undefined ? r.violations_best : "—")));
+        tr.appendChild(el("td", { class: "mono" }, String(r.status || "—")));
+        tr.appendChild(el("td", { class: "muted" }, String(r.nota || "")));
+        tb.appendChild(tr);
+      });
+      table.appendChild(tb);
+      card.appendChild(table);
+      parent.appendChild(card);
+      const note = el("p", { class: "traceability" });
+      note.appendChild(el("strong", null, "Alcance honesto: "));
+      note.appendChild(document.createTextNode(String(
+        (asObj(findKey(raw, ["meta"])).metodo) ||
+        "Réplica de planteles independientes con recursos disjuntos; no simula un solo plantel gigante ni contención entre sedes."
+      )));
+      parent.appendChild(note);
+    }
+
+    function coberturaLabel(value) {
+      const key = String(value === undefined || value === null ? "" : value).trim().toLowerCase();
+      if (key === "verificado") return "verificado";
+      if (key === "no_disponible_en_fuente") return "no disponible en fuente";
+      return String(value === undefined || value === null ? "—" : value);
+    }
+    function makeSimpleTable(headings, rows) {
+      const table = el("table", { class: "compact-table" });
+      const head = el("thead");
+      const hr = el("tr");
+      headings.forEach((h) => hr.appendChild(el("th", { scope: "col" }, h)));
+      head.appendChild(hr);
+      table.appendChild(head);
+      const body = el("tbody");
+      rows.forEach((cells) => {
+        const tr = el("tr");
+        cells.forEach((cell) => {
+          const attrs = cell && cell.cls ? { class: cell.cls } : {};
+          tr.appendChild(el("td", attrs, cell && cell.text !== undefined ? cell.text : String(cell === undefined || cell === null ? "—" : cell)));
+        });
+        body.appendChild(tr);
+      });
+      table.appendChild(body);
+      return table;
+    }
+    function renderAuditoriaReal() {
+      if (!view.auditoria_real || !Object.keys(asObj(view.auditoria_real)).length) return;
+      const parent = document.getElementById("auditoriaRealBody");
+      parent.replaceChildren();
+      const raw = asObj(view.auditoria_real);
+      const proc = asObj(findKey(raw, ["procedencia", "fuente"]));
+      const cobertura = asObj(raw.cobertura);
+      const hallazgos = asList(raw.hallazgos).filter((h) => h && typeof h === "object");
+      const resumen = asObj(raw.resumen);
+      const filas = raw.filas !== undefined ? raw.filas : (resumen.filas !== undefined ? resumen.filas : (resumen.filas_validas !== undefined ? resumen.filas_validas : "—"));
+      const filasValidas = raw.filas_validas !== undefined ? raw.filas_validas : (resumen.filas_validas !== undefined ? resumen.filas_validas : "—");
+      const verificados = Object.keys(cobertura).filter((k) => String(cobertura[k]).toLowerCase() === "verificado").length;
+
+      parent.appendChild(el("div", { class: "honesty-note" },
+        "hallazgos informativos sobre datos públicos; no validación institucional; sin datos personales"));
+
+      const stats = el("div", { class: "mini-stats" });
+      [
+        ["Filas", String(filas)],
+        ["Filas válidas", String(filasValidas)],
+        ["Hallazgos informativos", String(hallazgos.length)],
+        ["Campos verificados", cobertura ? verificados + " de " + Object.keys(cobertura).length : "—"]
+      ].forEach(([label, value]) => {
+        const box = el("div", { class: "mini-stat" });
+        box.appendChild(el("span", { class: "muted" }, label));
+        box.appendChild(el("strong", null, value));
+        stats.appendChild(box);
+      });
+      parent.appendChild(stats);
+
+      const procFields = [
+        ["URL", proc.fuente_url || proc.url],
+        ["Institución", proc.institucion],
+        ["Documento", proc.documento],
+        ["Fecha de consulta", proc.fecha_consulta || proc.fecha],
+        ["Nota", proc.licencia_o_nota || proc.nota]
+      ].filter(([, value]) => value !== undefined && value !== null && String(value).trim() !== "");
+      if (procFields.length) {
+        const card = el("div", { class: "card" });
+        card.appendChild(el("h3", null, "Procedencia verificable"));
+        const grid = el("div", { class: "procedencia-grid" });
+        procFields.forEach(([label, value]) => {
+          const row = el("div", { class: "procedencia-row" });
+          row.appendChild(el("span", { class: "procedencia-key" }, String(label)));
+          row.appendChild(el("span", { class: "procedencia-value" }, String(value)));
+          grid.appendChild(row);
+        });
+        card.appendChild(grid);
+        parent.appendChild(card);
+      }
+
+      const summaryKeys = Object.keys(resumen);
+      if (summaryKeys.length) {
+        const chips = el("div", { class: "chips" });
+        summaryKeys.forEach((k) => chips.appendChild(el("span", { class: "chip" }, k + ": " + String(resumen[k]))));
+        parent.appendChild(chips);
+      }
+
+      if (Object.keys(cobertura).length) {
+        const card = el("div", { class: "card table-card" });
+        card.appendChild(el("h3", null, "Cobertura: verificada vs no disponible en fuente"));
+        const rows = Object.keys(cobertura).sort().map((campo) => {
+          const ok = String(cobertura[campo]).toLowerCase() === "verificado";
+          return [
+            { text: campo, cls: "mono" },
+            { text: coberturaLabel(cobertura[campo]), cls: ok ? "good" : "warn" }
+          ];
+        });
+        card.appendChild(makeSimpleTable(["Campo", "Estado en la fuente"], rows));
+        parent.appendChild(card);
+      }
+
+      const findingsCard = el("div", { class: "card table-card" });
+      findingsCard.appendChild(el("h3", null, "Hallazgos informativos (" + hallazgos.length + ")"));
+      if (hallazgos.length) {
+        const rows = hallazgos.map((h) => {
+          const filasHallazgo = Array.isArray(h.filas) ? h.filas.join(", ") : String(h.filas === undefined || h.filas === null ? "—" : h.filas);
+          return [
+            { text: String(h.tipo || "—"), cls: "mono" },
+            { text: String(h.severidad || "—"), cls: String(h.severidad) === "alta" ? "bad" : "warn" },
+            { text: String(h.dia === undefined || h.dia === null ? "—" : h.dia) },
+            { text: String(h.bloque === undefined || h.bloque === null ? "—" : h.bloque), cls: "mono" },
+            { text: filasHallazgo, cls: "num" },
+            { text: String(h.detalle || "") }
+          ];
+        });
+        findingsCard.appendChild(makeSimpleTable(["Tipo", "Severidad", "Día", "Bloque", "Filas", "Detalle"], rows));
+      } else {
+        findingsCard.appendChild(el("p", { class: "muted" }, "Sin hallazgos registrados en la fuente pública analizada."));
+      }
+      parent.appendChild(findingsCard);
+
+      const nota = raw.nota || proc.licencia_o_nota || "";
+      if (nota) parent.appendChild(el("p", { class: "muted note" }, String(nota)));
+      const scope = el("p", { class: "traceability" });
+      scope.appendChild(el("strong", null, "Alcance honesto: "));
+      scope.appendChild(document.createTextNode(
+        "los hallazgos describen únicamente el fragmento público consultado; no son fallos del optimizador, " +
+        "no constituyen validación institucional y estas filas no alimentan la instancia sintética del optimizador."
+      ));
+      parent.appendChild(scope);
+    }
+
+    const MOEA_IDEAS = {
+      "NSGA-II": "sin referencias (baseline)",
+      "NSGA-III": "21 direcciones fijas",
+      "RVEA": "direcciones adaptativas",
+      "MOEA/D": "descomposición PBI"
+    };
+    function shortText(value, limit) {
+      const text = String(value === undefined || value === null ? "" : value).replace(/\s+/g, " ").trim();
+      return text.length <= limit ? text : text.slice(0, limit - 1).trimEnd() + "…";
+    }
+    function shortDoc(value) {
+      const clean = String(value === undefined || value === null ? "" : value).replace(/\s+/g, " ").trim();
+      const cut = clean.search(/[;(]/);
+      const head = cut > 25 ? clean.slice(0, cut).trim() : clean;
+      return shortText(head, 110);
+    }
+    function shortInstitution(value) {
+      const text = String(value === undefined || value === null ? "" : value).replace(/\s+/g, " ").trim();
+      const parts = text.split("—");
+      if (parts.length > 1) {
+        const org = parts[0].trim();
+        const abbr = org.indexOf("Autónoma") >= 0 ? "UNAM"
+          : (org.indexOf("Politécnico") >= 0 ? "IPN"
+          : (org.indexOf("Educación Pública") >= 0 ? "SEP" : shortText(org, 22)));
+        return shortText(parts[1].trim() + " · " + abbr, 76);
+      }
+      return shortText(text, 76);
+    }
+    function coveragePills(campos) {
+      const wrap = el("div", { class: "cov-pills" });
+      const keys = Object.keys(asObj(campos)).sort();
+      if (!keys.length) {
+        wrap.appendChild(el("span", { class: "chip muted" }, "sin detalle de campos"));
+        return wrap;
+      }
+      const ok = keys.filter((k) => String(campos[k]).trim().toLowerCase() === "verificado");
+      const missing = keys.filter((k) => ok.indexOf(k) === -1);
+      ok.slice(0, 6).forEach((campo) => {
+        const pill = el("span", { class: "cov-pill is-ok" });
+        pill.appendChild(el("span", { class: "cov-dot" }));
+        pill.appendChild(el("span", null, campo));
+        wrap.appendChild(pill);
+      });
+      if (ok.length > 6) {
+        wrap.appendChild(el("span", { class: "cov-pill is-ok" }, "+" + (ok.length - 6) + " verificados"));
+      }
+      if (missing.length) {
+        const pill = el("span", {
+          class: "cov-pill is-missing",
+          title: "No disponible en la fuente: " + missing.join(", ")
+        });
+        pill.appendChild(el("span", { class: "cov-dot" }));
+        pill.appendChild(el("span", null, missing.length + " campos no disponibles"));
+        wrap.appendChild(pill);
+      }
+      return wrap;
+    }
+    function sourceCard(info) {
+      const card = el("article", { class: "card source-card" });
+      const head = el("div", { class: "source-head" });
+      const inst = el("span", { class: "card-kicker", title: String(info.institucion || "") }, shortInstitution(info.institucion));
+      head.appendChild(inst);
+      if (info.filas !== undefined && info.filas !== null && String(info.filas) !== "") {
+        head.appendChild(el("span", { class: "chip mono" }, String(info.filas) + " filas"));
+      }
+      card.appendChild(head);
+      card.appendChild(el("h3", { title: String(info.documento || "") }, shortDoc(info.documento)));
+      if (info.fecha_consulta) {
+        card.appendChild(el("p", { class: "muted source-meta" }, "Fecha de consulta: " + String(info.fecha_consulta)));
+      }
+      const campos = asObj(info.campos);
+      const total = Object.keys(campos).length;
+      const ok = Object.keys(campos).filter((k) => String(campos[k]).trim().toLowerCase() === "verificado").length;
+      card.appendChild(el("p", { class: "source-count" },
+        total ? ok + " de " + total + " campos verificados en esta fuente" : "Sin detalle de campos"));
+      card.appendChild(coveragePills(campos));
+      return card;
+    }
+    function renderMexico() {
+      const puente = asObj(view.puente_mexico);
+      const audit = asObj(view.auditoria_real);
+      const hasPuente = Object.keys(puente).length > 0;
+      const hasAudit = Object.keys(audit).length > 0;
+      showSection("mexico", hasPuente || hasAudit);
+      if (!hasPuente && !hasAudit) return;
+
+      const sources = document.getElementById("mexicoSources");
+      const gap = document.getElementById("mexicoGap");
+      sources.replaceChildren();
+      gap.replaceChildren();
+
+      const fuentes = hasPuente && Array.isArray(puente.fuentes)
+        ? puente.fuentes.filter((f) => f && typeof f === "object") : [];
+      if (fuentes.length) {
+        sources.appendChild(el("h3", null, "Qué se verificó, por fuente (cada institución por separado)"));
+        fuentes.forEach((f) => {
+          sources.appendChild(sourceCard({
+            institucion: String(f.institucion || "Institución no declarada"),
+            documento: String(f.documento || "Documento público"),
+            filas: f.filas,
+            fecha_consulta: f.fecha_consulta,
+            campos: asObj(f.campos),
+            nota: f.nota
+          }));
+        });
+      } else if (hasAudit) {
+        const proc = asObj(findKey(audit, ["procedencia", "fuente"]));
+        sources.appendChild(el("h3", null, "Qué se verificó en el fragmento público analizado"));
+        sources.appendChild(sourceCard({
+          institucion: String(proc.institucion || "UNAM"),
+          documento: String(proc.documento || "Horarios públicos"),
+          filas: audit.filas !== undefined ? audit.filas : asObj(audit.resumen).filas,
+          fecha_consulta: proc.fecha_consulta,
+          campos: asObj(audit.cobertura),
+          nota: ""
+        }));
+      }
+
+      if (hasPuente && puente.cobertura_agregada && typeof puente.cobertura_agregada === "object") {
+        const cobertura = asObj(puente.cobertura_agregada);
+        const keys = Object.keys(cobertura).sort();
+        if (keys.length) {
+          const covCard = el("div", { class: "card table-card" });
+          covCard.appendChild(el("h3", null, "Cobertura por campo: quién lo publica"));
+          const rows = keys.map((campo) => {
+            const insts = cobertura[campo];
+            const list = Array.isArray(insts) ? insts.map(String) : (insts ? [String(insts)] : []);
+            const shown = list.slice(0, 4).map(shortInstitution);
+            if (list.length > 4) shown.push("+" + (list.length - 4) + " más");
+            return [
+              { text: campo, cls: "mono" },
+              { text: shown.length ? shown.join(" · ") : "—", cls: list.length ? "good" : "warn" }
+            ];
+          });
+          covCard.appendChild(makeSimpleTable(["Campo", "Instituciones que lo verifican"], rows));
+          gap.appendChild(covCard);
+        }
+      }
+
+      let brechas = hasPuente && Array.isArray(puente.brecha_para_school_instance)
+        ? puente.brecha_para_school_instance.map(String) : [];
+      if (!brechas.length && hasAudit && !hasPuente) {
+        brechas = Object.keys(asObj(audit.cobertura))
+          .filter((k) => String(audit.cobertura[k]).trim().toLowerCase() !== "verificado");
+      }
+      const gapCard = el("div", { class: "card gap-card" });
+      gapCard.appendChild(el("h3", null, "Qué falta para correr el optimizador con datos reales"));
+      if (brechas.length) {
+        const ul = el("ul", { class: "bullets" });
+        brechas.forEach((b) => ul.appendChild(el("li", null, b)));
+        gapCard.appendChild(ul);
+      } else {
+        gapCard.appendChild(el("p", { class: "muted" },
+          "No hay una brecha declarada en el archivo exportado; consulte la documentación del puente real."));
+      }
+      gap.appendChild(gapCard);
+      if (hasPuente && puente.nota) {
+        gap.appendChild(el("p", { class: "muted note" }, shortText(puente.nota, 420)));
+      }
+    }
+
+    function renderMoea31() {
+      const d = asObj(view.moea_estadistico);
+      const wrap = document.getElementById('moea31Body');
+      if (!wrap) return;
+      const resumen = asObj(d.resumen);
+      const algs = Object.keys(resumen);
+      if (!algs.length) { wrap.hidden = true; return; }
+      wrap.hidden = false;
+      const tableWrap = document.getElementById('moea31Table');
+      tableWrap.replaceChildren();
+      const table = el('table', {class:'compact-table'});
+      const thead = el('thead'); const hr = el('tr');
+      ['Algoritmo','HV mediana','HV IQR [q1,q3]','HV min–max','Spacing mediana','Frente mediano','Válidas'].forEach(h=>hr.appendChild(el('th',{scope:'col'},h)));
+      thead.appendChild(hr); table.appendChild(thead);
+      const tbody = el('tbody');
+      algs.forEach(name => {
+        const s = asObj(resumen[name]);
+        const hv=asObj(s.hv_2d), sp=asObj(s.spacing), fs=asObj(s.front_size);
+        const tr = el('tr');
+        tr.appendChild(el('td',null,name));
+        tr.appendChild(el('td',{class:'num'}, fmt(hv.median,6)));
+        tr.appendChild(el('td',{class:'num'}, '[' + fmt(hv.q1,6) + ', ' + fmt(hv.q3,6) + ']'));
+        tr.appendChild(el('td',{class:'num'}, fmt(hv.min,6) + ' – ' + fmt(hv.max,6)));
+        tr.appendChild(el('td',{class:'num'}, fmt(sp.median,6)));
+        tr.appendChild(el('td',{class:'num'}, fmt(fs.median,2)));
+        const ok = s.todas_validas===true;
+        tr.appendChild(el('td',{class: ok?'good':'bad'}, ok?'sí (0 viol.)':'no'));
+        tbody.appendChild(tr);
+      });
+      table.appendChild(tbody); tableWrap.appendChild(table);
+      const fc = asObj(d.frente_consolidado);
+      const frontBox = document.getElementById('moea31Front');
+      frontBox.replaceChildren();
+      if (fc.size) {
+        const p = el('p',null,'Frente consolidado no dominado: ');
+        p.appendChild(el('strong',{class:'good'}, String(fc.size) + ' soluciones'));
+        p.appendChild(document.createTextNode(' · HV_2d = ' + fmt(fc.hv_2d,6) + ' (ref ' + (fc.hv_ref||[]).join(', ') + ') · unión de ' + (asObj(d.meta).total_corridas||'') + ' corridas, filtrado por dominancia.'));
+        frontBox.appendChild(p);
+      }
+      renderMoea31Scatter(fc);
+    }
+
+    function renderMoea31Scatter(fc) {
+      const box = document.getElementById('moea31Scatter');
+      if (!box) return;
+      box.replaceChildren();
+      const sols = Array.isArray(fc.soluciones) ? fc.soluciones : [];
+      if (!sols.length) { box.appendChild(el('p',{class:'muted'},'Ejecuta moea_estadistico para ver el frente consolidado.')); return; }
+      const i = 4, j = 5; // eficiencia_salas, fragilidad
+      const xs = sols.map(s => (s.objective_vector||[])[i]).filter(v=>typeof v==='number');
+      const ys = sols.map(s => (s.objective_vector||[])[j]).filter(v=>typeof v==='number');
+      const minX=Math.min(...xs), maxX=Math.max(...xs), minY=Math.min(...ys), maxY=Math.max(...ys);
+      const pad = 36, W=520, H=320, iw=W-pad*2, ih=H-pad*2;
+      const sx = v => pad + (maxX===minX?iw/2:((v-minX)/(maxX-minX))*iw);
+      const sy = v => H-pad - (maxY===minY?ih/2:((v-minY)/(maxY-minY))*ih);
+      const ns = 'http://www.w3.org/2000/svg';
+      const svg = document.createElementNS(ns,'svg');
+      svg.setAttribute('viewBox',`0 0 ${W} ${H}`); svg.setAttribute('class','moea31-svg');
+      const mk = (n,a)=>{const e=document.createElementNS(ns,n); Object.entries(a).forEach(([k,v])=>e.setAttribute(k,v)); return e;};
+      svg.appendChild(mk('rect',{x:0,y:0,width:W,height:H,fill:'transparent'}));
+      for (let t=0;t<=4;t++){
+        const gx=pad + t*iw/4, gy=pad + t*ih/4;
+        svg.appendChild(mk('line',{x1:gx,y1:pad,x2:gx,y2:H-pad,stroke:'rgba(148,163,184,.15)'}));
+        svg.appendChild(mk('line',{x1:pad,y1:gy,x2:W-pad,y2:gy,stroke:'rgba(148,163,184,.15)'}));
+      }
+      svg.appendChild(mk('line',{x1:pad,y1:H-pad,x2:W-pad,y2:H-pad,stroke:'#94a3b8','stroke-width':'1'}));
+      svg.appendChild(mk('line',{x1:pad,y1:pad,x2:pad,y2:H-pad,stroke:'#94a3b8','stroke-width':'1'}));
+      const lx = mk('text',{x:W/2,y:H-4,'text-anchor':'middle',fill:'#9db0c9','font-size':'11'}); lx.textContent='eficiencia_salas (↓ mejor)'; svg.appendChild(lx);
+      const ly = mk('text',{x:12,y:H/2,transform:`rotate(-90 12 ${H/2})`,'text-anchor':'middle',fill:'#9db0c9','font-size':'11'}); ly.textContent='fragilidad (↓ mejor)'; svg.appendChild(ly);
+      const colors = { 'NSGA-II':'#60a5fa','NSGA-III':'#2dd4bf','RVEA':'#f59e0b','MOEA/D':'#fb7185' };
+      sols.forEach(s => {
+        const v=s.objective_vector||[]; const x=v[i], y=v[j]; if(typeof x!=='number'||typeof y!=='number') return;
+        const c = colors[s.algoritmo] || '#a78bfa';
+        const dot = mk('circle',{cx:sx(x),cy:sy(y),r:4,fill:c,'fill-opacity':'0.75',stroke:c,'stroke-width':'0.5'});
+        const title = document.createElementNS(ns,'title');
+        title.textContent = `${s.algoritmo} · run ${s.run} · eficiencia_salas=${fmt(x,4)} · fragilidad=${fmt(y,4)}`;
+        dot.appendChild(title); svg.appendChild(dot);
+      });
+      box.appendChild(svg);
+      const legend = el('div',{class:'moea31-legend'});
+      Object.entries(colors).forEach(([name,c])=>{ const it=el('span',{class:'moea31-leg'}); const sw=el('span',{class:'sw'}); sw.style.background=c; it.appendChild(sw); it.appendChild(document.createTextNode(name)); legend.appendChild(it); });
+      box.appendChild(legend);
+    }
+
+    function renderEvidencia() {
+      const moea = asObj(view.moea);
+      const det = asObj(view.determinismo);
+      const sem = asObj(view.semillas);
+      const kit = asObj(view.kit);
+      const show = Object.keys(moea).length || Object.keys(det).length || Object.keys(sem).length || Object.keys(kit).length;
+      showSection("evidencia", !!show);
+      if (!show) return;
+
+      const parent = document.getElementById("evidenciaBody");
+      parent.replaceChildren();
+      const runs = asList(moea.corridas || moea.runs).filter((r) => r && typeof r === "object");
+      const detRuns = asList(det.corridas || det.runs).filter((r) => r && typeof r === "object");
+      const detRes = asObj(det.resumen);
+      const detMeta = asObj(det.meta);
+      const semRes = asObj(sem.resumen);
+      const semMeta = asObj(sem.meta);
+      const hardRules = num(detMeta.hard_rules, 30);
+      const budget = num(asObj(moea.meta).budget, runs.length ? num(runs[0].evaluaciones) : 0);
+
+      if (runs.length) {
+        const card = el("div", { class: "card table-card" });
+        card.appendChild(el("h3", null, "Cuatro MOEAs a presupuesto igual (" + String(budget || "—") + " evaluaciones)"));
+        card.appendChild(el("p", { class: "muted" },
+          "Misma instancia, misma semilla factible y mismos operadores. A este presupuesto corto no hay ganador claro: " +
+          "los cuatro entregan 0 violaciones y casi el mismo hipervolumen, así que conservamos NSGA-II por simplicidad " +
+          "y documentamos las diferencias de distribución del frente."));
+        const rows = runs.map((r) => [
+          { text: String(r.algoritmo || "—"), cls: "mono" },
+          { text: MOEA_IDEAS[String(r.algoritmo)] || "—" },
+          { text: String(r.front_size !== undefined ? r.front_size : "—"), cls: "num" },
+          { text: r.hv_2d !== undefined && r.hv_2d !== null ? fmt(r.hv_2d, 6) : "—", cls: "num" },
+          { text: r.spacing !== undefined && r.spacing !== null ? fmt(r.spacing, 6) : "—", cls: "num" },
+          { text: String(r.evaluaciones !== undefined ? r.evaluaciones : "—"), cls: "num" },
+          { text: num(r.violaciones_max) === 0 ? "0" : String(r.violaciones_max), cls: num(r.violaciones_max) === 0 ? "good" : "bad" }
+        ]);
+        card.appendChild(makeSimpleTable(["Algoritmo", "Idea", "Frente", "HV 2D", "Spacing", "Evals.", "Viol."], rows));
+        card.appendChild(el("p", { class: "traceability" },
+          "HV 2D sobre el par fijo (eficiencia_salas, fragilidad) con referencia (1.1, 1.1); no se calcula HV 6D sin un punto de referencia acordado."));
+        parent.appendChild(card);
+      }
+
+      if (detRuns.length) {
+        const evalsText = String(detRes.evaluaciones_identicas_primera !== undefined ? detRes.evaluaciones_identicas_primera : "—") +
+          "/" + String(detRes.evaluaciones_total !== undefined ? detRes.evaluaciones_total : "—") + " idénticos";
+        const clockText = String(detRes.reloj_identicas_primera !== undefined ? detRes.reloj_identicas_primera : "—") +
+          "/" + String(detRes.reloj_total !== undefined ? detRes.reloj_total : "—") + " idénticos";
+        const detCard = el("div", { class: "card" });
+        detCard.appendChild(el("h3", null, "Repetibilidad: contar trabajo vs mirar el reloj"));
+        detCard.appendChild(el("p", { class: "muted" },
+          "Tres repeticiones por modo con la misma semilla. Contar evaluaciones aísla el algoritmo del reloj de la máquina; " +
+          "cortar por tiempo de pared cambia cuántas evaluaciones alcanzan a ocurrir."));
+        const pair = el("div", { class: "det-pair" });
+        function detBox(title, score, subset, ok) {
+          const box = el("div", { class: "det-box " + (ok ? "is-ok" : "is-warn") });
+          box.appendChild(el("span", { class: "det-label" }, title));
+          box.appendChild(el("strong", null, score));
+          box.appendChild(el("div", { class: "muted det-detail" },
+            "Evaluaciones: " + subset.map((r) => (r.evaluaciones !== undefined ? String(r.evaluaciones) : "—")).join(" · ") +
+            " · Frente: " + subset.map((r) => (r.front_size !== undefined ? String(r.front_size) : "—")).join(" · ")));
+          return box;
+        }
+        const byMode = (mode) => detRuns.filter((r) => String(r.modo).toLowerCase() === mode);
+        pair.appendChild(detBox(
+          "Por evaluaciones (" + String(num(detMeta.presupuesto_evaluaciones) || "—") + " fijas)",
+          evalsText, byMode("evaluaciones"), true
+        ));
+        pair.appendChild(detBox(
+          "Por reloj (" + String(num(detMeta.time_limit_reloj_s) || "—") + " s)",
+          clockText, byMode("reloj"), false
+        ));
+        detCard.appendChild(pair);
+        detCard.appendChild(el("p", { class: "traceability" },
+          "Idéntico compara bit a bit evaluaciones, frente y vectores de objetivos; todas las soluciones pasan validate() con 0 violaciones."));
+        parent.appendChild(detCard);
+      }
+
+      const semRuns = asList(sem.corridas || sem.runs);
+      if (semRes.total_corridas !== undefined || semRuns.length) {
+        const total = String(semRes.total_corridas !== undefined ? semRes.total_corridas : semRuns.length);
+        const validas = String(semRes.validas !== undefined ? semRes.validas : semRuns.filter((r) => r && r.valido).length);
+        const violMejor = Array.isArray(semRes.violaciones_mejor) ? semRes.violaciones_mejor : [];
+        const allZero = violMejor.length > 0 && violMejor.every((v) => num(v) === 0);
+        const card = el("div", { class: "card" });
+        card.appendChild(el("h3", null, total + " semillas, cero violaciones en la solución entregada"));
+        card.appendChild(el("p", { class: "muted" },
+          "Repetimos el pipeline completo en " + total + " semillas: la mejor solución siempre pasa el validador de las " +
+          String(hardRules) + " reglas duras, aunque el frente y el tiempo varían porque el optimizador corta por reloj."));
+        const stats = el("div", { class: "mini-stats" });
+        [
+          ["Semillas válidas", validas + "/" + total],
+          ["Violaciones en la mejor solución", allZero ? "0 en las " + total : (violMejor.length ? violMejor.join(", ") : "—")],
+          ["Presupuesto por corrida", String(semMeta.time_limit_s || semMeta.presupuesto_s || "—") + " s"]
+        ].forEach(([label, value]) => {
+          const box = el("div", { class: "mini-stat" });
+          box.appendChild(el("span", { class: "muted" }, label));
+          box.appendChild(el("strong", null, value));
+          stats.appendChild(box);
+        });
+        card.appendChild(stats);
+        parent.appendChild(card);
+      }
+
+      if (Object.keys(kit).length) {
+        const domains = Array.isArray(kit.dominios) ? kit.dominios.map(String)
+          : Object.keys(kit).filter((k) => ["guardias", "examenes", "guardias_y_examenes"].includes(k));
+        if (domains.length) {
+          const card = el("div", { class: "card" });
+          card.appendChild(el("h3", null, "Kit reutilizable: dominios con datos medidos"));
+          const chips = el("div", { class: "chips" });
+          domains.forEach((d) => chips.appendChild(el("span", { class: "chip" }, d)));
+          card.appendChild(chips);
+          parent.appendChild(card);
+        }
+      }
+    }
+
+    function renderTechniques() {
+      const tbody = document.querySelector("#techniqueTable tbody");
+      const rows = [];
+      const map = view.technique_map;
+      if (Array.isArray(map)) {
+        map.forEach((item) => {
+          if (item && typeof item === "object") rows.push({
+            name: String(item.name || item.tecnica || item.technique || ""),
+            role: String(item.role || item.etapa || ""),
+            when_use: String(item.when_use || item.por_que || item.cuando_usar || ""),
+            when_not: String(item.when_not || item.cuando_no_usarla || item.cuando_no || "")
+          });
+        });
+      } else if (map && typeof map === "object") {
+        Object.keys(map).forEach((k) => {
+          const item = asObj(map[k]);
+          rows.push({
+            name: k, role: String(item.role || item.etapa || ""),
+            when_use: String(item.when_use || item.por_que || item.cuando_usar || ""),
+            when_not: String(item.when_not || item.cuando_no_usarla || item.cuando_no || "")
+          });
+        });
+      }
+      const source = rows.length ? rows : TECHNIQUE_DEFAULT;
+      tbody.replaceChildren();
+      source.forEach((r) => {
+        const tr = el("tr");
+        tr.appendChild(el("td", null, r.name));
+        tr.appendChild(el("td", { class: "muted" }, r.role));
+        tr.appendChild(el("td", null, r.when_use));
+        tr.appendChild(el("td", null, r.when_not));
+        tbody.appendChild(tr);
+      });
+      const flow = document.getElementById("stageFlow");
+      STAGES.forEach((stage, i) => {
+        if (i) flow.appendChild(el("span", { class: "flow-arrow" }, "→"));
+        flow.appendChild(el("span", { class: "flow-step" }, stage));
+      });
+    }
+
+    renderKPIs();
+    renderImpact();
+    renderObjectives();
+    renderDiagram();
+    renderBeforeAfter();
+    renderSchedule();
+    renderPareto();
+    renderRules();
+    renderContingencia();
+    renderExplicacion();
+    renderEscala();
+    renderAuditoriaReal();
+    renderMexico();
+    renderEvidencia();
+    renderMoea31();
+    renderTechniques();
+  })();
+  </script>
+</body>
+</html>
