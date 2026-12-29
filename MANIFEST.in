@@ -1,0 +1,3 @@
+include LICENSE README.md
+recursive-include data *.json *.csv *.md
+recursive-include site *.html *.css *.js

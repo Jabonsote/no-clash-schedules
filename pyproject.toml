@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "horarios-pareto"
+version = "0.2.0"
+description = "Optimización multiobjetivo de horarios escolares con CP-SAT, NSGA-II y auditoría de reglas duras"
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=1.26",
+    "pandas>=2.1",
+    "pymoo>=0.6.1",
+    "ortools>=9.8",
+    "lightgbm>=4.0",
+    "scikit-learn>=1.3",
+    "streamlit>=1.42",
+    "plotly>=5.18",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.4"]
+
+[tool.setuptools.packages.find]
+include = ["horarios_pareto*"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"

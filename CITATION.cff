@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "Si usas este proyecto como referencia, cita este repositorio."
+title: "No-Clash Schedules: hard-constraint timetabling with Pareto trade-offs (Horarios-Pareto)"
+type: software
+authors:
+  - family-names: "Autores del repositorio"
+    given-names: "Horarios-Pareto"
+version: "0.2.0"
+date-released: "2026-12-29"
+license: MIT
+repository-code: "https://github.com/<tu-usuario>/Horarios-Pareto"
+abstract: >
+  Prototipo auditable para generar horarios con restricciones duras y
+  optimización multiobjetivo (CP-SAT + LNS + NSGA-II/III/RVEA/MOEA/D),
+  con evidencia reproducible, comparación estadística (31 corridas) y
+  kit replicable a otros dominios (hospital/exámenes). Demo técnica,
+  no sistema escolar en producción.
+keywords:
+  - timetabling
+  - optimization
+  - multi-objective
+  - NSGA-II
+  - CP-SAT
+  - scheduling
+  - Mexico
