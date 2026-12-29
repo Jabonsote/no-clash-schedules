@@ -1,0 +1,325 @@
+{
+  "name": "Guardias hospitalarias · Dos sedes",
+  "domain": "hospital",
+  "days": ["Lun", "Mar", "Mié", "Jue", "Vie"],
+  "turnos": ["M", "V"],
+  "block_times": {
+    "0": ["07:00", "07:50"],
+    "1": ["08:00", "08:50"],
+    "2": ["09:00", "09:50"],
+    "3": ["10:00", "10:50"],
+    "4": ["11:00", "11:50"],
+    "5": ["13:00", "13:50"],
+    "6": ["14:00", "14:50"],
+    "7": ["15:00", "15:50"],
+    "8": ["16:00", "16:50"]
+  },
+  "resources": [
+    {
+      "id": "QX-C1",
+      "name": "Quirófano Central 1 (Lab de Cirugía)",
+      "capacity": 6,
+      "site": "Central",
+      "equipment": ["lab_cirugia", "monitor"],
+      "accessible": true,
+      "turno": "MV"
+    },
+    {
+      "id": "QX-C2",
+      "name": "Quirófano Central 2 (Lab de Cirugía)",
+      "capacity": 6,
+      "site": "Central",
+      "equipment": ["lab_cirugia", "monitor"],
+      "accessible": true,
+      "turno": "MV"
+    },
+    {
+      "id": "CON-C1",
+      "name": "Consultorio Central 1",
+      "capacity": 14,
+      "site": "Central",
+      "equipment": ["ecografo"],
+      "accessible": true,
+      "turno": "MV"
+    },
+    {
+      "id": "CON-C2",
+      "name": "Consultorio Central 2",
+      "capacity": 12,
+      "site": "Central",
+      "equipment": [],
+      "accessible": false,
+      "turno": "MV"
+    },
+    {
+      "id": "QX-N1",
+      "name": "Quirófano Norte 1 (Lab de Cirugía)",
+      "capacity": 6,
+      "site": "Norte",
+      "equipment": ["lab_cirugia", "monitor"],
+      "accessible": true,
+      "turno": "MV"
+    },
+    {
+      "id": "CON-N1",
+      "name": "Consultorio Norte 1",
+      "capacity": 14,
+      "site": "Norte",
+      "equipment": ["ecografo"],
+      "accessible": true,
+      "turno": "MV"
+    },
+    {
+      "id": "CON-N2",
+      "name": "Consultorio Norte 2",
+      "capacity": 10,
+      "site": "Norte",
+      "equipment": [],
+      "accessible": true,
+      "turno": "MV"
+    },
+    {
+      "id": "CON-N3",
+      "name": "Consultorio Norte 3",
+      "capacity": 10,
+      "site": "Norte",
+      "equipment": [],
+      "accessible": false,
+      "turno": "V"
+    }
+  ],
+  "actors": [
+    {
+      "id": "MED-01",
+      "name": "Cirujano A",
+      "group": "Cirugía General",
+      "unavailable": [[0, 0], [2, 5]],
+      "preferred": [[1, 0], [3, 1]],
+      "avoided": [[4, 8]],
+      "max_blocks_day": 4,
+      "max_blocks_week": 12,
+      "home_site": "Central",
+      "seniority": 4
+    },
+    {
+      "id": "MED-02",
+      "name": "Cirujano B",
+      "group": "Cirugía General",
+      "unavailable": [[1, 5]],
+      "preferred": [[0, 6], [3, 6]],
+      "avoided": [[4, 7]],
+      "max_blocks_day": 4,
+      "max_blocks_week": 12,
+      "home_site": "Norte",
+      "seniority": 3
+    },
+    {
+      "id": "MED-03",
+      "name": "Internista A",
+      "group": "Medicina Interna",
+      "unavailable": [[3, 2]],
+      "preferred": [[0, 1], [2, 0]],
+      "avoided": [[1, 3]],
+      "max_blocks_day": 4,
+      "max_blocks_week": 10,
+      "home_site": "Central",
+      "seniority": 2
+    },
+    {
+      "id": "MED-04",
+      "name": "Internista B",
+      "group": "Medicina Interna",
+      "unavailable": [[0, 7]],
+      "preferred": [[2, 6]],
+      "avoided": [[4, 5]],
+      "max_blocks_day": 4,
+      "max_blocks_week": 10,
+      "home_site": "Norte",
+      "seniority": 2
+    },
+    {
+      "id": "MED-05",
+      "name": "Urgenciólogo A",
+      "group": "Urgencias",
+      "unavailable": [[2, 0], [4, 6]],
+      "preferred": [[1, 1], [3, 6]],
+      "avoided": [[0, 3]],
+      "max_blocks_day": 4,
+      "max_blocks_week": 12,
+      "home_site": "Central",
+      "seniority": 5
+    }
+  ],
+  "participants": [
+    {"id": "EQ-QX-M", "turno": "M", "needs_accessible": false, "works": false},
+    {"id": "EQ-QX-V", "turno": "V", "needs_accessible": false, "works": false},
+    {"id": "EQ-CON-M", "turno": "M", "needs_accessible": true, "works": false},
+    {"id": "EQ-CON-V", "turno": "V", "needs_accessible": false, "works": false},
+    {"id": "EQ-URG-M", "turno": "M", "needs_accessible": false, "works": true},
+    {"id": "EQ-URG-V", "turno": "V", "needs_accessible": true, "works": false}
+  ],
+  "tasks": [
+    {
+      "id": "T-CIR-1",
+      "label": "Cirugía programada · Equipo A",
+      "actor_id": "MED-01",
+      "participant_ids": ["EQ-QX-M"],
+      "turno": "M",
+      "enrollment": 4,
+      "min_enrollment": 1,
+      "sessions": [
+        {"id": "S1", "duration": 2, "needs_lab": true},
+        {"id": "S2", "duration": 1, "needs_lab": false}
+      ],
+      "equipment": ["lab_cirugia"],
+      "needs_lab": true,
+      "category": "Cirugía",
+      "semester": 2
+    },
+    {
+      "id": "T-CIR-2",
+      "label": "Cirugía programada · Equipo B",
+      "actor_id": "MED-02",
+      "participant_ids": ["EQ-QX-V"],
+      "turno": "V",
+      "enrollment": 4,
+      "min_enrollment": 1,
+      "sessions": [
+        {"id": "S1", "duration": 2, "needs_lab": true},
+        {"id": "S2", "duration": 1, "needs_lab": false}
+      ],
+      "equipment": ["lab_cirugia"],
+      "needs_lab": true,
+      "category": "Cirugía",
+      "semester": 2
+    },
+    {
+      "id": "T-CIR-3",
+      "label": "Cirugía ambulatoria · Central",
+      "actor_id": "MED-01",
+      "participant_ids": ["EQ-QX-M"],
+      "turno": "M",
+      "enrollment": 3,
+      "min_enrollment": 1,
+      "sessions": [{"id": "S1", "duration": 2, "needs_lab": true}],
+      "equipment": ["lab_cirugia"],
+      "needs_lab": true,
+      "category": "Cirugía",
+      "semester": 2
+    },
+    {
+      "id": "T-CIR-4",
+      "label": "Cirugía ambulatoria · Norte",
+      "actor_id": "MED-02",
+      "participant_ids": ["EQ-QX-V"],
+      "turno": "V",
+      "enrollment": 3,
+      "min_enrollment": 1,
+      "sessions": [{"id": "S1", "duration": 2, "needs_lab": true}],
+      "equipment": ["lab_cirugia"],
+      "needs_lab": true,
+      "category": "Cirugía",
+      "semester": 2
+    },
+    {
+      "id": "T-CON-1",
+      "label": "Consulta prequirúrgica · Central",
+      "actor_id": "MED-03",
+      "participant_ids": ["EQ-CON-M"],
+      "turno": "M",
+      "enrollment": 10,
+      "min_enrollment": 1,
+      "sessions": [
+        {"id": "S1", "duration": 1, "needs_lab": false},
+        {"id": "S2", "duration": 1, "needs_lab": false}
+      ],
+      "equipment": ["ecografo"],
+      "needs_lab": false,
+      "category": "Consulta externa",
+      "semester": 2
+    },
+    {
+      "id": "T-CON-2",
+      "label": "Consulta de valoración · Norte",
+      "actor_id": "MED-04",
+      "participant_ids": ["EQ-CON-V"],
+      "turno": "V",
+      "enrollment": 10,
+      "min_enrollment": 1,
+      "sessions": [
+        {"id": "S1", "duration": 1, "needs_lab": false},
+        {"id": "S2", "duration": 1, "needs_lab": false}
+      ],
+      "equipment": ["ecografo"],
+      "needs_lab": false,
+      "category": "Consulta externa",
+      "semester": 2
+    },
+    {
+      "id": "T-URG-1",
+      "label": "Turno de urgencias · Central",
+      "actor_id": "MED-05",
+      "participant_ids": ["EQ-URG-M"],
+      "turno": "M",
+      "enrollment": 8,
+      "min_enrollment": 1,
+      "sessions": [
+        {"id": "S1", "duration": 1, "needs_lab": false},
+        {"id": "S2", "duration": 1, "needs_lab": false}
+      ],
+      "equipment": [],
+      "needs_lab": false,
+      "category": "Urgencias",
+      "semester": 2
+    },
+    {
+      "id": "T-URG-2",
+      "label": "Observación y alta · Norte",
+      "actor_id": "MED-05",
+      "participant_ids": ["EQ-URG-V"],
+      "turno": "V",
+      "enrollment": 8,
+      "min_enrollment": 1,
+      "sessions": [
+        {"id": "S1", "duration": 1, "needs_lab": false},
+        {"id": "S2", "duration": 1, "needs_lab": false}
+      ],
+      "equipment": [],
+      "needs_lab": false,
+      "category": "Urgencias",
+      "semester": 2
+    }
+  ],
+  "events": [
+    {
+      "id": "EV-LIM-C",
+      "name": "Limpieza de quirófanos Central",
+      "day": 2,
+      "block": 3,
+      "scope": "all"
+    },
+    {
+      "id": "EV-LIM-N",
+      "name": "Limpieza de quirófanos Norte",
+      "day": 1,
+      "block": 7,
+      "scope": "V"
+    },
+    {
+      "id": "EV-ESTERIL",
+      "name": "Esterilización de quirófano · Equipo A",
+      "day": 0,
+      "block": 2,
+      "scope": "group",
+      "group_ids": ["T-CIR-1"]
+    },
+    {
+      "id": "EV-JUNTA",
+      "name": "Reunión clínica interturno",
+      "day": 4,
+      "block": 5,
+      "scope": "all"
+    }
+  ],
+  "historical": []
+}
