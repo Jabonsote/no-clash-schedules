@@ -17,11 +17,11 @@ exámenes) y, con `--exportar-dir`, entrega los cuatro archivos en una sola corr
 
 ```bash
 # Guardias hospitalarias (plantilla sintética de dos sedes)
-python3 -m noclash.kit noclash/kit/ejemplos/hospital_shifts.json \
+python3 -m noclash.kit noclash/kit/examples/hospital_shifts.json \
   --exportar-dir data/export-hospital --time-limit 6 --seed 42
 
 # Exámenes por aula
-python3 -m noclash.kit noclash/kit/ejemplos/exam_rooms.json \
+python3 -m noclash.kit noclash/kit/examples/exam_rooms.json \
   --exportar-dir data/export-examenes --time-limit 6 --seed 42
 ```
 

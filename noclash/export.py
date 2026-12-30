@@ -521,3 +521,8 @@ def exportar_salidas(
     )
     paths["reporte.html"] = str(html_path)
     return paths
+
+
+def export_outputs(schedule, instance, out_dir="outputs", title="Schedule", profile="default", diff=None):
+    """English alias for exportar_salidas."""
+    return exportar_salidas(schedule, instance, out_dir, titulo=title, perfil=profile, diff=diff)

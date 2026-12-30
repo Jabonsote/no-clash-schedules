@@ -39,7 +39,7 @@ No hay instalación ni código nuevo: basta el entorno del repositorio.
 
 ```bash
 # 1. Copie una plantilla como punto de partida
-cp noclash/kit/ejemplos/hospital_shifts.json mi_dominio.json
+cp noclash/kit/examples/hospital_shifts.json mi_dominio.json
 
 # 2. Edite mi_dominio.json con sus datos (sintéticos o sin PII)
 # 3. Corra el comando; si omite --out, escribe mi_dominio-horario.json junto al JSON
@@ -49,8 +49,8 @@ python3 -m noclash.kit mi_dominio.json --out mi_horario.json --time-limit 30
 Para verificar las plantillas incluidas sin editar nada:
 
 ```bash
-python3 -m noclash.kit noclash/kit/ejemplos/hospital_shifts.json --out hospital-horario.json
-python3 -m noclash.kit noclash/kit/ejemplos/exam_rooms.json --out examenes-horario.json
+python3 -m noclash.kit noclash/kit/examples/hospital_shifts.json --out hospital-horario.json
+python3 -m noclash.kit noclash/kit/examples/exam_rooms.json --out examenes-horario.json
 python3 -m pytest tests/test_kit.py -q
 ```
 
@@ -245,8 +245,8 @@ grupos de examen tienen «primer año» ni «tercer semestre».
 Comandos ejecutados sobre este repositorio:
 
 ```bash
-python3 -m noclash.kit noclash/kit/ejemplos/hospital_shifts.json --out <scratchpad>/hospital_salida.json
-python3 -m noclash.kit noclash/kit/ejemplos/exam_rooms.json --out <scratchpad>/examenes_salida.json
+python3 -m noclash.kit noclash/kit/examples/hospital_shifts.json --out <scratchpad>/hospital_salida.json
+python3 -m noclash.kit noclash/kit/examples/exam_rooms.json --out <scratchpad>/examenes_salida.json
 python3 -m pytest tests/test_kit.py -q
 ```
 

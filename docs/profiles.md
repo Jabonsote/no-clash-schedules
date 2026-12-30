@@ -26,7 +26,7 @@
 > **Evidencia.** `prepa_mx` reproduce exactamente la auditoría base de la
 > instancia sintética `seed=42` (485 violaciones de la línea base artesanal,
 > mismas lista, conteos y evidencia que `perfil=None`). Los profiles `hospital`
-> y `examenes`, aplicados a las plantillas de `noclash/kit/ejemplos/`,
+> y `examenes`, aplicados a las plantillas de `noclash/kit/examples/`,
 > validan **0 violaciones** sobre un horario CP-SAT factible (`seed=42`,
 > `time_limit=20.0`), con `hard_checked=28` porque despachan explícitamente
 > H25 y H29. Las 32 pruebas de `tests/test_profiles.py` verifican cada uno de
@@ -164,7 +164,7 @@ de resultado ni de esquema al actualizar el repositorio.
    continuos.
 4. **Sin profiles calibrados con datos institucionales reales.** Los tres
    profiles incluidos son declaraciones explícitas inspiradas en las plantillas
-   sintéticas de `noclash/kit/ejemplos/`; no representan normativa de
+   sintéticas de `noclash/kit/examples/`; no representan normativa de
    un hospital ni de un centro de exámenes reales, y los rangos de
    `PARAMETROS_PERMITIDOS` son límites de seguridad del motor, no estándares
    legales.

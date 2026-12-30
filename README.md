@@ -35,14 +35,13 @@ streamlit run noclash/app.py     # open interactive demo
 
 Optional (run a kit example):
 ```bash
-python3 -m noclash.kit noclash/kit/ejemplos/school_template.json --out result.json
+python3 -m noclash.kit noclash/kit/examples/school_template.json --out result.json
 ```
 
 ## Evidence
-- `data/results.json` (seed 42): hard-rule violations 485 → 0 (30 rules). Selected trade-off vs baseline: teacher-preference 33.5→2.5, room changes 462→142, load std 4.68→2.67, room efficiency 2.00→1.92, fragility 0.463→0.267; student gaps 0.049→0.399 (worse in this pick; the Pareto front shows alternatives).
-- `data/seed_benchmark.json`: 10/10 seeds valid.
-- `data/benchmark_moea_31.json`: 31 runs/algorithm, same feasible seed pool, consolidated non-dominated front, HV 2D. Friedman p=0.0075; no pairwise difference after Holm correction (smallest adjusted p=0.0546). Medians overlap (0.53057–0.53060) — no clear winner (one synthetic instance/budget).
-- ML: LightGBM demand forecast (temporal holdout) MAE 0.80 vs baseline 1.00 (last known value) → adopted. Used only for capacity (H05/H21).
+- `data/results.json` (seed 42): the baseline schedule breaks hard rules; the generated one passes all 30. It improves teacher preference, room changes, workload balance, room use, and backup-room need, but makes student gaps worse in that pick — so the Pareto front offers other valid trade-offs.
+- `data/benchmark_moea_31.json`: 31 runs per algorithm, same starting point and budget, compared by HV (2D). The statistical test shows no clear winner among NSGA-III, SMS-EMOA, MOEA/D, and RVEA (results overlap; pairwise differences are not significant after correction). One synthetic case.
+- ML: demand forecast (LightGBM) beat the naive “last known value” baseline on a time holdout, so it is used only to set group capacity (not to assign schedules).
 
 ## For an institution
 1. Fill the JSON kit (groups, teachers, rooms, availability/preferences).

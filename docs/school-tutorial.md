@@ -17,7 +17,7 @@ Piensa en cuatro listas. Puedes empezar en Excel y exportar a CSV/JSON.
 | Grupos/participantes | 2°A matutino, equipo de guardia | nombre, turno, tamaño |
 | Tareas/sesiones | Matemáticas 5 h/semana, guardia nocturna | qué, quién, para quién, cuántas horas, qué recurso necesita |
 
-Formato de ejemplo (JSON, kit reutilizable): `noclash/kit/ejemplos/hospital_shifts.json` y `exam_rooms.json`.
+Formato de ejemplo (JSON, kit reutilizable): `noclash/kit/examples/hospital_shifts.json` y `exam_rooms.json`.
 
 ### Formato mínimo (esquema)
 
@@ -43,7 +43,7 @@ Regla de oro: **no inventes datos**. Si no tienes aforo real, disponibilidad o e
 2. **Mapea columnas** con el importer: `python3 -m noclash.importer data/real/unam_fi_2027_1.csv` (ejemplo real).
 3. **Ejecuta el kit** con un ejemplo parecido al tuyo:
    ```bash
-   python3 -m noclash.kit noclash/kit/ejemplos/hospital_shifts.json --out /tmp/resultado.json
+   python3 -m noclash.kit noclash/kit/examples/hospital_shifts.json --out /tmp/resultado.json
    ```
 4. **Revisa el reporte**: `horario_por_recurso.csv` (para la coordinadora), `carga_por_actor.csv` (carga docente), `horario.ics` (calendario), `reporte.html` (resumen).
 5. **Modo sombra 1 semana**: compara el horario actual vs la propuesta sin publicarla. Mira el diff de movimientos y la bitácora.

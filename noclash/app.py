@@ -785,7 +785,7 @@ def _show_tab_cargar_ejecutar(view: dict[str, Any]) -> None:
         st.markdown("#### 1) Dataset template")
         st.write("Use the school template (full instance) or the kit examples (hospital/exams). Fill groups, teachers, rooms, availability/preferences, then upload.")
         # template download
-        tmpl_path = ROOT / "noclash" / "kit" / "ejemplos" / "school_template.json"
+        tmpl_path = ROOT / "noclash" / "kit" / "examples" / "school_template.json"
         if not tmpl_path.exists():
             try:
                 from noclash import generator as _gen
@@ -795,7 +795,7 @@ def _show_tab_cargar_ejecutar(view: dict[str, Any]) -> None:
                 pass  # template is optional convenience
         if tmpl_path.exists():
             st.download_button("Download school template (JSON)", data=tmpl_path.read_bytes(), file_name="school_template.json", mime="application/json")
-        ex_dir = ROOT / "noclash" / "kit" / "ejemplos"
+        ex_dir = ROOT / "noclash" / "kit" / "examples"
         examples = sorted(ex_dir.glob("*.json")) if ex_dir.exists() else []
         ex_name = st.selectbox("Example dataset", options=["(none)"] + [p.name for p in examples])
         if ex_name != "(none)":

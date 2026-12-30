@@ -18,7 +18,7 @@ from noclash.kit import (
 from noclash.optimizer import build_cpsat_feasible
 from noclash.validator import HARD_RULES, validate
 
-EXAMPLES = Path(__file__).resolve().parent.parent / "noclash" / "kit" / "ejemplos"
+EXAMPLES = Path(__file__).resolve().parent.parent / "noclash" / "kit" / "examples"
 ROW_KEYS = {
     "task_id", "label", "actor_id", "resource_id", "day", "day_name",
     "block", "block_label", "time", "duration", "turno", "participants",

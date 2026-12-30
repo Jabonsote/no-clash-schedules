@@ -1,11 +1,10 @@
-"""Esquema declarativo del kit reutilizable: un JSON describe un dominio propio.
+"""Declarative schema for the reusable kit: a JSON file describes a domain.
 
-La idea central del kit es que el problema nunca fue «de preparatorias»:
-siempre fue encajar personas, recursos y tiempo sin romper reglas. Este módulo
-define las siete piezas de ese vocabulario y las valida antes de tocar el motor.
+The core idea is the same across domains: place people, resources, and time
+without breaking rules. This module defines that vocabulary and validates it
+before running the engine.
 
-Los identificadores van en inglés; los mensajes de error y la documentación,
-en español. Sin datos personales: los ejemplos usan etiquetas sintéticas.
+Identifiers are in English. Examples use synthetic labels only.
 """
 
 from __future__ import annotations

@@ -80,7 +80,7 @@ entre seis objetivos.
 ### 1.2 Los motores y quickstarts: OR-Tools, Timefold, Pyomo, PySCIPOpt
 
 **OR-Tools CP-SAT** (Apache 2.0) es el mismo solver que usa nuestro pipeline,
-pero como biblioteca general no como caso escolar: sus ejemplos Python incluyen
+pero como biblioteca general no como caso escolar: sus examples Python incluyen
 `shift_scheduling_sat.py`, `bus_driver_scheduling_sat.py` y
 `gate_scheduling_sat.py`, no un generador de horarios escolares con reglas de
 aforo, turnos o accesibilidad. En `sat_parameters.proto` se verifican los
@@ -110,7 +110,7 @@ investigación reciente (ver §1.4).
 
 En GitHub el panorama es desigual: `UniTime/unitime` acumula 369 estrellas y
 actividad reciente, mientras el topic `school-timetabling` está poblado
-principalmente por proyectos pequeños. Dos ejemplos verificados muestran
+principalmente por proyectos pequeños. Dos examples verificados muestran
 propósitos distintos al nuestro:
 
 - **`rocristoi/openTimetables`** (2 estrellas, sin licencia declarada, último
@@ -139,7 +139,7 @@ Chile, el distribuidor Alexia comercializa GP-Untis integrado con su Libro de
 Clases Digital y reclama hasta 70 puntos de diagnóstico y 10 versiones del
 horario (cifras del distribuidor, no verificadas en el motor).
 
-Tres ejemplos más completan el mapa local:
+Tres examples más completan el mapa local:
 
 - **SyncroTime** (`syncrotime.com/es`), en línea, carga docentes, cursos, salas
   y restricciones y ofrece «0 cruces», exportación a PDF/Excel y prueba de 7
@@ -192,7 +192,7 @@ no declara esa propiedad, **no** que la característica esté ausente.
 | **aSc TimeTables 2027** | Motor cerrado; «evalúa >5,000,000 de posibilidades»; detección de empalmes de maestros, grupos y aulas | «Horario equilibrado» según criterios del usuario; **no documenta frente Pareto** | No verificable (propietario) | Datos cargados por el colegio; sin dataset público; prueba sin exportación | Interfaz de administración, diagnóstico de conflictos, módulo de sustituciones | Windows y online (EduPage), app móvil, registro de clases, calendario, reserva de aulas; soporte y cursos (en MX, `aschorarios.com`) | **Propietario** (licencia + mantenimiento tras 2 años) |
 | **Untis Timetabling** | Criterios y disponibilidades con pesos definidos por el coordinador; diagnóstico de inconsistencias | Genera «diferentes horarios» para elegir entre varios resultados; **no documenta frente Pareto ni métricas** | No verificable (propietario) | Asistente de alta de año escolar, materias, docentes, aulas y disponibilidades | Herramienta integrada de diagnóstico tras correcciones manuales; edición manual | Browser y Desktop, >30,000 instituciones, ISO 27001, apps móviles, módulos multi-semana y MultiUser | **Propietario** (prueba 3 meses, cotización) |
 | **Timefold Solver** (fork de OptaPlanner) | Quickstart escolar: **3 duras** (sala, docente, grupo) y **3 blandas**; constraints declarativas con nivel Hard/Soft | Maximización de *score* con jerarquía dura/blanda; **no frente multiobjetivo** | No se declara igualdad bit a bit en la documentación consultada | Quickstarts de código abierto; sin dataset escolar mexicano | constraints explícitas en código con nivel y descripción (`README` del quickstart) | Java/Kotlin + Quarkus, *live coding*, contenedor, edición Community y Enterprise | **Apache 2.0** (Solver) + Enterprise de pago |
-| **OR-Tools CP-SAT** (ejemplos) | Modelado general: restricciones duras/blandas del problema que se programe; `shift_scheduling_sat.py` como ejemplo de turnos | Objetivo scale_benchmarkr / satisfacción; **sin frente Pareto nativo** | `sat_parameters.proto` documenta `num_workers`, `random_seed` y `max_deterministic_time` (tiempo determinism, no garantía bit a bit entre versiones) | Ejemplos abiertos en GitHub; sin datos institucionales escolares | Logs del solver e INFO/INFEASIBLE; la explicación depende del modelado | Librería Python/C++/Java/.NET; sin interfaz para coordinación escolar | **Apache 2.0** |
+| **OR-Tools CP-SAT** (examples) | Modelado general: restricciones duras/blandas del problema que se programe; `shift_scheduling_sat.py` como ejemplo de turnos | Objetivo scale_benchmarkr / satisfacción; **sin frente Pareto nativo** | `sat_parameters.proto` documenta `num_workers`, `random_seed` y `max_deterministic_time` (tiempo determinism, no garantía bit a bit entre versiones) | Examples abiertos en GitHub; sin datos institucionales escolares | Logs del solver e INFO/INFEASIBLE; la explicación depende del modelado | Librería Python/C++/Java/.NET; sin interfaz para coordinación escolar | **Apache 2.0** |
 | **openTimetables** (`rocristoi`) | Backend Python + OR-Tools; modelo de aula fija y docentes rotativos (Europa Central/Oriental) | Generación automática de un horario; **no documenta Pareto** | No documentada públicamente | Datos de la escuela; sin dataset público; exportación PDF | Interfaz web simple de tablas | Aplicación web (`open-timetables.tech`), 2 estrellas, sin actividad desde dic. 2024 | **Sin licencia declarada** en GitHub |
 | **No-Clash Schedules** (este repositorio) | **30 reglas duras H01–H30** modeladas en CP-SAT y revalidadas por `validate()`; **0 violaciones** (línea base 485 → 0) | **6 objetivos en conflicto O1–O6**; frente no dominado auditable; **4 MOEAs con presupuesto igual** | Modo `evaluaciones`: **3/3 bit a bit idénticos** y estable con `PYTHONHASHSEED`; modo `reloj`: 1/3 (declarado) | Optimización **100 % sintética** (`seed=42`); ingesta/auditoría de **57 filas públicas reales anonimizadas** de UNAM FI, sin mezclar instituciones y sin alimentar al optimizador | `validator.counts` por regla, vectores de objetivos, `contingency` con diff de movimientos, `explainer` con sello de grounding | Streamlit (8 pestañas) y sitio estático autocontenido; CPU local, sin red ni claves | **MIT** |
 

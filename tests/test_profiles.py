@@ -394,8 +394,8 @@ def test_perfil_recibe_instancia_de_perfilreglas():
 
 
 @pytest.mark.parametrize("dominio,ruta", [
-    ("hospital", "noclash/kit/ejemplos/hospital_shifts.json"),
-    ("examenes", "noclash/kit/ejemplos/exam_rooms.json"),
+    ("hospital", "noclash/kit/examples/hospital_shifts.json"),
+    ("examenes", "noclash/kit/examples/exam_rooms.json"),
 ])
 def test_profiles_incluidos_sobre_plantillas_del_kit(dominio, ruta):
     """Los profiles hospital y examenes validan 0 violaciones en su plantilla."""

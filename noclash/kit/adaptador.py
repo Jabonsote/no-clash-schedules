@@ -192,10 +192,10 @@ def desadaptar(
         rows.append(
             {
                 "task_id": meeting.group_id,
-                "label": course.name if course else (task.label if task else meeting.group_id),
+                "etiqueta": course.name if course else (task.label if task else meeting.group_id),
                 "actor_id": meeting.professor_id,
                 "resource_id": meeting.room_id,
-                "day": meeting.day,
+                "dia": meeting.day,
                 "day_name": (
                     instance.days[meeting.day]
                     if 0 <= meeting.day < len(instance.days)

@@ -28,7 +28,7 @@ from noclash.profiles import (
     perfil_por_defecto,
 )
 
-EJEMPLOS = Path(__file__).resolve().parent.parent / "noclash" / "kit" / "ejemplos"
+EXAMPLES = Path(__file__).resolve().parent.parent / "noclash" / "kit" / "examples"
 
 
 def _perfil(nombre: str, **parametros: int) -> PerfilReglas:
@@ -135,7 +135,7 @@ def test_profiles_invalidos_se_rechazan_con_lista_de_errores(perfil_invalido, fr
 ])
 def test_profiles_oficiales_sobre_plantillas_del_kit(dominio, archivo):
     """El solver con `perfil_por_defecto` entrega horarios auditados bajo ese perfil."""
-    inst = adaptar(load_config(EJEMPLOS / archivo))
+    inst = adaptar(load_config(EXAMPLES / archivo))
     perfil = perfil_por_defecto(dominio)
     base = optimizer.build_cpsat_feasible(inst, seed=42, time_limit=12.0)
     prof = optimizer.build_cpsat_feasible(inst, seed=42, time_limit=12.0, perfil=perfil)
@@ -158,7 +158,7 @@ def test_profiles_oficiales_sobre_plantillas_del_kit(dominio, archivo):
 
 def _hospital_con_carga_clinica() -> D.SchoolInstance:
     """Guardias del kit con 13 bloques para MED-05 (base permitía 4/día y 12/semana)."""
-    inst = adaptar(load_config(EJEMPLOS / "hospital_shifts.json"))
+    inst = adaptar(load_config(EXAMPLES / "hospital_shifts.json"))
     nuevos = []
     for group in inst.groups:
         if group.id == "T-URG-1":
@@ -195,7 +195,7 @@ def test_perfil_hospital_relaja_lo_que_la_prepa_no_permite():
 
 def _examenes_con_dos_pruebas_el_mismo_dia() -> D.SchoolInstance:
     """Plantilla de exámenes con una prueba extra forzada el mismo día (H24)."""
-    inst = adaptar(load_config(EJEMPLOS / "exam_rooms.json"))
+    inst = adaptar(load_config(EXAMPLES / "exam_rooms.json"))
     groups = tuple(
         replace(g, sessions=g.sessions + (D.SessionSpec("EX-01-X1", 1, False),))
         if g.id == "EX-01" else g

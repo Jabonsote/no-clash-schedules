@@ -15,7 +15,7 @@ from noclash.kit import cli, load_config
 from noclash.kit.adaptador import adaptar
 from noclash.optimizer import build_cpsat_feasible
 
-EXAMPLE = Path(__file__).resolve().parent.parent / "noclash" / "kit" / "ejemplos" / "hospital_shifts.json"
+EXAMPLE = Path(__file__).resolve().parent.parent / "noclash" / "kit" / "examples" / "hospital_shifts.json"
 ARCHIVOS = {"horario_por_recurso.csv", "carga_por_actor.csv", "horario.ics", "reporte.html"}
 RECURSO_HEADERS = [
     "Recurso", "Sede", "Día", "Bloque", "Hora",

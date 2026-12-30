@@ -1,4 +1,4 @@
-"""Línea de comandos del kit: de un JSON de dominio a un horario validado."""
+"""Command line for the kit: from a domain JSON to a validated schedule."""
 
 from __future__ import annotations
 
@@ -20,22 +20,22 @@ def _resolver(
     time_limit: float = 30.0,
     seed: int = 42,
 ) -> tuple[dict, D.SchoolInstance, D.Schedule]:
-    """Resuelve el dominio y devuelve el payload junto con la instancia y el horario.
+    """Solve the domain and return the payload, instance, and schedule.
 
-    Vía interna para que el CLI pueda exportar sin duplicar la corrida ni cambiar
-    la API ni el contenido JSON de ``ejecutar``.
+    Internal path so the CLI can export without running twice or changing
+    the JSON content returned by ``ejecutar``.
     """
     config = load_config(config_path)
     errors = validate_config(config)
     if errors:
-        raise ValueError("Configuración inválida:\n" + "\n".join(f"  - {e}" for e in errors))
+        raise ValueError("Invalid config:\n" + "\n".join(f"  - {e}" for e in errors))
 
     instance = adaptar(config)
     demand = train_demand_model(instance)
     result = optimize(instance, forecast=demand.forecast, seed=int(seed), time_limit=float(time_limit))
     if not result.front:
-        reason = result.metrics.get("reason", "desconocido")
-        raise RuntimeError(f"No se encontró horario factible ({reason})")
+        reason = result.metrics.get("reason", "unknown")
+        raise RuntimeError(f"No feasible schedule found ({reason})")
 
     best = result.front[0]
     payload = desadaptar(instance, best, config)
@@ -73,69 +73,63 @@ def ejecutar(
     time_limit: float = 30.0,
     seed: int = 42,
 ) -> dict:
-    """Valida el dominio, corre el motor completo y escribe un JSON genérico.
+    """Validate the domain, run the full engine, and write a generic JSON result.
 
-    Si el dominio tiene ``historical``, se entrena el modelo de demanda con corte
-    temporal y solo se adopta si baja el MAE frente al baseline; si está vacío,
-    el pipeline cae claramente al pronóstico baseline y lo documenta.
+    If the domain includes ``historical`` data, the demand model is trained with a
+    temporal split and used only when it beats the baseline MAE; otherwise the
+    pipeline falls back to the baseline forecast and records that.
     """
     payload, _, _ = _resolver(config_path, out_path, time_limit, seed)
     return payload
 
 
 def main() -> None:
-    """Punto de entrada de ``python3 -m noclash.kit``."""
+    """Entry point for ``python3 -m noclash.kit``."""
     parser = argparse.ArgumentParser(
         prog="python3 -m noclash.kit",
-        description="Resuelve un dominio de horarios declarado en JSON sin tocar código.",
+        description="Solve a scheduling domain from a JSON config.",
     )
-    parser.add_argument("config", help="Ruta al JSON de configuración del dominio")
-    parser.add_argument("--out", default=None, help="Ruta del JSON de salida")
-    parser.add_argument("--time-limit", type=float, default=30.0, help="Límite de tiempo en segundos")
-    parser.add_argument("--seed", type=int, default=42, help="Semilla determinism")
+    parser.add_argument("config", help="Path to the domain JSON config")
+    parser.add_argument("--out", default=None, help="Output JSON path")
+    parser.add_argument("--time-limit", type=float, default=30.0, help="Time limit in seconds")
+    parser.add_argument("--seed", type=int, default=42, help="Random seed")
     parser.add_argument(
-        "--exportar-dir",
+        "--export-dir", "--exportar-dir",
         default=None,
-        help="Carpeta donde escribir los archivos útiles (CSV, ICS y reporte HTML)",
+        help="Folder for exported files (CSV, ICS, HTML report)",
     )
     args = parser.parse_args()
 
     try:
         payload, instance, schedule = _resolver(args.config, args.out, args.time_limit, args.seed)
         exportados: dict[str, str] = {}
-        if args.exportar_dir is not None:
-            from noclash.export import exportar_salidas
+        if args.export_dir is not None:
+            from noclash.export import export_outputs
 
-            exportados = exportar_salidas(
+            exportados = export_outputs(
                 schedule,
                 instance,
-                args.exportar_dir,
-                titulo=payload["configuracion"],
+                args.export_dir,
+                title=payload.get("configuracion","Schedule"),
             )
     except (ValueError, RuntimeError) as exc:
         parser.exit(status=1, message=f"Error: {exc}\n")
 
     resumen = payload["resumen"]
     demanda = payload["demanda"]
+    assignments = resumen.get("total_asignaciones", resumen.get("filas", "?"))
+    violations = resumen.get("violaciones_reglas_duras", resumen.get("violaciones", "?"))
     print(
-        f"Dominio: {payload['dominio']} · {payload['configuracion']} "
-        f"({payload['instancia_id']})"
+        f"Schedule: {assignments} assignments | "
+        f"violations={violations} | "
+        f"demand={demanda.get('note','')}"
     )
-    print(
-        f"Horario: {resumen['filas']} sesiones en {resumen['tareas']} tareas · "
-        f"estrategia '{payload['estrategia']}' · frente {len(payload['frente_pareto'])} soluciones"
-    )
-    print(
-        f"Auditoría H01–H30: {resumen['violaciones']} violaciones "
-        f"({resumen['reglas_verificadas']} reglas verificadas)"
-    )
-    print(
-        f"Demanda: {'modelo' if demanda['uses_model'] else 'baseline'} · "
-        f"{demanda['note']}"
-    )
-    print(f"Escrito en: {payload['archivo_salida']}")
+    if payload.get("archivo_salida"):
+        print(f"Output: {payload['archivo_salida']}")
     if exportados:
-        print(f"Exportación en: {args.exportar_dir} ({', '.join(sorted(exportados))})")
+        print("Exported:")
+        for name, path in exportados.items():
+            print(f"  - {name}: {path}")
 
 
 if __name__ == "__main__":

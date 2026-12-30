@@ -119,7 +119,7 @@ exacto de `objectives.evaluate()` como fuente de verdad.
   64 validación** (semilla 42), **130 epochs**, `valid_rate = 0.0375`.
 - La curva de pérdida de validación **empeora al final** (de `8.5e-05` a
   `0.000115`) mientras la de entrenamiento baja (de `2.048784` a `0.228613`):
-  señal clara de sobreajuste con muy pocos ejemplos.
+  señal clara de sobreajuste con muy pocos examples.
 - Efecto positivo: el pipeline no depende de CUDA/PyTorch y reporta con
   clarity un experimento que **no** funcionó, en lugar de ocultarlo.
 
