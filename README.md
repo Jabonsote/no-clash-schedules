@@ -26,8 +26,8 @@ python3 -m horarios_pareto.kit horarios_pareto/kit/ejemplos/hospital_guardias.js
 
 ![MOEA comparison: 31 runs per algorithm](docs/moea_31_resultados.svg)
 
-- **Static demo (GitHub Pages):** `site/index.html` (interactive schedule, Pareto front, rules, Mexico data). Once Pages is enabled, it will be served from the repo.
-- **Local demo:** `streamlit run horarios_pareto/app.py` (includes Decision Maker tab).
+- **Interactive demo (local):** `streamlit run horarios_pareto/app.py` (schedule grid, Pareto front, Decision Maker, rules, Mexico data).
+- **Static view:** open `site/index.html` (or regenerate with `python3 -m horarios_pareto.build_site`).
 
 ## Real-world context (Mexico)
 
