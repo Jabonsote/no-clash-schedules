@@ -862,8 +862,10 @@ def _show_tab_cargar_ejecutar(view: dict[str, Any]) -> None:
                 try:
                     inst = _load_instance(tmp)
                 finally:
-                    try: os.remove(tmp)
-                    except Exception: pass
+                    try:
+                        os.remove(tmp)
+                    except OSError:
+                        pass
                 prog.progress(25, text="Running CP-SAT + LNS + NSGA-II...")
                 status.write("Running optimizer (this may take the selected time limit)...")
                 from horarios_pareto import pipeline as _pipeline
