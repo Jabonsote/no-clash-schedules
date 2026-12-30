@@ -247,7 +247,7 @@ erDiagram
     }
 ```
 
-**Invariantes que todo módulo respeta** (`CONTRATO.md`, «Notas para todos»):
+**Invariantes que todo módulo respeta**:
 
 - `Schedule.instance_id == instance.id`.
 - `Meeting.session_id` coincide con `SessionSpec.id`; `Meeting.group_id` con
@@ -271,7 +271,7 @@ erDiagram
 | **5. Auditoría y evaluación** | `validator.py`, `objectives.py` | Única fuente de verdad de H01–H30 y de los 6 objetivos | `HARD_RULES`, `validate(instance, schedule, forecast=None) -> ValidationReport`, `OBJECTIVE_NAMES`, `evaluate`, `normalize`, `objective_vector`, `weighted_score` |
 | **6. Orquestación** | `pipeline.py` | Ejecuta todas las etapas y exporta un JSON autocontenido | `run_pipeline(seed=42, time_limit=25.0, dl_samples=320) -> PipelineResult`, `export_results`, `main()` |
 | **7. Presentación** | `app.py`, `build_site.py`, `site/` | Demo interactiva y página estática para GitHub Pages | Streamlit con 7 pestañas; `build_data_js()` escribe `window.HORARIOS_DATA` desde `data/resultados.json` |
-| **8. Extensión (Nivel 2)** | `dl_surrogate.py`, `contingencia.py`, `explicador.py`, `escala.py` | Experimento de DL medido, reparación de incidentes, explicación con grounding, escala por planteles | Contratos exactos en `CONTRATO-NIVEL2.md`; consumen `SchoolInstance`/`Schedule` o `data/resultados.json` |
+| **8. Extensión (Nivel 2)** | `dl_surrogate.py`, `contingencia.py`, `explicador.py`, `escala.py` | Experimento de DL medido, reparación de incidentes, explicación con grounding, escala por planteles | Consumen `SchoolInstance`/`Schedule` o `data/resultados.json` |
 
 **Reglas de oro de la hibridación** (detalle en `docs/FORMULACION.md`, §4.1):
 

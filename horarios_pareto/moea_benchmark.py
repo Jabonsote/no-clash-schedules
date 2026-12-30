@@ -437,7 +437,8 @@ def _run_one(
     moea_budget = max(0, int(budget) - n_seed)
     problem = _MoeaProblem(ctx, evaluator, seed_assignments, moea_budget, deadline, name, seed)
     algorithm = _make_algorithm(name, genes)
-    max_generations = max(12, int(np.ceil(moea_budget / POP_SIZE)) + 4)
+    # 500 generaciones por defecto (budget/pop); +4 de margen por redondeo.
+    max_generations = max(500, int(np.ceil(moea_budget / POP_SIZE)) + 4)
     truncated_time = False
     truncated_budget = False
     try:
@@ -532,7 +533,8 @@ def _version(package: str) -> str:
 
 def main() -> None:
     """Ejecuta el benchmark de los 4 MOEAs y escribe ``data/benchmark_moea.json``."""
-    seed, budget, time_limit = 42, 120, 30.0
+    # 500 generaciones * pop 21 = 10500 evaluaciones por algoritmo (convergencia realista).
+    seed, budget, time_limit = 42, 10500, 3600.0
     started = time.monotonic()
     corridas = comparar_moeas(seed=seed, budget=budget, time_limit=time_limit)
     wall_s = round(time.monotonic() - started, 3)

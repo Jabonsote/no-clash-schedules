@@ -1,10 +1,32 @@
 # No-Clash Schedules: hard-constraint timetabling with Pareto trade-offs
 
-**Portfolio name:** No-Clash Schedules (*Horarios-Pareto*).  
-**What it is (realistic):** a technical prototype/demo, not a production school system.  
-**In one line:** Builds valid schedules for schools, hospitals, or exams (zero hard-rule violations) and returns a Pareto front of trade-offs so humans choose the best fit.
+**No-Clash Schedules** (*Horarios-Pareto*) is a technical portfolio prototype (demo, not a production school system).
 
-## El lunes se rompe: así se arma hoy un horario en México
+## What it is
+A scheduling engine that builds timetables for a real-world-style case (Mexican high school, 2 shifts) and can be reused for other domains (hospital shifts, exams) through a JSON kit.
+
+## What it does
+- **Generates a valid schedule**: assigns day/block/room to every session while enforcing **30 hard rules** (no room/teacher/group clashes, capacity, availability, accessibility, lab/equipment, shift rules, etc.). A solution is only accepted if the validator reports **0 violations**.
+- **Optimizes 6 conflicting objectives** (student gaps, teacher preferences, room changes, workload balance, room efficiency, fragility/backup). Instead of one “perfect” schedule, it returns a **Pareto front** of valid trade-off options.
+- **Supports a human decision maker (DM)**: the Streamlit demo lets you set priorities (students/teachers/operations/custom) or pick a *knee point* and recommends a schedule, with an animated comparison.
+- **Shows evidence**: baseline (485 violations) → valid solution (0), 10-seed robustness, 4 MOEAs compared, and a **31-run-per-algorithm statistical study** with a consolidated non-dominated front.
+
+## Why it’s useful
+It helps a school/clinic/exam coordinator compare feasible schedules with evidence and test changes in **shadow mode** (no changes to the official schedule) before deciding.
+
+## Quick start
+```bash
+pip install -r requirements.txt
+python3 -m horarios_pareto.pipeline          # generates data/resultados.json
+streamlit run horarios_pareto/app.py         # interactive demo (includes Decision Maker)
+python3 -m horarios_pareto.kit horarios_pareto/kit/ejemplos/hospital_guardias.json --out /tmp/result.json
+```
+
+## Visual result (31 runs per MOEA + consolidated front)
+
+![MOEA comparison: 31 runs per algorithm](docs/moea_31_resultados.svg)
+
+## Real-world context (Mexico)
 
 **1 de julio**, la [Facultad de Ingeniería de la UNAM](https://www.ssa.ingenieria.unam.mx/horarios.html)
 publica grupos y horarios programados por división, «pudiendo realizar cambios
@@ -45,8 +67,6 @@ publica, para **un mismo plantel**, horario por grupo + matrícula real + aforo
 por aula de docencia + disponibilidad docente + equipamiento. Esa brecha, con
 nombres y apellidos, es parte del portafolio y no un detalle que escondemos.
 
-**El guion completo de esta historia —gancho, conflicto, promesa, prueba en
-modo sombra, objeciones y demo en vivo— está en [`docs/PITCH.md`](docs/PITCH.md).**
 
 ---
 
@@ -108,11 +128,11 @@ reloj **se leen del archivo**, nunca se congelan aquí para evitar desincronizac
 
 ## Cómo presentar los datos (portafolio)
 
-- **Dolor → conflicto → solución → evidencia → límite** (storytelling). Guía: [`docs/COMO-PRESENTAR-DATOS.md`](docs/COMO-PRESENTAR-DATOS.md).
-- **Visual principal:** 485 violaciones → 0 (barras), rejilla semanal, frente de Pareto (dispersión 2D), tabla de reglas H01–H30, comparación MOEAs.
-- **Prueba estadística MOEA:** 31 ejecuciones independientes por algoritmo + frente consolidado no dominado (`data/benchmark_moea_31.json`, CSVs). Ver [`docs/MOEAS.md`](docs/MOEAS.md).
-- **Uso en escuela (tutorial simple):** [`docs/TUTORIAL-USO-ESCUELA.md`](docs/TUTORIAL-USO-ESCUELA.md).
-- **Fuentes de verdad:** `data/resultados.json` (corrida base), `data/benchmark_semillas.json` (10 semillas), `data/benchmark_moea.json` (4 MOEAs), `data/benchmark_moea_31*.csv/json` (31 corridas), `data/real/puente_mexico.json` (datos MX).
+- **Dolor → conflicto → solución → evidencia → límite** (storytelling): el README y `site/index.html` cuentan el caso México; el detalle técnico está en `docs/`.
+- **Visual principal:** 485 violaciones → 0 (barras), rejilla semanal, frente de Pareto (dispersión 2D), tabla de reglas H01–H30 y comparación de 4 MOEAs.
+- **Prueba estadística MOEA:** 31 ejecuciones independientes por algoritmo + frente consolidado no dominado (`data/benchmark_moea_31.json`, `data/benchmark_moea_31_corridas.csv`, `data/benchmark_moea_31_frente_consolidado.csv`). Ver [`docs/MOEAS.md`](docs/MOEAS.md).
+- **Uso en escuela (tutorial simple):** [`docs/TUTORIAL-USO-ESCUELA.md`](docs/TUTORIAL-USO-ESCUELA.md) (formato de entrada, modo sombra, exportación CSV/ICS/HTML).
+- **Fuentes de verdad (no hardcodear):** `data/resultados.json` (corrida base), `data/benchmark_semillas.json` (10 semillas), `data/benchmark_moea.json` (4 MOEAs), `data/benchmark_moea_31.json`/CSVs (31 corridas), `data/real/puente_mexico.json` (datos MX).
 
 ## Comandos exactos
 

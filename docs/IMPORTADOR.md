@@ -43,7 +43,7 @@ print(vista.bloqueante, vista.faltantes_criticos, vista.cobertura)
 print(vista.recomendacion)
 ```
 
-La API congelada en `CONTRATO-NIVEL7.md` expone `ColumnaMapeada`,
+La API expone `ColumnaMapeada`,
 `VistaPreviaImportacion` (con `to_dict()`), `detectar_delimitador`,
 `mapear_columnas`, `vista_previa_csv` y `main`. El delimitador se detecta entre
 `,`, `;`, tabulación y `|` comparando cuántas columnas produce la cabecera y

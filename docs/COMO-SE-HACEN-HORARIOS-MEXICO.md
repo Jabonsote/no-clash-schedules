@@ -167,7 +167,7 @@ Los **6 objetivos en conflicto (O1–O6)** traducen los compromisos que los acto
 
 ### Mapeo al kit reutilizable
 
-**Estado honesto:** en la fecha de redacción, `horarios_pareto/kit/*` y `docs/KIT-REUTILIZABLE.md` (asignados a K1 por [`CONTRATO-NIVEL6.md`](../CONTRATO-NIVEL6.md)) **aún no existen en el repositorio**. Por tanto no se inventa una API del kit: el mapeo se hace contra los módulos existentes que el kit debe empaquetar y contra `domain.py`:
+**Nota de implementación:** el mapeo se hace contra los módulos reales del repositorio (`horarios_pareto/kit/`, `validator.py`, `domain.py`) y contra los datos que una escuela tendría que exportar.
 
 | Pieza reutilizable (módulo actual) | Qué toma de los procesos reales | Para qué institución / nivel |
 |---|---|---|
