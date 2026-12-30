@@ -193,7 +193,7 @@ conjunto inicial.
   son reproducibles entre procesos porque la semilla CP-SAT/LNS está cacheada y
   revalidada; para otras semillas la semilla se calcula en vivo con límites de
   reloj en CP-SAT y puede variar. El presupuesto del MOEA es por evaluaciones.
-  Ver `docs/DETERMINISMO.md` (M3) para el análisis de determinismo del pipeline.
+  Ver `docs/determinism.md` (M3) para el análisis de determinismo del pipeline.
 - La reparación acotada consume validaciones internas adicionales no cargadas al
   presupuesto de evaluaciones de objetivos; se reportan en `MoeaRun.nota` para que
   el coste sea auditable.

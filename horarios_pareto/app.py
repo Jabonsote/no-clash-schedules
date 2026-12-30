@@ -1372,7 +1372,7 @@ def _show_bloque_moea_determinismo() -> None:
         else "La repetibilidad se estudia con el presupuesto por evaluaciones descrito en la documentación."
     )
     st.markdown(first + " " + second)
-    st.markdown("[Detalle de los 4 MOEAs](../docs/MOEAS.md) · [Análisis de determinismo](../docs/DETERMINISMO.md)")
+    st.markdown("[Detalle de los 4 MOEAs](../docs/moeas.md) · [Análisis de determinismo](../docs/determinism.md)")
 
     if moea_runs:
         st.markdown("##### Comparación a presupuesto igual")

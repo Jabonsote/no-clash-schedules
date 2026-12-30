@@ -4,8 +4,8 @@
 > ejecutables están congelados en [`CONTRATO.md`](../CONTRATO.md) y
 > [`CONTRATO-NIVEL2.md`](../CONTRATO-NIVEL2.md): **`horarios_pareto/domain.py` no
 > se modifica**. Para el planteamiento formal, ver
-> [`docs/FORMULACION.md`](FORMULACION.md); para el caso de estudio legible,
-> [`docs/DEFINICION-DEL-PROBLEMA.md`](DEFINICION-DEL-PROBLEMA.md).
+> [`docs/formulation.md`](formulation.md); para el caso de estudio legible,
+> [`docs/problem.md`](problem.md).
 
 ---
 
@@ -113,7 +113,7 @@ generator.py (seed=42, datos sintéticos)
   En la corrida base `uses_dl = false` y no intercepta el pipeline.
 - Si CP-SAT devuelve `None` y no hay semilla reparable, el pipeline **falla sin
   inventar un horario**: `run_pipeline()` lanza `RuntimeError`. Ver
-  `docs/DEFINICION-DEL-PROBLEMA.md`, sección 8.
+  `docs/problem.md`, sección 8.
 
 ---
 
@@ -273,7 +273,7 @@ erDiagram
 | **7. Presentación** | `app.py`, `build_site.py`, `site/` | Demo interactiva y página estática para GitHub Pages | Streamlit con 7 pestañas; `build_data_js()` escribe `window.HORARIOS_DATA` desde `data/resultados.json` |
 | **8. Extensión (Nivel 2)** | `dl_surrogate.py`, `contingencia.py`, `explicador.py`, `escala.py` | Experimento de DL medido, reparación de incidentes, explicación con grounding, escala por planteles | Consumen `SchoolInstance`/`Schedule` o `data/resultados.json` |
 
-**Reglas de oro de la hibridación** (detalle en `docs/FORMULACION.md`, §4.1):
+**Reglas de oro de la hibridación** (detalle en `docs/formulation.md`, §4.1):
 
 1. **Duras al solver y al validador; blandas al metaheurístico.** Nunca se
    relaja un aforo, un traslape o una accesibilidad para ganar un objetivo.
@@ -364,5 +364,5 @@ El sistema está preparado para sustituir la instancia sintética sin tocar
 
 **Límite de escala honesto:** el benchmark por planteles disjuntos mide el
 crecimiento del modelo CP-SAT y del híbrido, **no** simula una sola preparatoria
-gigante ni interacción entre sedes. Ver [`docs/ESCALABILIDAD.md`](ESCALABILIDAD.md) y
-[`docs/DECISIONES.md`](DECISIONES.md) (ADR-7).
+gigante ni interacción entre sedes. Ver [`docs/scalability.md`](scalability.md) y
+[`docs/decisions.md`](DECISIONES.md) (ADR-7).

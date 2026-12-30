@@ -1,7 +1,7 @@
 # Cómo se hacen realmente los horarios en México: Excel, convocatorias y cambios de último minuto
 
 > **K3 · Procesos reales MX** · Investigación web verificada con `web_search` / `web_fetch` (consulta: 29–30 de diciembre de 2026).
-> **35 documentos únicos verificados con HTTP 200 y contenido leído** (22 leídos en esta investigación + 13 ya verificados en [`docs/CASOS-REALES.md`](CASOS-REALES.md) y [`data/real/fuentes_capacidad.md`](../data/real/fuentes_capacidad.md)); **19 URL intentadas sin verificación**, con códigos HTTP en la sección final.
+> **35 documentos únicos verificados con HTTP 200 y contenido leído** (22 leídos en esta investigación + 13 ya verificados en [`docs/real-cases.md`](real-cases.md) y [`data/real/fuentes_capacidad.md`](../data/real/fuentes_capacidad.md)); **19 URL intentadas sin verificación**, con códigos HTTP en la sección final.
 > **Aviso de honestidad:** este documento describe **procesos y artefactos públicos**, no copia datos de alumnos, docentes ni instituciones al repositorio. Los nombres de personas que aparecen en los PDFs consultados se omiten deliberadamente (PII). La instancia ejecutable de este proyecto sigue siendo 100 % sintética (`seed=42`). Donde no hay evidencia pública se dice **«no documentado públicamente»**, no se supone.
 
 ---
@@ -92,7 +92,7 @@ En el CCH, el *Calendario del ciclo escolar 2026-2027* fue **aprobado por el Con
 | **CONALEP · Coyoacán** | Horarios 2026-2027 por **semestre y turno** (matutino/vespertino, PDFs de primer, tercer y quinto semestres) ([V16]); el PDF de 1.er semestre matutino ([V17]) incluye `CCT`, `TURNO`, `GRUPO`, `MATERIA`, `SIGLEMA`, `HRS`, columnas `LUN`–`VIE` con horas, `PROFESOR`, y cabecera con *Jefe de Proyecto de Formación Técnica*, *Director* y *Coordinador Académico* | Un solo documento mezcla **grupo, asignatura, docente y jornada**; las etiquetas **`VACANTE 6 / 10 / 16 / 17 / 19`** muestran huecos de personal publicados |
 | **CONALEP · Magdalena Contreras** | *Calendario de trámites especiales 125-26* ([V18]): «**TODAS LAS READMISIONES Y CAMBIO DE PLANTEL SE INSCRIBEN EN EL TURNO VESPERTINO (SIN EXCEPCIÓN)**»; «LOS CAMBIOS DE TURNO ESTÁN SUJETOS A DISPONIBILIDAD DE ESPACIO»; firmas de *J. P. de Servicios Escolares*, *J. P. de Formación Técnica* y *Director* | El **turno es una variable de capacidad** decidida por la escuela, no solo una preferencia del alumno; la aprobación es una cadena de tres firmas |
 | **EPO 87 (Edomex)** | Dos CCT distintos para matutino y vespertino; entradas/salidas **7:00–14:00** y **14:00–20:10** (martes marca 13:10) ([V15]) | Transición turno a turno **sin margen visible** en la tabla publicada; any reposición o limpieza tiene que negociarse fuera de ese reloj |
-| **EPO 34 y EPO anexa a la Normal de Cuautitlán Izcalli** | Ya registradas en `CASOS-REALES.md` (F6, F7): claves por turno y equipos directivos/docentes «en ambos turnos»; **sitio respondió 521**, solo fragmento indexado | Dos turnos con equipos separados; **no se infiere nada adicional** |
+| **EPO 34 y EPO anexa a la Normal de Cuautitlán Izcalli** | Ya registradas en `real-cases.md` (F6, F7): claves por turno y equipos directivos/docentes «en ambos turnos»; **sitio respondió 521**, solo fragmento indexado | Dos turnos con equipos separados; **no se infiere nada adicional** |
 
 ### II.3 Consejo técnico, tutorías, carga docente y sindicato: lo que sí y lo que no
 
@@ -154,7 +154,7 @@ Nuestro modelo no intenta reemplazar ninguna de esas instituciones; ataca **la c
 
 ### Mapeo a las reglas duras H01–H30
 
-| Familia (`docs/DEFINICION-DEL-PROBLEMA.md`) | Reglas | Dolor real que cubre (fuente) |
+| Familia (`docs/problem.md`) | Reglas | Dolor real que cubre (fuente) |
 |---|---|---|
 | **A · Integridad del catálogo** | **H01, H19, H20, H21, H22** | Seriación ENP y requisitos de inscripción FI ([V5], [V3]); «grupo completo y un mismo turno» ESIQIE ([V7]); cupo máximo autorizado por división y mínimo de 10 en CTP FI ([V35]) |
 | **B · Sin traslapes** | **H02 (sala), H03 (docente), H04 (grupo), H14 (alumno)** | El traslape no validado de UNAM FI ([V1]); «no se permite traslape ni sobrecupo» de ESIQIE ([V7]); horarios compatibles para idioma/optativas en ENP ([V5]) |
@@ -192,7 +192,7 @@ La honestidad es el diferenciador. Con la evidencia verificada, **Horarios-Paret
 4. **Sustituciones diarias y avisos en tiempo real.** Los cambios de último momento y las suplencias necesitan un canal de notificación, un registro de asistencia y un responsable de turno; eso hoy lo hace el personal escolar (y, donde se compró, aSc *Suplencia* [V13], [V11]).
 5. **Correr con datos reales de un plantel hoy.** Como demuestra [`data/real/fuentes_capacidad.md`](../data/real/fuentes_capacidad.md), **no existe una fuente pública** que reúna para un mismo plantel: matrícula real por grupo, aforo de **aulas de docencia**, disponibilidad docente y equipamiento. Los aforos verificados son de auditorios/salas de renta ([V30]–[V32]) y la ficha RVOE ([V33]) es una **plantilla vacía**. Sin esos datos no se construye una `SchoolInstance` real sin inventar campos.
 6. **Publicación multicanal y experiencia de usuario.** aSc EduPage ([V10], [V13]) ofrece publicación web, móvil, libro de clase y reserva de salas; nuestro sitio estático es una demo de portafolio, no un servicio escolar.
-7. **Calendario anual, exámenes, pagos, transporte ni nómina** (alcance explícito de `docs/DEFINICION-DEL-PROBLEMA.md`, sección 3).
+7. **Calendario anual, exámenes, pagos, transporte ni nómina** (alcance explícito de `docs/problem.md`, sección 3).
 
 ### Tres hallazgos accionables para el proyecto
 
@@ -273,7 +273,7 @@ Se intentaron abrir con `web_fetch` y **no se les extrajo contenido**; por eso *
 | `https://www.planeacion.sep.gob.mx/Doc/CalendarioEscolar/calendario_escolar_2026_2027.pdf` | **501** | Método no implementado por el servidor |
 | `http://transparencia.sepen.gob.mx/1/manuales/SEPEN_MANUAL_34_20170908.pdf` | **504** | Timeout; *Manual de Organización de la Escuela de Educación Secundaria* no leído |
 
-**Ya registradas como no verificables en [`docs/CASOS-REALES.md`](CASOS-REALES.md) y [`data/real/fuentes_capacidad.md`](../data/real/fuentes_capacidad.md)** (no reintentadas en esta sesión, se respetan sus códigos): ENP 8 Prepa 8 PDF (**504**), EPO 34 (**521**), EPO anexa a la Normal de Cuautitlán Izcalli (**521**), `consulta.siiau.udg.mx` (**504**), SIGED SEP (`escuelas.html`, `estadistica_educativa.html`, `sigedqa`: **521**), `webserver1.siiaa.siu.buap.mx` (**504**), fichas de disponibilidad de CONALEP (**403** y **404**), `principales_cifras_2024_2025.pdf` (**504**).
+**Ya registradas como no verificables en [`docs/real-cases.md`](real-cases.md) y [`data/real/fuentes_capacidad.md`](../data/real/fuentes_capacidad.md)** (no reintentadas en esta sesión, se respetan sus códigos): ENP 8 Prepa 8 PDF (**504**), EPO 34 (**521**), EPO anexa a la Normal de Cuautitlán Izcalli (**521**), `consulta.siiau.udg.mx` (**504**), SIGED SEP (`escuelas.html`, `estadistica_educativa.html`, `sigedqa`: **521**), `webserver1.siiaa.siu.buap.mx` (**504**), fichas de disponibilidad de CONALEP (**403** y **404**), `principales_cifras_2024_2025.pdf` (**504**).
 
 ---
 
@@ -306,7 +306,7 @@ Se intentaron abrir con `web_fetch` y **no se les extrajo contenido**; por eso *
 | [V21] | SEP, *Reglamento de las Condiciones Generales de Trabajo del Personal de la SEP* (marco laboral histórico) | `https://itsanjuan.edu.mx/images/Docentes/reglamento_docentes_itsjr.pdf` |
 | [V22] | UDG · SIIAU Escolar, *Horario del profesor* | `https://siiauescolar.siiau.udg.mx/wse/siphora.pcodigo` |
 
-**Ya verificadas en `CASOS-REALES.md` y `fuentes_capacidad.md` (13 adicionales, HTTP 200):**
+**Ya verificadas en `real-cases.md` y `fuentes_capacidad.md` (13 adicionales, HTTP 200):**
 
 | ID | Documento | URL |
 |---|---|---|

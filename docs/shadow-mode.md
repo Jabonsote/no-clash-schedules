@@ -43,7 +43,7 @@ nunca borra las anteriores.
 
 Estas cifras corresponden a la entrada registrada en `data/bitacora_demo.jsonl`.
 Como `optimizer.optimize` corta por presupuesto de reloj de pared (ver
-[DETERMINISMO.md](DETERMINISMO.md)), al repetir la demo la propuesta puede ser
+[determinism.md](determinism.md)), al repetir la demo la propuesta puede ser
 otro punto del frente de Pareto: las violaciones siguen siendo **485 → 0**, pero
 el número exacto de movimientos y los deltas pueden variar entre máquinas o
 cargas de CPU. Sobre la línea base artesanal simulada (defectuosa a propósito):
@@ -182,7 +182,7 @@ en la bitácora en vez de derribar la auditoría.
   verificada reúne para un mismo plantel matrícula por grupo, aforo y
   equipamiento de aulas de docencia, disponibilidad docente y línea base sin
   PII. Los **10 ítems** concretos están en
-  [PUENTE-REAL-MEXICO.md](PUENTE-REAL-MEXICO.md); hasta cubrirlos, `modo_sombra`
+  [mexico-data-bridge.md](mexico-data-bridge.md); hasta cubrirlos, `modo_sombra`
   solo puede demostrar el método sobre la instancia sintética.
 - **Modo sombra ≠ piloto en vivo.** No publica, no envía correos ni altera
   sistemas de inscripción: es una comparación reproducible para preparar la

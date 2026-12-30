@@ -6,10 +6,10 @@ base, semilla 42), de los benchmarks de Nivel 5
 (`data/benchmark_semillas.json`, `data/benchmark_moea.json`,
 `data/benchmark_determinismo.json`) o del código existente; no hay estimaciones
 ni números inventados. Para el detalle formal de cada técnica, ver
-[`docs/FORMULACION.md`](FORMULACION.md) §4; para la visión de capas,
-[`docs/ARQUITECTURA.md`](ARQUITECTURA.md); para los experimentos completos de
-MOEAs y determinismo, [`docs/MOEAS.md`](MOEAS.md) y
-[`docs/DETERMINISMO.md`](DETERMINISMO.md).
+[`docs/formulation.md`](formulation.md) §4; para la visión de capas,
+[`docs/architecture.md`](architecture.md); para los experimentos completos de
+MOEAs y determinismo, [`docs/moeas.md`](moeas.md) y
+[`docs/determinism.md`](determinism.md).
 
 ---
 
@@ -193,12 +193,12 @@ deterministas. La «línea base» es un horario artesanal simulado con greedy
 first-fit **sin validar**, etiquetado como tal; sus **485 violaciones** son
 reales respecto a H01–H30 y sirven para demostrar la auditoría, no para medir
 éxito sobre una escuela real. Inspiración documentada en fuentes mexicanas
-públicas, sin copiar datos: ver [`docs/CASOS-REALES.md`](CASOS-REALES.md).
+públicas, sin copiar datos: ver [`docs/real-cases.md`](real-cases.md).
 
 **Consecuencias.** Todo es reproducible con la misma semilla y no hay riesgo de
 privacidad; a la vez, **no se puede afirmar generalize** a un plantel real sin
 repetir la medición con datos anonimizados (puntos de extensión en
-`docs/ARQUITECTURA.md`, §6).
+`docs/architecture.md`, §6).
 
 **Cuándo revertiría.** Cuando se cuente con catálogos reales anonimizados,
 autorización institucional y corte temporal válido: se cargan con
@@ -227,7 +227,7 @@ intervención contra una línea base honesta, declarar el alcance de la medició
 2. Los límites de escala se declaran antes de hacer afirmaciones: `escala.py`
    replica planteles **disjuntos** con prefijos `P1-`, `P2-`, … Mide el
    crecimiento del modelo CP-SAT y del híbrido, **no** un solo plantel gigante
-   ni interacción entre sedes (ver [`docs/ESCALABILIDAD.md`](ESCALABILIDAD.md)).
+   ni interacción entre sedes (ver [`docs/scalability.md`](scalability.md)).
 3. El presupuesto es CPU local con `time_limit = 25.0 s` y `seed = 42`; no se
    invoca GPU ni se promete tiempo constante fuera de ese entorno.
 
@@ -298,7 +298,7 @@ presupuesto para calibrar `alpha`/`adapt_freq`; MOEA/D cuando la coordinación y
 tiene preferencias ponderadas y las evaluaciones son caras (siempre con
 `ref_dirs` explícitas en pymoo >3 objetivos). En los cuatro casos, **CP-SAT +
 LNS primero y `validate()` después**: ningún MOEA sustituye a las restricciones
-duras. Detalle y límites en [`docs/MOEAS.md`](MOEAS.md).
+duras. Detalle y límites en [`docs/moeas.md`](moeas.md).
 
 **Cuándo revertiría.** Si el presupuesto sube de cientos a miles de evaluaciones
 y aparece una separación estable en `hv_2d`/`spacing`; si se acuerda un punto de
@@ -351,7 +351,7 @@ evaluación = una llamada nueva a `validate()` sobre H01–H30), sin
   modos todas las soluciones devueltas tienen 0 violaciones: el problema no es
   la validez, sino la **repetibilidad del frente**.
 - **Plan de migración en 3 fases** (detallado en
-  [`docs/DETERMINISMO.md`](DETERMINISMO.md) §4, aditivo y sin romper los 159
+  [`docs/determinism.md`](determinism.md) §4, aditivo y sin romper los 159
   tests): (1) ordenar los sets de `_Context`/`_build_model` y añadir
   `deterministic_time` opcional a `_solve_model` y `build_cpsat_feasible`;
   (2) añadir `evaluation_budget` opcional a `optimize()` y sustituir los cortes
@@ -387,14 +387,14 @@ rutas con ventanas de tiempo; copiar y pegar `optimizer.py` para cada dominio
 mezclaría reglas locales con maquinaria y terminaría rompiendo la auditoría.
 
 **Decisión.** Extraer la maquinaria reutilizable a `horarios_pareto/kit/` y
-documentar su contrato en [`docs/KIT-REUTILIZABLE.md`](KIT-REUTILIZABLE.md)
+documentar su contrato en [`docs/kit.md`](kit.md)
 (Nivel 6, en preparación por K1), de modo que cada dominio nuevo aporte sus
 propias entidades, reglas duras, objetivos y datos anonimizados, mientras el kit
 aporta la estructura de corrida, validación obligatoria y generación de
 evidencia. Las comparativas honestas de otros proyectos y qué adaptar de cada
-uno viven en [`docs/REFERENCIAS-Y-ADAPTACION.md`](REFERENCIAS-Y-ADAPTACION.md)
+uno viven en [`docs/references.md`](references.md)
 y el contexto de procesos mexicanos en
-[`docs/COMO-SE-HACEN-HORARIOS-MEXICO.md`](COMO-SE-HACEN-HORARIOS-MEXICO.md)
+[`docs/scheduling-mexico.md`](scheduling-mexico.md)
 (Nivel 6, en preparación por K2 y K3).
 
 **Consecuencias.** El enfoque deja de depender de los nombres `H01`–`H30` y

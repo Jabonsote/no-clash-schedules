@@ -29,8 +29,8 @@
 > «no documentado públicamente» o «no verificable desde fuente abierta», no
 > «no existe». Todas las cifras propias vienen de `data/resultados.json`,
 > `data/benchmark_moea.json`, `data/benchmark_determinismo.json`,
-> `data/benchmark_semillas.json`, `docs/MOEAS.md`, `docs/DETERMINISMO.md`,
-> `docs/DECISIONES.md` y `docs/KIT-REUTILIZABLE.md`.
+> `data/benchmark_semillas.json`, `docs/moeas.md`, `docs/determinism.md`,
+> `docs/decisions.md` y `docs/kit.md`.
 
 **Alcance de la investigación:** **14 proyectos y herramientas externas
 distintas verificadas** y **8 artículos de 2023–2026 verificados**, además de
@@ -164,7 +164,7 @@ La literatura confirma que nuestro comparador es actual, no un espantapájaros:
 | 2023 | **Hafsa, Wattebled, Jacques & Jourdan**, *Solving a multiobjective professional timetabling problem using evolutionary algorithms at Mandarine Academy*, **International Transactions in Operational Research**, DOI `10.1111/itor.13276` | Modelo real de una empresa con **18 restricciones (duras/blandas)** y **5 objetivos (2 en competencia)**; compara **NSGA-II, NSGA-III, MOEA/D, IBEA y SPEA2**, con operadores propios y fase de ajuste, sobre datos reales del catálogo de la compañía publicados para la comunidad. Es el espejo académico de nuestro `moea_benchmark`, pero con datos privados de empresa y sin modo determinista declarado. |
 | 2024 | **Moreira & de Freitas**, *A CP-SAT Approach for Academic Resource Timetabling in Higher Education Institutions*, IEEE **ITHET**, DOI `10.1109/ithet61869.2024.10837617` | Modelo interactivo con OR-Tools CP-SAT probado en **11 instancias reales** de una universidad pública. Muestra que CP-SAT es ya la vía estándar en el mundo real; no entrega frente multiobjetivo. |
 | 2024 | **Abgaryan, Harutyunyan & Cazenave**, *LLMs can Schedule*, [arXiv:2408.06993](https://arxiv.org/abs/2408.06993) | Entrena LLMs con un dataset supervisado de **120k** instancias de *job shop scheduling* y reporta desempeño comparable a otros enfoques neuronales. Contexto para nuestro ADR-5: con datos y tarea adecuados el LLM puede calcular; aquí no hay ni dataset ni garantía de reglas duras. |
-| 2024 | **Opris, Dang, Neumann & Sudholt**, *Runtime Analyses of NSGA-III on Many-Objective Problems*, [arXiv:2404.11433](https://arxiv.org/abs/2404.11433) (GECCO 2024) | Análisis teórico de NSGA-III para un número arbitrario de objetivos; da guías para escalar **número de puntos de referencia y tamaño de población**. Respalda la discusión de `docs/MOEAS.md` sobre `n_partitions=2 → 21 direcciones` en 6D. |
+| 2024 | **Opris, Dang, Neumann & Sudholt**, *Runtime Analyses of NSGA-III on Many-Objective Problems*, [arXiv:2404.11433](https://arxiv.org/abs/2404.11433) (GECCO 2024) | Análisis teórico de NSGA-III para un número arbitrario de objetivos; da guías para escalar **número de puntos de referencia y tamaño de población**. Respalda la discusión de `docs/moeas.md` sobre `n_partitions=2 → 21 direcciones` en 6D. |
 | 2025 | **Gu, Krish, Sohail, Thakur, Sabrina & Fan**, *From Integer Programming to Machine Learning: A Technical Review on Solving University Timetabling Problems*, **Computation** 13(1):10, DOI `10.3390/computation13010010` | Revisión de **95 modelos de programación entera (1990–2023)**: CPLEX es el solver más frecuente y OR-Tools CP-SAT aparece en 1 modelo; identifica los híbridos con ML como trabajo futuro. Sitúa nuestro híbrido CP-SAT + LightGBM con cautela dentro de la tendencia. |
 | 2025 | **Atias & Doychev**, *LLM Implementation for Multi-Objective University Timetabling: Technical Description*, IEEE **ICAI**, DOI `10.1109/icai67591.2025.11325059` | Evalúa **11 LLMs (1B–27B)** en CPU con una máquina de estados LangGraph sobre **5 dimensiones** de horario universitario; reporta mejor consistencia de Gemma3:12B frente a Llama. Es un intento real de *optimizar* con LLM, justo el rol que ADR-5 prohíbe aquí por falta de verificación de factibilidad. |
 | 2026 | **Oukhouya, Oukhouya & Azami Hassani**, *A three-phase constraint programming approach for school timetabling*, **Scientific African**, DOI `10.1016/j.sciaf.2026.e03806` | Descomposición secuencial en 3 fases con CP-SAT sobre instancias inspiradas en **colegios marroquíes reales** (de <13 aulas/9 grupos a ≥31 aulas/20 grupos). Demuestra el valor de descomponer el modelo cuando la instancia crece: una de las adaptaciones que recomendamos en §3. |
@@ -232,7 +232,7 @@ responder *«¿qué se rompió y dónde?»* sin abrir el motor.
 
 ### X2 · Comparación de 4 MOEAs con presupuesto igual y semilla común
 
-`docs/MOEAS.md` y `data/benchmark_moea.json` no dicen «NSGA-II gana». Dicen
+`docs/moeas.md` y `data/benchmark_moea.json` no dicen «NSGA-II gana». Dicen
 algo más útil para un reclutador: **se diseñó un experimento justo**. Los cuatro
 algoritmos de `pymoo` 0.6.1 (NSGA-II, NSGA-III, RVEA, MOEA/D) reciben
 **exactamente los mismos 9 horarios ya factibles** (CP-SAT + 12 iteraciones de
@@ -259,7 +259,7 @@ está en el **diseño controlado y la honestidad del empate**, no en una medalla
 
 ### X3 · Modo determinista 3/3 y presupuesto por evaluaciones
 
-`docs/DETERMINISMO.md` demuestra por qué «fijar la semilla» no basta: el
+`docs/determinism.md` demuestra por qué «fijar la semilla» no basta: el
 optimizador principal corta por `time.monotonic()`, así que con la misma semilla
 42 y el mismo límite nominal de 25 s produjo **1/3 repeticiones idénticas**
 (frentes de 3, 14 y 7 soluciones; `hv_2d` de 0.5134 a 0.5306). El modo aditivo
@@ -293,7 +293,7 @@ aquí se separó con nitidez **optimización** de **ingesta real**:
   Facultad de Ingeniería (semestre 2027-1, docentes `DOC-###`, sin PII de
   alumnos), con URL, fecha de consulta, normalización documentada y auditoría
   informativa de traslapes.
-- Nivel 6 añade el puente (`puente_mexico.py`, `docs/PUENTE-REAL-MEXICO.md`):
+- Nivel 6 añade el puente (`puente_mexico.py`, `docs/mexico-data-bridge.md`):
   cada fuente mexicana se analiza **por separado**, se publica `cobertura_agregada`
   y `brecha_para_school_instance` (falta matrícula real por grupo, aforo del
   mismo plantel, disponibilidad docente, equipamiento por aula, días completos)
@@ -306,7 +306,7 @@ cifras.
 
 ### X5 · Kit reutilizable con la misma auditoría fuera de la escuela
 
-`docs/KIT-REUTILIZABLE.md` y `horarios_pareto/kit/` separan el vocabulario del
+`docs/kit.md` y `horarios_pareto/kit/` separan el vocabulario del
 dominio del motor: dos plantillas —guardias hospitalarias en dos sedes y
 aplicación de exámenes en aulas— se resuelven con **0 violaciones en las 30
 reglas duras** y frentes de **46** y **43** soluciones (`seed=42`), con la misma

@@ -13,7 +13,7 @@ Public Mexican documents show the same pattern:
 
 These cases motivate the **30 hard rules (H01–H30)** (no clashes, capacity, availability, shift/buffer, accessibility, lab/equipment, completeness) and the **6 conflicting objectives** (student gaps, teacher preferences, room changes, load balance, room efficiency, fragility/backup). The optimizer returns a valid **Pareto front** so a human decision maker chooses.
 
-## Real data (honest)
+## Real data used
 
 Public data exists but is fragmented. We use real public/anonymized rows as evidence/bridge only:
 - `data/real/unam_fi_2027_1.csv` — 57 UNAM Engineering schedule rows (public HTML SSA, 2027-1; teacher names anonymized to `DOC-###`).
@@ -22,7 +22,7 @@ Public data exists but is fragmented. We use real public/anonymized rows as evid
 
 No single public source provides, for the same campus, real enrollment + room capacity + teacher availability + equipment. Therefore optimization runs on a **synthetic instance that simulates Mexican 2-shift structure** (morning/afternoon, 8 blocks, lunch/cleaning block, shared rooms/labs). No invented data.
 
-## Verified sources (links)
+## Verified sources 
 
 | ID | Institution | Document | Link | Status |
 |---|---|---|---|---|
@@ -50,7 +50,7 @@ No single public source provides, for the same campus, real enrollment + room ca
 
 ## Hard rules reference
 
-See the visual summary: [`docs/reglas_duras_30.svg`](reglas_duras_30.svg).  
+See the visual summary: [`docs/30-hard-rules.svg`](30-hard-rules.svg).  
 Full rule text is in `data/resultados.json` (`hard_rules`) and enforced by `horarios_pareto/validator.py`.
 
 ## Notes

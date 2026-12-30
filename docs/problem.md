@@ -8,7 +8,7 @@
 > **Aviso de datos:** la instancia ejecutada en este repositorio es **100 % sintética y
 > reproducible** (`seed=42`). Las cifras citadas provienen de `data/resultados.json`;
 > no representan a ninguna escuela real. Los dolores documentados en instituciones
-> mexicanas están en [`docs/CASOS-REALES.md`](CASOS-REALES.md).
+> mexicanas están en [`docs/real-cases.md`](real-cases.md).
 
 ---
 
@@ -95,13 +95,13 @@ viene dado por el catálogo de la instancia.
 
 - **Datos reales de alumnos, docentes o instituciones**: no hay nombres ni
   matrículas reales en el repositorio; la inspiración documentada está en
-  [`docs/CASOS-REALES.md`](CASOS-REALES.md).
+  [`docs/real-cases.md`](real-cases.md).
 - **Asignación automática de alumnos a grupos ni diseño de malla curricular**: los
   grupos, sus alumnos y sus prerrequisitos son datos de entrada.
 - **Calendario anual, exámenes, pagos, transporte ni nómina**: solo se modelan
   eventos institucionales que bloquean franjas (`SchoolEvent`).
 - **Optimización en un solo plantel gigante ni acoplamiento entre sedes**: la
-  escala se mide replicando planteles disjuntos (ver `docs/DECISIONES.md`, ADR-7).
+  escala se mide replicando planteles disjuntos (ver `docs/decisions.md`, ADR-7).
 - **Decisiones tomadas por un modelo de lenguaje**: el LLM, si se usa, solo narra
   cifras ya validadas; nunca asigna clases ni certifica factibilidad.
 
@@ -109,7 +109,7 @@ viene dado por el catálogo de la instancia.
 
 ## 4. Modelo: conjuntos, parámetros y variables
 
-La notación sigue [`docs/FORMULACION.md`](FORMULACION.md), que contiene las
+La notación sigue [`docs/formulation.md`](formulation.md), que contiene las
 ecuaciones completas. Aquí se da la versión legible.
 
 ### 4.1 Conjuntos
@@ -303,7 +303,7 @@ tres condiciones siguientes, en este orden:
 
 Criterio adicional de honestidad: los resultados negativos también se reportan.
 En la corrida base el surrogate de DL se **descartó** porque no superó a
-LightGBM (ver `docs/DECISIONES.md`, ADR-3), y la línea base se publica con sus
+LightGBM (ver `docs/decisions.md`, ADR-3), y la línea base se publica con sus
 485 violaciones sin disfrazarla.
 
 ---
@@ -341,10 +341,10 @@ esa es precisamente la garantía que hace auditable al horario.
 
 | Pregunta | Documento / código |
 |---|---|
-| ¿De dónde salen estos dolores en instituciones mexicanas? | [`docs/CASOS-REALES.md`](CASOS-REALES.md) |
-| ¿Cuáles son las ecuaciones exactas y la matriz de conflictos? | [`docs/FORMULACION.md`](FORMULACION.md) |
-| ¿Cómo se conectan las capas y dónde se cargan datos reales? | [`docs/ARQUITECTURA.md`](ARQUITECTURA.md) |
-| ¿Por qué se eligió cada técnica y cuándo se revertiría? | [`docs/DECISIONES.md`](DECISIONES.md) |
+| ¿De dónde salen estos dolores en instituciones mexicanas? | [`docs/real-cases.md`](real-cases.md) |
+| ¿Cuáles son las ecuaciones exactas y la matriz de conflictos? | [`docs/formulation.md`](formulation.md) |
+| ¿Cómo se conectan las capas y dónde se cargan datos reales? | [`docs/architecture.md`](architecture.md) |
+| ¿Por qué se eligió cada técnica y cuándo se revertiría? | [`docs/decisions.md`](DECISIONES.md) |
 | Fuente ejecutable de reglas y objetivos | `horarios_pareto/validator.py`, `horarios_pareto/objectives.py` |
 | Construcción del frente | `horarios_pareto/optimizer.py` |
 | Resultados verificables de la corrida base | `data/resultados.json` (semilla 42) |

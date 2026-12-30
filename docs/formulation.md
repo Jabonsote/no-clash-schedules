@@ -605,7 +605,7 @@ subproblema donde es competente y se descarta explícitamente donde no lo es.
 
 ### 4.2 Viabilidad en hardware local (CPU, sin GPU)
 
-Conforme a ADR-3 (`docs/DECISIONES.md`) y al `README.md`, el pipeline completo
+Conforme a ADR-3 (`docs/decisions.md`) y al `README.md`, el pipeline completo
 se ejecuta en **CPU local, sin GPU, sin CUDA/PyTorch y sin servicios externos**:
 
 - **Todo el cómputo es CPU.** CP-SAT (búsqueda combinatoria), LNS, NSGA-II,

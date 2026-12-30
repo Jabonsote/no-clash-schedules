@@ -3,7 +3,7 @@
 > **Gancho.** Una prepa, un hospital y un centro de exámenes no comparten
 > reglas, pero sí comparten el muro: **las duras no se negocian, solo se
 > parametrizan**. Como decía el backlog de adaptaciones
-> ([`docs/REFERENCIAS-Y-ADAPTACION.md`](REFERENCIAS-Y-ADAPTACION.md), P0·1),
+> ([`docs/references.md`](references.md), P0·1),
 > una escuela, un hospital y un centro de exámenes no tienen las mismas reglas,
 > pero sí el mismo motor.
 >

@@ -137,7 +137,7 @@ vacío `()`; no se almacenan datos personales de alumnos.
   instancia que ejecuta `optimizer.optimize()` sigue siendo sintética hasta que
   un único plantel entregue matrícula, aforo de aulas de docencia, equipamiento
   y disponibilidad docente con identificadores coherentes
-  (`docs/PUENTE-REAL-MEXICO.md`).
+  (`docs/mexico-data-bridge.md`).
 - **Cobertura no es validez.** Un 100 % de cobertura mide celdas no vacías, no
   que el día esté entre `Lun` y `Vie`, que el bloque sea `B0`..`B8` o
   `HH:MM-HH:MM`, ni que no haya traslapes. Esas validaciones viven en
