@@ -16084,5 +16084,67 @@
       "run": 31,
       "seed_moea": 31
     }
-  ]
+  ],
+  "statistical_tests": {
+    "metric": "hv_2d",
+    "n_runs": 31,
+    "paired_by": "run/seed_moea (same instance + same feasible seed pool)",
+    "friedman": {
+      "statistic": 11.967273,
+      "p_value": 0.007496,
+      "significant_0_05": true
+    },
+    "pairwise_wilcoxon_holm": [
+      {
+        "a": "NSGA-III",
+        "b": "SMS-EMOA",
+        "wilcoxon_statistic": 177.5,
+        "p_value_raw": 0.78232,
+        "p_holm": 0.78232,
+        "significant_0_05": false
+      },
+      {
+        "a": "NSGA-III",
+        "b": "MOEA/D",
+        "wilcoxon_statistic": 79.0,
+        "p_value_raw": 0.122798,
+        "p_holm": 0.368394,
+        "significant_0_05": false
+      },
+      {
+        "a": "NSGA-III",
+        "b": "RVEA",
+        "wilcoxon_statistic": 97.0,
+        "p_value_raw": 0.0091,
+        "p_holm": 0.0546,
+        "significant_0_05": false
+      },
+      {
+        "a": "SMS-EMOA",
+        "b": "MOEA/D",
+        "wilcoxon_statistic": 95.0,
+        "p_value_raw": 0.190413,
+        "p_holm": 0.380826,
+        "significant_0_05": false
+      },
+      {
+        "a": "SMS-EMOA",
+        "b": "RVEA",
+        "wilcoxon_statistic": 99.5,
+        "p_value_raw": 0.010723,
+        "p_holm": 0.0546,
+        "significant_0_05": false
+      },
+      {
+        "a": "MOEA/D",
+        "b": "RVEA",
+        "wilcoxon_statistic": 100.0,
+        "p_value_raw": 0.011053,
+        "p_holm": 0.0546,
+        "significant_0_05": false
+      }
+    ],
+    "alpha": 0.05,
+    "interpretation": "Friedman test detects a global difference (p=0.007496, alpha=0.05), but after Holm correction no pairwise difference remains significant (smallest adjusted p=0.0546: RVEA vs NSGA-III / SMS-EMOA / MOEA/D). Medians and IQRs overlap heavily (0.53057–0.53060), so practical difference is negligible on this one synthetic instance/budget. Reported honestly: no clear winner."
+  }
 }

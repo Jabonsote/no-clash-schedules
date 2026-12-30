@@ -72,6 +72,51 @@ def _stats(values: list[float]) -> dict:
         "iqr": round(q3 - q1, 6),
     }
 
+def _statistical_tests(corridas: list[dict], algos: list[str], metric: str = "hv_2d") -> dict:
+    """Paired non-parametric tests over 31 runs (same run seed = pairing)."""
+    by_run = {}
+    for r in corridas:
+        by_run.setdefault(r["run"], {})[r["algoritmo"]] = float(r[metric])
+    runs = sorted(by_run)
+    if not runs or any(a not in by_run[runs[0]] for a in algos):
+        return {"error": "missing paired data"}
+    data = [[by_run[run][a] for run in runs] for a in algos]
+    result = {"metric": metric, "n_runs": len(runs), "paired_by": "run/seed_moea (same instance + same feasible seed pool)"}
+    try:
+        from scipy import stats as spstats
+        friedman_stat, friedman_p = spstats.friedmanchisquare(*data)
+        result["friedman"] = {"statistic": round(float(friedman_stat), 6), "p_value": round(float(friedman_p), 6), "significant_0_05": bool(friedman_p < 0.05)}
+        pairs = []
+        for i in range(len(algos)):
+            for j in range(i + 1, len(algos)):
+                x = [by_run[run][algos[i]] for run in runs]
+                y = [by_run[run][algos[j]] for run in runs]
+                try:
+                    w, p = spstats.wilcoxon(x, y, zero_method="wilcox", alternative="two-sided")
+                    pairs.append({"a": algos[i], "b": algos[j], "wilcoxon_statistic": round(float(w), 6), "p_value_raw": round(float(p), 6)})
+                except Exception as e:
+                    pairs.append({"a": algos[i], "b": algos[j], "wilcoxon_statistic": None, "p_value_raw": None, "note": str(e)})
+        valid = sorted([pitem for pitem in pairs if pitem.get("p_value_raw") is not None], key=lambda t: t["p_value_raw"])
+        m = len(valid)
+        for k, item in enumerate(valid, start=1):
+            item["p_holm"] = round(min(1.0, item["p_value_raw"] * (m - k + 1)), 6)
+        prev = 0.0
+        for item in valid:
+            item["p_holm"] = round(max(prev, item["p_holm"]), 6)
+            prev = item["p_holm"]
+        for item in valid:
+            item["significant_0_05"] = item["p_holm"] < 0.05
+        result["pairwise_wilcoxon_holm"] = pairs
+        result["alpha"] = 0.05
+        result["interpretation"] = (
+            "Friedman detects a global difference when p<0.05; pairwise Wilcoxon signed-rank uses Holm correction. "
+            "Interpret with median/IQR overlap and the single synthetic instance/budget limitation."
+        )
+    except Exception as e:  # noqa: BLE001 - optional stats dependency
+        result["error"] = str(e)
+        result["note"] = "Install scipy for Friedman/Wilcoxon tests."
+    return result
+
 
 def _consolidar_frentes(frentes: list[dict]) -> list[dict]:
     """Une frentes y filtra por no dominancia (Pareto consolidado)."""
@@ -160,6 +205,8 @@ def run_estadistico(*, runs: int = 31, budget: int = 120, time_limit: float = 30
     ranking_hv = sorted(ALGORITMOS, key=lambda n: resumen[n]["hv_2d"]["median"], reverse=True)
     ranking_spacing = sorted(ALGORITMOS, key=lambda n: resumen[n]["spacing"]["median"])
 
+    statistical_tests = _statistical_tests(corridas, list(ALGORITMOS), metric="hv_2d")
+
     payload = {
         "meta": {
             "fecha_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
@@ -196,6 +243,7 @@ def run_estadistico(*, runs: int = 31, budget: int = 120, time_limit: float = 30
             "objetivos": list(HV_OBJECTIVE_NAMES),
             "soluciones": consolidado_items,
         },
+        "statistical_tests": statistical_tests,
         "_run_vectors": run_fronts,
     }
     return payload

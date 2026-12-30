@@ -5,8 +5,10 @@ Build **valid schedules** (0 hard-rule violations) for schools, hospitals, or ex
 ## Why
 Scheduling fails in real life because of hard conflicts (room/teacher/group clashes, capacity, availability, shifts) and conflicting goals (fewer student gaps vs. better room use vs. teacher preferences). This project makes those trade-offs explicit and auditable.
 
+**30 hard rules:** every solution must pass H01–H30 (no clashes, capacity, availability, shifts, labs, accessibility, completeness). See [`docs/reglas_duras_30.svg`](docs/reglas_duras_30.svg).
+
 ## What it does
-- Generates a feasible timetable with **CP-SAT** (30 hard rules) and improves it with **LNS + NSGA-III/SMS-EMOA** (and compares MOEA/D, RVEA).
+- Generates a feasible timetable with **CP-SAT** (satisfies all 30 hard rules) and improves it with **LNS + NSGA-III/SMS-EMOA** (indicator-based). For evidence, it also compares **MOEA/D** and **RVEA** under the same budget.
 - Returns multiple valid solutions (Pareto front) instead of one “perfect” answer.
 - Lets a human decision maker pick by priorities (students/teachers/operations/custom) or knee point.
 - Supports other domains via a JSON kit (school / hospital shifts / exams) and **shadow mode** (test changes without touching the official schedule).
@@ -39,10 +41,12 @@ python3 -m horarios_pareto.kit horarios_pareto/kit/ejemplos/hospital_guardias.js
 Dataset template (fill and run): `horarios_pareto/kit/ejemplos/plantilla_horario_escolar.json` (school instance) or `horarios_pareto/kit/ejemplos/*.json` (hospital/exams kit).
 
 ## Evidence (reproducible, with trade-offs)
-- `data/resultados.json` (seed 42): **485 → 0 hard-rule violations**. Objective trade-offs (baseline → selected valid solution): teacher-preference penalty 33.5→2.5, room changes 462→142, load std 4.68→2.67, room-efficiency 2.00→1.92, fragility 0.463→0.267; student gaps 0.049→0.399 (worse in this pick, which is why a Pareto front is shown).
+- `data/resultados.json` (seed 42): **485 → 0 hard-rule violations** across 30 hard rules. Trade-offs (baseline → selected valid solution): teacher-preference 33.5→2.5, room changes 462→142, load std 4.68→2.67, room efficiency 2.00→1.92, fragility 0.463→0.267; student gaps 0.049→0.399 (worse in this pick — that’s why a Pareto front is shown).
 - `data/benchmark_semillas.json`: 10/10 seeds valid (0 violations).
-- `data/benchmark_moea_31.json` (+ CSVs): 31 runs/algorithm, consolidated non-dominated front, **HV only** (2D). Median/IQR overlap = no clear winner. Limitation: one synthetic instance.
+- `data/benchmark_moea_31.json` (+ CSVs/POFs): 31 paired runs/algorithm, same feasible seed pool, consolidated non-dominated front, **HV 2D only**. Statistical test (Friedman + Wilcoxon-Holm): global p=0.0075, but **no pairwise difference remains significant after Holm correction** (smallest adjusted p=0.0546); medians/IQR overlap (0.53057–0.53060) => **no clear winner**. Limitation: one synthetic instance/budget.
 - ML: LightGBM demand forecast used only when it beats baseline; DL surrogate tested and discarded (negative result reported).
+
+![30 hard rules](docs/reglas_duras_30.svg)
 
 ## What an institution can do
 1. Fill/export data in the JSON kit format (groups, teachers, rooms, availability/preferences).
