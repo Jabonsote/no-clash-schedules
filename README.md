@@ -127,15 +127,6 @@ reloj **se leen del archivo**, nunca se congelan aquí para evitar desincronizac
 | **Datos públicos mexicanos** | **10 fuentes verificadas con HTTP 200** y **57 + 60 filas reales** en `data/real/` (`unam_fi_2027_1.csv`, `unam_fm_cupo_grupos_2017.csv`), inventariadas en `data/real/fuentes_capacidad.md`; `data/real/puente_mexico.json` consolida **11 fuentes**, **117 filas tabulares** y **10 ítems de brecha**. | **Los datos existen, pero fragmentados**: cupo ≠ matrícula ≠ aforo de aula; los aforos numéricos publicados son de auditorios, no de las aulas de esos horarios. No hay `SchoolInstance` real: ver [`docs/PUENTE-REAL-MEXICO.md`](docs/PUENTE-REAL-MEXICO.md). |
 | **Replicabilidad a otros dominios** | Maquinaria separada en `horarios_pareto/kit/`, con contrato en [`docs/KIT-REUTILIZABLE.md`](docs/KIT-REUTILIZABLE.md) y comparativa honesta en [`docs/REFERENCIAS-Y-ADAPTACION.md`](docs/REFERENCIAS-Y-ADAPTACION.md) (Nivel 6, en preparación). | El **patrón** se puede adaptar a turnos hospitalarios u otras asignaciones; **ninguna cifra** de esta prepa sintética se transfiere sin medir de nuevo. |
 
----
-
-## Cómo presentar los datos (portafolio)
-
-- **Dolor → conflicto → solución → evidencia → límite** (storytelling): el README y `site/index.html` cuentan el caso México; el detalle técnico está en `docs/`.
-- **Visual principal:** 485 violaciones → 0 (barras), rejilla semanal, frente de Pareto (dispersión 2D), tabla de reglas H01–H30 y comparación de 4 MOEAs.
-- **Prueba estadística MOEA:** 31 ejecuciones independientes por algoritmo + frente consolidado no dominado (`data/benchmark_moea_31.json`, `data/benchmark_moea_31_corridas.csv`, `data/benchmark_moea_31_frente_consolidado.csv`). Ver [`docs/MOEAS.md`](docs/MOEAS.md).
-- **Uso en escuela (tutorial simple):** [`docs/TUTORIAL-USO-ESCUELA.md`](docs/TUTORIAL-USO-ESCUELA.md) (formato de entrada, modo sombra, exportación CSV/ICS/HTML).
-- **Fuentes de verdad (no hardcodear):** `data/resultados.json` (corrida base), `data/benchmark_semillas.json` (10 semillas), `data/benchmark_moea.json` (4 MOEAs), `data/benchmark_moea_31.json`/CSVs (31 corridas), `data/real/puente_mexico.json` (datos MX).
 
 ## Comandos exactos
 
