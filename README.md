@@ -33,7 +33,7 @@ python3 -m noclash.pipeline      # build results
 streamlit run noclash/app.py     # open interactive demo
 ```
 
-Optional (run a kit example):
+Run a kit example:
 ```bash
 python3 -m noclash.kit noclash/kit/examples/school_template.json --out result.json
 ```

@@ -21,7 +21,7 @@ from noclash.validator import HARD_RULES, validate
 EXAMPLES = Path(__file__).resolve().parent.parent / "noclash" / "kit" / "examples"
 ROW_KEYS = {
     "task_id", "label", "actor_id", "resource_id", "day", "day_name",
-    "block", "block_label", "time", "duration", "turno", "participants",
+    "block", "block_label", "time", "duration", "shift", "participants",
 }
 TEMPLATES = ("hospital_shifts.json", "exam_rooms.json")
 
@@ -146,17 +146,17 @@ def test_desadaptar_filas_coherentes(configs, instances, schedules):
     """Las filas genéricas describen el mismo horario y auditan H01–H30."""
     for name, cfg in configs.items():
         payload = desadaptar(instances[name], schedules[name], cfg)
-        rows = payload["filas"]
+        rows = payload["assignments"]
         assert len(rows) == len(schedules[name].meetings)
-        assert payload["validacion"]["valid"] is True
-        assert payload["resumen"]["violaciones"] == 0
+        assert payload["validation"]["valid"] is True
+        assert payload["summary"]["hard_rule_violations"] == 0
         tasks = {t.id: t for t in cfg.tasks}
         for row in rows:
             assert set(row) == ROW_KEYS
             task = tasks[row["task_id"]]
             assert row["label"] == task.label
             assert row["actor_id"] == task.actor_id
-            assert row["turno"] == task.turno
+            assert row["shift"] == task.turno
             assert row["participants"] == list(task.participant_ids)
             assert row["day_name"] == cfg.days[row["day"]]
             assert row["block_label"].startswith("B")
@@ -173,11 +173,11 @@ def test_ejecutar_escribe_json_valido(name, tmp_path):
     assert out_path.exists()
     written = json.loads(out_path.read_text(encoding="utf-8"))
     assert written == payload
-    assert payload["resumen"]["violaciones"] == 0
-    assert payload["resumen"]["filas"] > 0
-    assert payload["validacion"]["valid"] is True
-    assert payload["frente_pareto"]
-    assert isinstance(payload["demanda"], dict)
+    assert payload["summary"]["hard_rule_violations"] == 0
+    assert payload["summary"]["total_assignments"] > 0
+    assert payload["validation"]["valid"] is True
+    assert payload["pareto_front"]
+    assert isinstance(payload["demand"], dict)
     # Sin histórico cae a baseline; con histórico también puede caer clearamente
     # si el modelo no baja el MAE en ≥ 2 % frente al último valor conocido.
-    assert payload["demanda"]["uses_model"] in (True, False)
+    assert payload["demand"]["uses_model"] in (True, False)

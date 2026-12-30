@@ -39,11 +39,11 @@ def _resolver(
 
     best = result.front[0]
     payload = desadaptar(instance, best, config)
-    payload["semilla"] = int(seed)
-    payload["tiempo_limite_s"] = float(time_limit)
-    payload["demanda"] = demand.to_dict()
-    payload["optimizacion"] = dict(result.metrics)
-    payload["frente_pareto"] = [
+    payload["seed"] = int(seed)
+    payload["time_limit_s"] = float(time_limit)
+    payload["demand"] = demand.to_dict()
+    payload["optimization"] = dict(result.metrics)
+    payload["pareto_front"] = [
         {
             "estrategia": s.strategy,
             "objective_vector": s.meta.get("objective_vector", []),
@@ -57,9 +57,9 @@ def _resolver(
         target = Path(out_path)
     elif not isinstance(config_path, dict):
         source = Path(config_path)
-        target = source.with_name(f"{source.stem}-horario.json")
+        target = source.with_name(f"{source.stem}-schedule.json")
     if target is not None:
-        payload["archivo_salida"] = str(target)
+        payload["output_file"] = str(target)
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_text(
             json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
@@ -110,22 +110,21 @@ def main() -> None:
                 schedule,
                 instance,
                 args.export_dir,
-                title=payload.get("configuracion","Schedule"),
+                title=payload.get("config", payload.get("configuracion","Schedule")),
             )
     except (ValueError, RuntimeError) as exc:
         parser.exit(status=1, message=f"Error: {exc}\n")
 
-    resumen = payload["resumen"]
-    demanda = payload["demanda"]
-    assignments = resumen.get("total_asignaciones", resumen.get("filas", "?"))
-    violations = resumen.get("violaciones_reglas_duras", resumen.get("violaciones", "?"))
+    summary = payload["summary"]
+    demand = payload.get("demand", {})
     print(
-        f"Schedule: {assignments} assignments | "
-        f"violations={violations} | "
-        f"demand={demanda.get('note','')}"
+        f"Schedule: {summary['total_assignments']} assignments | "
+        f"violations={summary['hard_rule_violations']} | "
+        f"demand={demand.get('note','')}"
     )
-    if payload.get("archivo_salida"):
-        print(f"Output: {payload['archivo_salida']}")
+    out = payload.get("output_file")
+    if out:
+        print(f"Output: {out}")
     if exportados:
         print("Exported:")
         for name, path in exportados.items():

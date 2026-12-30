@@ -236,14 +236,14 @@ def test_cli_exportar_dir(hospital, tmp_path, monkeypatch, capsys):
     )
     cli.main()
     captured = capsys.readouterr().out
-    assert "Exportación en:" in captured
+    assert "Exported:" in captured
 
     payload = json.loads(out_json.read_text(encoding="utf-8"))
-    assert payload["resumen"]["violaciones"] == 0
-    assert payload["resumen"]["filas"] == len(hospital[1].meetings)
+    assert payload["summary"]["hard_rule_violations"] == 0
+    assert payload["summary"]["total_assignments"] == len(hospital[1].meetings)
     assert {p.name for p in export_dir.iterdir()} == ARCHIVOS
     ics_text = (export_dir / "horario.ics").read_text(encoding="utf-8")
-    assert _unfold_ics(ics_text).count("BEGIN:VEVENT") == payload["resumen"]["filas"]
+    assert _unfold_ics(ics_text).count("BEGIN:VEVENT") == payload["summary"]["total_assignments"]
 
 
 def test_sin_exportar_dir_no_escribe_archivos(tmp_path, monkeypatch, capsys):
@@ -256,6 +256,6 @@ def test_sin_exportar_dir_no_escribe_archivos(tmp_path, monkeypatch, capsys):
     )
     cli.main()
     captured = capsys.readouterr().out
-    assert "Exportación en:" not in captured
+    assert "Exported:" not in captured
     assert out_json.is_file()
     assert not (tmp_path / "horario.ics").exists()

@@ -59,7 +59,7 @@ def _historical_records(config: DomainConfig, task_map: dict[str, TaskSpec]) -> 
                 period=str(payload.get("period", "P1")),
                 group_id=task.id,
                 course_id=str(payload.get("course_id", task.id)),
-                turno=str(payload.get("turno", task.turno)),
+                turno=str(payload.get("shift", task.turno)),
                 semester=int(payload.get("semester", task.semester)),
                 area=str(payload.get("area", task.category or config.domain)),
                 capacity=capacity,
@@ -192,10 +192,10 @@ def desadaptar(
         rows.append(
             {
                 "task_id": meeting.group_id,
-                "etiqueta": course.name if course else (task.label if task else meeting.group_id),
+                "label": course.name if course else (task.label if task else meeting.group_id),
                 "actor_id": meeting.professor_id,
                 "resource_id": meeting.room_id,
-                "dia": meeting.day,
+                "day": meeting.day,
                 "day_name": (
                     instance.days[meeting.day]
                     if 0 <= meeting.day < len(instance.days)
@@ -205,23 +205,23 @@ def desadaptar(
                 "block_label": f"B{meeting.block}",
                 "time": f"{start}-{end}" if start and end else "",
                 "duration": meeting.duration,
-                "turno": group.turno if group else "",
+                "shift": group.turno if group else "",
                 "participants": list(task.participant_ids) if task else [],
             }
         )
     report = validate(instance, schedule)
     return {
-        "dominio": config.domain,
-        "configuracion": config.name,
-        "instancia_id": instance.id,
-        "estrategia": schedule.strategy,
-        "filas": rows,
-        "validacion": report.to_dict(),
-        "resumen": {
-            "filas": len(rows),
-            "tareas": len(config.tasks),
-            "recursos_usados": len({row["resource_id"] for row in rows}),
-            "violaciones": len(report.violations),
-            "reglas_verificadas": report.hard_checked,
+        "domain": config.domain,
+        "config": config.name,
+        "instance_id": instance.id,
+        "strategy": schedule.strategy,
+        "assignments": rows,
+        "validation": report.to_dict(),
+        "summary": {
+            "total_assignments": len(rows),
+            "total_requests": len(config.tasks),
+            "resources_used": len({row["resource_id"] for row in rows}),
+            "hard_rule_violations": len(report.violations),
+            "hard_rules_checked": report.hard_checked,
         },
     }
