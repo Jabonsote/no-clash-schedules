@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif">
+<defs>
+  <linearGradient id="g1" x1="0" x2="1"><stop offset="0%" stop-color="#0f2a2a"/><stop offset="100%" stop-color="#111c2e"/></linearGradient>
+  <linearGradient id="g2" x1="0" x2="1"><stop offset="0%" stop-color="#2a1f0a"/><stop offset="100%" stop-color="#111c2e"/></linearGradient>
+</defs>
+<rect width="1280" height="720" fill="#0b1220" rx="28"/>
+<text x="60" y="72" fill="#f1f5f9" font-size="46" font-weight="800">No-Clash Schedules</text>
+<text x="60" y="112" fill="#cbd5e1" font-size="24">Valid timetables (0 hard-rule violations) + Pareto trade-offs · Mexico case (UNAM/IPN/CECyT) + reusable kit</text>
+<rect x="60" y="145" width="360" height="170" rx="20" fill="url(#g1)" stroke="#1e4b4f"/>
+<text x="90" y="190" fill="#94a3b8" font-size="20">Hard-rule violations</text>
+<text x="90" y="255" fill="#5eead4" font-size="72" font-weight="800">485 → 0</text>
+<text x="90" y="292" fill="#cbd5e1" font-size="18">30 hard rules (H01–H30) · CP-SAT feasible seed</text>
+<rect x="440" y="145" width="260" height="170" rx="20" fill="#111c2e" stroke="#24344d"/>
+<text x="470" y="190" fill="#94a3b8" font-size="20">Pareto options</text>
+<text x="470" y="255" fill="#60a5fa" font-size="72" font-weight="800">42</text>
+<text x="470" y="292" fill="#cbd5e1" font-size="18">valid trade-off schedules</text>
+<rect x="720" y="145" width="260" height="170" rx="20" fill="#111c2e" stroke="#24344d"/>
+<text x="750" y="190" fill="#94a3b8" font-size="20">Robustness</text>
+<text x="750" y="255" fill="#5eead4" font-size="72" font-weight="800">10/10</text>
+<text x="750" y="292" fill="#cbd5e1" font-size="18">seeds valid (0 violations)</text>
+<rect x="1000" y="145" width="220" height="170" rx="20" fill="#111c2e" stroke="#24344d"/>
+<text x="1030" y="190" fill="#94a3b8" font-size="20">MOEAs</text>
+<text x="1030" y="250" fill="#f59e0b" font-size="54" font-weight="800">4</text>
+<text x="1030" y="286" fill="#cbd5e1" font-size="16">NSGA-III · SMS-EMOA</text>
+<text x="1030" y="308" fill="#cbd5e1" font-size="16">MOEA/D · RVEA</text>
+<rect x="60" y="345" width="560" height="305" rx="20" fill="#111c2e" stroke="#24344d"/>
+<text x="90" y="390" fill="#f1f5f9" font-size="28" font-weight="700">What it does</text>
+<circle cx="102" cy="430" r="6" fill="#5eead4"/><text x="122" y="437" fill="#e2e8f0" font-size="22">Builds a feasible schedule (hard rules: clashes, capacity, shifts, labs).</text>
+<circle cx="102" cy="470" r="6" fill="#5eead4"/><text x="122" y="477" fill="#e2e8f0" font-size="22">Optimizes 6 conflicting objectives (gaps, preferences, moves, load, rooms, backup).</text>
+<circle cx="102" cy="510" r="6" fill="#5eead4"/><text x="122" y="517" fill="#e2e8f0" font-size="22">Shows a Pareto front + Decision Maker (pick by priorities / knee point).</text>
+<circle cx="102" cy="550" r="6" fill="#5eead4"/><text x="122" y="557" fill="#e2e8f0" font-size="22">Reusable kit: school, hospital shifts, exams (JSON + CLI).</text>
+<circle cx="102" cy="590" r="6" fill="#5eead4"/><text x="122" y="597" fill="#e2e8f0" font-size="22">Real public data (Mexico): 57 UNAM FI + 60 UNAM FM rows (anonymized).</text>
+<text x="122" y="632" fill="#94a3b8" font-size="17">Honest: synthetic simulated-Mexico instance for optimization; real data is fragmented (no single complete source).</text>
+<rect x="640" y="345" width="580" height="305" rx="20" fill="#111c2e" stroke="#24344d"/>
+<text x="670" y="390" fill="#f1f5f9" font-size="28" font-weight="700">ML / DL (honest evidence)</text>
+<text x="670" y="430" fill="#94a3b8" font-size="18">Demand forecast (used only if it beats baseline by ≥2%)</text>
+<text x="670" y="470" fill="#e2e8f0" font-size="22">LightGBM MAE</text><text x="900" y="470" fill="#5eead4" font-size="28" font-weight="700">0.80</text>
+<text x="980" y="470" fill="#94a3b8" font-size="20">vs baseline 1.00  → adopted</text>
+<rect x="670" y="486" width="500" height="10" rx="5" fill="#1f2f46"/>
+<rect x="670" y="486" width="400" height="10" rx="5" fill="#5eead4"/>
+<rect x="670" y="500" width="500" height="10" rx="5" fill="#1f2f46"/>
+<rect x="670" y="500" width="500" height="10" rx="5" fill="#64748b"/>
+<text x="670" y="545" fill="#e2e8f0" font-size="22">DL surrogate (MLP, synthetic candidates)</text>
+<text x="670" y="575" fill="#94a3b8" font-size="20">MLP MAE 0.00493  vs  LightGBM 0.00460  → <tspan fill="#fb7185" font-weight="700">discarded</tspan> (negative result reported)</text>
+<text x="670" y="620" fill="#94a3b8" font-size="17">MOEA stats: 31 runs/algorithm, consolidated non-dominated front, HV 2D only. No “magic winner”.</text>
+</svg>

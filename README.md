@@ -19,9 +19,14 @@ Scheduling fails in real life because of hard conflicts (room/teacher/group clas
 ## Demo / visualization
 - Interactive (recommended): `streamlit run horarios_pareto/app.py` — schedule grid, Pareto front (click a point to inspect), Decision Maker, rules audit, real-data bridge.
 - Static: open `site/index.html`.
-- Result figure (31 runs/algorithm, consolidated non-dominated front, HV):  
 
-![MOEA comparison](docs/moea_31_resultados.svg)
+![Results summary](docs/resultados_resumen.svg)
+
+![Pipeline](docs/pipeline_animado.svg)
+
+![ML evidence](docs/ml_evidencia.svg)
+
+![MOEA comparison (31 runs/algorithm, consolidated non-dominated front, HV 2D)](docs/moea_31_resultados.svg)
 
 ## Quick start
 ```bash
