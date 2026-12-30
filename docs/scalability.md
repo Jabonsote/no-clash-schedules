@@ -1,32 +1,32 @@
-# Escalabilidad y límites honestos
+# Escalabilidad y límites clears
 
-## Advertencia de honestidad
+## Note
 
 Esta medición **replica planteles independientes sin acoplamiento entre ellos**. Sirve
 para observar cómo crecen el tamaño del modelo y el tiempo de cómputo al sumar
 unidades completas, pero **NO simula un plantel único gigante**, ni traslados entre
 sedes, ni docentes o aulas compartidas, ni contención de recursos entre planteles.
-Cualquier conclusión sobre "escalabilidad" queda acotada a ese experimento.
+Cualquier conclusión sobre "scale_benchmarkbilidad" queda acotada a ese experimento.
 
 ## Método
 
 - Instancia base: `generator.generate_instance(42)` (26 grupos, 61 sesiones, 11 aulas,
   14 docentes, 220 alumnos, 15 cursos, 5 eventos, 140 registros históricos).
-- `escala.instancia_escalada(factor, seed=42)`:
+- `scale_benchmark.instancia_scale_benchmarkda(factor, seed=42)`:
   - Para `factor == 1.0` devuelve la instancia base sin modificaciones.
   - Para `factor > 1` construye `planteles = ceil(factor)` copias disjuntas con IDs
     prefijados `P1-`, `P2-`, ... en `rooms`, `professors`, `courses`, `groups`,
     `students`, `events`, `historical` y `baseline`; `SessionSpec.id` y
     `Course.prerequisites` se remapean al mismo plantel.
   - Fracción de grupos por plantel `j`: `min(1.0, factor - (j - 1))`; el recorte es
-    determinista (primeros `round(26 * fracción)` grupos ordenados por ID). Así,
+    determinism (primeros `round(26 * fracción)` grupos ordenados por ID). Así,
     `factor = 1.5` da P1=26 y P2=13 grupos (39 en total) y `factor = 2.0` da
     P1=26 y P2=26 (52 en total).
   - Los recursos (aulas, docentes, alumnos, cursos, eventos) de cada plantel se
     replican completos y **nunca se comparten**; los eventos por grupo y el histórico
     se acotan a los grupos conservados en ese plantel.
   - Todo es serializable con `io.save_instance` / `io.load_instance` (round-trip exacto).
-- `escala.benchmark_escala(factores=(1.0, 1.5, 2.0), seed=42, time_limit=30.0)`:
+- `scale_benchmark.benchmark_scale_benchmark(factores=(1.0, 1.5, 2.0), seed=42, time_limit=30.0)`:
   ejecuta `optimizer.optimize` con la misma semilla y el mismo presupuesto por factor,
   **sin pronóstico de demanda** (para comparar el mismo problema subyacente), y valida
   la mejor solución del frente con `validator.validate()`.
@@ -35,7 +35,7 @@ Cualquier conclusión sobre "escalabilidad" queda acotada a ese experimento.
 
 ## Resultados reales
 
-Leídos de `data/benchmark_escala.json` (fecha UTC `2026-12-28T07:21:01+00:00`,
+Leídos de `data/benchmark_scale_benchmark.json` (fecha UTC `2026-12-28T07:21:01+00:00`,
 Python 3.12.2, OR-Tools 9.15.6755, NumPy 2.4.6, pymoo 0.6.1.6, Linux x86_64,
 semilla 42, `time_limit=30.0` por factor):
 
@@ -57,13 +57,13 @@ encontradas pasaron `validate()` con **0 violaciones** de las 30 reglas duras.
    posición, por lo que el solver puede dedicar el presupuesto a mejorar esa solución
    en lugar de certificar saturación; `_solve_model` descarta estados `UNKNOWN`.
    En esta corrida el factor 1.5 no alcanzó semilla factible dentro del presupuesto
-   pese a que `build_cpsat_feasible(instancia_escalada(1.5), seed=42, time_limit=30.0)`
+   pese a que `build_cpsat_feasible(instancia_scale_benchmarkda(1.5), seed=42, time_limit=30.0)`
    sí devolvió una solución válida en 14.7 s en una prueba de diagnóstico: la
    instancia no es infactible, **el límite de reloj de la fase de semilla sí lo es**.
    En otra ejecución con idéntica semilla, factores y presupuesto, los tres factores
    fueron factibles con frentes de 70, 8 y 1 soluciones (tiempos 29.806, 30.994 y
    31.089 s). Esa variabilidad se reporta para no presentar una sola corrida como
-   garantía de escalabilidad.
+   garantía de scale_benchmarkbilidad.
 2. **LNS / NSGA-II quedan sin presupuesto.** Cuando CP-SAT consume el presupuesto,
    el número de evaluaciones cae (221 en factor 1.0 frente a 20 en factor 2.0), las
    mejoras LNS de 124 a 3 y el frente de Pareto de 56 a 5 soluciones. El cuello
@@ -98,8 +98,8 @@ encontradas pasaron `validate()` con **0 violaciones** de las 30 reglas duras.
 - Los tiempos dependen del reloj de pared y de la carga de la máquina; CP-SAT con
   `num_workers=1` y límites temporales puede dar resultados distintos entre ejecuciones
   aunque la semilla sea la misma. Para reproducir la tabla, usa
-  `python3 -m horarios_pareto.escala` y lee el JSON generado.
-- No se incluye el pronóstico de demanda (`ml_demanda`) en el benchmark, ni
-  contingencias, ni interacción entre sedes. Por tanto, estos números **no**
+  `python3 -m noclash.scale_benchmark` y lee el JSON generado.
+- No se incluye el pronóstico de demanda (`demand_ml`) en el benchmark, ni
+  contingencys, ni interacción entre sedes. Por tanto, estos números **no**
   respaldan afirmaciones sobre un plantel único de gran tamaño ni sobre traslados
   entre sedes.

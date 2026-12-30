@@ -1,4 +1,4 @@
-"""Pruebas de cada familia de reglas duras mediante mutaciones deterministas.
+"""Pruebas de cada familia de reglas duras mediante mutaciones determinisms.
 
 Cada mutación afecta una sola asignación del horario o una sola entidad de una
 copia de la instancia, partiendo siempre de un horario factible verificado.
@@ -10,8 +10,8 @@ from dataclasses import replace
 
 import pytest
 
-from horarios_pareto import domain as D
-from horarios_pareto import generator, optimizer, validator
+from noclash import domain as D
+from noclash import generator, optimizer, validator
 
 _LAB_TOKENS = ("lab", "laboratorio", "laboratorios")
 

@@ -1,4 +1,4 @@
-"""Pruebas del pronóstico de demanda y de la regla de honestidad del modelo."""
+"""Pruebas del pronóstico de demanda y de la rule del modelo."""
 
 from __future__ import annotations
 
@@ -6,19 +6,19 @@ import math
 
 import pytest
 
-from horarios_pareto import generator, ml_demanda
+from noclash import generator, demand_ml
 
 
 @pytest.fixture(scope="module")
 def instance():
-    """Instancia sintética determinista compartida por las pruebas del módulo."""
+    """Instancia sintética determinism compartida por las pruebas del módulo."""
     return generator.generate_instance(42)
 
 
 @pytest.fixture(scope="module")
 def demand(instance):
     """Resultado del entrenamiento tabular con corte temporal."""
-    return ml_demanda.train_demand_model(instance)
+    return demand_ml.train_demand_model(instance)
 
 
 def test_forecast_cubre_todos_los_grupos_dentro_de_limites(instance, demand):
@@ -38,7 +38,7 @@ def test_forecast_cubre_todos_los_grupos_dentro_de_limites(instance, demand):
     assert isinstance(demand.split_info, str) and demand.split_info
 
 
-def test_maes_finitos_y_regla_de_honestidad(demand):
+def test_maes_finitos_y_regla_adopcion(demand):
     """Los MAE son finitos y uses_model solo es True si supera el baseline en un 2 %."""
     assert math.isfinite(demand.mae_model)
     assert math.isfinite(demand.mae_baseline)
@@ -52,7 +52,7 @@ def test_fallback_sin_historial_suficiente(instance):
     """Con historial insuficiente no se activa el modelo y se usa la matrícula declarada."""
     tiny = generator.generate_instance(42)
     tiny.historical = tiny.historical[:2]
-    result = ml_demanda.train_demand_model(tiny)
+    result = demand_ml.train_demand_model(tiny)
     assert result.uses_model is False
     assert result.mae_model == 0.0
     assert result.mae_baseline == 0.0

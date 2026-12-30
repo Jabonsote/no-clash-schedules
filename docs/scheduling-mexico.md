@@ -2,7 +2,7 @@
 
 > **K3 · Procesos reales MX** · Investigación web verificada con `web_search` / `web_fetch` (consulta: 29–30 de diciembre de 2026).
 > **35 documentos únicos verificados con HTTP 200 y contenido leído** (22 leídos en esta investigación + 13 ya verificados en [`docs/real-cases.md`](real-cases.md) y [`data/real/fuentes_capacidad.md`](../data/real/fuentes_capacidad.md)); **19 URL intentadas sin verificación**, con códigos HTTP en la sección final.
-> **Aviso de honestidad:** este documento describe **procesos y artefactos públicos**, no copia datos de alumnos, docentes ni instituciones al repositorio. Los nombres de personas que aparecen en los PDFs consultados se omiten deliberadamente (PII). La instancia ejecutable de este proyecto sigue siendo 100 % sintética (`seed=42`). Donde no hay evidencia pública se dice **«no documentado públicamente»**, no se supone.
+> **Note:** este documento describe **procesos y artefactos públicos**, no copia datos de alumnos, docentes ni instituciones al repositorio. Los nombres de personas que aparecen en los PDFs consultados se omiten deliberadamente (PII). La instancia ejecutable de este proyecto sigue siendo 100 % sintética (`seed=42`). Donde no hay evidencia pública se dice **«no documentado públicamente»**, no se supone.
 
 ---
 
@@ -62,7 +62,7 @@ Los horarios grupales publicados por CECyT 7 ([V24], turno matutino `1IM…` 07:
 | **UNAM Facultad de Medicina** | «RELACIÓN DE GRUPOS» (2017): `BLOQUE HORARIO`, `GRUPO`, `CLAVE`, `ASIGNATURA`, **`CUPO = 40`** en las 60 filas extraídas; sin día, salón ni docente ([V26], fragmento en `data/real/unam_fm_cupo_grupos_2017.csv`) | **PDF** de salida; autoría **no documentada públicamente** |
 | **UNAM FI · Posgrado** | «Horarios del programa de Posgrado» (Plan 4108, sello 9/1/26): `¿Cupo? Si hay cupo` (indicador booleano por color azul/rojo), `Horario` (día+rango), `Salón`, `Profesor`; muchos salones «COMÚN ACUERDO» o vacíos ([V27]) | **PDF**; autoría interna **no documentada públicamente** |
 | **UDG · SIIAU** | Portal con catálogo de materias, carreras y oferta académica ([V25]); pantalla *Horario del profesor* por código y ciclo escolar ([V22]) | **SIIAU / SIIAU Escolar** (consulta pública). **Quién arma la rejilla y con qué herramienta: no documentado públicamente** |
-| **UABC · FIAD (Ensenada)** | Página de *Horarios 2027-1* por programa educativo, más un enlace explícito **«Horarios de salones»** ([V9]) que abre una instancia alojada en **`fiad.edupage.org/timetable/`**, con pie *«Powered by aSc EduPage»* y enlace a *aSc Timetables* ([V10]) | **aSc EduPage / aSc TimeTables** (único caso de software de horarios con evidencia institucional pública en esta investigación). *Salvedad honesta:* la instancia conserva datos de contacto de plantilla («La dirección de su escuela va aquí»), así que se verifica el despliegue público de aSc, **no** el alcance completo de su uso administrativo |
+| **UABC · FIAD (Ensenada)** | Página de *Horarios 2027-1* por programa educativo, más un enlace explícito **«Horarios de salones»** ([V9]) que abre una instancia alojada en **`fiad.edupage.org/timetable/`**, con pie *«Powered by aSc EduPage»* y enlace a *aSc Timetables* ([V10]) | **aSc EduPage / aSc TimeTables** (único caso de software de horarios con evidencia institucional pública en esta investigación). *Salvedad clear:* la instancia conserva datos de contacto de plantilla («La dirección de su escuela va aquí»), así que se verifica el despliegue público de aSc, **no** el alcance completo de su uso administrativo |
 | **UAEMEX · UAEM Temascaltepec** | *Horario de clases 2024-A* de Contaduría: una página por **aula** (`AULA: 11`, `10`, `09`, `12`), rejilla lunes–viernes con bloques de 2 h y, al pie, tabla **`NOMBRE DEL PROFESOR / MATERIA / HORAS / TOTAL`** (28, 30, 32, 24 h) ([V8]) | **PDF**; el propio artefacto revela la lógica: primero se llena el aula y luego se cuadra la carga docente. Autoría **no documentada públicamente** |
 | **BUAP** | Se verificó la página *Programación Académica* de la Dirección de Educación Superior ([V4]) y el selector de periodos del *Horario Dinámico* en el índice de búsqueda, pero el PDF de programación y el autoservicio **no pudieron abrirse** (504, ver sección final) | **No documentado públicamente** con contenido leído |
 
@@ -118,7 +118,7 @@ Y lo rodea de una estructura deroles precisa:
 | Arts. 12 y 17 | **Un director y un subdirector por cada turno** (salvo disposición superior) | Cada turno tiene su propio responsable de formulación |
 | Art. 19 | El director «planear, organizar, dirigir y evaluar» y **presidir el Consejo Técnico Escolar** | Autoridad final y convocatoria |
 | Art. 21 V, XII | Subdirector: vigilar documentación de control escolar y **formular horarios de todas las actividades** | Quien arma la rejilla |
-| Art. 15 y 19 XVIII | SEP designa y adscribe personal conforme al Reglamento de Condiciones Generales de Trabajo y al **Reglamento de Escalafón**; el director propone nombramientos/remociones | El docente **no es una variable libre** del optimizador: llega por adscripción y escalafón |
+| Art. 15 y 19 XVIII | SEP designa y adscribe personal conforme al Reglamento de Condiciones Generales de Trabajo y al **Reglamento de Escalafón**; el director propone nombramientos/remociones | El docente **no es una variable libre** del optimizador: llega por adscripción y scale_benchmarkfón |
 | Arts. 31–38 | **Consejo Técnico Escolar**: director (presidente), secretario electo, subdirectores, **un jefe local de clase por cada área o asignatura**, orientador y representantes de alumnos, cooperativa y padres; sesiones ordinarias al final de cada periodo de evaluación; **«por ningún motivo darán lugar a la suspensión de clases»** | El CTE es un **evento que bloquea franjas sin liberar aulas**; los jefes locales son el vínculo por asignatura |
 | Arts. 39–43 | **Academias locales** por especialidad o área, presididas por el jefe local, para asuntos técnico-pedagógicos | Coordinación vertical por asignatura |
 | Arts. 24 y 66 | Maestros con horas de servicio escolar siguen normas de la Dirección General de Educación Secundaria; el plantel maneja **plantillas y nóminas** | Carga docente como expediente administrativo |
@@ -148,9 +148,9 @@ Cuando juntas los tres actos, el conflicto deja de ser abstracto. Esto es lo que
 
 ---
 
-## Qué aporta Horarios-Pareto
+## Qué aporta No-Clash Schedules
 
-Nuestro modelo no intenta reemplazar ninguna de esas instituciones; ataca **la capa que todas comparten y ninguna valida en conjunto**: decidir `(día, bloque, aula)` para cada sesión garantizando 30 reglas duras y explorando compromisos medibles. En la corrida base (`data/resultados.json`, semilla 42, instancia sintética de 26 grupos, 61 sesiones, 14 docentes, 11 aulas, 220 alumnos, 5 eventos): **485 violaciones** en la línea base artesanal → **0 violaciones** en la mejor solución, con **42 soluciones no dominadas**.
+Nuestro modelo no intenta reemplazar ninguna de esas instituciones; ataca **la capa que todas comparten y ninguna valida en conjunto**: decidir `(día, bloque, aula)` para cada sesión garantizando 30 reglas duras y explorando compromisos medibles. En la corrida base (`data/results.json`, semilla 42, instancia sintética de 26 grupos, 61 sesiones, 14 docentes, 11 aulas, 220 alumnos, 5 eventos): **485 violaciones** en la línea base artesanal → **0 violaciones** en la mejor solución, con **42 soluciones no dominadas**.
 
 ### Mapeo a las reglas duras H01–H30
 
@@ -167,27 +167,27 @@ Los **6 objetivos en conflicto (O1–O6)** traducen los compromisos que los acto
 
 ### Mapeo al kit reutilizable
 
-**Nota de implementación:** el mapeo se hace contra los módulos reales del repositorio (`horarios_pareto/kit/`, `validator.py`, `domain.py`) y contra los datos que una escuela tendría que exportar.
+**Nota de implementación:** el mapeo se hace contra los módulos reales del repositorio (`noclash/kit/`, `validator.py`, `domain.py`) y contra los datos que una escuela tendría que exportar.
 
 | Pieza reutilizable (módulo actual) | Qué toma de los procesos reales | Para qué institución / nivel |
 |---|---|---|
 | `domain.py` (`SchoolInstance`, `SchoolEvent`, `TURNS`, `Meeting`) | Dos turnos y horas de entrada/salida ([V15], [V20], [V24]); eventos aprobados por Consejo Técnico ([V6], [V20]) | Prepa y secundaria de dos turnos; universidad con bloques |
-| `ingesta_real.py` + `auditoria_real.py` | PDFs con `grupo, día, bloque, salón, docente, cupo` ([V1], [V3], [V8], [V17], [V26], [V27], [V28], [V29]) — **nunca mezclando instituciones** | Puente de datos públicos, con anonimización `DOC-###` |
+| `real_ingest.py` + `real_audit.py` | PDFs con `grupo, día, bloque, salón, docente, cupo` ([V1], [V3], [V8], [V17], [V26], [V27], [V28], [V29]) — **nunca mezclando instituciones** | Puente de datos públicos, con anonimización `DOC-###` |
 | `validator.py` (`HARD_RULES`, `validate()`) | Traslapes UNAM FI, cupo ENP/ESIQIE, laboratorio SAES/LABSYS, buffer entre turnos EPO 87 | Los tres niveles |
-| `ml_demanda.py` (LightGBM con corte temporal + fallback) | Encuesta previa de asignaturas FI ([V3]) y cupo/ocupabilidad DINÁMICA ESIQIE ([V7]) como señales de demanda **si un plantel las compartiera** | Universidades y preparatorias con historial |
+| `demand_ml.py` (LightGBM con corte temporal + fallback) | Encuesta previa de asignaturas FI ([V3]) y cupo/ocupabilidad DINÁMICA ESIQIE ([V7]) como señales de demanda **si un plantel las compartiera** | Universidades y preparatorias con historial |
 | `optimizer.py` (CP-SAT → LNS → NSGA-II) | Generación de alternativas (`varias propuestas de horario` de ESIQIE [V7]) con puerta dura de factibilidad | Los tres niveles |
 | `objectives.py` (O1–O6) | Huecos, caminatas entre edificios (croquis [V19], [V34]), carga docente ([V8]) y respaldo ante imprevistos ([V1]) | Los tres niveles |
-| `contingencia.py` | Cambios de último momento ([V1], [V3]), modificación de sección de laboratorio por Gestión Escolar ([V7]), apertura de grupos por sin vacantes ([V3]) | Universidades y preparatorias |
-| `explicador.py`, `pipeline.py`, `app.py`, `build_site.py` | Trazabilidad de decisiones y evidencia auditable frente a convocatorias y PDFs | Portafolio / demo |
+| `contingency.py` | Cambios de último momento ([V1], [V3]), modificación de sección de laboratorio por Gestión Escolar ([V7]), apertura de grupos por sin vacantes ([V3]) | Universidades y preparatorias |
+| `explainer.py`, `pipeline.py`, `app.py`, `build_site.py` | Trazabilidad de decisiones y evidencia auditable frente a convocatorias y PDFs | Portafolio / demo |
 
 ---
 
 ## Qué NO puede sustituir todavía
 
-La honestidad es el diferenciador. Con la evidencia verificada, **Horarios-Pareto no puede reemplazar**:
+La clarity es el diferenciador. Con la evidencia verificada, **No-Clash Schedules no puede reemplazar**:
 
 1. **La autoridad académica y colegiada.** Las Divisiones de la FI ([V1], [V3]), los departamentos académicos del IPN ([V7]), la Jefatura de Proyecto de Formación Técnica y la Dirección de CONALEP ([V17], [V18]), el director y el Consejo Técnico de la secundaria ([V20]) toman decisiones normativas, dictámenes y aprobaciones. Nuestro modelo **propone y audita**; no firma.
-2. **La decisión de oferta, cupos y contratación.** Ampliar cupos, abrir un grupo, cerrarlo por baja matrícula o cubrir un `VACANTE 17` ([V3], [V17]) son decisiones presupuestarias y laborales (escalafón, adscripción, Sindicato: [V20], [V21]) fuera de `SchoolInstance`.
+2. **La decisión de oferta, cupos y contratación.** Ampliar cupos, abrir un grupo, cerrarlo por baja matrícula o cubrir un `VACANTE 17` ([V3], [V17]) son decisiones presupuestarias y laborales (scale_benchmarkfón, adscripción, Sindicato: [V20], [V21]) fuera de `SchoolInstance`.
 3. **La inscripción, las citas y los sistemas transversales.** No sustituye SIAE, SAES, LABSYS, DEO, SIIAU ni el cobro/validación de documentos ([V3], [V7], [V22], [V25]); no asigna alumnos a grupos ni determina seriación oficial ([V5]).
 4. **Sustituciones diarias y avisos en tiempo real.** Los cambios de último momento y las suplencias necesitan un canal de notificación, un registro de asistencia y un responsable de turno; eso hoy lo hace el personal escolar (y, donde se compró, aSc *Suplencia* [V13], [V11]).
 5. **Correr con datos reales de un plantel hoy.** Como demuestra [`data/real/fuentes_capacidad.md`](../data/real/fuentes_capacidad.md), **no existe una fuente pública** que reúna para un mismo plantel: matrícula real por grupo, aforo de **aulas de docencia**, disponibilidad docente y equipamiento. Los aforos verificados son de auditorios/salas de renta ([V30]–[V32]) y la ficha RVOE ([V33]) es una **plantilla vacía**. Sin esos datos no se construye una `SchoolInstance` real sin inventar campos.
@@ -196,8 +196,8 @@ La honestidad es el diferenciador. Con la evidencia verificada, **Horarios-Paret
 
 ### Tres hallazgos accionables para el proyecto
 
-1. **Modelar el calendario de oleadas, no solo el bloque semanal.** UNAM FI publica grupos el 1 de julio, salones el 15 de agosto y permite cambios el 21/24 ([V3]); ESIQIE abre una «consulta de asignaturas sin vacantes» que deriva en ampliación de cupos o nuevos grupos ([V3], [V7]). Incorporar `SchoolEvent` de **corte de publicación** y una acción de contingencia «abrir grupo / ampliar cupo» con evidencia de quién la autoriza cerraría la brecha entre «horario válido» y «horario inscribible».
-2. **Tratar «profesor no asignado» como contingencia de primera clase.** `VACANTE 6/10/16/17/19` en CONALEP ([V17]) y «profesor por asignar» en FI ([V3]) significan que H03/H09/H22 se verifican sobre un docente que quizá aún no existe. Un estado explícito de vacante docente y una métrica de fragilidad docente en O6 harían el modelo honesto ante el dolor más visible de los PDFs reales.
+1. **Modelar el calendario de oleadas, no solo el bloque semanal.** UNAM FI publica grupos el 1 de julio, salones el 15 de agosto y permite cambios el 21/24 ([V3]); ESIQIE abre una «consulta de asignaturas sin vacantes» que deriva en ampliación de cupos o nuevos grupos ([V3], [V7]). Incorporar `SchoolEvent` de **corte de publicación** y una acción de contingency «abrir grupo / ampliar cupo» con evidencia de quién la autoriza cerraría la brecha entre «horario válido» y «horario inscribible».
+2. **Tratar «profesor no asignado» como contingency de primera clase.** `VACANTE 6/10/16/17/19` en CONALEP ([V17]) y «profesor por asignar» en FI ([V3]) significan que H03/H09/H22 se verifican sobre un docente que quizá aún no existe. Un estado explícito de vacante docente y una métrica de fragilidad docente en O6 harían el modelo clear ante el dolor más visible de los PDFs reales.
 3. **Exportar las vistas que la coordinación ya usa y hacer configurable el buffer entre turnos.** UAEMEX publica *horario por aula* + *carga por docente* ([V8]); SIIAU *horario del profesor* + *oferta* ([V22], [V25]); UABC *programa* + *salones* ([V9], [V10]). Un exportador de «horario por salón» y «carga horaria por docente», junto con un `H12` parametrizable (porque EPO 87 publica 14:00→14:00 [V15]), permitiría cotejar nuestro resultado contra la documentación real **sin pedirle a la escuela que cambie su formato**.
 
 ---
@@ -227,7 +227,7 @@ La honestidad es el diferenciador. Con la evidencia verificada, **Horarios-Paret
 | **Director · Secundaria SEP** | Máxima autoridad; preside el Consejo Técnico Escolar; propone nombramientos | Acuerdo 98; **herramienta: no documentada públicamente** | [V20] (200) |
 | **Subdirector por turno · Secundaria SEP** | **Formula los horarios de todas las actividades escolares** y vigila control escolar | Acuerdo 98 art. 21 XII; **herramienta: no documentada públicamente** | [V20] (200) |
 | **Jefes locales de clase / Academias locales · Secundaria SEP** | Coordinación técnico-pedagógica por área o asignatura; vocales del CTE | Acuerdo 98 arts. 32, 39–43; **herramienta: no documentada públicamente** | [V20] (200) |
-| **SEP + Sindicato de Trabajadores de la Educación** | Designación y adscripción por escalafón; jornadas «oyendo el parecer del Sindicato» | Reglamento de Condiciones Generales de Trabajo del Personal de la SEP (marco laboral histórico); **incidencia en el horario semanal: no documentada públicamente** | [V20] (200), [V21] (200) |
+| **SEP + Sindicato de Trabajadores de la Educación** | Designación y adscripción por scale_benchmarkfón; jornadas «oyendo el parecer del Sindicato» | Reglamento de Condiciones Generales de Trabajo del Personal de la SEP (marco laboral histórico); **incidencia en el horario semanal: no documentada públicamente** | [V20] (200), [V21] (200) |
 | **Personal escolar / aSc (donde se adopta)** | Sustituciones, reserva de salas y avisos | **aSc Suplencia / EduPage** (evidencia de producto comercial, no de adopción en secundarias públicas MX) | [V14] (200), [V12] (200), [V13] (200) |
 
 ---

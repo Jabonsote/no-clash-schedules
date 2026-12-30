@@ -3,7 +3,7 @@ requires = ["setuptools>=68", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "horarios-pareto"
+name = "no-clash-schedules"
 version = "0.2.0"
 description = "Optimización multiobjetivo de horarios escolares con CP-SAT, NSGA-II y auditoría de reglas duras"
 readme = "README.md"
@@ -24,7 +24,7 @@ dependencies = [
 dev = ["pytest>=8", "ruff>=0.4"]
 
 [tool.setuptools.packages.find]
-include = ["horarios_pareto*"]
+include = ["noclash*"]
 
 [tool.pytest.ini_options]
 pythonpath = ["."]

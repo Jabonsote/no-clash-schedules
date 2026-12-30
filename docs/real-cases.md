@@ -1,7 +1,7 @@
 # Real documented cases and mapping to the model
 
 > **Documented inspiration, zero personal data in this repo.**
-> The sources below explain real, public scheduling pain in Mexican schools/universities. **No personal names, student IDs, or private data were copied into this repository.** The executable instance is 100% synthetic and reproducible (`generate_instance(seed=42)`). The only real public fragments stored in `data/real/` (**57 anonymized UNAM FI rows** and **60 UNAM FM group-capacity rows**) include provenance, contain no PII, and **do not feed the optimizer**. Performance numbers come from `data/resultados.json`.
+> The sources below explain real, public scheduling pain in Mexican schools/universities. **No personal names, student IDs, or private data were copied into this repository.** The executable instance is 100% synthetic and reproducible (`generate_instance(seed=42)`). The only real public fragments stored in `data/real/` (**57 anonymized UNAM FI rows** and **60 UNAM FM group-capacity rows**) include provenance, contain no PII, and **do not feed the optimizer**. Performance numbers come from `data/results.json`.
 
 ## Why this exists (real Mexico context)
 
@@ -18,7 +18,7 @@ These cases motivate the **30 hard rules (H01–H30)** (no clashes, capacity, av
 Public data exists but is fragmented. We use real public/anonymized rows as evidence/bridge only:
 - `data/real/unam_fi_2027_1.csv` — 57 UNAM Engineering schedule rows (public HTML SSA, 2027-1; teacher names anonymized to `DOC-###`).
 - `data/real/unam_fm_cupo_grupos_2017.csv` — 60 UNAM Medicine group-capacity rows.
-- `data/real/puente_mexico.json` — 11 verified Mexican sources, 117 tabular rows, 10 documented gaps.
+- `data/real/mexico_bridge.json` — 11 verified Mexican sources, 117 tabular rows, 10 documented gaps.
 
 No single public source provides, for the same campus, real enrollment + room capacity + teacher availability + equipment. Therefore optimization runs on a **synthetic instance that simulates Mexican 2-shift structure** (morning/afternoon, 8 blocks, lunch/cleaning block, shared rooms/labs). No invented data.
 
@@ -26,7 +26,7 @@ No single public source provides, for the same campus, real enrollment + room ca
 
 | ID | Institution | Document | Link | Status |
 |---|---|---|---|---|
-| F1 | UNAM ENP (Prepa 8) | Reinscription process (official page) | http://prepa8.unam.mx/ | Official site (PDF link may be intermittent) |
+| F1 | UNAM ENP (Prepa 8) | Reinscription process 2025–2026 (PDF) | http://prepa8.unam.mx/p8a/insc2026/Inscripcion_de_alumnos_2025.pdf | Public PDF |
 | F2 | UNAM ENP (Prepa 9) | Reinscriptions 2025–2026 | https://www.prepa9.unam.mx/alumno/info/Reinscripcion2026.pdf | Public PDF (HTTP 200) |
 | F3 | UNAM Engineering | Schedules / SSA | https://www.ssa.ingenieria.unam.mx/horarios.html | Public page (HTTP 200) |
 | F4 | IPN ESIQIE | Reinscription call 2026-1 | https://www.esiqie.ipn.mx/assets/files/esiqie/docs/inicio/banner/26-1/convocatoria-26-1.pdf | Public PDF (HTTP 200) |
@@ -50,8 +50,8 @@ No single public source provides, for the same campus, real enrollment + room ca
 
 ## Hard rules reference
 
-See the visual summary: [`docs/30-hard-rules.svg`](30-hard-rules.svg).  
-Full rule text is in `data/resultados.json` (`hard_rules`) and enforced by `horarios_pareto/validator.py`.
+See the visual summary: [`docs/30-hard-rules.svg`](30-hard-rules.svg). 
+Full rule text is in `data/results.json` (`hard_rules`) and enforced by `noclash/validator.py`.
 
 ## Notes
 

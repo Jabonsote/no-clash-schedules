@@ -1,12 +1,12 @@
 {
-  "formato": "horarios-pareto/ingesta-real",
+  "formato": "no-clash-schedules/ingesta-real",
   "version": 1,
   "Procedencia": {
     "fuente_url": "https://www.ssa.ingenieria.unam.mx/horarios.html",
     "institucion": "Universidad Nacional Autónoma de México — Facultad de Ingeniería (SSA)",
     "documento": "Horarios de asignaturas, semestre 2027-1; tablas HTML públicas de https://www.ssa.ingenieria.unam.mx/cj/tmp/programacion_horarios/1433.html (ANÁLISIS NUMÉRICO), https://www.ssa.ingenieria.unam.mx/cj/tmp/programacion_horarios/1644.html (BASES DE DATOS y LAB. BASES DE DATOS 6644), https://www.ssa.ingenieria.unam.mx/cj/tmp/programacion_horarios/406.html (INTELIGENCIA ARTIFICIAL) e índice https://www.ssa.ingenieria.unam.mx/cj/tmp/programacion_horarios/listaAsignatura.js; sello en la fuente: 'Horario Actualizado: 20:00:02 11-12-2026'. Fragmento de 57 filas, días Lun-Vie, con 'Mie' normalizado a 'Mié' y rangos 'HH:MM a HH:MM' normalizados a 'HH:MM-HH:MM'.",
     "fecha_consulta": "2026-12-28",
-    "licencia_o_nota": "Fuente institucional pública de consulta académica; la página no declara una licencia de reutilización, por lo que se usa un fragmento pequeño con fines de demostración académica y atribución explícita, sin fines comerciales. Sin datos personales de alumnos; docentes anonimizados de forma determinista a DOC-###. Consultar la fuente antes de cualquier uso posterior: las Divisiones Académicas pueden modificar los grupos en cualquier momento."
+    "licencia_o_nota": "Fuente institucional pública de consulta académica; la página no declara una licencia de reutilización, por lo que se usa un fragmento pequeño con fines de demostración académica y atribución explícita, sin fines comerciales. Sin datos personales de alumnos; docentes anonimizados de forma determinism a DOC-###. Consultar la fuente antes de cualquier uso posterior: las Divisiones Académicas pueden modificar los grupos en cualquier momento."
   },
   "conteos": {
     "filas_leidas": 57,
@@ -27,7 +27,7 @@
         "institucion": "Universidad Nacional Autónoma de México — Facultad de Ingeniería (SSA)",
         "documento": "Horarios de asignaturas, semestre 2027-1; tablas HTML públicas de https://www.ssa.ingenieria.unam.mx/cj/tmp/programacion_horarios/1433.html (ANÁLISIS NUMÉRICO), https://www.ssa.ingenieria.unam.mx/cj/tmp/programacion_horarios/1644.html (BASES DE DATOS y LAB. BASES DE DATOS 6644), https://www.ssa.ingenieria.unam.mx/cj/tmp/programacion_horarios/406.html (INTELIGENCIA ARTIFICIAL) e índice https://www.ssa.ingenieria.unam.mx/cj/tmp/programacion_horarios/listaAsignatura.js; sello en la fuente: 'Horario Actualizado: 20:00:02 11-12-2026'. Fragmento de 57 filas, días Lun-Vie, con 'Mie' normalizado a 'Mié' y rangos 'HH:MM a HH:MM' normalizados a 'HH:MM-HH:MM'.",
         "fecha_consulta": "2026-12-28",
-        "licencia_o_nota": "Fuente institucional pública de consulta académica; la página no declara una licencia de reutilización, por lo que se usa un fragmento pequeño con fines de demostración académica y atribución explícita, sin fines comerciales. Sin datos personales de alumnos; docentes anonimizados de forma determinista a DOC-###. Consultar la fuente antes de cualquier uso posterior: las Divisiones Académicas pueden modificar los grupos en cualquier momento."
+        "licencia_o_nota": "Fuente institucional pública de consulta académica; la página no declara una licencia de reutilización, por lo que se usa un fragmento pequeño con fines de demostración académica y atribución explícita, sin fines comerciales. Sin datos personales de alumnos; docentes anonimizados de forma determinism a DOC-###. Consultar la fuente antes de cualquier uso posterior: las Divisiones Académicas pueden modificar los grupos en cualquier momento."
       }
     },
     {
@@ -43,7 +43,7 @@
         "institucion": "Universidad Nacional Autónoma de México — Facultad de Ingeniería (SSA)",
         "documento": "Horarios de asignaturas, semestre 2027-1; tablas HTML públicas de https://www.ssa.ingenieria.unam.mx/cj/tmp/programacion_horarios/1433.html (ANÁLISIS NUMÉRICO), https://www.ssa.ingenieria.unam.mx/cj/tmp/programacion_horarios/1644.html (BASES DE DATOS y LAB. BASES DE DATOS 6644), https://www.ssa.ingenieria.unam.mx/cj/tmp/programacion_horarios/406.html (INTELIGENCIA ARTIFICIAL) e índice https://www.ssa.ingenieria.unam.mx/cj/tmp/programacion_horarios/listaAsignatura.js; sello en la fuente: 'Horario Actualizado: 20:00:02 11-12-2026'. Fragmento de 57 filas, días Lun-Vie, con 'Mie' normalizado a 'Mié' y rangos 'HH:MM a HH:MM' normalizados a 'HH:MM-HH:MM'.",
         "fecha_consulta": "2026-12-28",
-        "licencia_o_nota": "Fuente institucional pública de consulta académica; la página no declara una licencia de reutilización, por lo que se usa un fragmento pequeño con fines de demostración académica y atribución explícita, sin fines comerciales. Sin datos personales de alumnos; docentes anonimizados de forma determinista a DOC-###. Consultar la fuente antes de cualquier uso posterior: las Divisiones Académicas pueden modificar los grupos en cualquier momento."
+        "licencia_o_nota": "Fuente institucional pública de consulta académica; la página no declara una licencia de reutilización, por lo que se usa un fragmento pequeño con fines de demostración académica y atribución explícita, sin fines comerciales. Sin datos personales de alumnos; docentes anonimizados de forma determinism a DOC-###. Consultar la fuente antes de cualquier uso posterior: las Divisiones Académicas pueden modificar los grupos en cualquier momento."
       }
     },
     {
@@ -59,7 +59,7 @@
         "institucion": "Universidad Nacional Autónoma de México — Facultad de Ingeniería (SSA)",
         "documento": "Horarios de asignaturas, semestre 2027-1; tablas HTML públicas de https://www.ssa.ingenieria.unam.mx/cj/tmp/programacion_horarios/1433.html (ANÁLISIS NUMÉRICO), https://www.ssa.ingenieria.unam.mx/cj/tmp/programacion_horarios/1644.html (BASES DE DATOS y LAB. BASES DE DATOS 6644), https://www.ssa.ingenieria.unam.mx/cj/tmp/programacion_horarios/406.html (INTELIGENCIA ARTIFICIAL) e índice https://www.ssa.ingenieria.unam.mx/cj/tmp/programacion_horarios/listaAsignatura.js; sello en la fuente: 'Horario Actualizado: 20:00:02 11-12-2026'. Fragmento de 57 filas, días Lun-Vie, con 'Mie' normalizado a 'Mié' y rangos 'HH:MM a HH:MM' normalizados a 'HH:MM-HH:MM'.",
         "fecha_consulta": "2026-12-28",
-        "licencia_o_nota": "Fuente institucional pública de consulta académica; la página no declara una licencia de reutilización, por lo que se usa un fragmento pequeño con fines de demostración académica y atribución explícita, sin fines comerciales. Sin datos personales de alumnos; docentes anonimizados de forma determinista a DOC-###. Consultar la fuente antes de cualquier uso posterior: las Divisiones Académicas pueden modificar los grupos en cualquier momento."
+        "licencia_o_nota": "Fuente institucional pública de consulta académica; la página no declara una licencia de reutilización, por lo que se usa un fragmento pequeño con fines de demostración académica y atribución explícita, sin fines comerciales. Sin datos personales de alumnos; docentes anonimizados de forma determinism a DOC-###. Consultar la fuente antes de cualquier uso posterior: las Divisiones Académicas pueden modificar los grupos en cualquier momento."
       }
     },
     {
@@ -75,7 +75,7 @@
         "institucion": "Universidad Nacional Autónoma de México — Facultad de Ingeniería (SSA)",
         "documento": "Horarios de asignaturas, semestre 2027-1; tablas HTML públicas de https://www.ssa.ingenieria.unam.mx/cj/tmp/programacion_horarios/1433.html (ANÁLISIS NUMÉRICO), https://www.ssa.ingenieria.unam.mx/cj/tmp/programacion_horarios/1644.html (BASES DE DATOS y LAB. BASES DE DATOS 6644), https://www.ssa.ingenieria.unam.mx/cj/tmp/programacion_horarios/406.html (INTELIGENCIA ARTIFICIAL) e índice https://www.ssa.ingenieria.unam.mx/cj/tmp/programacion_horarios/listaAsignatura.js; sello en la fuente: 'Horario Actualizado: 20:00:02 11-12-2026'. Fragmento de 57 filas, días Lun-Vie, con 'Mie' normalizado a 'Mié' y rangos 'HH:MM a HH:MM' normalizados a 'HH:MM-HH:MM'.",
         "fecha_consulta": "2026-12-28",
-        "licencia_o_nota": "Fuente institucional pública de consulta académica; la página no declara una licencia de reutilización, por lo que se usa un fragmento pequeño con fines de demostración académica y atribución explícita, sin fines comerciales. Sin datos personales de alumnos; docentes anonimizados de forma determinista a DOC-###. Consultar la fuente antes de cualquier uso posterior: las Divisiones Académicas pueden modificar los grupos en cualquier momento."
+        "licencia_o_nota": "Fuente institucional pública de consulta académica; la página no declara una licencia de reutilización, por lo que se usa un fragmento pequeño con fines de demostración académica y atribución explícita, sin fines comerciales. Sin datos personales de alumnos; docentes anonimizados de forma determinism a DOC-###. Consultar la fuente antes de cualquier uso posterior: las Divisiones Académicas pueden modificar los grupos en cualquier momento."
       }
     },
     {
@@ -91,7 +91,7 @@
         "institucion": "Universidad Nacional Autónoma de México — Facultad de Ingeniería (SSA)",
         "documento": "Horarios de asignaturas, semestre 2027-1; tablas HTML públicas de https://www.ssa.ingenieria.unam.mx/cj/tmp/programacion_horarios/1433.html (ANÁLISIS NUMÉRICO), https://www.ssa.ingenieria.unam.mx/cj/tmp/programacion_horarios/1644.html (BASES DE DATOS y LAB. BASES DE DATOS 6644), https://www.ssa.ingenieria.unam.mx/cj/tmp/programacion_horarios/406.html (INTELIGENCIA ARTIFICIAL) e índice https://www.ssa.ingenieria.unam.mx/cj/tmp/programacion_horarios/listaAsignatura.js; sello en la fuente: 'Horario Actualizado: 20:00:02 11-12-2026'. Fragmento de 57 filas, días Lun-Vie, con 'Mie' normalizado a 'Mié' y rangos 'HH:MM a HH:MM' normalizados a 'HH:MM-HH:MM'.",
         "fecha_consulta": "2026-12-28",
-        "licencia_o_nota": "Fuente institucional pública de consulta académica; la página no declara una licencia de reutilización, por lo que se usa un fragmento pequeño con fines de demostración académica y atribución explícita, sin fines comerciales. Sin datos personales de alumnos; docentes anonimizados de forma determinista a DOC-###. Consultar la fuente antes de cualquier uso posterior: las Divisiones Académicas pueden modificar los grupos en cualquier momento."
+        "licencia_o_nota": "Fuente institucional pública de consulta académica; la página no declara una licencia de reutilización, por lo que se usa un fragmento pequeño con fines de demostración académica y atribución explícita, sin fines comerciales. Sin datos personales de alumnos; docentes anonimizados de forma determinism a DOC-###. Consultar la fuente antes de cualquier uso posterior: las Divisiones Académicas pueden modificar los grupos en cualquier momento."
       }
     },
     {
@@ -107,7 +107,7 @@
         "institucion": "Universidad Nacional Autónoma de México — Facultad de Ingeniería (SSA)",
         "documento": "Horarios de asignaturas, semestre 2027-1; tablas HTML públicas de https://www.ssa.ingenieria.unam.mx/cj/tmp/programacion_horarios/1433.html (ANÁLISIS NUMÉRICO), https://www.ssa.ingenieria.unam.mx/cj/tmp/programacion_horarios/1644.html (BASES DE DATOS y LAB. BASES DE DATOS 6644), https://www.ssa.ingenieria.unam.mx/cj/tmp/programacion_horarios/406.html (INTELIGENCIA ARTIFICIAL) e índice https://www.ssa.ingenieria.unam.mx/cj/tmp/programacion_horarios/listaAsignatura.js; sello en la fuente: 'Horario Actualizado: 20:00:02 11-12-2026'. Fragmento de 57 filas, días Lun-Vie, con 'Mie' normalizado a 'Mié' y rangos 'HH:MM a HH:MM' normalizados a 'HH:MM-HH:MM'.",
         "fecha_consulta": "2026-12-28",
-        "licencia_o_nota": "Fuente institucional pública de consulta académica; la página no declara una licencia de reutilización, por lo que se usa un fragmento pequeño con fines de demostración académica y atribución explícita, sin fines comerciales. Sin datos personales de alumnos; docentes anonimizados de forma determinista a DOC-###. Consultar la fuente antes de cualquier uso posterior: las Divisiones Académicas pueden modificar los grupos en cualquier momento."
+        "licencia_o_nota": "Fuente institucional pública de consulta académica; la página no declara una licencia de reutilización, por lo que se usa un fragmento pequeño con fines de demostración académica y atribución explícita, sin fines comerciales. Sin datos personales de alumnos; docentes anonimizados de forma determinism a DOC-###. Consultar la fuente antes de cualquier uso posterior: las Divisiones Académicas pueden modificar los grupos en cualquier momento."
       }
     },
     {
@@ -123,7 +123,7 @@
         "institucion": "Universidad Nacional Autónoma de México — Facultad de Ingeniería (SSA)",
         "documento": "Horarios de asignaturas, semestre 2027-1; tablas HTML públicas de https://www.ssa.ingenieria.unam.mx/cj/tmp/programacion_horarios/1433.html (ANÁLISIS NUMÉRICO), https://www.ssa.ingenieria.unam.mx/cj/tmp/programacion_horarios/1644.html (BASES DE DATOS y LAB. BASES DE DATOS 6644), https://www.ssa.ingenieria.unam.mx/cj/tmp/programacion_horarios/406.html (INTELIGENCIA ARTIFICIAL) e índice https://www.ssa.ingenieria.unam.mx/cj/tmp/programacion_horarios/listaAsignatura.js; sello en la fuente: 'Horario Actualizado: 20:00:02 11-12-2026'. Fragmento de 57 filas, días Lun-Vie, con 'Mie' normalizado a 'Mié' y rangos 'HH:MM a HH:MM' normalizados a 'HH:MM-HH:MM'.",
         "fecha_consulta": "2026-12-28",
-        "licencia_o_nota": "Fuente institucional pública de consulta académica; la página no declara una licencia de reutilización, por lo que se usa un fragmento pequeño con fines de demostración académica y atribución explícita, sin fines comerciales. Sin datos personales de alumnos; docentes anonimizados de forma determinista a DOC-###. Consultar la fuente antes de cualquier uso posterior: las Divisiones Académicas pueden modificar los grupos en cualquier momento."
+        "licencia_o_nota": "Fuente institucional pública de consulta académica; la página no declara una licencia de reutilización, por lo que se usa un fragmento pequeño con fines de demostración académica y atribución explícita, sin fines comerciales. Sin datos personales de alumnos; docentes anonimizados de forma determinism a DOC-###. Consultar la fuente antes de cualquier uso posterior: las Divisiones Académicas pueden modificar los grupos en cualquier momento."
       }
     },
     {
@@ -139,7 +139,7 @@
         "institucion": "Universidad Nacional Autónoma de México — Facultad de Ingeniería (SSA)",
         "documento": "Horarios de asignaturas, semestre 2027-1; tablas HTML públicas de https://www.ssa.ingenieria.unam.mx/cj/tmp/programacion_horarios/1433.html (ANÁLISIS NUMÉRICO), https://www.ssa.ingenieria.unam.mx/cj/tmp/programacion_horarios/1644.html (BASES DE DATOS y LAB. BASES DE DATOS 6644), https://www.ssa.ingenieria.unam.mx/cj/tmp/programacion_horarios/406.html (INTELIGENCIA ARTIFICIAL) e índice https://www.ssa.ingenieria.unam.mx/cj/tmp/programacion_horarios/listaAsignatura.js; sello en la fuente: 'Horario Actualizado: 20:00:02 11-12-2026'. Fragmento de 57 filas, días Lun-Vie, con 'Mie' normalizado a 'Mié' y rangos 'HH:MM a HH:MM' normalizados a 'HH:MM-HH:MM'.",
         "fecha_consulta": "2026-12-28",
-        "licencia_o_nota": "Fuente institucional pública de consulta académica; la página no declara una licencia de reutilización, por lo que se usa un fragmento pequeño con fines de demostración académica y atribución explícita, sin fines comerciales. Sin datos personales de alumnos; docentes anonimizados de forma determinista a DOC-###. Consultar la fuente antes de cualquier uso posterior: las Divisiones Académicas pueden modificar los grupos en cualquier momento."
+        "licencia_o_nota": "Fuente institucional pública de consulta académica; la página no declara una licencia de reutilización, por lo que se usa un fragmento pequeño con fines de demostración académica y atribución explícita, sin fines comerciales. Sin datos personales de alumnos; docentes anonimizados de forma determinism a DOC-###. Consultar la fuente antes de cualquier uso posterior: las Divisiones Académicas pueden modificar los grupos en cualquier momento."
       }
     },
     {
@@ -155,7 +155,7 @@
         "institucion": "Universidad Nacional Autónoma de México — Facultad de Ingeniería (SSA)",
         "documento": "Horarios de asignaturas, semestre 2027-1; tablas HTML públicas de https://www.ssa.ingenieria.unam.mx/cj/tmp/programacion_horarios/1433.html (ANÁLISIS NUMÉRICO), https://www.ssa.ingenieria.unam.mx/cj/tmp/programacion_horarios/1644.html (BASES DE DATOS y LAB. BASES DE DATOS 6644), https://www.ssa.ingenieria.unam.mx/cj/tmp/programacion_horarios/406.html (INTELIGENCIA ARTIFICIAL) e índice https://www.ssa.ingenieria.unam.mx/cj/tmp/programacion_horarios/listaAsignatura.js; sello en la fuente: 'Horario Actualizado: 20:00:02 11-12-2026'. Fragmento de 57 filas, días Lun-Vie, con 'Mie' normalizado a 'Mié' y rangos 'HH:MM a HH:MM' normalizados a 'HH:MM-HH:MM'.",
         "fecha_consulta": "2026-12-28",
-        "licencia_o_nota": "Fuente institucional pública de consulta académica; la página no declara una licencia de reutilización, por lo que se usa un fragmento pequeño con fines de demostración académica y atribución explícita, sin fines comerciales. Sin datos personales de alumnos; docentes anonimizados de forma determinista a DOC-###. Consultar la fuente antes de cualquier uso posterior: las Divisiones Académicas pueden modificar los grupos en cualquier momento."
+        "licencia_o_nota": "Fuente institucional pública de consulta académica; la página no declara una licencia de reutilización, por lo que se usa un fragmento pequeño con fines de demostración académica y atribución explícita, sin fines comerciales. Sin datos personales de alumnos; docentes anonimizados de forma determinism a DOC-###. Consultar la fuente antes de cualquier uso posterior: las Divisiones Académicas pueden modificar los grupos en cualquier momento."
       }
     },
     {
@@ -171,7 +171,7 @@
         "institucion": "Universidad Nacional Autónoma de México — Facultad de Ingeniería (SSA)",
         "documento": "Horarios de asignaturas, semestre 2027-1; tablas HTML públicas de https://www.ssa.ingenieria.unam.mx/cj/tmp/programacion_horarios/1433.html (ANÁLISIS NUMÉRICO), https://www.ssa.ingenieria.unam.mx/cj/tmp/programacion_horarios/1644.html (BASES DE DATOS y LAB. BASES DE DATOS 6644), https://www.ssa.ingenieria.unam.mx/cj/tmp/programacion_horarios/406.html (INTELIGENCIA ARTIFICIAL) e índice https://www.ssa.ingenieria.unam.mx/cj/tmp/programacion_horarios/listaAsignatura.js; sello en la fuente: 'Horario Actualizado: 20:00:02 11-12-2026'. Fragmento de 57 filas, días Lun-Vie, con 'Mie' normalizado a 'Mié' y rangos 'HH:MM a HH:MM' normalizados a 'HH:MM-HH:MM'.",
         "fecha_consulta": "2026-12-28",
-        "licencia_o_nota": "Fuente institucional pública de consulta académica; la página no declara una licencia de reutilización, por lo que se usa un fragmento pequeño con fines de demostración académica y atribución explícita, sin fines comerciales. Sin datos personales de alumnos; docentes anonimizados de forma determinista a DOC-###. Consultar la fuente antes de cualquier uso posterior: las Divisiones Académicas pueden modificar los grupos en cualquier momento."
+        "licencia_o_nota": "Fuente institucional pública de consulta académica; la página no declara una licencia de reutilización, por lo que se usa un fragmento pequeño con fines de demostración académica y atribución explícita, sin fines comerciales. Sin datos personales de alumnos; docentes anonimizados de forma determinism a DOC-###. Consultar la fuente antes de cualquier uso posterior: las Divisiones Académicas pueden modificar los grupos en cualquier momento."
       }
     },
     {
@@ -187,7 +187,7 @@
         "institucion": "Universidad Nacional Autónoma de México — Facultad de Ingeniería (SSA)",
         "documento": "Horarios de asignaturas, semestre 2027-1; tablas HTML públicas de https://www.ssa.ingenieria.unam.mx/cj/tmp/programacion_horarios/1433.html (ANÁLISIS NUMÉRICO), https://www.ssa.ingenieria.unam.mx/cj/tmp/programacion_horarios/1644.html (BASES DE DATOS y LAB. BASES DE DATOS 6644), https://www.ssa.ingenieria.unam.mx/cj/tmp/programacion_horarios/406.html (INTELIGENCIA ARTIFICIAL) e índice https://www.ssa.ingenieria.unam.mx/cj/tmp/programacion_horarios/listaAsignatura.js; sello en la fuente: 'Horario Actualizado: 20:00:02 11-12-2026'. Fragmento de 57 filas, días Lun-Vie, con 'Mie' normalizado a 'Mié' y rangos 'HH:MM a HH:MM' normalizados a 'HH:MM-HH:MM'.",
         "fecha_consulta": "2026-12-28",
-        "licencia_o_nota": "Fuente institucional pública de consulta académica; la página no declara una licencia de reutilización, por lo que se usa un fragmento pequeño con fines de demostración académica y atribución explícita, sin fines comerciales. Sin datos personales de alumnos; docentes anonimizados de forma determinista a DOC-###. Consultar la fuente antes de cualquier uso posterior: las Divisiones Académicas pueden modificar los grupos en cualquier momento."
+        "licencia_o_nota": "Fuente institucional pública de consulta académica; la página no declara una licencia de reutilización, por lo que se usa un fragmento pequeño con fines de demostración académica y atribución explícita, sin fines comerciales. Sin datos personales de alumnos; docentes anonimizados de forma determinism a DOC-###. Consultar la fuente antes de cualquier uso posterior: las Divisiones Académicas pueden modificar los grupos en cualquier momento."
       }
     },
     {
@@ -203,7 +203,7 @@
         "institucion": "Universidad Nacional Autónoma de México — Facultad de Ingeniería (SSA)",
         "documento": "Horarios de asignaturas, semestre 2027-1; tablas HTML públicas de https://www.ssa.ingenieria.unam.mx/cj/tmp/programacion_horarios/1433.html (ANÁLISIS NUMÉRICO), https://www.ssa.ingenieria.unam.mx/cj/tmp/programacion_horarios/1644.html (BASES DE DATOS y LAB. BASES DE DATOS 6644), https://www.ssa.ingenieria.unam.mx/cj/tmp/programacion_horarios/406.html (INTELIGENCIA ARTIFICIAL) e índice https://www.ssa.ingenieria.unam.mx/cj/tmp/programacion_horarios/listaAsignatura.js; sello en la fuente: 'Horario Actualizado: 20:00:02 11-12-2026'. Fragmento de 57 filas, días Lun-Vie, con 'Mie' normalizado a 'Mié' y rangos 'HH:MM a HH:MM' normalizados a 'HH:MM-HH:MM'.",
         "fecha_consulta": "2026-12-28",
-        "licencia_o_nota": "Fuente institucional pública de consulta académica; la página no declara una licencia de reutilización, por lo que se usa un fragmento pequeño con fines de demostración académica y atribución explícita, sin fines comerciales. Sin datos personales de alumnos; docentes anonimizados de forma determinista a DOC-###. Consultar la fuente antes de cualquier uso posterior: las Divisiones Académicas pueden modificar los grupos en cualquier momento."
+        "licencia_o_nota": "Fuente institucional pública de consulta académica; la página no declara una licencia de reutilización, por lo que se usa un fragmento pequeño con fines de demostración académica y atribución explícita, sin fines comerciales. Sin datos personales de alumnos; docentes anonimizados de forma determinism a DOC-###. Consultar la fuente antes de cualquier uso posterior: las Divisiones Académicas pueden modificar los grupos en cualquier momento."
       }
     },
     {
@@ -219,7 +219,7 @@
         "institucion": "Universidad Nacional Autónoma de México — Facultad de Ingeniería (SSA)",
         "documento": "Horarios de asignaturas, semestre 2027-1; tablas HTML públicas de https://www.ssa.ingenieria.unam.mx/cj/tmp/programacion_horarios/1433.html (ANÁLISIS NUMÉRICO), https://www.ssa.ingenieria.unam.mx/cj/tmp/programacion_horarios/1644.html (BASES DE DATOS y LAB. BASES DE DATOS 6644), https://www.ssa.ingenieria.unam.mx/cj/tmp/programacion_horarios/406.html (INTELIGENCIA ARTIFICIAL) e índice https://www.ssa.ingenieria.unam.mx/cj/tmp/programacion_horarios/listaAsignatura.js; sello en la fuente: 'Horario Actualizado: 20:00:02 11-12-2026'. Fragmento de 57 filas, días Lun-Vie, con 'Mie' normalizado a 'Mié' y rangos 'HH:MM a HH:MM' normalizados a 'HH:MM-HH:MM'.",
         "fecha_consulta": "2026-12-28",
-        "licencia_o_nota": "Fuente institucional pública de consulta académica; la página no declara una licencia de reutilización, por lo que se usa un fragmento pequeño con fines de demostración académica y atribución explícita, sin fines comerciales. Sin datos personales de alumnos; docentes anonimizados de forma determinista a DOC-###. Consultar la fuente antes de cualquier uso posterior: las Divisiones Académicas pueden modificar los grupos en cualquier momento."
+        "licencia_o_nota": "Fuente institucional pública de consulta académica; la página no declara una licencia de reutilización, por lo que se usa un fragmento pequeño con fines de demostración académica y atribución explícita, sin fines comerciales. Sin datos personales de alumnos; docentes anonimizados de forma determinism a DOC-###. Consultar la fuente antes de cualquier uso posterior: las Divisiones Académicas pueden modificar los grupos en cualquier momento."
       }
     },
     {
@@ -235,7 +235,7 @@
         "institucion": "Universidad Nacional Autónoma de México — Facultad de Ingeniería (SSA)",
         "documento": "Horarios de asignaturas, semestre 2027-1; tablas HTML públicas de https://www.ssa.ingenieria.unam.mx/cj/tmp/programacion_horarios/1433.html (ANÁLISIS NUMÉRICO), https://www.ssa.ingenieria.unam.mx/cj/tmp/programacion_horarios/1644.html (BASES DE DATOS y LAB. BASES DE DATOS 6644), https://www.ssa.ingenieria.unam.mx/cj/tmp/programacion_horarios/406.html (INTELIGENCIA ARTIFICIAL) e índice https://www.ssa.ingenieria.unam.mx/cj/tmp/programacion_horarios/listaAsignatura.js; sello en la fuente: 'Horario Actualizado: 20:00:02 11-12-2026'. Fragmento de 57 filas, días Lun-Vie, con 'Mie' normalizado a 'Mié' y rangos 'HH:MM a HH:MM' normalizados a 'HH:MM-HH:MM'.",
         "fecha_consulta": "2026-12-28",
-        "licencia_o_nota": "Fuente institucional pública de consulta académica; la página no declara una licencia de reutilización, por lo que se usa un fragmento pequeño con fines de demostración académica y atribución explícita, sin fines comerciales. Sin datos personales de alumnos; docentes anonimizados de forma determinista a DOC-###. Consultar la fuente antes de cualquier uso posterior: las Divisiones Académicas pueden modificar los grupos en cualquier momento."
+        "licencia_o_nota": "Fuente institucional pública de consulta académica; la página no declara una licencia de reutilización, por lo que se usa un fragmento pequeño con fines de demostración académica y atribución explícita, sin fines comerciales. Sin datos personales de alumnos; docentes anonimizados de forma determinism a DOC-###. Consultar la fuente antes de cualquier uso posterior: las Divisiones Académicas pueden modificar los grupos en cualquier momento."
       }
     },
     {
@@ -251,7 +251,7 @@
         "institucion": "Universidad Nacional Autónoma de México — Facultad de Ingeniería (SSA)",
         "documento": "Horarios de asignaturas, semestre 2027-1; tablas HTML públicas de https://www.ssa.ingenieria.unam.mx/cj/tmp/programacion_horarios/1433.html (ANÁLISIS NUMÉRICO), https://www.ssa.ingenieria.unam.mx/cj/tmp/programacion_horarios/1644.html (BASES DE DATOS y LAB. BASES DE DATOS 6644), https://www.ssa.ingenieria.unam.mx/cj/tmp/programacion_horarios/406.html (INTELIGENCIA ARTIFICIAL) e índice https://www.ssa.ingenieria.unam.mx/cj/tmp/programacion_horarios/listaAsignatura.js; sello en la fuente: 'Horario Actualizado: 20:00:02 11-12-2026'. Fragmento de 57 filas, días Lun-Vie, con 'Mie' normalizado a 'Mié' y rangos 'HH:MM a HH:MM' normalizados a 'HH:MM-HH:MM'.",
         "fecha_consulta": "2026-12-28",
-        "licencia_o_nota": "Fuente institucional pública de consulta académica; la página no declara una licencia de reutilización, por lo que se usa un fragmento pequeño con fines de demostración académica y atribución explícita, sin fines comerciales. Sin datos personales de alumnos; docentes anonimizados de forma determinista a DOC-###. Consultar la fuente antes de cualquier uso posterior: las Divisiones Académicas pueden modificar los grupos en cualquier momento."
+        "licencia_o_nota": "Fuente institucional pública de consulta académica; la página no declara una licencia de reutilización, por lo que se usa un fragmento pequeño con fines de demostración académica y atribución explícita, sin fines comerciales. Sin datos personales de alumnos; docentes anonimizados de forma determinism a DOC-###. Consultar la fuente antes de cualquier uso posterior: las Divisiones Académicas pueden modificar los grupos en cualquier momento."
       }
     },
     {
@@ -267,7 +267,7 @@
         "institucion": "Universidad Nacional Autónoma de México — Facultad de Ingeniería (SSA)",
         "documento": "Horarios de asignaturas, semestre 2027-1; tablas HTML públicas de https://www.ssa.ingenieria.unam.mx/cj/tmp/programacion_horarios/1433.html (ANÁLISIS NUMÉRICO), https://www.ssa.ingenieria.unam.mx/cj/tmp/programacion_horarios/1644.html (BASES DE DATOS y LAB. BASES DE DATOS 6644), https://www.ssa.ingenieria.unam.mx/cj/tmp/programacion_horarios/406.html (INTELIGENCIA ARTIFICIAL) e índice https://www.ssa.ingenieria.unam.mx/cj/tmp/programacion_horarios/listaAsignatura.js; sello en la fuente: 'Horario Actualizado: 20:00:02 11-12-2026'. Fragmento de 57 filas, días Lun-Vie, con 'Mie' normalizado a 'Mié' y rangos 'HH:MM a HH:MM' normalizados a 'HH:MM-HH:MM'.",
         "fecha_consulta": "2026-12-28",
-        "licencia_o_nota": "Fuente institucional pública de consulta académica; la página no declara una licencia de reutilización, por lo que se usa un fragmento pequeño con fines de demostración académica y atribución explícita, sin fines comerciales. Sin datos personales de alumnos; docentes anonimizados de forma determinista a DOC-###. Consultar la fuente antes de cualquier uso posterior: las Divisiones Académicas pueden modificar los grupos en cualquier momento."
+        "licencia_o_nota": "Fuente institucional pública de consulta académica; la página no declara una licencia de reutilización, por lo que se usa un fragmento pequeño con fines de demostración académica y atribución explícita, sin fines comerciales. Sin datos personales de alumnos; docentes anonimizados de forma determinism a DOC-###. Consultar la fuente antes de cualquier uso posterior: las Divisiones Académicas pueden modificar los grupos en cualquier momento."
       }
     },
     {
@@ -283,7 +283,7 @@
         "institucion": "Universidad Nacional Autónoma de México — Facultad de Ingeniería (SSA)",
         "documento": "Horarios de asignaturas, semestre 2027-1; tablas HTML públicas de https://www.ssa.ingenieria.unam.mx/cj/tmp/programacion_horarios/1433.html (ANÁLISIS NUMÉRICO), https://www.ssa.ingenieria.unam.mx/cj/tmp/programacion_horarios/1644.html (BASES DE DATOS y LAB. BASES DE DATOS 6644), https://www.ssa.ingenieria.unam.mx/cj/tmp/programacion_horarios/406.html (INTELIGENCIA ARTIFICIAL) e índice https://www.ssa.ingenieria.unam.mx/cj/tmp/programacion_horarios/listaAsignatura.js; sello en la fuente: 'Horario Actualizado: 20:00:02 11-12-2026'. Fragmento de 57 filas, días Lun-Vie, con 'Mie' normalizado a 'Mié' y rangos 'HH:MM a HH:MM' normalizados a 'HH:MM-HH:MM'.",
         "fecha_consulta": "2026-12-28",
-        "licencia_o_nota": "Fuente institucional pública de consulta académica; la página no declara una licencia de reutilización, por lo que se usa un fragmento pequeño con fines de demostración académica y atribución explícita, sin fines comerciales. Sin datos personales de alumnos; docentes anonimizados de forma determinista a DOC-###. Consultar la fuente antes de cualquier uso posterior: las Divisiones Académicas pueden modificar los grupos en cualquier momento."
+        "licencia_o_nota": "Fuente institucional pública de consulta académica; la página no declara una licencia de reutilización, por lo que se usa un fragmento pequeño con fines de demostración académica y atribución explícita, sin fines comerciales. Sin datos personales de alumnos; docentes anonimizados de forma determinism a DOC-###. Consultar la fuente antes de cualquier uso posterior: las Divisiones Académicas pueden modificar los grupos en cualquier momento."
       }
     },
     {
@@ -299,7 +299,7 @@
         "institucion": "Universidad Nacional Autónoma de México — Facultad de Ingeniería (SSA)",
         "documento": "Horarios de asignaturas, semestre 2027-1; tablas HTML públicas de https://www.ssa.ingenieria.unam.mx/cj/tmp/programacion_horarios/1433.html (ANÁLISIS NUMÉRICO), https://www.ssa.ingenieria.unam.mx/cj/tmp/programacion_horarios/1644.html (BASES DE DATOS y LAB. BASES DE DATOS 6644), https://www.ssa.ingenieria.unam.mx/cj/tmp/programacion_horarios/406.html (INTELIGENCIA ARTIFICIAL) e índice https://www.ssa.ingenieria.unam.mx/cj/tmp/programacion_horarios/listaAsignatura.js; sello en la fuente: 'Horario Actualizado: 20:00:02 11-12-2026'. Fragmento de 57 filas, días Lun-Vie, con 'Mie' normalizado a 'Mié' y rangos 'HH:MM a HH:MM' normalizados a 'HH:MM-HH:MM'.",
         "fecha_consulta": "2026-12-28",
-        "licencia_o_nota": "Fuente institucional pública de consulta académica; la página no declara una licencia de reutilización, por lo que se usa un fragmento pequeño con fines de demostración académica y atribución explícita, sin fines comerciales. Sin datos personales de alumnos; docentes anonimizados de forma determinista a DOC-###. Consultar la fuente antes de cualquier uso posterior: las Divisiones Académicas pueden modificar los grupos en cualquier momento."
+        "licencia_o_nota": "Fuente institucional pública de consulta académica; la página no declara una licencia de reutilización, por lo que se usa un fragmento pequeño con fines de demostración académica y atribución explícita, sin fines comerciales. Sin datos personales de alumnos; docentes anonimizados de forma determinism a DOC-###. Consultar la fuente antes de cualquier uso posterior: las Divisiones Académicas pueden modificar los grupos en cualquier momento."
       }
     },
     {
@@ -315,7 +315,7 @@
         "institucion": "Universidad Nacional Autónoma de México — Facultad de Ingeniería (SSA)",
         "documento": "Horarios de asignaturas, semestre 2027-1; tablas HTML públicas de https://www.ssa.ingenieria.unam.mx/cj/tmp/programacion_horarios/1433.html (ANÁLISIS NUMÉRICO), https://www.ssa.ingenieria.unam.mx/cj/tmp/programacion_horarios/1644.html (BASES DE DATOS y LAB. BASES DE DATOS 6644), https://www.ssa.ingenieria.unam.mx/cj/tmp/programacion_horarios/406.html (INTELIGENCIA ARTIFICIAL) e índice https://www.ssa.ingenieria.unam.mx/cj/tmp/programacion_horarios/listaAsignatura.js; sello en la fuente: 'Horario Actualizado: 20:00:02 11-12-2026'. Fragmento de 57 filas, días Lun-Vie, con 'Mie' normalizado a 'Mié' y rangos 'HH:MM a HH:MM' normalizados a 'HH:MM-HH:MM'.",
         "fecha_consulta": "2026-12-28",
-        "licencia_o_nota": "Fuente institucional pública de consulta académica; la página no declara una licencia de reutilización, por lo que se usa un fragmento pequeño con fines de demostración académica y atribución explícita, sin fines comerciales. Sin datos personales de alumnos; docentes anonimizados de forma determinista a DOC-###. Consultar la fuente antes de cualquier uso posterior: las Divisiones Académicas pueden modificar los grupos en cualquier momento."
+        "licencia_o_nota": "Fuente institucional pública de consulta académica; la página no declara una licencia de reutilización, por lo que se usa un fragmento pequeño con fines de demostración académica y atribución explícita, sin fines comerciales. Sin datos personales de alumnos; docentes anonimizados de forma determinism a DOC-###. Consultar la fuente antes de cualquier uso posterior: las Divisiones Académicas pueden modificar los grupos en cualquier momento."
       }
     },
     {
@@ -331,7 +331,7 @@
         "institucion": "Universidad Nacional Autónoma de México — Facultad de Ingeniería (SSA)",
         "documento": "Horarios de asignaturas, semestre 2027-1; tablas HTML públicas de https://www.ssa.ingenieria.unam.mx/cj/tmp/programacion_horarios/1433.html (ANÁLISIS NUMÉRICO), https://www.ssa.ingenieria.unam.mx/cj/tmp/programacion_horarios/1644.html (BASES DE DATOS y LAB. BASES DE DATOS 6644), https://www.ssa.ingenieria.unam.mx/cj/tmp/programacion_horarios/406.html (INTELIGENCIA ARTIFICIAL) e índice https://www.ssa.ingenieria.unam.mx/cj/tmp/programacion_horarios/listaAsignatura.js; sello en la fuente: 'Horario Actualizado: 20:00:02 11-12-2026'. Fragmento de 57 filas, días Lun-Vie, con 'Mie' normalizado a 'Mié' y rangos 'HH:MM a HH:MM' normalizados a 'HH:MM-HH:MM'.",
         "fecha_consulta": "2026-12-28",
-        "licencia_o_nota": "Fuente institucional pública de consulta académica; la página no declara una licencia de reutilización, por lo que se usa un fragmento pequeño con fines de demostración académica y atribución explícita, sin fines comerciales. Sin datos personales de alumnos; docentes anonimizados de forma determinista a DOC-###. Consultar la fuente antes de cualquier uso posterior: las Divisiones Académicas pueden modificar los grupos en cualquier momento."
+        "licencia_o_nota": "Fuente institucional pública de consulta académica; la página no declara una licencia de reutilización, por lo que se usa un fragmento pequeño con fines de demostración académica y atribución explícita, sin fines comerciales. Sin datos personales de alumnos; docentes anonimizados de forma determinism a DOC-###. Consultar la fuente antes de cualquier uso posterior: las Divisiones Académicas pueden modificar los grupos en cualquier momento."
       }
     },
     {
@@ -347,7 +347,7 @@
         "institucion": "Universidad Nacional Autónoma de México — Facultad de Ingeniería (SSA)",
         "documento": "Horarios de asignaturas, semestre 2027-1; tablas HTML públicas de https://www.ssa.ingenieria.unam.mx/cj/tmp/programacion_horarios/1433.html (ANÁLISIS NUMÉRICO), https://www.ssa.ingenieria.unam.mx/cj/tmp/programacion_horarios/1644.html (BASES DE DATOS y LAB. BASES DE DATOS 6644), https://www.ssa.ingenieria.unam.mx/cj/tmp/programacion_horarios/406.html (INTELIGENCIA ARTIFICIAL) e índice https://www.ssa.ingenieria.unam.mx/cj/tmp/programacion_horarios/listaAsignatura.js; sello en la fuente: 'Horario Actualizado: 20:00:02 11-12-2026'. Fragmento de 57 filas, días Lun-Vie, con 'Mie' normalizado a 'Mié' y rangos 'HH:MM a HH:MM' normalizados a 'HH:MM-HH:MM'.",
         "fecha_consulta": "2026-12-28",
-        "licencia_o_nota": "Fuente institucional pública de consulta académica; la página no declara una licencia de reutilización, por lo que se usa un fragmento pequeño con fines de demostración académica y atribución explícita, sin fines comerciales. Sin datos personales de alumnos; docentes anonimizados de forma determinista a DOC-###. Consultar la fuente antes de cualquier uso posterior: las Divisiones Académicas pueden modificar los grupos en cualquier momento."
+        "licencia_o_nota": "Fuente institucional pública de consulta académica; la página no declara una licencia de reutilización, por lo que se usa un fragmento pequeño con fines de demostración académica y atribución explícita, sin fines comerciales. Sin datos personales de alumnos; docentes anonimizados de forma determinism a DOC-###. Consultar la fuente antes de cualquier uso posterior: las Divisiones Académicas pueden modificar los grupos en cualquier momento."
       }
     },
     {
@@ -363,7 +363,7 @@
         "institucion": "Universidad Nacional Autónoma de México — Facultad de Ingeniería (SSA)",
         "documento": "Horarios de asignaturas, semestre 2027-1; tablas HTML públicas de https://www.ssa.ingenieria.unam.mx/cj/tmp/programacion_horarios/1433.html (ANÁLISIS NUMÉRICO), https://www.ssa.ingenieria.unam.mx/cj/tmp/programacion_horarios/1644.html (BASES DE DATOS y LAB. BASES DE DATOS 6644), https://www.ssa.ingenieria.unam.mx/cj/tmp/programacion_horarios/406.html (INTELIGENCIA ARTIFICIAL) e índice https://www.ssa.ingenieria.unam.mx/cj/tmp/programacion_horarios/listaAsignatura.js; sello en la fuente: 'Horario Actualizado: 20:00:02 11-12-2026'. Fragmento de 57 filas, días Lun-Vie, con 'Mie' normalizado a 'Mié' y rangos 'HH:MM a HH:MM' normalizados a 'HH:MM-HH:MM'.",
         "fecha_consulta": "2026-12-28",
-        "licencia_o_nota": "Fuente institucional pública de consulta académica; la página no declara una licencia de reutilización, por lo que se usa un fragmento pequeño con fines de demostración académica y atribución explícita, sin fines comerciales. Sin datos personales de alumnos; docentes anonimizados de forma determinista a DOC-###. Consultar la fuente antes de cualquier uso posterior: las Divisiones Académicas pueden modificar los grupos en cualquier momento."
+        "licencia_o_nota": "Fuente institucional pública de consulta académica; la página no declara una licencia de reutilización, por lo que se usa un fragmento pequeño con fines de demostración académica y atribución explícita, sin fines comerciales. Sin datos personales de alumnos; docentes anonimizados de forma determinism a DOC-###. Consultar la fuente antes de cualquier uso posterior: las Divisiones Académicas pueden modificar los grupos en cualquier momento."
       }
     },
     {
@@ -379,7 +379,7 @@
         "institucion": "Universidad Nacional Autónoma de México — Facultad de Ingeniería (SSA)",
         "documento": "Horarios de asignaturas, semestre 2027-1; tablas HTML públicas de https://www.ssa.ingenieria.unam.mx/cj/tmp/programacion_horarios/1433.html (ANÁLISIS NUMÉRICO), https://www.ssa.ingenieria.unam.mx/cj/tmp/programacion_horarios/1644.html (BASES DE DATOS y LAB. BASES DE DATOS 6644), https://www.ssa.ingenieria.unam.mx/cj/tmp/programacion_horarios/406.html (INTELIGENCIA ARTIFICIAL) e índice https://www.ssa.ingenieria.unam.mx/cj/tmp/programacion_horarios/listaAsignatura.js; sello en la fuente: 'Horario Actualizado: 20:00:02 11-12-2026'. Fragmento de 57 filas, días Lun-Vie, con 'Mie' normalizado a 'Mié' y rangos 'HH:MM a HH:MM' normalizados a 'HH:MM-HH:MM'.",
         "fecha_consulta": "2026-12-28",
-        "licencia_o_nota": "Fuente institucional pública de consulta académica; la página no declara una licencia de reutilización, por lo que se usa un fragmento pequeño con fines de demostración académica y atribución explícita, sin fines comerciales. Sin datos personales de alumnos; docentes anonimizados de forma determinista a DOC-###. Consultar la fuente antes de cualquier uso posterior: las Divisiones Académicas pueden modificar los grupos en cualquier momento."
+        "licencia_o_nota": "Fuente institucional pública de consulta académica; la página no declara una licencia de reutilización, por lo que se usa un fragmento pequeño con fines de demostración académica y atribución explícita, sin fines comerciales. Sin datos personales de alumnos; docentes anonimizados de forma determinism a DOC-###. Consultar la fuente antes de cualquier uso posterior: las Divisiones Académicas pueden modificar los grupos en cualquier momento."
       }
     },
     {
@@ -395,7 +395,7 @@
         "institucion": "Universidad Nacional Autónoma de México — Facultad de Ingeniería (SSA)",
         "documento": "Horarios de asignaturas, semestre 2027-1; tablas HTML públicas de https://www.ssa.ingenieria.unam.mx/cj/tmp/programacion_horarios/1433.html (ANÁLISIS NUMÉRICO), https://www.ssa.ingenieria.unam.mx/cj/tmp/programacion_horarios/1644.html (BASES DE DATOS y LAB. BASES DE DATOS 6644), https://www.ssa.ingenieria.unam.mx/cj/tmp/programacion_horarios/406.html (INTELIGENCIA ARTIFICIAL) e índice https://www.ssa.ingenieria.unam.mx/cj/tmp/programacion_horarios/listaAsignatura.js; sello en la fuente: 'Horario Actualizado: 20:00:02 11-12-2026'. Fragmento de 57 filas, días Lun-Vie, con 'Mie' normalizado a 'Mié' y rangos 'HH:MM a HH:MM' normalizados a 'HH:MM-HH:MM'.",
         "fecha_consulta": "2026-12-28",
-        "licencia_o_nota": "Fuente institucional pública de consulta académica; la página no declara una licencia de reutilización, por lo que se usa un fragmento pequeño con fines de demostración académica y atribución explícita, sin fines comerciales. Sin datos personales de alumnos; docentes anonimizados de forma determinista a DOC-###. Consultar la fuente antes de cualquier uso posterior: las Divisiones Académicas pueden modificar los grupos en cualquier momento."
+        "licencia_o_nota": "Fuente institucional pública de consulta académica; la página no declara una licencia de reutilización, por lo que se usa un fragmento pequeño con fines de demostración académica y atribución explícita, sin fines comerciales. Sin datos personales de alumnos; docentes anonimizados de forma determinism a DOC-###. Consultar la fuente antes de cualquier uso posterior: las Divisiones Académicas pueden modificar los grupos en cualquier momento."
       }
     },
     {
@@ -411,7 +411,7 @@
         "institucion": "Universidad Nacional Autónoma de México — Facultad de Ingeniería (SSA)",
         "documento": "Horarios de asignaturas, semestre 2027-1; tablas HTML públicas de https://www.ssa.ingenieria.unam.mx/cj/tmp/programacion_horarios/1433.html (ANÁLISIS NUMÉRICO), https://www.ssa.ingenieria.unam.mx/cj/tmp/programacion_horarios/1644.html (BASES DE DATOS y LAB. BASES DE DATOS 6644), https://www.ssa.ingenieria.unam.mx/cj/tmp/programacion_horarios/406.html (INTELIGENCIA ARTIFICIAL) e índice https://www.ssa.ingenieria.unam.mx/cj/tmp/programacion_horarios/listaAsignatura.js; sello en la fuente: 'Horario Actualizado: 20:00:02 11-12-2026'. Fragmento de 57 filas, días Lun-Vie, con 'Mie' normalizado a 'Mié' y rangos 'HH:MM a HH:MM' normalizados a 'HH:MM-HH:MM'.",
         "fecha_consulta": "2026-12-28",
-        "licencia_o_nota": "Fuente institucional pública de consulta académica; la página no declara una licencia de reutilización, por lo que se usa un fragmento pequeño con fines de demostración académica y atribución explícita, sin fines comerciales. Sin datos personales de alumnos; docentes anonimizados de forma determinista a DOC-###. Consultar la fuente antes de cualquier uso posterior: las Divisiones Académicas pueden modificar los grupos en cualquier momento."
+        "licencia_o_nota": "Fuente institucional pública de consulta académica; la página no declara una licencia de reutilización, por lo que se usa un fragmento pequeño con fines de demostración académica y atribución explícita, sin fines comerciales. Sin datos personales de alumnos; docentes anonimizados de forma determinism a DOC-###. Consultar la fuente antes de cualquier uso posterior: las Divisiones Académicas pueden modificar los grupos en cualquier momento."
       }
     },
     {
@@ -427,7 +427,7 @@
         "institucion": "Universidad Nacional Autónoma de México — Facultad de Ingeniería (SSA)",
         "documento": "Horarios de asignaturas, semestre 2027-1; tablas HTML públicas de https://www.ssa.ingenieria.unam.mx/cj/tmp/programacion_horarios/1433.html (ANÁLISIS NUMÉRICO), https://www.ssa.ingenieria.unam.mx/cj/tmp/programacion_horarios/1644.html (BASES DE DATOS y LAB. BASES DE DATOS 6644), https://www.ssa.ingenieria.unam.mx/cj/tmp/programacion_horarios/406.html (INTELIGENCIA ARTIFICIAL) e índice https://www.ssa.ingenieria.unam.mx/cj/tmp/programacion_horarios/listaAsignatura.js; sello en la fuente: 'Horario Actualizado: 20:00:02 11-12-2026'. Fragmento de 57 filas, días Lun-Vie, con 'Mie' normalizado a 'Mié' y rangos 'HH:MM a HH:MM' normalizados a 'HH:MM-HH:MM'.",
         "fecha_consulta": "2026-12-28",
-        "licencia_o_nota": "Fuente institucional pública de consulta académica; la página no declara una licencia de reutilización, por lo que se usa un fragmento pequeño con fines de demostración académica y atribución explícita, sin fines comerciales. Sin datos personales de alumnos; docentes anonimizados de forma determinista a DOC-###. Consultar la fuente antes de cualquier uso posterior: las Divisiones Académicas pueden modificar los grupos en cualquier momento."
+        "licencia_o_nota": "Fuente institucional pública de consulta académica; la página no declara una licencia de reutilización, por lo que se usa un fragmento pequeño con fines de demostración académica y atribución explícita, sin fines comerciales. Sin datos personales de alumnos; docentes anonimizados de forma determinism a DOC-###. Consultar la fuente antes de cualquier uso posterior: las Divisiones Académicas pueden modificar los grupos en cualquier momento."
       }
     },
     {
@@ -443,7 +443,7 @@
         "institucion": "Universidad Nacional Autónoma de México — Facultad de Ingeniería (SSA)",
         "documento": "Horarios de asignaturas, semestre 2027-1; tablas HTML públicas de https://www.ssa.ingenieria.unam.mx/cj/tmp/programacion_horarios/1433.html (ANÁLISIS NUMÉRICO), https://www.ssa.ingenieria.unam.mx/cj/tmp/programacion_horarios/1644.html (BASES DE DATOS y LAB. BASES DE DATOS 6644), https://www.ssa.ingenieria.unam.mx/cj/tmp/programacion_horarios/406.html (INTELIGENCIA ARTIFICIAL) e índice https://www.ssa.ingenieria.unam.mx/cj/tmp/programacion_horarios/listaAsignatura.js; sello en la fuente: 'Horario Actualizado: 20:00:02 11-12-2026'. Fragmento de 57 filas, días Lun-Vie, con 'Mie' normalizado a 'Mié' y rangos 'HH:MM a HH:MM' normalizados a 'HH:MM-HH:MM'.",
         "fecha_consulta": "2026-12-28",
-        "licencia_o_nota": "Fuente institucional pública de consulta académica; la página no declara una licencia de reutilización, por lo que se usa un fragmento pequeño con fines de demostración académica y atribución explícita, sin fines comerciales. Sin datos personales de alumnos; docentes anonimizados de forma determinista a DOC-###. Consultar la fuente antes de cualquier uso posterior: las Divisiones Académicas pueden modificar los grupos en cualquier momento."
+        "licencia_o_nota": "Fuente institucional pública de consulta académica; la página no declara una licencia de reutilización, por lo que se usa un fragmento pequeño con fines de demostración académica y atribución explícita, sin fines comerciales. Sin datos personales de alumnos; docentes anonimizados de forma determinism a DOC-###. Consultar la fuente antes de cualquier uso posterior: las Divisiones Académicas pueden modificar los grupos en cualquier momento."
       }
     },
     {
@@ -459,7 +459,7 @@
         "institucion": "Universidad Nacional Autónoma de México — Facultad de Ingeniería (SSA)",
         "documento": "Horarios de asignaturas, semestre 2027-1; tablas HTML públicas de https://www.ssa.ingenieria.unam.mx/cj/tmp/programacion_horarios/1433.html (ANÁLISIS NUMÉRICO), https://www.ssa.ingenieria.unam.mx/cj/tmp/programacion_horarios/1644.html (BASES DE DATOS y LAB. BASES DE DATOS 6644), https://www.ssa.ingenieria.unam.mx/cj/tmp/programacion_horarios/406.html (INTELIGENCIA ARTIFICIAL) e índice https://www.ssa.ingenieria.unam.mx/cj/tmp/programacion_horarios/listaAsignatura.js; sello en la fuente: 'Horario Actualizado: 20:00:02 11-12-2026'. Fragmento de 57 filas, días Lun-Vie, con 'Mie' normalizado a 'Mié' y rangos 'HH:MM a HH:MM' normalizados a 'HH:MM-HH:MM'.",
         "fecha_consulta": "2026-12-28",
-        "licencia_o_nota": "Fuente institucional pública de consulta académica; la página no declara una licencia de reutilización, por lo que se usa un fragmento pequeño con fines de demostración académica y atribución explícita, sin fines comerciales. Sin datos personales de alumnos; docentes anonimizados de forma determinista a DOC-###. Consultar la fuente antes de cualquier uso posterior: las Divisiones Académicas pueden modificar los grupos en cualquier momento."
+        "licencia_o_nota": "Fuente institucional pública de consulta académica; la página no declara una licencia de reutilización, por lo que se usa un fragmento pequeño con fines de demostración académica y atribución explícita, sin fines comerciales. Sin datos personales de alumnos; docentes anonimizados de forma determinism a DOC-###. Consultar la fuente antes de cualquier uso posterior: las Divisiones Académicas pueden modificar los grupos en cualquier momento."
       }
     },
     {
@@ -475,7 +475,7 @@
         "institucion": "Universidad Nacional Autónoma de México — Facultad de Ingeniería (SSA)",
         "documento": "Horarios de asignaturas, semestre 2027-1; tablas HTML públicas de https://www.ssa.ingenieria.unam.mx/cj/tmp/programacion_horarios/1433.html (ANÁLISIS NUMÉRICO), https://www.ssa.ingenieria.unam.mx/cj/tmp/programacion_horarios/1644.html (BASES DE DATOS y LAB. BASES DE DATOS 6644), https://www.ssa.ingenieria.unam.mx/cj/tmp/programacion_horarios/406.html (INTELIGENCIA ARTIFICIAL) e índice https://www.ssa.ingenieria.unam.mx/cj/tmp/programacion_horarios/listaAsignatura.js; sello en la fuente: 'Horario Actualizado: 20:00:02 11-12-2026'. Fragmento de 57 filas, días Lun-Vie, con 'Mie' normalizado a 'Mié' y rangos 'HH:MM a HH:MM' normalizados a 'HH:MM-HH:MM'.",
         "fecha_consulta": "2026-12-28",
-        "licencia_o_nota": "Fuente institucional pública de consulta académica; la página no declara una licencia de reutilización, por lo que se usa un fragmento pequeño con fines de demostración académica y atribución explícita, sin fines comerciales. Sin datos personales de alumnos; docentes anonimizados de forma determinista a DOC-###. Consultar la fuente antes de cualquier uso posterior: las Divisiones Académicas pueden modificar los grupos en cualquier momento."
+        "licencia_o_nota": "Fuente institucional pública de consulta académica; la página no declara una licencia de reutilización, por lo que se usa un fragmento pequeño con fines de demostración académica y atribución explícita, sin fines comerciales. Sin datos personales de alumnos; docentes anonimizados de forma determinism a DOC-###. Consultar la fuente antes de cualquier uso posterior: las Divisiones Académicas pueden modificar los grupos en cualquier momento."
       }
     },
     {
@@ -491,7 +491,7 @@
         "institucion": "Universidad Nacional Autónoma de México — Facultad de Ingeniería (SSA)",
         "documento": "Horarios de asignaturas, semestre 2027-1; tablas HTML públicas de https://www.ssa.ingenieria.unam.mx/cj/tmp/programacion_horarios/1433.html (ANÁLISIS NUMÉRICO), https://www.ssa.ingenieria.unam.mx/cj/tmp/programacion_horarios/1644.html (BASES DE DATOS y LAB. BASES DE DATOS 6644), https://www.ssa.ingenieria.unam.mx/cj/tmp/programacion_horarios/406.html (INTELIGENCIA ARTIFICIAL) e índice https://www.ssa.ingenieria.unam.mx/cj/tmp/programacion_horarios/listaAsignatura.js; sello en la fuente: 'Horario Actualizado: 20:00:02 11-12-2026'. Fragmento de 57 filas, días Lun-Vie, con 'Mie' normalizado a 'Mié' y rangos 'HH:MM a HH:MM' normalizados a 'HH:MM-HH:MM'.",
         "fecha_consulta": "2026-12-28",
-        "licencia_o_nota": "Fuente institucional pública de consulta académica; la página no declara una licencia de reutilización, por lo que se usa un fragmento pequeño con fines de demostración académica y atribución explícita, sin fines comerciales. Sin datos personales de alumnos; docentes anonimizados de forma determinista a DOC-###. Consultar la fuente antes de cualquier uso posterior: las Divisiones Académicas pueden modificar los grupos en cualquier momento."
+        "licencia_o_nota": "Fuente institucional pública de consulta académica; la página no declara una licencia de reutilización, por lo que se usa un fragmento pequeño con fines de demostración académica y atribución explícita, sin fines comerciales. Sin datos personales de alumnos; docentes anonimizados de forma determinism a DOC-###. Consultar la fuente antes de cualquier uso posterior: las Divisiones Académicas pueden modificar los grupos en cualquier momento."
       }
     },
     {
@@ -507,7 +507,7 @@
         "institucion": "Universidad Nacional Autónoma de México — Facultad de Ingeniería (SSA)",
         "documento": "Horarios de asignaturas, semestre 2027-1; tablas HTML públicas de https://www.ssa.ingenieria.unam.mx/cj/tmp/programacion_horarios/1433.html (ANÁLISIS NUMÉRICO), https://www.ssa.ingenieria.unam.mx/cj/tmp/programacion_horarios/1644.html (BASES DE DATOS y LAB. BASES DE DATOS 6644), https://www.ssa.ingenieria.unam.mx/cj/tmp/programacion_horarios/406.html (INTELIGENCIA ARTIFICIAL) e índice https://www.ssa.ingenieria.unam.mx/cj/tmp/programacion_horarios/listaAsignatura.js; sello en la fuente: 'Horario Actualizado: 20:00:02 11-12-2026'. Fragmento de 57 filas, días Lun-Vie, con 'Mie' normalizado a 'Mié' y rangos 'HH:MM a HH:MM' normalizados a 'HH:MM-HH:MM'.",
         "fecha_consulta": "2026-12-28",
-        "licencia_o_nota": "Fuente institucional pública de consulta académica; la página no declara una licencia de reutilización, por lo que se usa un fragmento pequeño con fines de demostración académica y atribución explícita, sin fines comerciales. Sin datos personales de alumnos; docentes anonimizados de forma determinista a DOC-###. Consultar la fuente antes de cualquier uso posterior: las Divisiones Académicas pueden modificar los grupos en cualquier momento."
+        "licencia_o_nota": "Fuente institucional pública de consulta académica; la página no declara una licencia de reutilización, por lo que se usa un fragmento pequeño con fines de demostración académica y atribución explícita, sin fines comerciales. Sin datos personales de alumnos; docentes anonimizados de forma determinism a DOC-###. Consultar la fuente antes de cualquier uso posterior: las Divisiones Académicas pueden modificar los grupos en cualquier momento."
       }
     },
     {
@@ -523,7 +523,7 @@
         "institucion": "Universidad Nacional Autónoma de México — Facultad de Ingeniería (SSA)",
         "documento": "Horarios de asignaturas, semestre 2027-1; tablas HTML públicas de https://www.ssa.ingenieria.unam.mx/cj/tmp/programacion_horarios/1433.html (ANÁLISIS NUMÉRICO), https://www.ssa.ingenieria.unam.mx/cj/tmp/programacion_horarios/1644.html (BASES DE DATOS y LAB. BASES DE DATOS 6644), https://www.ssa.ingenieria.unam.mx/cj/tmp/programacion_horarios/406.html (INTELIGENCIA ARTIFICIAL) e índice https://www.ssa.ingenieria.unam.mx/cj/tmp/programacion_horarios/listaAsignatura.js; sello en la fuente: 'Horario Actualizado: 20:00:02 11-12-2026'. Fragmento de 57 filas, días Lun-Vie, con 'Mie' normalizado a 'Mié' y rangos 'HH:MM a HH:MM' normalizados a 'HH:MM-HH:MM'.",
         "fecha_consulta": "2026-12-28",
-        "licencia_o_nota": "Fuente institucional pública de consulta académica; la página no declara una licencia de reutilización, por lo que se usa un fragmento pequeño con fines de demostración académica y atribución explícita, sin fines comerciales. Sin datos personales de alumnos; docentes anonimizados de forma determinista a DOC-###. Consultar la fuente antes de cualquier uso posterior: las Divisiones Académicas pueden modificar los grupos en cualquier momento."
+        "licencia_o_nota": "Fuente institucional pública de consulta académica; la página no declara una licencia de reutilización, por lo que se usa un fragmento pequeño con fines de demostración académica y atribución explícita, sin fines comerciales. Sin datos personales de alumnos; docentes anonimizados de forma determinism a DOC-###. Consultar la fuente antes de cualquier uso posterior: las Divisiones Académicas pueden modificar los grupos en cualquier momento."
       }
     },
     {
@@ -539,7 +539,7 @@
         "institucion": "Universidad Nacional Autónoma de México — Facultad de Ingeniería (SSA)",
         "documento": "Horarios de asignaturas, semestre 2027-1; tablas HTML públicas de https://www.ssa.ingenieria.unam.mx/cj/tmp/programacion_horarios/1433.html (ANÁLISIS NUMÉRICO), https://www.ssa.ingenieria.unam.mx/cj/tmp/programacion_horarios/1644.html (BASES DE DATOS y LAB. BASES DE DATOS 6644), https://www.ssa.ingenieria.unam.mx/cj/tmp/programacion_horarios/406.html (INTELIGENCIA ARTIFICIAL) e índice https://www.ssa.ingenieria.unam.mx/cj/tmp/programacion_horarios/listaAsignatura.js; sello en la fuente: 'Horario Actualizado: 20:00:02 11-12-2026'. Fragmento de 57 filas, días Lun-Vie, con 'Mie' normalizado a 'Mié' y rangos 'HH:MM a HH:MM' normalizados a 'HH:MM-HH:MM'.",
         "fecha_consulta": "2026-12-28",
-        "licencia_o_nota": "Fuente institucional pública de consulta académica; la página no declara una licencia de reutilización, por lo que se usa un fragmento pequeño con fines de demostración académica y atribución explícita, sin fines comerciales. Sin datos personales de alumnos; docentes anonimizados de forma determinista a DOC-###. Consultar la fuente antes de cualquier uso posterior: las Divisiones Académicas pueden modificar los grupos en cualquier momento."
+        "licencia_o_nota": "Fuente institucional pública de consulta académica; la página no declara una licencia de reutilización, por lo que se usa un fragmento pequeño con fines de demostración académica y atribución explícita, sin fines comerciales. Sin datos personales de alumnos; docentes anonimizados de forma determinism a DOC-###. Consultar la fuente antes de cualquier uso posterior: las Divisiones Académicas pueden modificar los grupos en cualquier momento."
       }
     },
     {
@@ -555,7 +555,7 @@
         "institucion": "Universidad Nacional Autónoma de México — Facultad de Ingeniería (SSA)",
         "documento": "Horarios de asignaturas, semestre 2027-1; tablas HTML públicas de https://www.ssa.ingenieria.unam.mx/cj/tmp/programacion_horarios/1433.html (ANÁLISIS NUMÉRICO), https://www.ssa.ingenieria.unam.mx/cj/tmp/programacion_horarios/1644.html (BASES DE DATOS y LAB. BASES DE DATOS 6644), https://www.ssa.ingenieria.unam.mx/cj/tmp/programacion_horarios/406.html (INTELIGENCIA ARTIFICIAL) e índice https://www.ssa.ingenieria.unam.mx/cj/tmp/programacion_horarios/listaAsignatura.js; sello en la fuente: 'Horario Actualizado: 20:00:02 11-12-2026'. Fragmento de 57 filas, días Lun-Vie, con 'Mie' normalizado a 'Mié' y rangos 'HH:MM a HH:MM' normalizados a 'HH:MM-HH:MM'.",
         "fecha_consulta": "2026-12-28",
-        "licencia_o_nota": "Fuente institucional pública de consulta académica; la página no declara una licencia de reutilización, por lo que se usa un fragmento pequeño con fines de demostración académica y atribución explícita, sin fines comerciales. Sin datos personales de alumnos; docentes anonimizados de forma determinista a DOC-###. Consultar la fuente antes de cualquier uso posterior: las Divisiones Académicas pueden modificar los grupos en cualquier momento."
+        "licencia_o_nota": "Fuente institucional pública de consulta académica; la página no declara una licencia de reutilización, por lo que se usa un fragmento pequeño con fines de demostración académica y atribución explícita, sin fines comerciales. Sin datos personales de alumnos; docentes anonimizados de forma determinism a DOC-###. Consultar la fuente antes de cualquier uso posterior: las Divisiones Académicas pueden modificar los grupos en cualquier momento."
       }
     },
     {
@@ -571,7 +571,7 @@
         "institucion": "Universidad Nacional Autónoma de México — Facultad de Ingeniería (SSA)",
         "documento": "Horarios de asignaturas, semestre 2027-1; tablas HTML públicas de https://www.ssa.ingenieria.unam.mx/cj/tmp/programacion_horarios/1433.html (ANÁLISIS NUMÉRICO), https://www.ssa.ingenieria.unam.mx/cj/tmp/programacion_horarios/1644.html (BASES DE DATOS y LAB. BASES DE DATOS 6644), https://www.ssa.ingenieria.unam.mx/cj/tmp/programacion_horarios/406.html (INTELIGENCIA ARTIFICIAL) e índice https://www.ssa.ingenieria.unam.mx/cj/tmp/programacion_horarios/listaAsignatura.js; sello en la fuente: 'Horario Actualizado: 20:00:02 11-12-2026'. Fragmento de 57 filas, días Lun-Vie, con 'Mie' normalizado a 'Mié' y rangos 'HH:MM a HH:MM' normalizados a 'HH:MM-HH:MM'.",
         "fecha_consulta": "2026-12-28",
-        "licencia_o_nota": "Fuente institucional pública de consulta académica; la página no declara una licencia de reutilización, por lo que se usa un fragmento pequeño con fines de demostración académica y atribución explícita, sin fines comerciales. Sin datos personales de alumnos; docentes anonimizados de forma determinista a DOC-###. Consultar la fuente antes de cualquier uso posterior: las Divisiones Académicas pueden modificar los grupos en cualquier momento."
+        "licencia_o_nota": "Fuente institucional pública de consulta académica; la página no declara una licencia de reutilización, por lo que se usa un fragmento pequeño con fines de demostración académica y atribución explícita, sin fines comerciales. Sin datos personales de alumnos; docentes anonimizados de forma determinism a DOC-###. Consultar la fuente antes de cualquier uso posterior: las Divisiones Académicas pueden modificar los grupos en cualquier momento."
       }
     },
     {
@@ -587,7 +587,7 @@
         "institucion": "Universidad Nacional Autónoma de México — Facultad de Ingeniería (SSA)",
         "documento": "Horarios de asignaturas, semestre 2027-1; tablas HTML públicas de https://www.ssa.ingenieria.unam.mx/cj/tmp/programacion_horarios/1433.html (ANÁLISIS NUMÉRICO), https://www.ssa.ingenieria.unam.mx/cj/tmp/programacion_horarios/1644.html (BASES DE DATOS y LAB. BASES DE DATOS 6644), https://www.ssa.ingenieria.unam.mx/cj/tmp/programacion_horarios/406.html (INTELIGENCIA ARTIFICIAL) e índice https://www.ssa.ingenieria.unam.mx/cj/tmp/programacion_horarios/listaAsignatura.js; sello en la fuente: 'Horario Actualizado: 20:00:02 11-12-2026'. Fragmento de 57 filas, días Lun-Vie, con 'Mie' normalizado a 'Mié' y rangos 'HH:MM a HH:MM' normalizados a 'HH:MM-HH:MM'.",
         "fecha_consulta": "2026-12-28",
-        "licencia_o_nota": "Fuente institucional pública de consulta académica; la página no declara una licencia de reutilización, por lo que se usa un fragmento pequeño con fines de demostración académica y atribución explícita, sin fines comerciales. Sin datos personales de alumnos; docentes anonimizados de forma determinista a DOC-###. Consultar la fuente antes de cualquier uso posterior: las Divisiones Académicas pueden modificar los grupos en cualquier momento."
+        "licencia_o_nota": "Fuente institucional pública de consulta académica; la página no declara una licencia de reutilización, por lo que se usa un fragmento pequeño con fines de demostración académica y atribución explícita, sin fines comerciales. Sin datos personales de alumnos; docentes anonimizados de forma determinism a DOC-###. Consultar la fuente antes de cualquier uso posterior: las Divisiones Académicas pueden modificar los grupos en cualquier momento."
       }
     },
     {
@@ -603,7 +603,7 @@
         "institucion": "Universidad Nacional Autónoma de México — Facultad de Ingeniería (SSA)",
         "documento": "Horarios de asignaturas, semestre 2027-1; tablas HTML públicas de https://www.ssa.ingenieria.unam.mx/cj/tmp/programacion_horarios/1433.html (ANÁLISIS NUMÉRICO), https://www.ssa.ingenieria.unam.mx/cj/tmp/programacion_horarios/1644.html (BASES DE DATOS y LAB. BASES DE DATOS 6644), https://www.ssa.ingenieria.unam.mx/cj/tmp/programacion_horarios/406.html (INTELIGENCIA ARTIFICIAL) e índice https://www.ssa.ingenieria.unam.mx/cj/tmp/programacion_horarios/listaAsignatura.js; sello en la fuente: 'Horario Actualizado: 20:00:02 11-12-2026'. Fragmento de 57 filas, días Lun-Vie, con 'Mie' normalizado a 'Mié' y rangos 'HH:MM a HH:MM' normalizados a 'HH:MM-HH:MM'.",
         "fecha_consulta": "2026-12-28",
-        "licencia_o_nota": "Fuente institucional pública de consulta académica; la página no declara una licencia de reutilización, por lo que se usa un fragmento pequeño con fines de demostración académica y atribución explícita, sin fines comerciales. Sin datos personales de alumnos; docentes anonimizados de forma determinista a DOC-###. Consultar la fuente antes de cualquier uso posterior: las Divisiones Académicas pueden modificar los grupos en cualquier momento."
+        "licencia_o_nota": "Fuente institucional pública de consulta académica; la página no declara una licencia de reutilización, por lo que se usa un fragmento pequeño con fines de demostración académica y atribución explícita, sin fines comerciales. Sin datos personales de alumnos; docentes anonimizados de forma determinism a DOC-###. Consultar la fuente antes de cualquier uso posterior: las Divisiones Académicas pueden modificar los grupos en cualquier momento."
       }
     },
     {
@@ -619,7 +619,7 @@
         "institucion": "Universidad Nacional Autónoma de México — Facultad de Ingeniería (SSA)",
         "documento": "Horarios de asignaturas, semestre 2027-1; tablas HTML públicas de https://www.ssa.ingenieria.unam.mx/cj/tmp/programacion_horarios/1433.html (ANÁLISIS NUMÉRICO), https://www.ssa.ingenieria.unam.mx/cj/tmp/programacion_horarios/1644.html (BASES DE DATOS y LAB. BASES DE DATOS 6644), https://www.ssa.ingenieria.unam.mx/cj/tmp/programacion_horarios/406.html (INTELIGENCIA ARTIFICIAL) e índice https://www.ssa.ingenieria.unam.mx/cj/tmp/programacion_horarios/listaAsignatura.js; sello en la fuente: 'Horario Actualizado: 20:00:02 11-12-2026'. Fragmento de 57 filas, días Lun-Vie, con 'Mie' normalizado a 'Mié' y rangos 'HH:MM a HH:MM' normalizados a 'HH:MM-HH:MM'.",
         "fecha_consulta": "2026-12-28",
-        "licencia_o_nota": "Fuente institucional pública de consulta académica; la página no declara una licencia de reutilización, por lo que se usa un fragmento pequeño con fines de demostración académica y atribución explícita, sin fines comerciales. Sin datos personales de alumnos; docentes anonimizados de forma determinista a DOC-###. Consultar la fuente antes de cualquier uso posterior: las Divisiones Académicas pueden modificar los grupos en cualquier momento."
+        "licencia_o_nota": "Fuente institucional pública de consulta académica; la página no declara una licencia de reutilización, por lo que se usa un fragmento pequeño con fines de demostración académica y atribución explícita, sin fines comerciales. Sin datos personales de alumnos; docentes anonimizados de forma determinism a DOC-###. Consultar la fuente antes de cualquier uso posterior: las Divisiones Académicas pueden modificar los grupos en cualquier momento."
       }
     },
     {
@@ -635,7 +635,7 @@
         "institucion": "Universidad Nacional Autónoma de México — Facultad de Ingeniería (SSA)",
         "documento": "Horarios de asignaturas, semestre 2027-1; tablas HTML públicas de https://www.ssa.ingenieria.unam.mx/cj/tmp/programacion_horarios/1433.html (ANÁLISIS NUMÉRICO), https://www.ssa.ingenieria.unam.mx/cj/tmp/programacion_horarios/1644.html (BASES DE DATOS y LAB. BASES DE DATOS 6644), https://www.ssa.ingenieria.unam.mx/cj/tmp/programacion_horarios/406.html (INTELIGENCIA ARTIFICIAL) e índice https://www.ssa.ingenieria.unam.mx/cj/tmp/programacion_horarios/listaAsignatura.js; sello en la fuente: 'Horario Actualizado: 20:00:02 11-12-2026'. Fragmento de 57 filas, días Lun-Vie, con 'Mie' normalizado a 'Mié' y rangos 'HH:MM a HH:MM' normalizados a 'HH:MM-HH:MM'.",
         "fecha_consulta": "2026-12-28",
-        "licencia_o_nota": "Fuente institucional pública de consulta académica; la página no declara una licencia de reutilización, por lo que se usa un fragmento pequeño con fines de demostración académica y atribución explícita, sin fines comerciales. Sin datos personales de alumnos; docentes anonimizados de forma determinista a DOC-###. Consultar la fuente antes de cualquier uso posterior: las Divisiones Académicas pueden modificar los grupos en cualquier momento."
+        "licencia_o_nota": "Fuente institucional pública de consulta académica; la página no declara una licencia de reutilización, por lo que se usa un fragmento pequeño con fines de demostración académica y atribución explícita, sin fines comerciales. Sin datos personales de alumnos; docentes anonimizados de forma determinism a DOC-###. Consultar la fuente antes de cualquier uso posterior: las Divisiones Académicas pueden modificar los grupos en cualquier momento."
       }
     },
     {
@@ -651,7 +651,7 @@
         "institucion": "Universidad Nacional Autónoma de México — Facultad de Ingeniería (SSA)",
         "documento": "Horarios de asignaturas, semestre 2027-1; tablas HTML públicas de https://www.ssa.ingenieria.unam.mx/cj/tmp/programacion_horarios/1433.html (ANÁLISIS NUMÉRICO), https://www.ssa.ingenieria.unam.mx/cj/tmp/programacion_horarios/1644.html (BASES DE DATOS y LAB. BASES DE DATOS 6644), https://www.ssa.ingenieria.unam.mx/cj/tmp/programacion_horarios/406.html (INTELIGENCIA ARTIFICIAL) e índice https://www.ssa.ingenieria.unam.mx/cj/tmp/programacion_horarios/listaAsignatura.js; sello en la fuente: 'Horario Actualizado: 20:00:02 11-12-2026'. Fragmento de 57 filas, días Lun-Vie, con 'Mie' normalizado a 'Mié' y rangos 'HH:MM a HH:MM' normalizados a 'HH:MM-HH:MM'.",
         "fecha_consulta": "2026-12-28",
-        "licencia_o_nota": "Fuente institucional pública de consulta académica; la página no declara una licencia de reutilización, por lo que se usa un fragmento pequeño con fines de demostración académica y atribución explícita, sin fines comerciales. Sin datos personales de alumnos; docentes anonimizados de forma determinista a DOC-###. Consultar la fuente antes de cualquier uso posterior: las Divisiones Académicas pueden modificar los grupos en cualquier momento."
+        "licencia_o_nota": "Fuente institucional pública de consulta académica; la página no declara una licencia de reutilización, por lo que se usa un fragmento pequeño con fines de demostración académica y atribución explícita, sin fines comerciales. Sin datos personales de alumnos; docentes anonimizados de forma determinism a DOC-###. Consultar la fuente antes de cualquier uso posterior: las Divisiones Académicas pueden modificar los grupos en cualquier momento."
       }
     },
     {
@@ -667,7 +667,7 @@
         "institucion": "Universidad Nacional Autónoma de México — Facultad de Ingeniería (SSA)",
         "documento": "Horarios de asignaturas, semestre 2027-1; tablas HTML públicas de https://www.ssa.ingenieria.unam.mx/cj/tmp/programacion_horarios/1433.html (ANÁLISIS NUMÉRICO), https://www.ssa.ingenieria.unam.mx/cj/tmp/programacion_horarios/1644.html (BASES DE DATOS y LAB. BASES DE DATOS 6644), https://www.ssa.ingenieria.unam.mx/cj/tmp/programacion_horarios/406.html (INTELIGENCIA ARTIFICIAL) e índice https://www.ssa.ingenieria.unam.mx/cj/tmp/programacion_horarios/listaAsignatura.js; sello en la fuente: 'Horario Actualizado: 20:00:02 11-12-2026'. Fragmento de 57 filas, días Lun-Vie, con 'Mie' normalizado a 'Mié' y rangos 'HH:MM a HH:MM' normalizados a 'HH:MM-HH:MM'.",
         "fecha_consulta": "2026-12-28",
-        "licencia_o_nota": "Fuente institucional pública de consulta académica; la página no declara una licencia de reutilización, por lo que se usa un fragmento pequeño con fines de demostración académica y atribución explícita, sin fines comerciales. Sin datos personales de alumnos; docentes anonimizados de forma determinista a DOC-###. Consultar la fuente antes de cualquier uso posterior: las Divisiones Académicas pueden modificar los grupos en cualquier momento."
+        "licencia_o_nota": "Fuente institucional pública de consulta académica; la página no declara una licencia de reutilización, por lo que se usa un fragmento pequeño con fines de demostración académica y atribución explícita, sin fines comerciales. Sin datos personales de alumnos; docentes anonimizados de forma determinism a DOC-###. Consultar la fuente antes de cualquier uso posterior: las Divisiones Académicas pueden modificar los grupos en cualquier momento."
       }
     },
     {
@@ -683,7 +683,7 @@
         "institucion": "Universidad Nacional Autónoma de México — Facultad de Ingeniería (SSA)",
         "documento": "Horarios de asignaturas, semestre 2027-1; tablas HTML públicas de https://www.ssa.ingenieria.unam.mx/cj/tmp/programacion_horarios/1433.html (ANÁLISIS NUMÉRICO), https://www.ssa.ingenieria.unam.mx/cj/tmp/programacion_horarios/1644.html (BASES DE DATOS y LAB. BASES DE DATOS 6644), https://www.ssa.ingenieria.unam.mx/cj/tmp/programacion_horarios/406.html (INTELIGENCIA ARTIFICIAL) e índice https://www.ssa.ingenieria.unam.mx/cj/tmp/programacion_horarios/listaAsignatura.js; sello en la fuente: 'Horario Actualizado: 20:00:02 11-12-2026'. Fragmento de 57 filas, días Lun-Vie, con 'Mie' normalizado a 'Mié' y rangos 'HH:MM a HH:MM' normalizados a 'HH:MM-HH:MM'.",
         "fecha_consulta": "2026-12-28",
-        "licencia_o_nota": "Fuente institucional pública de consulta académica; la página no declara una licencia de reutilización, por lo que se usa un fragmento pequeño con fines de demostración académica y atribución explícita, sin fines comerciales. Sin datos personales de alumnos; docentes anonimizados de forma determinista a DOC-###. Consultar la fuente antes de cualquier uso posterior: las Divisiones Académicas pueden modificar los grupos en cualquier momento."
+        "licencia_o_nota": "Fuente institucional pública de consulta académica; la página no declara una licencia de reutilización, por lo que se usa un fragmento pequeño con fines de demostración académica y atribución explícita, sin fines comerciales. Sin datos personales de alumnos; docentes anonimizados de forma determinism a DOC-###. Consultar la fuente antes de cualquier uso posterior: las Divisiones Académicas pueden modificar los grupos en cualquier momento."
       }
     },
     {
@@ -699,7 +699,7 @@
         "institucion": "Universidad Nacional Autónoma de México — Facultad de Ingeniería (SSA)",
         "documento": "Horarios de asignaturas, semestre 2027-1; tablas HTML públicas de https://www.ssa.ingenieria.unam.mx/cj/tmp/programacion_horarios/1433.html (ANÁLISIS NUMÉRICO), https://www.ssa.ingenieria.unam.mx/cj/tmp/programacion_horarios/1644.html (BASES DE DATOS y LAB. BASES DE DATOS 6644), https://www.ssa.ingenieria.unam.mx/cj/tmp/programacion_horarios/406.html (INTELIGENCIA ARTIFICIAL) e índice https://www.ssa.ingenieria.unam.mx/cj/tmp/programacion_horarios/listaAsignatura.js; sello en la fuente: 'Horario Actualizado: 20:00:02 11-12-2026'. Fragmento de 57 filas, días Lun-Vie, con 'Mie' normalizado a 'Mié' y rangos 'HH:MM a HH:MM' normalizados a 'HH:MM-HH:MM'.",
         "fecha_consulta": "2026-12-28",
-        "licencia_o_nota": "Fuente institucional pública de consulta académica; la página no declara una licencia de reutilización, por lo que se usa un fragmento pequeño con fines de demostración académica y atribución explícita, sin fines comerciales. Sin datos personales de alumnos; docentes anonimizados de forma determinista a DOC-###. Consultar la fuente antes de cualquier uso posterior: las Divisiones Académicas pueden modificar los grupos en cualquier momento."
+        "licencia_o_nota": "Fuente institucional pública de consulta académica; la página no declara una licencia de reutilización, por lo que se usa un fragmento pequeño con fines de demostración académica y atribución explícita, sin fines comerciales. Sin datos personales de alumnos; docentes anonimizados de forma determinism a DOC-###. Consultar la fuente antes de cualquier uso posterior: las Divisiones Académicas pueden modificar los grupos en cualquier momento."
       }
     },
     {
@@ -715,7 +715,7 @@
         "institucion": "Universidad Nacional Autónoma de México — Facultad de Ingeniería (SSA)",
         "documento": "Horarios de asignaturas, semestre 2027-1; tablas HTML públicas de https://www.ssa.ingenieria.unam.mx/cj/tmp/programacion_horarios/1433.html (ANÁLISIS NUMÉRICO), https://www.ssa.ingenieria.unam.mx/cj/tmp/programacion_horarios/1644.html (BASES DE DATOS y LAB. BASES DE DATOS 6644), https://www.ssa.ingenieria.unam.mx/cj/tmp/programacion_horarios/406.html (INTELIGENCIA ARTIFICIAL) e índice https://www.ssa.ingenieria.unam.mx/cj/tmp/programacion_horarios/listaAsignatura.js; sello en la fuente: 'Horario Actualizado: 20:00:02 11-12-2026'. Fragmento de 57 filas, días Lun-Vie, con 'Mie' normalizado a 'Mié' y rangos 'HH:MM a HH:MM' normalizados a 'HH:MM-HH:MM'.",
         "fecha_consulta": "2026-12-28",
-        "licencia_o_nota": "Fuente institucional pública de consulta académica; la página no declara una licencia de reutilización, por lo que se usa un fragmento pequeño con fines de demostración académica y atribución explícita, sin fines comerciales. Sin datos personales de alumnos; docentes anonimizados de forma determinista a DOC-###. Consultar la fuente antes de cualquier uso posterior: las Divisiones Académicas pueden modificar los grupos en cualquier momento."
+        "licencia_o_nota": "Fuente institucional pública de consulta académica; la página no declara una licencia de reutilización, por lo que se usa un fragmento pequeño con fines de demostración académica y atribución explícita, sin fines comerciales. Sin datos personales de alumnos; docentes anonimizados de forma determinism a DOC-###. Consultar la fuente antes de cualquier uso posterior: las Divisiones Académicas pueden modificar los grupos en cualquier momento."
       }
     },
     {
@@ -731,7 +731,7 @@
         "institucion": "Universidad Nacional Autónoma de México — Facultad de Ingeniería (SSA)",
         "documento": "Horarios de asignaturas, semestre 2027-1; tablas HTML públicas de https://www.ssa.ingenieria.unam.mx/cj/tmp/programacion_horarios/1433.html (ANÁLISIS NUMÉRICO), https://www.ssa.ingenieria.unam.mx/cj/tmp/programacion_horarios/1644.html (BASES DE DATOS y LAB. BASES DE DATOS 6644), https://www.ssa.ingenieria.unam.mx/cj/tmp/programacion_horarios/406.html (INTELIGENCIA ARTIFICIAL) e índice https://www.ssa.ingenieria.unam.mx/cj/tmp/programacion_horarios/listaAsignatura.js; sello en la fuente: 'Horario Actualizado: 20:00:02 11-12-2026'. Fragmento de 57 filas, días Lun-Vie, con 'Mie' normalizado a 'Mié' y rangos 'HH:MM a HH:MM' normalizados a 'HH:MM-HH:MM'.",
         "fecha_consulta": "2026-12-28",
-        "licencia_o_nota": "Fuente institucional pública de consulta académica; la página no declara una licencia de reutilización, por lo que se usa un fragmento pequeño con fines de demostración académica y atribución explícita, sin fines comerciales. Sin datos personales de alumnos; docentes anonimizados de forma determinista a DOC-###. Consultar la fuente antes de cualquier uso posterior: las Divisiones Académicas pueden modificar los grupos en cualquier momento."
+        "licencia_o_nota": "Fuente institucional pública de consulta académica; la página no declara una licencia de reutilización, por lo que se usa un fragmento pequeño con fines de demostración académica y atribución explícita, sin fines comerciales. Sin datos personales de alumnos; docentes anonimizados de forma determinism a DOC-###. Consultar la fuente antes de cualquier uso posterior: las Divisiones Académicas pueden modificar los grupos en cualquier momento."
       }
     },
     {
@@ -747,7 +747,7 @@
         "institucion": "Universidad Nacional Autónoma de México — Facultad de Ingeniería (SSA)",
         "documento": "Horarios de asignaturas, semestre 2027-1; tablas HTML públicas de https://www.ssa.ingenieria.unam.mx/cj/tmp/programacion_horarios/1433.html (ANÁLISIS NUMÉRICO), https://www.ssa.ingenieria.unam.mx/cj/tmp/programacion_horarios/1644.html (BASES DE DATOS y LAB. BASES DE DATOS 6644), https://www.ssa.ingenieria.unam.mx/cj/tmp/programacion_horarios/406.html (INTELIGENCIA ARTIFICIAL) e índice https://www.ssa.ingenieria.unam.mx/cj/tmp/programacion_horarios/listaAsignatura.js; sello en la fuente: 'Horario Actualizado: 20:00:02 11-12-2026'. Fragmento de 57 filas, días Lun-Vie, con 'Mie' normalizado a 'Mié' y rangos 'HH:MM a HH:MM' normalizados a 'HH:MM-HH:MM'.",
         "fecha_consulta": "2026-12-28",
-        "licencia_o_nota": "Fuente institucional pública de consulta académica; la página no declara una licencia de reutilización, por lo que se usa un fragmento pequeño con fines de demostración académica y atribución explícita, sin fines comerciales. Sin datos personales de alumnos; docentes anonimizados de forma determinista a DOC-###. Consultar la fuente antes de cualquier uso posterior: las Divisiones Académicas pueden modificar los grupos en cualquier momento."
+        "licencia_o_nota": "Fuente institucional pública de consulta académica; la página no declara una licencia de reutilización, por lo que se usa un fragmento pequeño con fines de demostración académica y atribución explícita, sin fines comerciales. Sin datos personales de alumnos; docentes anonimizados de forma determinism a DOC-###. Consultar la fuente antes de cualquier uso posterior: las Divisiones Académicas pueden modificar los grupos en cualquier momento."
       }
     },
     {
@@ -763,7 +763,7 @@
         "institucion": "Universidad Nacional Autónoma de México — Facultad de Ingeniería (SSA)",
         "documento": "Horarios de asignaturas, semestre 2027-1; tablas HTML públicas de https://www.ssa.ingenieria.unam.mx/cj/tmp/programacion_horarios/1433.html (ANÁLISIS NUMÉRICO), https://www.ssa.ingenieria.unam.mx/cj/tmp/programacion_horarios/1644.html (BASES DE DATOS y LAB. BASES DE DATOS 6644), https://www.ssa.ingenieria.unam.mx/cj/tmp/programacion_horarios/406.html (INTELIGENCIA ARTIFICIAL) e índice https://www.ssa.ingenieria.unam.mx/cj/tmp/programacion_horarios/listaAsignatura.js; sello en la fuente: 'Horario Actualizado: 20:00:02 11-12-2026'. Fragmento de 57 filas, días Lun-Vie, con 'Mie' normalizado a 'Mié' y rangos 'HH:MM a HH:MM' normalizados a 'HH:MM-HH:MM'.",
         "fecha_consulta": "2026-12-28",
-        "licencia_o_nota": "Fuente institucional pública de consulta académica; la página no declara una licencia de reutilización, por lo que se usa un fragmento pequeño con fines de demostración académica y atribución explícita, sin fines comerciales. Sin datos personales de alumnos; docentes anonimizados de forma determinista a DOC-###. Consultar la fuente antes de cualquier uso posterior: las Divisiones Académicas pueden modificar los grupos en cualquier momento."
+        "licencia_o_nota": "Fuente institucional pública de consulta académica; la página no declara una licencia de reutilización, por lo que se usa un fragmento pequeño con fines de demostración académica y atribución explícita, sin fines comerciales. Sin datos personales de alumnos; docentes anonimizados de forma determinism a DOC-###. Consultar la fuente antes de cualquier uso posterior: las Divisiones Académicas pueden modificar los grupos en cualquier momento."
       }
     },
     {
@@ -779,7 +779,7 @@
         "institucion": "Universidad Nacional Autónoma de México — Facultad de Ingeniería (SSA)",
         "documento": "Horarios de asignaturas, semestre 2027-1; tablas HTML públicas de https://www.ssa.ingenieria.unam.mx/cj/tmp/programacion_horarios/1433.html (ANÁLISIS NUMÉRICO), https://www.ssa.ingenieria.unam.mx/cj/tmp/programacion_horarios/1644.html (BASES DE DATOS y LAB. BASES DE DATOS 6644), https://www.ssa.ingenieria.unam.mx/cj/tmp/programacion_horarios/406.html (INTELIGENCIA ARTIFICIAL) e índice https://www.ssa.ingenieria.unam.mx/cj/tmp/programacion_horarios/listaAsignatura.js; sello en la fuente: 'Horario Actualizado: 20:00:02 11-12-2026'. Fragmento de 57 filas, días Lun-Vie, con 'Mie' normalizado a 'Mié' y rangos 'HH:MM a HH:MM' normalizados a 'HH:MM-HH:MM'.",
         "fecha_consulta": "2026-12-28",
-        "licencia_o_nota": "Fuente institucional pública de consulta académica; la página no declara una licencia de reutilización, por lo que se usa un fragmento pequeño con fines de demostración académica y atribución explícita, sin fines comerciales. Sin datos personales de alumnos; docentes anonimizados de forma determinista a DOC-###. Consultar la fuente antes de cualquier uso posterior: las Divisiones Académicas pueden modificar los grupos en cualquier momento."
+        "licencia_o_nota": "Fuente institucional pública de consulta académica; la página no declara una licencia de reutilización, por lo que se usa un fragmento pequeño con fines de demostración académica y atribución explícita, sin fines comerciales. Sin datos personales de alumnos; docentes anonimizados de forma determinism a DOC-###. Consultar la fuente antes de cualquier uso posterior: las Divisiones Académicas pueden modificar los grupos en cualquier momento."
       }
     },
     {
@@ -795,7 +795,7 @@
         "institucion": "Universidad Nacional Autónoma de México — Facultad de Ingeniería (SSA)",
         "documento": "Horarios de asignaturas, semestre 2027-1; tablas HTML públicas de https://www.ssa.ingenieria.unam.mx/cj/tmp/programacion_horarios/1433.html (ANÁLISIS NUMÉRICO), https://www.ssa.ingenieria.unam.mx/cj/tmp/programacion_horarios/1644.html (BASES DE DATOS y LAB. BASES DE DATOS 6644), https://www.ssa.ingenieria.unam.mx/cj/tmp/programacion_horarios/406.html (INTELIGENCIA ARTIFICIAL) e índice https://www.ssa.ingenieria.unam.mx/cj/tmp/programacion_horarios/listaAsignatura.js; sello en la fuente: 'Horario Actualizado: 20:00:02 11-12-2026'. Fragmento de 57 filas, días Lun-Vie, con 'Mie' normalizado a 'Mié' y rangos 'HH:MM a HH:MM' normalizados a 'HH:MM-HH:MM'.",
         "fecha_consulta": "2026-12-28",
-        "licencia_o_nota": "Fuente institucional pública de consulta académica; la página no declara una licencia de reutilización, por lo que se usa un fragmento pequeño con fines de demostración académica y atribución explícita, sin fines comerciales. Sin datos personales de alumnos; docentes anonimizados de forma determinista a DOC-###. Consultar la fuente antes de cualquier uso posterior: las Divisiones Académicas pueden modificar los grupos en cualquier momento."
+        "licencia_o_nota": "Fuente institucional pública de consulta académica; la página no declara una licencia de reutilización, por lo que se usa un fragmento pequeño con fines de demostración académica y atribución explícita, sin fines comerciales. Sin datos personales de alumnos; docentes anonimizados de forma determinism a DOC-###. Consultar la fuente antes de cualquier uso posterior: las Divisiones Académicas pueden modificar los grupos en cualquier momento."
       }
     },
     {
@@ -811,7 +811,7 @@
         "institucion": "Universidad Nacional Autónoma de México — Facultad de Ingeniería (SSA)",
         "documento": "Horarios de asignaturas, semestre 2027-1; tablas HTML públicas de https://www.ssa.ingenieria.unam.mx/cj/tmp/programacion_horarios/1433.html (ANÁLISIS NUMÉRICO), https://www.ssa.ingenieria.unam.mx/cj/tmp/programacion_horarios/1644.html (BASES DE DATOS y LAB. BASES DE DATOS 6644), https://www.ssa.ingenieria.unam.mx/cj/tmp/programacion_horarios/406.html (INTELIGENCIA ARTIFICIAL) e índice https://www.ssa.ingenieria.unam.mx/cj/tmp/programacion_horarios/listaAsignatura.js; sello en la fuente: 'Horario Actualizado: 20:00:02 11-12-2026'. Fragmento de 57 filas, días Lun-Vie, con 'Mie' normalizado a 'Mié' y rangos 'HH:MM a HH:MM' normalizados a 'HH:MM-HH:MM'.",
         "fecha_consulta": "2026-12-28",
-        "licencia_o_nota": "Fuente institucional pública de consulta académica; la página no declara una licencia de reutilización, por lo que se usa un fragmento pequeño con fines de demostración académica y atribución explícita, sin fines comerciales. Sin datos personales de alumnos; docentes anonimizados de forma determinista a DOC-###. Consultar la fuente antes de cualquier uso posterior: las Divisiones Académicas pueden modificar los grupos en cualquier momento."
+        "licencia_o_nota": "Fuente institucional pública de consulta académica; la página no declara una licencia de reutilización, por lo que se usa un fragmento pequeño con fines de demostración académica y atribución explícita, sin fines comerciales. Sin datos personales de alumnos; docentes anonimizados de forma determinism a DOC-###. Consultar la fuente antes de cualquier uso posterior: las Divisiones Académicas pueden modificar los grupos en cualquier momento."
       }
     },
     {
@@ -827,7 +827,7 @@
         "institucion": "Universidad Nacional Autónoma de México — Facultad de Ingeniería (SSA)",
         "documento": "Horarios de asignaturas, semestre 2027-1; tablas HTML públicas de https://www.ssa.ingenieria.unam.mx/cj/tmp/programacion_horarios/1433.html (ANÁLISIS NUMÉRICO), https://www.ssa.ingenieria.unam.mx/cj/tmp/programacion_horarios/1644.html (BASES DE DATOS y LAB. BASES DE DATOS 6644), https://www.ssa.ingenieria.unam.mx/cj/tmp/programacion_horarios/406.html (INTELIGENCIA ARTIFICIAL) e índice https://www.ssa.ingenieria.unam.mx/cj/tmp/programacion_horarios/listaAsignatura.js; sello en la fuente: 'Horario Actualizado: 20:00:02 11-12-2026'. Fragmento de 57 filas, días Lun-Vie, con 'Mie' normalizado a 'Mié' y rangos 'HH:MM a HH:MM' normalizados a 'HH:MM-HH:MM'.",
         "fecha_consulta": "2026-12-28",
-        "licencia_o_nota": "Fuente institucional pública de consulta académica; la página no declara una licencia de reutilización, por lo que se usa un fragmento pequeño con fines de demostración académica y atribución explícita, sin fines comerciales. Sin datos personales de alumnos; docentes anonimizados de forma determinista a DOC-###. Consultar la fuente antes de cualquier uso posterior: las Divisiones Académicas pueden modificar los grupos en cualquier momento."
+        "licencia_o_nota": "Fuente institucional pública de consulta académica; la página no declara una licencia de reutilización, por lo que se usa un fragmento pequeño con fines de demostración académica y atribución explícita, sin fines comerciales. Sin datos personales de alumnos; docentes anonimizados de forma determinism a DOC-###. Consultar la fuente antes de cualquier uso posterior: las Divisiones Académicas pueden modificar los grupos en cualquier momento."
       }
     },
     {
@@ -843,7 +843,7 @@
         "institucion": "Universidad Nacional Autónoma de México — Facultad de Ingeniería (SSA)",
         "documento": "Horarios de asignaturas, semestre 2027-1; tablas HTML públicas de https://www.ssa.ingenieria.unam.mx/cj/tmp/programacion_horarios/1433.html (ANÁLISIS NUMÉRICO), https://www.ssa.ingenieria.unam.mx/cj/tmp/programacion_horarios/1644.html (BASES DE DATOS y LAB. BASES DE DATOS 6644), https://www.ssa.ingenieria.unam.mx/cj/tmp/programacion_horarios/406.html (INTELIGENCIA ARTIFICIAL) e índice https://www.ssa.ingenieria.unam.mx/cj/tmp/programacion_horarios/listaAsignatura.js; sello en la fuente: 'Horario Actualizado: 20:00:02 11-12-2026'. Fragmento de 57 filas, días Lun-Vie, con 'Mie' normalizado a 'Mié' y rangos 'HH:MM a HH:MM' normalizados a 'HH:MM-HH:MM'.",
         "fecha_consulta": "2026-12-28",
-        "licencia_o_nota": "Fuente institucional pública de consulta académica; la página no declara una licencia de reutilización, por lo que se usa un fragmento pequeño con fines de demostración académica y atribución explícita, sin fines comerciales. Sin datos personales de alumnos; docentes anonimizados de forma determinista a DOC-###. Consultar la fuente antes de cualquier uso posterior: las Divisiones Académicas pueden modificar los grupos en cualquier momento."
+        "licencia_o_nota": "Fuente institucional pública de consulta académica; la página no declara una licencia de reutilización, por lo que se usa un fragmento pequeño con fines de demostración académica y atribución explícita, sin fines comerciales. Sin datos personales de alumnos; docentes anonimizados de forma determinism a DOC-###. Consultar la fuente antes de cualquier uso posterior: las Divisiones Académicas pueden modificar los grupos en cualquier momento."
       }
     },
     {
@@ -859,7 +859,7 @@
         "institucion": "Universidad Nacional Autónoma de México — Facultad de Ingeniería (SSA)",
         "documento": "Horarios de asignaturas, semestre 2027-1; tablas HTML públicas de https://www.ssa.ingenieria.unam.mx/cj/tmp/programacion_horarios/1433.html (ANÁLISIS NUMÉRICO), https://www.ssa.ingenieria.unam.mx/cj/tmp/programacion_horarios/1644.html (BASES DE DATOS y LAB. BASES DE DATOS 6644), https://www.ssa.ingenieria.unam.mx/cj/tmp/programacion_horarios/406.html (INTELIGENCIA ARTIFICIAL) e índice https://www.ssa.ingenieria.unam.mx/cj/tmp/programacion_horarios/listaAsignatura.js; sello en la fuente: 'Horario Actualizado: 20:00:02 11-12-2026'. Fragmento de 57 filas, días Lun-Vie, con 'Mie' normalizado a 'Mié' y rangos 'HH:MM a HH:MM' normalizados a 'HH:MM-HH:MM'.",
         "fecha_consulta": "2026-12-28",
-        "licencia_o_nota": "Fuente institucional pública de consulta académica; la página no declara una licencia de reutilización, por lo que se usa un fragmento pequeño con fines de demostración académica y atribución explícita, sin fines comerciales. Sin datos personales de alumnos; docentes anonimizados de forma determinista a DOC-###. Consultar la fuente antes de cualquier uso posterior: las Divisiones Académicas pueden modificar los grupos en cualquier momento."
+        "licencia_o_nota": "Fuente institucional pública de consulta académica; la página no declara una licencia de reutilización, por lo que se usa un fragmento pequeño con fines de demostración académica y atribución explícita, sin fines comerciales. Sin datos personales de alumnos; docentes anonimizados de forma determinism a DOC-###. Consultar la fuente antes de cualquier uso posterior: las Divisiones Académicas pueden modificar los grupos en cualquier momento."
       }
     },
     {
@@ -875,7 +875,7 @@
         "institucion": "Universidad Nacional Autónoma de México — Facultad de Ingeniería (SSA)",
         "documento": "Horarios de asignaturas, semestre 2027-1; tablas HTML públicas de https://www.ssa.ingenieria.unam.mx/cj/tmp/programacion_horarios/1433.html (ANÁLISIS NUMÉRICO), https://www.ssa.ingenieria.unam.mx/cj/tmp/programacion_horarios/1644.html (BASES DE DATOS y LAB. BASES DE DATOS 6644), https://www.ssa.ingenieria.unam.mx/cj/tmp/programacion_horarios/406.html (INTELIGENCIA ARTIFICIAL) e índice https://www.ssa.ingenieria.unam.mx/cj/tmp/programacion_horarios/listaAsignatura.js; sello en la fuente: 'Horario Actualizado: 20:00:02 11-12-2026'. Fragmento de 57 filas, días Lun-Vie, con 'Mie' normalizado a 'Mié' y rangos 'HH:MM a HH:MM' normalizados a 'HH:MM-HH:MM'.",
         "fecha_consulta": "2026-12-28",
-        "licencia_o_nota": "Fuente institucional pública de consulta académica; la página no declara una licencia de reutilización, por lo que se usa un fragmento pequeño con fines de demostración académica y atribución explícita, sin fines comerciales. Sin datos personales de alumnos; docentes anonimizados de forma determinista a DOC-###. Consultar la fuente antes de cualquier uso posterior: las Divisiones Académicas pueden modificar los grupos en cualquier momento."
+        "licencia_o_nota": "Fuente institucional pública de consulta académica; la página no declara una licencia de reutilización, por lo que se usa un fragmento pequeño con fines de demostración académica y atribución explícita, sin fines comerciales. Sin datos personales de alumnos; docentes anonimizados de forma determinism a DOC-###. Consultar la fuente antes de cualquier uso posterior: las Divisiones Académicas pueden modificar los grupos en cualquier momento."
       }
     },
     {
@@ -891,7 +891,7 @@
         "institucion": "Universidad Nacional Autónoma de México — Facultad de Ingeniería (SSA)",
         "documento": "Horarios de asignaturas, semestre 2027-1; tablas HTML públicas de https://www.ssa.ingenieria.unam.mx/cj/tmp/programacion_horarios/1433.html (ANÁLISIS NUMÉRICO), https://www.ssa.ingenieria.unam.mx/cj/tmp/programacion_horarios/1644.html (BASES DE DATOS y LAB. BASES DE DATOS 6644), https://www.ssa.ingenieria.unam.mx/cj/tmp/programacion_horarios/406.html (INTELIGENCIA ARTIFICIAL) e índice https://www.ssa.ingenieria.unam.mx/cj/tmp/programacion_horarios/listaAsignatura.js; sello en la fuente: 'Horario Actualizado: 20:00:02 11-12-2026'. Fragmento de 57 filas, días Lun-Vie, con 'Mie' normalizado a 'Mié' y rangos 'HH:MM a HH:MM' normalizados a 'HH:MM-HH:MM'.",
         "fecha_consulta": "2026-12-28",
-        "licencia_o_nota": "Fuente institucional pública de consulta académica; la página no declara una licencia de reutilización, por lo que se usa un fragmento pequeño con fines de demostración académica y atribución explícita, sin fines comerciales. Sin datos personales de alumnos; docentes anonimizados de forma determinista a DOC-###. Consultar la fuente antes de cualquier uso posterior: las Divisiones Académicas pueden modificar los grupos en cualquier momento."
+        "licencia_o_nota": "Fuente institucional pública de consulta académica; la página no declara una licencia de reutilización, por lo que se usa un fragmento pequeño con fines de demostración académica y atribución explícita, sin fines comerciales. Sin datos personales de alumnos; docentes anonimizados de forma determinism a DOC-###. Consultar la fuente antes de cualquier uso posterior: las Divisiones Académicas pueden modificar los grupos en cualquier momento."
       }
     },
     {
@@ -907,7 +907,7 @@
         "institucion": "Universidad Nacional Autónoma de México — Facultad de Ingeniería (SSA)",
         "documento": "Horarios de asignaturas, semestre 2027-1; tablas HTML públicas de https://www.ssa.ingenieria.unam.mx/cj/tmp/programacion_horarios/1433.html (ANÁLISIS NUMÉRICO), https://www.ssa.ingenieria.unam.mx/cj/tmp/programacion_horarios/1644.html (BASES DE DATOS y LAB. BASES DE DATOS 6644), https://www.ssa.ingenieria.unam.mx/cj/tmp/programacion_horarios/406.html (INTELIGENCIA ARTIFICIAL) e índice https://www.ssa.ingenieria.unam.mx/cj/tmp/programacion_horarios/listaAsignatura.js; sello en la fuente: 'Horario Actualizado: 20:00:02 11-12-2026'. Fragmento de 57 filas, días Lun-Vie, con 'Mie' normalizado a 'Mié' y rangos 'HH:MM a HH:MM' normalizados a 'HH:MM-HH:MM'.",
         "fecha_consulta": "2026-12-28",
-        "licencia_o_nota": "Fuente institucional pública de consulta académica; la página no declara una licencia de reutilización, por lo que se usa un fragmento pequeño con fines de demostración académica y atribución explícita, sin fines comerciales. Sin datos personales de alumnos; docentes anonimizados de forma determinista a DOC-###. Consultar la fuente antes de cualquier uso posterior: las Divisiones Académicas pueden modificar los grupos en cualquier momento."
+        "licencia_o_nota": "Fuente institucional pública de consulta académica; la página no declara una licencia de reutilización, por lo que se usa un fragmento pequeño con fines de demostración académica y atribución explícita, sin fines comerciales. Sin datos personales de alumnos; docentes anonimizados de forma determinism a DOC-###. Consultar la fuente antes de cualquier uso posterior: las Divisiones Académicas pueden modificar los grupos en cualquier momento."
       }
     },
     {
@@ -923,7 +923,7 @@
         "institucion": "Universidad Nacional Autónoma de México — Facultad de Ingeniería (SSA)",
         "documento": "Horarios de asignaturas, semestre 2027-1; tablas HTML públicas de https://www.ssa.ingenieria.unam.mx/cj/tmp/programacion_horarios/1433.html (ANÁLISIS NUMÉRICO), https://www.ssa.ingenieria.unam.mx/cj/tmp/programacion_horarios/1644.html (BASES DE DATOS y LAB. BASES DE DATOS 6644), https://www.ssa.ingenieria.unam.mx/cj/tmp/programacion_horarios/406.html (INTELIGENCIA ARTIFICIAL) e índice https://www.ssa.ingenieria.unam.mx/cj/tmp/programacion_horarios/listaAsignatura.js; sello en la fuente: 'Horario Actualizado: 20:00:02 11-12-2026'. Fragmento de 57 filas, días Lun-Vie, con 'Mie' normalizado a 'Mié' y rangos 'HH:MM a HH:MM' normalizados a 'HH:MM-HH:MM'.",
         "fecha_consulta": "2026-12-28",
-        "licencia_o_nota": "Fuente institucional pública de consulta académica; la página no declara una licencia de reutilización, por lo que se usa un fragmento pequeño con fines de demostración académica y atribución explícita, sin fines comerciales. Sin datos personales de alumnos; docentes anonimizados de forma determinista a DOC-###. Consultar la fuente antes de cualquier uso posterior: las Divisiones Académicas pueden modificar los grupos en cualquier momento."
+        "licencia_o_nota": "Fuente institucional pública de consulta académica; la página no declara una licencia de reutilización, por lo que se usa un fragmento pequeño con fines de demostración académica y atribución explícita, sin fines comerciales. Sin datos personales de alumnos; docentes anonimizados de forma determinism a DOC-###. Consultar la fuente antes de cualquier uso posterior: las Divisiones Académicas pueden modificar los grupos en cualquier momento."
       }
     }
   ],

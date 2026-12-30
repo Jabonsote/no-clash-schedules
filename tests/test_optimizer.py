@@ -4,12 +4,12 @@ from __future__ import annotations
 
 import pytest
 
-from horarios_pareto import generator, objectives, optimizer, validator
+from noclash import generator, objectives, optimizer, validator
 
 
 @pytest.fixture(scope="module")
 def instance():
-    """Instancia sintética determinista compartida por las pruebas del módulo."""
+    """Instancia sintética determinism compartida por las pruebas del módulo."""
     return generator.generate_instance(42)
 
 

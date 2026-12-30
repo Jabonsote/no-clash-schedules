@@ -2,11 +2,11 @@
 
 ## Método
 
-- Comando reproducible: `python3 -m horarios_pareto.benchmark_semillas` (escribe
-  `data/benchmark_semillas.json` en UTF-8 con `ensure_ascii=False`). Sin red.
+- Comando reproducible: `python3 -m noclash.seed_benchmark` (escribe
+  `data/seed_benchmark.json` en UTF-8 con `ensure_ascii=False`). Sin red.
 - Para cada semilla de `(1, 2, 3, 4, 5, 6, 7, 42, 99, 2026)` se invoca una vez
   `pipeline.run_pipeline(seed=s, time_limit=30.0)`: genera la instancia sintética
-  con `generate_instance(s)`, pronostica matrícula con `ml_demanda.train_demand_model`
+  con `generate_instance(s)`, pronostica matrícula con `demand_ml.train_demand_model`
   (corte temporal, LightGBM frente a «último valor conocido», acotado por la mayor
   sala realmente compatible con cada grupo), construye el frente con
   `optimizer.optimize` (CP-SAT → LNS → NSGA-II, `num_workers=1`, presupuesto de
@@ -25,14 +25,14 @@
   lanza una excepción o no hay frente, la semilla **no se omite**: se registra con
   `valido=False`, la razón exacta en `nota` y `-1` / `-1.0` como centinela de
   «no medido» (nunca se inventan cifras).
-- Entorno real (leído de `meta` en `data/benchmark_semillas.json`): fecha UTC
+- Entorno real (leído de `meta` en `data/seed_benchmark.json`): fecha UTC
   `2026-12-29T05:31:08+00:00`, Python 3.12.2, OR-Tools 9.15.6755, pymoo 0.6.1.6,
   LightGBM 4.6.0, Linux x86_64, semillas `(1, 2, 3, 4, 5, 6, 7, 42, 99, 2026)`,
   `time_limit=30.0 s` por semilla.
 
 ## Tabla real de las 10 semillas
 
-Todas las cifras provienen de `corridas` en `data/benchmark_semillas.json` (sin
+Todas las cifras provienen de `corridas` en `data/seed_benchmark.json` (sin
 redondeo adicional respecto al JSON).
 
 | Semilla | `valido` | `violations_base` | `violations_mejor` | `front_size` | `mae_ml` | `mae_ml_baseline` | `uses_model` | `mae_dl` | `mae_lgbm` | `uses_dl` | `runtime_s` | `hv_2d` |
@@ -64,7 +64,7 @@ Detalle verificable de cada `nota` (estado real del solver y contadores):
 | 2026 | `FEASIBLE` | 44 | 13 | 113 | 42.459 | descartado |
 
 La semilla 42 de este benchmark (frente 67, `hv_2d` 0.527701, 222 evaluaciones)
-difiere de la corrida base congelada en `data/resultados.json` (frente 42,
+difiere de la corrida base congelada en `data/results.json` (frente 42,
 `time_limit=25.0`): mismo generador y semilla, pero distinto presupuesto y distinta
 carga de reloj de pared. Esa variación se documenta, no se disfraza.
 
@@ -74,7 +74,7 @@ En una validación anterior, `run_pipeline(seed=2026, time_limit=30.0)` fallaba 
 ~1 s con `RuntimeError: El optimizador no devolvió ninguna solución en el frente de
 Pareto`. El diagnóstico mostró que **no era agotamiento del reloj**: el modelo CP-SAT
 con el forecast era `INFEASIBLE` en ~0.2 s, mientras que sin forecast era `OPTIMAL`.
-La causa raíz estaba en `ml_demanda._capacity_bound`: acotaba la matrícula
+La causa raíz estaba en `demand_ml._capacity_bound`: acotaba la matrícula
 pronosticada al aforo máximo *global* del turno (45), ignorando que los grupos con
 sesión de laboratorio y alumnos `needs_accessible` solo tienen laboratorios
 accesibles de aforo **24**. El modelo pronosticó 25 alumnos en `G02` y `G24`,
@@ -106,23 +106,23 @@ comparable entre corridas.
 3. **Lo que NO cambia: 0 violaciones en las 10 corridas.** Todas pasan `validate()`
    con **0 violaciones de H01–H30** frente a 483–500 de la línea base artesanal
    simulada (reducción del 100 %), porque ninguna solución se publica sin pasar por
-   el validador determinista.
+   el validador determinism.
 4. **Adopción de ML y DL por regla, no por moda.** El ML tabular supera a su
    baseline en las 10 corridas (`uses_model=True`; p. ej. 0.7583 vs 1.0857 en
    semilla 1). El surrogate MLP **no supera a LightGBM en ninguna de las 10** y se
    descarta en todas con su MAE registrado, en línea con `docs/DECISIONES.md`
-   (ADR-3): no hay ventaja estable del DL sobre datos de esta escala.
+   (ADR-3): no hay ventaja estable del DL sobre datos de esta scale_benchmark.
 
 ## Criterios de aceptación verificados
 
-| Criterio | Verificación sobre `data/benchmark_semillas.json` | Resultado |
+| Criterio | Verificación sobre `data/seed_benchmark.json` | Resultado |
 |---|---|---|
 | Las 10 semillas quedan registradas, sin ocultar fallos | `resumen.total_corridas == 10`, `resumen.semillas_no_validas == []` | ✅ |
 | Cero violaciones en la mejor solución de cada semilla | `violations_mejor == 0` y `valido == True` en las 10 | ✅ (10/10) |
 | Auditoría de las 30 reglas duras y mejora frente a la línea base | `violations_base` 483–500 → `violations_mejor` 0 | ✅ |
 | Frente no dominado, hipervolumen comparable y tiempo acotado | `front_size` 22–92, `hv_2d` 0.522256–0.546025 (par fijo), `runtime_s` 29.602–30.178 | ✅ |
 | ML con corte temporal frente a baseline explícita | `uses_model == True` y `mae_ml < mae_ml_baseline` en las 10 | ✅ |
-| DL medido y descartado con honestidad | `uses_dl == False` en las 10, con `mae_dl` y `mae_lgbm` registrados | ✅ |
+| DL medido y descartado clearly | `uses_dl == False` en las 10, con `mae_dl` y `mae_lgbm` registrados | ✅ |
 | Sin red, sin datos personales, metadatos reales | `meta` con python/ortools/pymoo/lightgbm/semillas/presupuesto/fecha; tests bloquean `socket.create_connection` | ✅ |
 | Coherencia con `docs/scalability.md` | Misma sensibilidad a CP-SAT y presupuesto de reloj; se reportan límites y negativos sin interpolarlos | ✅ |
 
@@ -151,7 +151,7 @@ comparable entre corridas.
   máquina y un solo `time_limit` no estiman media, varianza ni complejidad
   asintótica; los tiempos y tamaños de frente variarán al repetir el comando por
   la dependencia del reloj de pared y la carga del equipo. Para reproducir la
-  tabla, ejecuta `python3 -m horarios_pareto.benchmark_semillas` y lee el JSON
+  tabla, ejecuta `python3 -m noclash.seed_benchmark` y lee el JSON
   generado, sin comparar cifras de ejecuciones distintas como si fueran idénticas.
 - **Sin ventaja probada del DL ni del frente frente a un único objetivo.** El DL
   se descartó en las 10 semillas; no se afirma que el MLP acelere ni mejore el

@@ -1,16 +1,16 @@
-"""Pruebas del surrogate neuronal y de la regla honesta de adopción de DL."""
+"""Neural surrogate tests and DL adoption rule."""
 
 from __future__ import annotations
 
 import pytest
 
-from horarios_pareto import dl_surrogate, generator, ml_demanda, objectives
+from noclash import dl_surrogate, generator, demand_ml, objectives
 
 
 @pytest.fixture(scope="module")
 def dl_result():
     instance = generator.generate_instance(42)
-    demand = ml_demanda.train_demand_model(instance)
+    demand = demand_ml.train_demand_model(instance)
     return dl_surrogate.train_dl_surrogate(
         instance, forecast=demand.forecast, n_samples=80, seed=42
     )
@@ -30,7 +30,7 @@ def test_surrogate_devuelve_mediciones_reales(dl_result):
     assert set(dl_result.per_objective_mae) == set(objectives.OBJECTIVE_NAMES)
 
 
-def test_regla_de_adopcion_es_honesta(dl_result):
+def test_regla_adopcion_dl(dl_result):
     esperado = (
         dl_result.mae_dl < 0.98 * dl_result.mae_lgbm
         and dl_result.mae_dl < dl_result.mae_baseline
@@ -39,10 +39,10 @@ def test_regla_de_adopcion_es_honesta(dl_result):
     assert dl_result.note
 
 
-def test_entrenamiento_y_caracteristicas_son_deterministas():
+def test_entrenamiento_y_caracteristicas_son_determinisms():
     import numpy as np
 
-    from horarios_pareto.optimizer import build_cpsat_feasible
+    from noclash.optimizer import build_cpsat_feasible
 
     instance = generator.generate_instance(42)
     schedule = build_cpsat_feasible(instance, seed=42, time_limit=30.0)

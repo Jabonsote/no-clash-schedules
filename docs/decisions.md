@@ -1,10 +1,10 @@
 # Decisiones de arquitectura (ADR)
 
 Registro de decisiones técnicas con **contexto → decisión → consecuencias →
-cuándo revertir**. Todas las cifras provienen de `data/resultados.json` (corrida
+cuándo revertir**. Todas las cifras provienen de `data/results.json` (corrida
 base, semilla 42), de los benchmarks de Nivel 5
-(`data/benchmark_semillas.json`, `data/benchmark_moea.json`,
-`data/benchmark_determinismo.json`) o del código existente; no hay estimaciones
+(`data/seed_benchmark.json`, `data/benchmark_moea.json`,
+`data/determinism_benchmark.json`) o del código existente; no hay estimaciones
 ni números inventados. Para el detalle formal de cada técnica, ver
 [`docs/formulation.md`](formulation.md) §4; para la visión de capas,
 [`docs/architecture.md`](architecture.md); para los experimentos completos de
@@ -34,7 +34,7 @@ sobre individuos ya válidos, revalidando cada solución con `validate()`.
   30` → **485 → 0 violaciones (100 %)** en la mejor solución.
 - Frente de soluciones no dominadas, evaluaciones, tasa de factibilidad,
   mejorías LNS/NSGA-II, hipervolumen 2D sobre el par fijo `eficiencia_salas` y
-  `fragilidad`, espaciamiento y tiempo: **léanse en `data/resultados.json`**
+  `fragilidad`, espaciamiento y tiempo: **léanse en `data/results.json`**
   (`metrics.*`, `comparison.optimization_runtime_s`), pues dependen del
   presupuesto de reloj de pared. CPU, sin GPU.
 - LNS aporta casi toda la mejora de calidad en esta instancia; NSGA-II aporta
@@ -49,7 +49,7 @@ validación, **sin dejar de exigir `validate().valid == True`**.
 
 ---
 
-## ADR-2 · ML tabular con fallback honesto para la demanda
+## ADR-2 · ML tabular con fallback para la demanda
 
 **Contexto.** El aforo (H05) depende de la matrícula esperada $\hat n_g$ por
 grupo, en particular de optativas con señal de demanda en el historial de 140
@@ -60,7 +60,7 @@ simple degradaría la calidad del horario y daría una falsa sensación de preci
 con corte temporal: entrenar con los 3 periodos anteriores y evaluar en el último.
 Comparar su MAE contra la línea base «último valor conocido» y **activar el modelo
 solo si baja el MAE al menos 2 %** (`MIN_RELATIVE_GAIN = 0.02` en
-`ml_demanda.py`). Si no, `uses_model = False` y el forecast usa el baseline. El
+`demand_ml.py`). Si no, `uses_model = False` y el forecast usa el baseline. El
 pronóstico siempre se acota a `[min_enrollment, techo]` y se redondea a entero,
 donde `techo` es la mayor capacidad de una sala **realmente compatible** con el
 grupo (turno H23, equipo H06, laboratorio H07 y accesibilidad H16), no el aforo
@@ -113,15 +113,15 @@ exacto de `objectives.evaluate()` como fuente de verdad.
 | **MLP NumPy (DL)** | ver `dl.mae_dl` |
 
 - **El MLP no supera a LightGBM → descartado** (`uses_dl = False` en las 10
-  semillas de `data/benchmark_semillas.json`): no baja el error y queda lejos
-  del margen exigido del 2 %. MAE y `r2_dl` exactos en `data/resultados.json`.
+  semillas de `data/seed_benchmark.json`): no baja el error y queda lejos
+  del margen exigido del 2 %. MAE y `r2_dl` exactos en `data/results.json`.
 - Configuración real: **320 muestras**, **62 features**, **256 entrenamiento /
   64 validación** (semilla 42), **130 epochs**, `valid_rate = 0.0375`.
 - La curva de pérdida de validación **empeora al final** (de `8.5e-05` a
   `0.000115`) mientras la de entrenamiento baja (de `2.048784` a `0.228613`):
   señal clara de sobreajuste con muy pocos ejemplos.
 - Efecto positivo: el pipeline no depende de CUDA/PyTorch y reporta con
-  honestidad un experimento que **no** funcionó, en lugar de ocultarlo.
+  clarity un experimento que **no** funcionó, en lugar de ocultarlo.
 
 **Cuándo revertiría.** Cuando existan muchas instancias etiquetadas (varias
 escuelas y periodos), features estructurados de grafo que justifiquen una GNN, y
@@ -139,12 +139,12 @@ restricciones y objetivos.
 
 **Decisión.** **No usar RL** en el núcleo de decisión. Las reglas H01–H30 son
 conocidas, estáticas y discretas; CP-SAT ofrece factibilidad verificable y
-`validate()` ofrece auditoría determinista, mientras que RL requeriría miles de
+`validate()` ofrece auditoría determinism, mientras que RL requeriría miles de
 episodios, un simulador fiel del plantel y no garantiza 0 violaciones.
 
 **Consecuencias.** Menor costo de entrenamiento, sin simulador calibrado que
 mantener, y una garantía de factibilidad comprobable en cada corrida. El mapa de
-técnicas (`technique_map` en `resultados.json`) registra explícitamente cuándo NO
+técnicas (`technique_map` en `results.json`) registra explícitamente cuándo NO
 usar RL.
 
 **Cuándo revertiría.** Si el problema se vuelve verdaderamente en línea y
@@ -163,9 +163,9 @@ aparecen en los datos. En un horario, una cifra falsa o una violación inventada
 auditoría.
 
 **Decisión.** El LLM (si se integra) **solo narra hechos ya validados** por
-`validator.py` y presentes en `data/resultados.json`. Sin API keys ni red por
-defecto; el proveedor por defecto es determinista (`TemplateProvider`), y
-`explicador.valida_grounding()` exige que todo número del texto aparezca en
+`validator.py` y presentes en `data/results.json`. Sin API keys ni red por
+defecto; el proveedor por defecto es determinism (`TemplateProvider`), y
+`explainer.valida_grounding()` exige que todo número del texto aparezca en
 `facts_used` y derive del JSON validado, con caída al template si falla.
 Regla visible en la interfaz: *«el código calcula, el LLM solo narra»*.
 
@@ -189,7 +189,7 @@ pronóstico y el frente de Pareto de punta a punta.
 
 **Decisión.** Generar la instancia con `generate_instance(seed=42)`: nombres,
 grupos, matrículas, disponibilidades, eventos e historial son ficticios y
-deterministas. La «línea base» es un horario artesanal simulado con greedy
+determinisms. La «línea base» es un horario artesanal simulado con greedy
 first-fit **sin validar**, etiquetado como tal; sus **485 violaciones** son
 reales respecto a H01–H30 y sirven para demostrar la auditoría, no para medir
 éxito sobre una escuela real. Inspiración documentada en fuentes mexicanas
@@ -208,23 +208,23 @@ el repositorio.
 
 ---
 
-## ADR-7 · Evidencia verificable (estilo Cochrane) y límites de escala
+## ADR-7 · Evidencia verificable (estilo Cochrane) y límites de scale_benchmark
 
 **Contexto.** En optimización y ML es fácil presentar una sola corrida favorable
 como «la solución» o extrapolar de una instancia pequeña a un plantel gigante.
 Aquí interpretamos «Cochrane» como **disciplina de evidencia**: comparar cada
-intervención contra una línea base honesta, declarar el alcance de la medición
+intervención contra una baseline, declarar el alcance de la medición
 (una sola instancia sintética) y publicar también los resultados negativos.
 
 **Decisión.**
 
 1. Toda técnica se evalúa contra un comparador explícito y reproducible:
    - optimización → línea base artesanal de **485 → 0 violaciones**; frente,
-     evaluaciones e hipervolumen 2D en `data/resultados.json`;
-   - ML de demanda → **0.8043 vs 1.0000** MAE con corte temporal (determinista);
-   - DL surrogate → MAE en `data/resultados.json`, **descartado** y reportado;
+     evaluaciones e hipervolumen 2D en `data/results.json`;
+   - ML de demanda → **0.8043 vs 1.0000** MAE con corte temporal (determinism);
+   - DL surrogate → MAE en `data/results.json`, **descartado** y reportado;
    - RL y LLM → documentados como **no aplicables / solo narración**.
-2. Los límites de escala se declaran antes de hacer afirmaciones: `escala.py`
+2. Los límites de scale_benchmark se declaran antes de hacer afirmaciones: `scale_benchmark.py`
    replica planteles **disjuntos** con prefijos `P1-`, `P2-`, … Mide el
    crecimiento del modelo CP-SAT y del híbrido, **no** un solo plantel gigante
    ni interacción entre sedes (ver [`docs/scalability.md`](scalability.md)).
@@ -239,7 +239,7 @@ evita generalizaciones no medidas.
 anonimizadas de varios planteles, con recursos acoplados entre sedes y
 benchmarks por instancia (media, dispersión y peor caso), además de un análisis
 de sensibilidad a semilla y `time_limit`. Solo entonces podrían hacerse
-afirmaciones de escala o generalización más allá de la instancia base.
+afirmaciones de scale_benchmark o generalización más allá de la instancia base.
 
 ---
 
@@ -255,7 +255,7 @@ correr **exactamente el mismo problema, la misma semilla y el mismo presupuesto*
 y publicar también el empate si aparecía.
 
 **Decisión.** Comparar **NSGA-II, NSGA-III, RVEA y MOEA/D** con
-`horarios_pareto/moea_benchmark.py` sobre `generate_instance(seed=42)`: los
+`noclash/moea_benchmark.py` sobre `generate_instance(seed=42)`: los
 cuatro reciben los **mismos 9 individuos ya factibles** (semilla CP-SAT + LNS
 breve, 10 mejoras LNS, cacheada para `seed=42` y revalidada con `validate()` en
 cada corrida), representación entera por sesión, `pop_size=21`, las mismas
@@ -278,7 +278,7 @@ comparativa, no un cambio de `optimizer.py`.
 | RVEA | 120 | 8 | 0.530572 | **0.001031** | 0 | 2.854 |
 | MOEA/D | 120 | 5 | 0.530573 | 0.003582 | 0 | 2.674 |
 
-La historia que cuentan estas cifras es un **empate honesto**, no un podio: los
+La historia que cuentan estas cifras es un **tie**, no un podio: los
 cuatro agotaron las 120 evaluaciones, los cuatro devolvieron frentes válidos con
 0 violaciones y empatan en `hv_2d` hasta la sexta cifra decimal (el `resumen`
 marca NSGA-II como «mejor» solo por desempate de `max`, no por ventaja real).
@@ -311,12 +311,12 @@ declarar un ganador ni para reemplazar NSGA-II en el pipeline.
 
 ---
 
-## ADR-9 · Presupuesto determinista por evaluaciones, no por reloj
+## ADR-9 · Presupuesto determinism por evaluaciones, no por reloj
 
 **Contexto.** `optimizer.optimize()` corta por `time.monotonic()` en CP-SAT,
 reparación, LNS, NSGA-II y baselines, y además `_Context` itera conjuntos de
 `str` cuyo orden depende de `PYTHONHASHSEED`. La consecuencia se midió en
-`data/benchmark_determinismo.json`: tres repeticiones con la misma semilla 42 y
+`data/determinism_benchmark.json`: tres repeticiones con la misma semilla 42 y
 el mismo `time_limit=25.0 s` produjeron **13, 72 y 48 evaluaciones**, frentes de
 **3, 14 y 7 soluciones** y `hv_2d` de **0.5133802278121329,
 0.5248781111735071 y 0.5305841792454344** → **1/3 idénticos** (solo la primera,
@@ -324,11 +324,11 @@ por definición). Peor aún: el frente de 3 soluciones incumple la expectativa
 `front >= 4` del contrato de `optimize`. En un portafolio que se precie de
 auditable, «misma semilla, resultado distinto» es un defecto, no una anécdota.
 
-**Decisión.** Crear `horarios_pareto/determinista.py` como **módulo paralelo de
+**Decisión.** Crear `noclash/determinism.py` como **módulo paralelo de
 evidencia** (sin tocar `optimizer.py`, `pipeline.py`, `domain.py`,
 `validator.py` ni `objectives.py`) que demuestra una alternativa reproducible:
 semilla CP-SAT **canónica** con iteraciones ordenadas (`sorted`), `num_workers=1`,
-`random_seed=seed` y **`max_deterministic_time=1.0`** (unidad determinista de
+`random_seed=seed` y **`max_deterministic_time=1.0`** (unidad determinism de
 OR-Tools, *no* segundos de reloj), hasta **12 rondas** de cortes derivados de
 `validate()`, cacheada y reutilizada; a partir de ahí, LNS con
 `random.Random(seed)` y un **presupuesto exacto de 160 evaluaciones** (cada
@@ -337,7 +337,7 @@ evaluación = una llamada nueva a `validate()` sobre H01–H30), sin
 `(evaluaciones, front_size, hv_2d, vectores del frente)`; los vectores quedan en
 `frentes_auditoria` del JSON.
 
-**Consecuencias (cifras reales de `data/benchmark_determinismo.json`).**
+**Consecuencias (cifras reales de `data/determinism_benchmark.json`).**
 
 - **Modo `evaluaciones`: 3/3 idénticos bit a bit.** Las tres repeticiones dan
   `evaluaciones=160`, `front_size=18`, `hv_2d=0.5155098321033789` y el mismo
@@ -359,14 +359,14 @@ evaluación = una llamada nueva a `validate()` sobre H01–H30), sin
   (3) test de regresión bit a bit y estabilidad entre `PYTHONHASHSEED`. Mientras
   `evaluation_budget=None`, `pipeline.run_pipeline()`, `app.py` y los tests
   existentes siguen funcionando igual.
-- **Compromiso honesto:** `max_deterministic_time` es reproducible para la
+- **Trade-off:** `max_deterministic_time` es reproducible para la
   **misma versión de OR-Tools**, no entre versiones del solver; un presupuesto
   fijo de evaluaciones hace comparables dos corridas, pero **no maximiza** el
   frente por segundo de CPU en máquinas heterogéneas. El resultado cubre una
   sola instancia sintética.
 
 **Cuándo revertiría.** No volvería al reloj como criterio principal, pero sí
-recalibraría el presupuesto determinista si (a) al cargar datos reales CP-SAT no
+recalibraría el presupuesto determinism si (a) al cargar datos reales CP-SAT no
 alcanza semilla con `max_deterministic_time=1.0` y 12 rondas (subir esos límites,
 no relajar `validate()`), (b) una nueva versión de OR-Tools rompe la identidad
 bit a bit (congelar versión en `requirements.txt` y re-verificar), o (c) en un
@@ -386,12 +386,12 @@ aparece en programación de turnos hospitalarios, asignación de quirófanos o
 rutas con ventanas de tiempo; copiar y pegar `optimizer.py` para cada dominio
 mezclaría reglas locales con maquinaria y terminaría rompiendo la auditoría.
 
-**Decisión.** Extraer la maquinaria reutilizable a `horarios_pareto/kit/` y
+**Decisión.** Extraer la maquinaria reutilizable a `noclash/kit/` y
 documentar su contrato en [`docs/kit.md`](kit.md)
 (Nivel 6, en preparación por K1), de modo que cada dominio nuevo aporte sus
 propias entidades, reglas duras, objetivos y datos anonimizados, mientras el kit
 aporta la estructura de corrida, validación obligatoria y generación de
-evidencia. Las comparativas honestas de otros proyectos y qué adaptar de cada
+evidencia. Las comparisons de otros proyectos y qué adaptar de cada
 uno viven en [`docs/references.md`](references.md)
 y el contexto de procesos mexicanos en
 [`docs/scheduling-mexico.md`](scheduling-mexico.md)
@@ -418,13 +418,13 @@ kit genérico.
 
 | Decisión | Evidencia | Resultado |
 |---|---|---|
-| ADR-1 CP-SAT → LNS → NSGA-II | 485 → 0 violaciones; `cpsat_status=FEASIBLE`; frente/tiempo en `data/resultados.json` | Adoptada |
+| ADR-1 CP-SAT → LNS → NSGA-II | 485 → 0 violaciones; `cpsat_status=FEASIBLE`; frente/tiempo en `data/results.json` | Adoptada |
 | ADR-2 ML tabular + fallback | MAE 0.8043 vs 1.0000; 105/35 filas; `uses_model=True` | Adoptada |
-| ADR-3 DL medido | MAE en `data/resultados.json`; `uses_dl=False` en 10/10 semillas | **Descartada** |
+| ADR-3 DL medido | MAE en `data/results.json`; `uses_dl=False` en 10/10 semillas | **Descartada** |
 | ADR-4 RL | Sin simulador calibrado; reglas estáticas | No usada |
 | ADR-5 LLM solo narra | Contrato de grounding sobre resultados validados | Narración únicamente |
 | ADR-6 Datos sintéticos | `seed=42`, 26 grupos, 61 sesiones, 220 alumnos, 140 históricos | Adoptada |
-| ADR-7 Evidencia y escala | Comparadores explícitos; escala por planteles disjuntos | Límite declarado |
-| ADR-8 · 4 MOEAs, presupuesto igual | `data/benchmark_moea.json`: 120 evaluaciones cada uno, `hv_2d` 0.530572–0.530573, frentes 5–8, 0 violaciones | Empate honesto; NSGA-II sigue en el pipeline |
-| ADR-9 · Presupuesto determinista | `data/benchmark_determinismo.json`: evaluaciones 3/3 idéntico (`front=18`, `hv_2d=0.5155098321033789`) vs reloj 1/3 (frentes 3/14/7) | Adoptada en módulo paralelo; migración aditiva planeada |
-| ADR-10 · Kit reutilizable | Separación dominio/maquinaria en `horarios_pareto/kit/` (Nivel 6, en preparación) | Arquitectura prevista, sin cifras transferidas |
+| ADR-7 Evidencia y scale_benchmark | Comparadores explícitos; scale_benchmark por planteles disjuntos | Límite declarado |
+| ADR-8 · 4 MOEAs, presupuesto igual | `data/benchmark_moea.json`: 120 evaluaciones cada uno, `hv_2d` 0.530572–0.530573, frentes 5–8, 0 violaciones | Tie; NSGA-II sigue en el pipeline |
+| ADR-9 · Presupuesto determinism | `data/determinism_benchmark.json`: evaluaciones 3/3 idéntico (`front=18`, `hv_2d=0.5155098321033789`) vs reloj 1/3 (frentes 3/14/7) | Adoptada en módulo paralelo; migración aditiva planeada |
+| ADR-10 · Kit reutilizable | Separación dominio/maquinaria en `noclash/kit/` (Nivel 6, en preparación) | Arquitectura prevista, sin cifras transferidas |

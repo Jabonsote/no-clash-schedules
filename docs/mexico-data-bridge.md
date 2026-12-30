@@ -2,7 +2,7 @@
 
 > **La historia en una frase:** México sí publica horarios, cupos y aforos, pero
 > en pedazos y en documentos de dependencias distintas; aquí está lo que se
-> verificó con procedencia, y la lista honesta de lo que todavía impide correr
+> verificó con procedencia, y la lista clear de lo que todavía impide correr
 > `optimizer.optimize()` con datos reales de un solo plantel.
 
 ## 1. Gancho y conflicto
@@ -18,22 +18,22 @@ Lo que sí hay son piezas verificables, repartidas entre UNAM, IPN y SEP. Por
 eso este puente no arma un rompecabezas falso con pedazos de planteles
 distintos: **cada documento se analiza por separado, con su procedencia y sus
 campos ausentes declarados**. El resultado ejecutable es
-`data/real/puente_mexico.json`, generado por
-`python3 -m horarios_pareto.puente_mexico`.
+`data/real/mexico_bridge.json`, generado por
+`python3 -m noclash.mexico_bridge`.
 
 ## 2. Qué se hizo (evidencia verificable)
 
 Se leyeron los siete archivos de `data/real/`: los dos fragmentos tabulares
 reales (`unam_fi_2027_1.csv` y `unam_fm_cupo_grupos_2017.csv`), sus JSON
-compañeros, `auditoria_unam_fi.json`, `README.md` y `fuentes_capacidad.md`.
+compañeros, `unam_fi_audit.json`, `README.md` y `fuentes_capacidad.md`.
 
 - **UNAM FI (SSA), 57 filas:** el esquema sí encaja con
-  `ingesta_real.validar_registros` y `auditoria_real.auditar_registros`. Se
+  `real_ingest.validar_registros` y `real_audit.auditar_registros`. Se
   recalcularon las 57/57 filas válidas, 0 descartadas y **0 hallazgos** de
   simultaneidad de aula, docente anonimizado o grupo, ni de rango fuera de
   07:00–22:00. Es una auditoría informativa sobre la fuente pública: no es
   validación institucional ni fallo del optimizador. Los profesores ya están
-  anonimizados de forma determinista a `DOC-###`.
+  anonimizados de forma determinism a `DOC-###`.
 - **UNAM FM, 60 filas (`cupo=40`):** **no se forzó el parser**. El PDF solo da
   `BLOQUE HORARIO` numérico (1..11) con rango `7-9`, `9-11`, …, `19-21`, sin
   día de la semana, sin salón y sin docente; un `bloque` así no es `B0`..`B8`
@@ -99,7 +99,7 @@ filas**.
 
 ## 5. La brecha: por qué todavía no corre el optimizador con datos reales
 
-`SchoolInstance` (en `horarios_pareto/domain.py`) exige aulas con
+`SchoolInstance` (en `noclash/domain.py`) exige aulas con
 `capacity`, grupos con `enrollment` y profesores con `unavailable`, además de
 sesiones con día y bloque coherentes. Ninguna fuente verificada entrega ese
 conjunto para **un mismo plantel**. `brecha_para_school_instance` en el JSON
@@ -161,7 +161,7 @@ identificadores cruzables:
 2. **Matrícula real por grupo** (inscritos y mínimo autorizado), sin nombres ni
    matrículas de alumnos: solo enteros por `grupo/clave`.
 3. **Horario completo del periodo** (`grupo/clave → día, bloque, salón,
-   docente`), con `docente` anonimizado deterministamente a `DOC-###` antes de
+   docente`), con `docente` anonimizado determinismmente a `DOC-###` antes de
    escribirse; y el día de la semana para los grupos que hoy solo publican
    bloque numérico.
 4. **Declaración de disponibilidad y carga docente** (`unavailable`,
@@ -171,7 +171,7 @@ identificadores cruzables:
    base vigente) y autorización explícita de reutilización de datos, que las
    páginas consultadas no declaran.
 
-## 7. Conclusión honesta
+## 7. Conclusion
 
 El puente demuestra que la ingesta real funciona y es auditable, pero también
 que **los datos públicos mexicanos aún no cierran el ciclo del optimizador**.

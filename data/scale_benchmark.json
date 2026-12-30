@@ -1,0 +1,102 @@
+{
+  "meta": {
+    "fecha_utc": "2026-12-28T07:21:01+00:00",
+    "seed": 42,
+    "factores": [
+      1.0,
+      1.5,
+      2.0
+    ],
+    "time_limit_s": 30.0,
+    "plataforma": "Linux-6.14.0-33-generic-x86_64-with-glibc2.39",
+    "versiones": {
+      "python": "3.12.2",
+      "numpy": "2.4.6",
+      "ortools": "9.15.6755",
+      "pymoo": "0.6.1.6"
+    },
+    "metodo": "Réplica de planteles independientes con IDs disjuntos; optimize() sin pronóstico de demanda y con la misma semilla y presupuesto por factor; mejor solución verificada con validate().",
+    "limitacion": "Measurement por réplica de planteles independientes sin acoplamiento entre ellos: mide el crecimiento del modelo (sesiones, variables CP-SAT y tiempo), NO simula un plantel único gigante ni traslados, docentes compartidos o contención de aulas entre sedes."
+  },
+  "corridas": [
+    {
+      "factor": 1.0,
+      "planteles": 1,
+      "groups": 26,
+      "sessions": 61,
+      "feasible": true,
+      "front_size": 56,
+      "runtime_s": 30.266,
+      "violations_best": 0,
+      "status": "FEASIBLE",
+      "nota": "Measurement por réplica de planteles independientes sin acoplamiento entre ellos: mide el crecimiento del modelo (sesiones, variables CP-SAT y tiempo), NO simula un plantel único gigante ni traslados, docentes compartidos o contención de aulas entre sedes. Instancia base sin réplica (factor 1.0). CP-SAT=FEASIBLE, LNS=124, NSGA-II=6, evaluaciones=221."
+    },
+    {
+      "factor": 1.5,
+      "planteles": 2,
+      "groups": 39,
+      "sessions": 93,
+      "feasible": false,
+      "front_size": 0,
+      "runtime_s": 27.593,
+      "violations_best": -1,
+      "status": "SIN_FACTIBLE/BASELINE_REPAIR",
+      "nota": "Measurement por réplica de planteles independientes sin acoplamiento entre ellos: mide el crecimiento del modelo (sesiones, variables CP-SAT y tiempo), NO simula un plantel único gigante ni traslados, docentes compartidos o contención de aulas entre sedes. Recorte determinism de grupos por plantel (P1=26, P2=13 sobre 26 del base); los recursos de cada plantel se replican completos y no se comparten entre sedes. CP-SAT=BASELINE_REPAIR, LNS=0, NSGA-II=0, evaluaciones=0."
+    },
+    {
+      "factor": 2.0,
+      "planteles": 2,
+      "groups": 52,
+      "sessions": 122,
+      "feasible": true,
+      "front_size": 5,
+      "runtime_s": 31.466,
+      "violations_best": 0,
+      "status": "FEASIBLE",
+      "nota": "Measurement por réplica de planteles independientes sin acoplamiento entre ellos: mide el crecimiento del modelo (sesiones, variables CP-SAT y tiempo), NO simula un plantel único gigante ni traslados, docentes compartidos o contención de aulas entre sedes. Recorte determinism de grupos por plantel (P1=26, P2=26 sobre 26 del base); los recursos de cada plantel se replican completos y no se comparten entre sedes. CP-SAT=FEASIBLE, LNS=3, NSGA-II=1, evaluaciones=20."
+    }
+  ],
+  "runs": [
+    {
+      "factor": 1.0,
+      "planteles": 1,
+      "groups": 26,
+      "sessions": 61,
+      "feasible": true,
+      "front_size": 56,
+      "runtime_s": 30.266,
+      "violations_best": 0,
+      "status": "FEASIBLE",
+      "nota": "Measurement por réplica de planteles independientes sin acoplamiento entre ellos: mide el crecimiento del modelo (sesiones, variables CP-SAT y tiempo), NO simula un plantel único gigante ni traslados, docentes compartidos o contención de aulas entre sedes. Instancia base sin réplica (factor 1.0). CP-SAT=FEASIBLE, LNS=124, NSGA-II=6, evaluaciones=221."
+    },
+    {
+      "factor": 1.5,
+      "planteles": 2,
+      "groups": 39,
+      "sessions": 93,
+      "feasible": false,
+      "front_size": 0,
+      "runtime_s": 27.593,
+      "violations_best": -1,
+      "status": "SIN_FACTIBLE/BASELINE_REPAIR",
+      "nota": "Measurement por réplica de planteles independientes sin acoplamiento entre ellos: mide el crecimiento del modelo (sesiones, variables CP-SAT y tiempo), NO simula un plantel único gigante ni traslados, docentes compartidos o contención de aulas entre sedes. Recorte determinism de grupos por plantel (P1=26, P2=13 sobre 26 del base); los recursos de cada plantel se replican completos y no se comparten entre sedes. CP-SAT=BASELINE_REPAIR, LNS=0, NSGA-II=0, evaluaciones=0."
+    },
+    {
+      "factor": 2.0,
+      "planteles": 2,
+      "groups": 52,
+      "sessions": 122,
+      "feasible": true,
+      "front_size": 5,
+      "runtime_s": 31.466,
+      "violations_best": 0,
+      "status": "FEASIBLE",
+      "nota": "Measurement por réplica de planteles independientes sin acoplamiento entre ellos: mide el crecimiento del modelo (sesiones, variables CP-SAT y tiempo), NO simula un plantel único gigante ni traslados, docentes compartidos o contención de aulas entre sedes. Recorte determinism de grupos por plantel (P1=26, P2=26 sobre 26 del base); los recursos de cada plantel se replican completos y no se comparten entre sedes. CP-SAT=FEASIBLE, LNS=3, NSGA-II=1, evaluaciones=20."
+    }
+  ],
+  "resumen": {
+    "total_corridas": 3,
+    "todas_factibles": false,
+    "runtime_total_s": 89.325
+  }
+}

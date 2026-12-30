@@ -1,8 +1,8 @@
-# Arquitectura de Horarios-Pareto
+# Arquitectura de No-Clash Schedules
 
 > Documentación de capas, contratos y puntos de extensión. Los contratos
 > ejecutables están congelados en [`CONTRATO.md`](../README.md) y
-> [`CONTRATO-NIVEL2.md`](../README.md): **`horarios_pareto/domain.py` no
+> [`CONTRATO-NIVEL2.md`](../README.md): **`noclash/domain.py` no
 > se modifica**. Para el planteamiento formal, ver
 > [`docs/formulation.md`](formulation.md); para el caso de estudio legible,
 > [`docs/problem.md`](problem.md).
@@ -35,12 +35,12 @@ flowchart TD
     subgraph DATOS["Capa de datos"]
         GEN["generator.py · generate_instance(seed=42)"]
         IO["io.py · load_instance / save_instance / schedule_to_rows"]
-        FILE["data/instancia_prepa.json y .csv"]
+        FILE["data/school_instance.json y .csv"]
         BASE["instance.baseline · greedy first-fit sin validar"]
     end
 
     subgraph PRONOSTICO["Capa de pronostico"]
-        ML["ml_demanda.py · LightGBM con corte temporal"]
+        ML["demand_ml.py · LightGBM con corte temporal"]
         FC["forecast · group_id a matricula esperada"]
         FB["fallback · uses_model=False usa ultimo valor conocido"]
     end
@@ -58,16 +58,16 @@ flowchart TD
 
     subgraph ORQ["Orquestacion y salida"]
         PIPE["pipeline.run_pipeline / export_results"]
-        RES["data/resultados.json"]
+        RES["data/results.json"]
         APP["app.py · Streamlit, 7 pestañas"]
         SITE["build_site.py · site/data.js y site/index.html"]
     end
 
     subgraph EXT["Extensiones Nivel 2 · leen resultados validados"]
         DL["dl_surrogate.py · MLP medido y descartado"]
-        CONT["contingencia.py · repara incidentes"]
-        EXPL["explicador.py · narracion verificada"]
-        ESC["escala.py · benchmark por planteles"]
+        CONT["contingency.py · repara incidentes"]
+        EXPL["explainer.py · narracion verificada"]
+        ESC["scale_benchmark.py · benchmark por planteles"]
     end
 
     GEN --> IO --> FILE
@@ -97,10 +97,10 @@ flowchart TD
 ```
 generator.py (seed=42, datos sintéticos)
   → io.py (instancia serializable)
-  → ml_demanda.py (matrícula esperada ŉ_g, o fallback honesto)
+  → demand_ml.py (matrícula esperada ŉ_g, o fallback)
   → optimizer.py: CP-SAT (semilla H01–H30) → LNS → NSGA-II (solo factibles)
   → validator.py + objectives.py (0 violaciones + vector de 6 objetivos)
-  → pipeline.py → data/resultados.json
+  → pipeline.py → data/results.json
   → app.py (Streamlit)  |  build_site.py → site/ (GitHub Pages)
 ```
 
@@ -265,13 +265,13 @@ erDiagram
 | Capa | Módulos | Responsabilidad | Contrato principal |
 |---|---|---|---|
 | **1. Dominio** | `domain.py` (congelado) | Entidades inmutables, constantes de turno y contenedores de resultados | `SchoolInstance`, `Schedule`, `Meeting`, `Violation`, `ValidationReport`, `DAYS`, `TURNS`, `BLOCK_TIMES` |
-| **2. Datos** | `generator.py`, `io.py` | Instancia sintética determinista (`seed=42`) y serialización JSON/CSV | `generate_instance(seed=42)`, `save_instance`, `load_instance`, `save_schedule`, `load_schedule`, `schedule_to_rows`, `io.main()` |
-| **3. Pronóstico** | `ml_demanda.py` | Matrícula esperada $\hat n_g$ por grupo con corte temporal y fallback | `train_demand_model(instance) -> DemandResult(mae_model, mae_baseline, uses_model, forecast, feature_importance, note, split_info)` |
+| **2. Datos** | `generator.py`, `io.py` | Instancia sintética determinism (`seed=42`) y serialización JSON/CSV | `generate_instance(seed=42)`, `save_instance`, `load_instance`, `save_schedule`, `load_schedule`, `schedule_to_rows`, `io.main()` |
+| **3. Pronóstico** | `demand_ml.py` | Matrícula esperada $\hat n_g$ por grupo con corte temporal y fallback | `train_demand_model(instance) -> DemandResult(mae_model, mae_baseline, uses_model, forecast, feature_importance, note, split_info)` |
 | **4. Optimización** | `optimizer.py` | Semilla factible CP-SAT, LNS y NSGA-II sobre factibles | `build_cpsat_feasible(instance, forecast=None, seed=42, time_limit=30.0) -> Schedule \| None`, `optimize(...) -> OptimizationResult(front, baselines, metrics, runtime_s, validated)`, `dominates`, `pareto_front`, `hypervolume_2d` |
 | **5. Auditoría y evaluación** | `validator.py`, `objectives.py` | Única fuente de verdad de H01–H30 y de los 6 objetivos | `HARD_RULES`, `validate(instance, schedule, forecast=None) -> ValidationReport`, `OBJECTIVE_NAMES`, `evaluate`, `normalize`, `objective_vector`, `weighted_score` |
 | **6. Orquestación** | `pipeline.py` | Ejecuta todas las etapas y exporta un JSON autocontenido | `run_pipeline(seed=42, time_limit=25.0, dl_samples=320) -> PipelineResult`, `export_results`, `main()` |
-| **7. Presentación** | `app.py`, `build_site.py`, `site/` | Demo interactiva y página estática para GitHub Pages | Streamlit con 7 pestañas; `build_data_js()` escribe `window.HORARIOS_DATA` desde `data/resultados.json` |
-| **8. Extensión (Nivel 2)** | `dl_surrogate.py`, `contingencia.py`, `explicador.py`, `escala.py` | Experimento de DL medido, reparación de incidentes, explicación con grounding, escala por planteles | Consumen `SchoolInstance`/`Schedule` o `data/resultados.json` |
+| **7. Presentación** | `app.py`, `build_site.py`, `site/` | Demo interactiva y página estática para GitHub Pages | Streamlit con 7 pestañas; `build_data_js()` escribe `window.HORARIOS_DATA` desde `data/results.json` |
+| **8. Extensión (Nivel 2)** | `dl_surrogate.py`, `contingency.py`, `explainer.py`, `scale_benchmark.py` | Experimento de DL medido, reparación de incidentes, explicación con grounding, scale_benchmark por planteles | Consumen `SchoolInstance`/`Schedule` o `data/results.json` |
 
 **Reglas de oro de la hibridación** (detalle en `docs/formulation.md`, §4.1):
 
@@ -307,7 +307,7 @@ Es una decisión de **correctitud**, no de estilo:
 - **La separación hace auditable el resultado.** `ValidationReport` informa
   `counts` y `violations` por código; `Schedule.meta` guarda
   `objective_vector`, `raw_objectives`, `weighted_score`, `strategy` y
-  `evaluations`. Cualquier decisión puede reconstruirse desde `resultados.json`.
+  `evaluations`. Cualquier decisión puede reconstruirse desde `results.json`.
 
 ---
 
@@ -326,13 +326,13 @@ El sistema está preparado para sustituir la instancia sintética sin tocar
    mismo esquema:
 
    ```python
-   from horarios_pareto import io
-   from horarios_pareto.validator import validate
-   from horarios_pareto.optimizer import optimize
-   from horarios_pareto.ml_demanda import train_demand_model
+   from noclash import io
+   from noclash.validator import validate
+   from noclash.optimizer import optimize
+   from noclash.demand_ml import train_demand_model
 
    instance = io.load_instance("ruta/anonimizada.json")
-   demand = train_demand_model(instance)   # corte temporal + fallback honesto
+   demand = train_demand_model(instance)   # corte temporal + fallback
    result = optimize(instance, forecast=demand.forecast, seed=42, time_limit=25.0)
    report = validate(instance, result.front[0], forecast=demand.forecast)
    assert report.valid and report.hard_checked == 30
@@ -341,10 +341,10 @@ El sistema está preparado para sustituir la instancia sintética sin tocar
    ```
 
    Nota: `io.save_schedule` espera un objeto `Schedule` con `instance_id` y
-   `meetings`; si trabajas desde `data/resultados.json`, el punto de entrada es
-   `contingencia.schedule_from_resultados()` (Nivel 2).
+   `meetings`; si trabajas desde `data/results.json`, el punto de entrada es
+   `contingency.schedule_from_resultados()` (Nivel 2).
 3. **Ajustar la política de demanda al contexto real.** Si hay menos de 2
-   periodos o menos de 8 registros, `ml_demanda` usa directamente la matrícula
+   periodos o menos de 8 registros, `demand_ml` usa directamente la matrícula
    declarada (`uses_model=False`). Con histórico suficiente, exige al menos 2 %
    de mejora sobre «último valor conocido» en el último periodo antes de activar
    el modelo; si no, reporta el resultado negativo.
@@ -353,16 +353,16 @@ El sistema está preparado para sustituir la instancia sintética sin tocar
    con la autoridad académica; comparar los seis objetivos contra el horario
    vigente antes de reemplazarlo.
 5. **Extender sin romper contratos.** Los módulos de Nivel 2 se apoyan en el
-   mismo contrato: `contingencia.py` modifica una copia de `SchoolInstance` con
-   `dataclasses.replace` y revalida; `explicador.py` solo narra cifras presentes
-   en `resultados.json` (`valida_grounding`); `escala.py` replica instancias con
+   mismo contrato: `contingency.py` modifica una copia de `SchoolInstance` con
+   `dataclasses.replace` y revalida; `explainer.py` solo narra cifras presentes
+   en `results.json` (`valida_grounding`); `scale_benchmark.py` replica instancias con
    prefijos `P1-`, `P2-`, … sin acoplamiento entre planteles.
-6. **Regenerar artefactos de presentación.** `python3 -m horarios_pareto.pipeline`
-   actualiza `data/resultados.json`; `python3 -m horarios_pareto.build_site`
-   regenera `site/data.js` (y añade las claves opcionales de contingencia,
-   explicación y escala si esos JSON existen).
+6. **Regenerar artefactos de presentación.** `python3 -m noclash.pipeline`
+   actualiza `data/results.json`; `python3 -m noclash.build_site`
+   regenera `site/data.js` (y añade las claves opcionales de contingency,
+   explicación y scale_benchmark si esos JSON existen).
 
-**Límite de escala honesto:** el benchmark por planteles disjuntos mide el
+**Límite de scale_benchmark clear:** el benchmark por planteles disjuntos mide el
 crecimiento del modelo CP-SAT y del híbrido, **no** simula una sola preparatoria
 gigante ni interacción entre sedes. Ver [`docs/scalability.md`](scalability.md) y
 [`docs/decisions.md`](decisions.md) (ADR-7).

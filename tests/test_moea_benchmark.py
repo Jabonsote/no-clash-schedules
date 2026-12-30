@@ -13,7 +13,7 @@ from pymoo.algorithms.moo.nsga3 import NSGA3
 from pymoo.algorithms.moo.rvea import RVEA
 from pymoo.algorithms.moo.sms import SMSEMOA
 
-from horarios_pareto import moea_benchmark as mb
+from noclash import moea_benchmark as mb
 
 CAMPOS_CONTRATO = {
     "algoritmo",
@@ -54,9 +54,9 @@ def test_api_exacta():
 
 def test_pool_semilla_cacheado_tiene_cero_violaciones():
     """El conjunto inicial cacheado se revalida contra H01–H30."""
-    from horarios_pareto.generator import generate_instance
-    from horarios_pareto.optimizer import _Context
-    from horarios_pareto.validator import validate
+    from noclash.generator import generate_instance
+    from noclash.optimizer import _Context
+    from noclash.validator import validate
 
     instance = generate_instance(42)
     ctx = _Context(instance)

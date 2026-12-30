@@ -16,7 +16,7 @@ Si el optimizador recibiera ese archivo «tal cual», tendría que inventar el d
 de la semana, el salón o la matrícula para poder construir un `Meeting`. Eso
 sería una mentira con forma de horario.
 
-Por eso `horarios_pareto/importador.py` hace primero una **vista previa**:
+Por eso `noclash/importer.py` hace primero una **vista previa**:
 mapea cabeceras a un esquema canónico, mide cobertura real y declara
 `bloqueante=True` si falta cualquiera de los cuatro campos críticos
 (`materia`, `grupo`, `dia`, `bloque`). Sin día no hay `Meeting(day, block)`;
@@ -27,16 +27,16 @@ sin bloque no hay sesión; sin materia o grupo no se sabe quién se reúne.
 Desde la raíz del repositorio:
 
 ```bash
-python3 -m horarios_pareto.importador data/real/unam_fi_2027_1.csv
-python3 -m horarios_pareto.importador data/real/unam_fm_cupo_grupos_2017.csv
+python3 -m noclash.importer data/real/unam_fi_2027_1.csv
+python3 -m noclash.importer data/real/unam_fm_cupo_grupos_2017.csv
 # Salida estructurada:
-python3 -m horarios_pareto.importador data/real/unam_fi_2027_1.csv --json
+python3 -m noclash.importer data/real/unam_fi_2027_1.csv --json
 ```
 
 En Python:
 
 ```python
-from horarios_pareto.importador import vista_previa_csv
+from noclash.importer import vista_previa_csv
 
 vista = vista_previa_csv("mi_plantel.csv")
 print(vista.bloqueante, vista.faltantes_criticos, vista.cobertura)
@@ -96,7 +96,7 @@ sustituir la instancia del optimizador.
 ## 4. La trampa del `cupo`: autorizado ≠ matrícula ≠ aforo
 
 Este es el matiz más importante del mapeo. Cuando el CSV trae `cupo` (UNAM FM
-publica `CUPO = 40` en las 60 filas), el importador lo nombra `cupo` y añade
+publica `CUPO = 40` en las 60 filas), el importer lo nombra `cupo` y añade
 una nota explícita: **es cupo autorizado por grupo**, un límite administrativo,
 **no** el número de alumnos inscritos (`Group.enrollment`) **ni** la capacidad
 física del salón (`Room.capacity`). Tampoco un encabezado llamado `matrícula`
@@ -104,11 +104,11 @@ debe copiarse sin verificar si la fuente habla de inscritos o de cupo
 autorizado.
 
 La evidencia está en `data/real/fuentes_capacidad.md` y en
-`horarios_pareto/puente_mexico.py`: los aforos verificados (F5, F6, F7)
+`noclash/mexico_bridge.py`: los aforos verificados (F5, F6, F7)
 pertenecen a auditorios y salas de eventos o renta, **no a las aulas de
 docencia** de los horarios; no se trasladan a esos salones. Ninguna fuente
 pública verificada publica matrícula real por grupo. Por eso la recomendación
-del importador cita la brecha de `puente_mexico` sin inventar campos nuevos:
+del importer cita la brecha de `mexico_bridge` sin inventar campos nuevos:
 hacen falta un solo plantel con identificadores coherentes, matrícula real,
 aforo y equipamiento por aula de docencia, y declaración de disponibilidad
 docente.
@@ -116,8 +116,8 @@ docente.
 ## 5. Privacidad: la muestra no expone personas
 
 Si la columna `profesor`/`docente` contiene un nombre real, la muestra lo
-sustituye por un seudónimo `DOC-###` **determinista** (SHA-256 del nombre
-normalizado, la misma función que `ingesta_real._anonimizar_docente`): el mismo
+sustituye por un seudónimo `DOC-###` **determinism** (SHA-256 del nombre
+normalizado, la misma función que `real_ingest._anonimizar_docente`): el mismo
 docente recibe el mismo código entre archivos y corridas, y el nombre original
 nunca se imprime ni se guarda. Los seudónimos `DOC-###` ya anonimizados se
 conservan tal cual.
@@ -128,11 +128,11 @@ procedencia (URL, institución, notas de licencia) **no** se copian a la muestra
 solo se muestran los destinos mapeados. `Group.student_ids` debe permanecer
 vacío `()`; no se almacenan datos personales de alumnos.
 
-## 6. Límites honestos
+## 6. Limits
 
 - **Una sola fuente por corrida.** Los fragmentos de UNAM FI y UNAM FM no se
   combinan: juntar filas de planteles distintos produciría horarios imposibles.
-- **Verde no significa «optimizable».** El semáforo verde del importador solo
+- **Verde no significa «optimizable».** El semáforo verde del importer solo
   valida que los cuatro campos críticos estén presentes y con datos; la
   instancia que ejecuta `optimizer.optimize()` sigue siendo sintética hasta que
   un único plantel entregue matrícula, aforo de aulas de docencia, equipamiento
@@ -141,7 +141,7 @@ vacío `()`; no se almacenan datos personales de alumnos.
 - **Cobertura no es validez.** Un 100 % de cobertura mide celdas no vacías, no
   que el día esté entre `Lun` y `Vie`, que el bloque sea `B0`..`B8` o
   `HH:MM-HH:MM`, ni que no haya traslapes. Esas validaciones viven en
-  `ingesta_real.validar_registros`, `auditoria_real` y `validator.py`.
+  `real_ingest.validar_registros`, `real_audit` y `validator.py`.
 - **Sin inventos ni rellenos.** Si falta una columna, `origen=None`,
   `estado="falta"`, `cobertura=0.0` y el campo entra a `faltantes_criticos`
   cuando es crítico. El CSV vacío o mal formado devuelve una vista previa

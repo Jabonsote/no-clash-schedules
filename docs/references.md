@@ -14,12 +14,12 @@
 > la misma mesa. Unas optimizan un puntaje agregado y entregan una sola tabla;
 > otras publican comparaciones de algoritmos sobre datos privados que nadie
 > puede descargar; las comerciales operan en producción real pero cierran su
-> motor y su bitácora. Y la literatura reciente crece en escala y en modelos
+> motor y su bitácora. Y la literatura reciente crece en scale_benchmark y en modelos
 > neuronales justo donde este proyecto declara límites.
 >
 > **Qué se hizo.** Este documento recorre el paisaje externo con URLs
 > verificadas (consulta: **2026-12-29**), compara siete proyectos contra
-> Horarios-Pareto en ocho dimensiones, y separa con franqueza dos preguntas:
+> No-Clash Schedules en ocho dimensiones, y separa con franqueza dos preguntas:
 > *en qué somos mejores* (porque elegimos medir eso) y *dónde otros ganan*
 > (porque llevan décadas o datos reales que aquí no existen). Cierra con un
 > backlog concreto de adaptaciones priorizadas por esfuerzo y valor.
@@ -27,9 +27,9 @@
 > **Regla de oro:** aquí no se inventa cifra ni característica de terceros.
 > Cuando una propiedad no está documentada públicamente se escribe
 > «no documentado públicamente» o «no verificable desde fuente abierta», no
-> «no existe». Todas las cifras propias vienen de `data/resultados.json`,
-> `data/benchmark_moea.json`, `data/benchmark_determinismo.json`,
-> `data/benchmark_semillas.json`, `docs/moeas.md`, `docs/determinism.md`,
+> «no existe». Todas las cifras propias vienen de `data/results.json`,
+> `data/benchmark_moea.json`, `data/determinism_benchmark.json`,
+> `data/seed_benchmark.json`, `docs/moeas.md`, `docs/determinism.md`,
 > `docs/decisions.md` y `docs/kit.md`.
 
 **Alcance de la investigación:** **14 proyectos y herramientas externas
@@ -84,10 +84,10 @@ pero como biblioteca general no como caso escolar: sus ejemplos Python incluyen
 `shift_scheduling_sat.py`, `bus_driver_scheduling_sat.py` y
 `gate_scheduling_sat.py`, no un generador de horarios escolares con reglas de
 aforo, turnos o accesibilidad. En `sat_parameters.proto` se verifican los
-parámetros que hacen posible nuestro modo determinista (`num_workers`,
+parámetros que hacen posible nuestro modo determinism (`num_workers`,
 `random_seed`, `max_deterministic_time`), y el *CP-SAT Primer* documenta LNS
 como «destroy and repair» sobre subproblemas. La ventaja de OR-Tools es madurez
-y escala; su límite, que el frente multiobjetivo y la auditoría los tiene que
+y scale_benchmark; su límite, que el frente multiobjetivo y la auditoría los tiene que
 construir quien modela.
 
 **Timefold Solver** (Apache 2.0) es la continuación de Red Hat **OptaPlanner**
@@ -161,16 +161,16 @@ La literatura confirma que nuestro comparador es actual, no un espantapájaros:
 
 | Año | Trabajo (enlace verificado) | Qué aporta y cómo se relaciona con este repo |
 |---|---|---|
-| 2023 | **Hafsa, Wattebled, Jacques & Jourdan**, *Solving a multiobjective professional timetabling problem using evolutionary algorithms at Mandarine Academy*, **International Transactions in Operational Research**, DOI `10.1111/itor.13276` | Modelo real de una empresa con **18 restricciones (duras/blandas)** y **5 objetivos (2 en competencia)**; compara **NSGA-II, NSGA-III, MOEA/D, IBEA y SPEA2**, con operadores propios y fase de ajuste, sobre datos reales del catálogo de la compañía publicados para la comunidad. Es el espejo académico de nuestro `moea_benchmark`, pero con datos privados de empresa y sin modo determinista declarado. |
+| 2023 | **Hafsa, Wattebled, Jacques & Jourdan**, *Solving a multiobjective professional timetabling problem using evolutionary algorithms at Mandarine Academy*, **International Transactions in Operational Research**, DOI `10.1111/itor.13276` | Modelo real de una empresa con **18 restricciones (duras/blandas)** y **5 objetivos (2 en competencia)**; compara **NSGA-II, NSGA-III, MOEA/D, IBEA y SPEA2**, con operadores propios y fase de ajuste, sobre datos reales del catálogo de la compañía publicados para la comunidad. Es el espejo académico de nuestro `moea_benchmark`, pero con datos privados de empresa y sin modo determinism declarado. |
 | 2024 | **Moreira & de Freitas**, *A CP-SAT Approach for Academic Resource Timetabling in Higher Education Institutions*, IEEE **ITHET**, DOI `10.1109/ithet61869.2024.10837617` | Modelo interactivo con OR-Tools CP-SAT probado en **11 instancias reales** de una universidad pública. Muestra que CP-SAT es ya la vía estándar en el mundo real; no entrega frente multiobjetivo. |
 | 2024 | **Abgaryan, Harutyunyan & Cazenave**, *LLMs can Schedule*, [arXiv:2408.06993](https://arxiv.org/abs/2408.06993) | Entrena LLMs con un dataset supervisado de **120k** instancias de *job shop scheduling* y reporta desempeño comparable a otros enfoques neuronales. Contexto para nuestro ADR-5: con datos y tarea adecuados el LLM puede calcular; aquí no hay ni dataset ni garantía de reglas duras. |
-| 2024 | **Opris, Dang, Neumann & Sudholt**, *Runtime Analyses of NSGA-III on Many-Objective Problems*, [arXiv:2404.11433](https://arxiv.org/abs/2404.11433) (GECCO 2024) | Análisis teórico de NSGA-III para un número arbitrario de objetivos; da guías para escalar **número de puntos de referencia y tamaño de población**. Respalda la discusión de `docs/moeas.md` sobre `n_partitions=2 → 21 direcciones` en 6D. |
+| 2024 | **Opris, Dang, Neumann & Sudholt**, *Runtime Analyses of NSGA-III on Many-Objective Problems*, [arXiv:2404.11433](https://arxiv.org/abs/2404.11433) (GECCO 2024) | Análisis teórico de NSGA-III para un número arbitrario de objetivos; da guías para scale_benchmarkr **número de puntos de referencia y tamaño de población**. Respalda la discusión de `docs/moeas.md` sobre `n_partitions=2 → 21 direcciones` en 6D. |
 | 2025 | **Gu, Krish, Sohail, Thakur, Sabrina & Fan**, *From Integer Programming to Machine Learning: A Technical Review on Solving University Timetabling Problems*, **Computation** 13(1):10, DOI `10.3390/computation13010010` | Revisión de **95 modelos de programación entera (1990–2023)**: CPLEX es el solver más frecuente y OR-Tools CP-SAT aparece en 1 modelo; identifica los híbridos con ML como trabajo futuro. Sitúa nuestro híbrido CP-SAT + LightGBM con cautela dentro de la tendencia. |
 | 2025 | **Atias & Doychev**, *LLM Implementation for Multi-Objective University Timetabling: Technical Description*, IEEE **ICAI**, DOI `10.1109/icai67591.2025.11325059` | Evalúa **11 LLMs (1B–27B)** en CPU con una máquina de estados LangGraph sobre **5 dimensiones** de horario universitario; reporta mejor consistencia de Gemma3:12B frente a Llama. Es un intento real de *optimizar* con LLM, justo el rol que ADR-5 prohíbe aquí por falta de verificación de factibilidad. |
 | 2026 | **Oukhouya, Oukhouya & Azami Hassani**, *A three-phase constraint programming approach for school timetabling*, **Scientific African**, DOI `10.1016/j.sciaf.2026.e03806` | Descomposición secuencial en 3 fases con CP-SAT sobre instancias inspiradas en **colegios marroquíes reales** (de <13 aulas/9 grupos a ≥31 aulas/20 grupos). Demuestra el valor de descomponer el modelo cuando la instancia crece: una de las adaptaciones que recomendamos en §3. |
-| 2026 | **Antunes-Batista, Atta, Basto-Fernandes, Yevseyeva & Emmerich**, *Multiobjective Optimization Approaches for Room Allocation in University Course Timetabling*, **Procedia Computer Science** DOI `10.1016/j.procs.2026.03.037` / [arXiv:2612.17350](https://arxiv.org/abs/2612.17350) | **4 objetivos + 2 restricciones duras**; compara variantes de **NSGA-II, NSGA-III y MOEA/D** (jMetal + búsqueda local) frente a un ILP en **Pyomo + Gurobi** con datos reales de un semestre: **~10,000 alumnos, >26,000 sesiones, >120 aulas y >20 tipos de sala**. Referencia incómoda y valiosa: en escala institucional real, ellos tienen datos que aquí no existen. |
+| 2026 | **Antunes-Batista, Atta, Basto-Fernandes, Yevseyeva & Emmerich**, *Multiobjective Optimization Approaches for Room Allocation in University Course Timetabling*, **Procedia Computer Science** DOI `10.1016/j.procs.2026.03.037` / [arXiv:2612.17350](https://arxiv.org/abs/2612.17350) | **4 objetivos + 2 restricciones duras**; compara variantes de **NSGA-II, NSGA-III y MOEA/D** (jMetal + búsqueda local) frente a un ILP en **Pyomo + Gurobi** con datos reales de un semestre: **~10,000 alumnos, >26,000 sesiones, >120 aulas y >20 tipos de sala**. Referencia incómoda y valiosa: en scale_benchmark institucional real, ellos tienen datos que aquí no existen. |
 
-**Lectura honesta de este mapa:** la academia ya compara MOEAs en horarios, ya
+**Reading of this map:** la academia ya compara MOEAs en horarios, ya
 usa CP-SAT + LNS y ya experimenta con LLM. Lo que no es habitual en un caso de
 estudio de portafolio es *cerrar el circuito de evidencia*: semilla factible
 común, presupuesto igual, validador independiente, modo bit a bit repetible y
@@ -179,7 +179,7 @@ historia.
 
 ---
 
-### 1.5 Tabla comparativa honesta (7 externos + este proyecto)
+### 1.5 Comparison table (7 externos + este proyecto)
 
 Las celdas describen **lo que está documentado y se pudo verificar**; «no
 verificable» significa que el software es cerrado o que la documentación pública
@@ -192,9 +192,9 @@ no declara esa propiedad, **no** que la característica esté ausente.
 | **aSc TimeTables 2027** | Motor cerrado; «evalúa >5,000,000 de posibilidades»; detección de empalmes de maestros, grupos y aulas | «Horario equilibrado» según criterios del usuario; **no documenta frente Pareto** | No verificable (propietario) | Datos cargados por el colegio; sin dataset público; prueba sin exportación | Interfaz de administración, diagnóstico de conflictos, módulo de sustituciones | Windows y online (EduPage), app móvil, registro de clases, calendario, reserva de aulas; soporte y cursos (en MX, `aschorarios.com`) | **Propietario** (licencia + mantenimiento tras 2 años) |
 | **Untis Timetabling** | Criterios y disponibilidades con pesos definidos por el coordinador; diagnóstico de inconsistencias | Genera «diferentes horarios» para elegir entre varios resultados; **no documenta frente Pareto ni métricas** | No verificable (propietario) | Asistente de alta de año escolar, materias, docentes, aulas y disponibilidades | Herramienta integrada de diagnóstico tras correcciones manuales; edición manual | Browser y Desktop, >30,000 instituciones, ISO 27001, apps móviles, módulos multi-semana y MultiUser | **Propietario** (prueba 3 meses, cotización) |
 | **Timefold Solver** (fork de OptaPlanner) | Quickstart escolar: **3 duras** (sala, docente, grupo) y **3 blandas**; constraints declarativas con nivel Hard/Soft | Maximización de *score* con jerarquía dura/blanda; **no frente multiobjetivo** | No se declara igualdad bit a bit en la documentación consultada | Quickstarts de código abierto; sin dataset escolar mexicano | constraints explícitas en código con nivel y descripción (`README` del quickstart) | Java/Kotlin + Quarkus, *live coding*, contenedor, edición Community y Enterprise | **Apache 2.0** (Solver) + Enterprise de pago |
-| **OR-Tools CP-SAT** (ejemplos) | Modelado general: restricciones duras/blandas del problema que se programe; `shift_scheduling_sat.py` como ejemplo de turnos | Objetivo escalar / satisfacción; **sin frente Pareto nativo** | `sat_parameters.proto` documenta `num_workers`, `random_seed` y `max_deterministic_time` (tiempo determinista, no garantía bit a bit entre versiones) | Ejemplos abiertos en GitHub; sin datos institucionales escolares | Logs del solver e INFO/INFEASIBLE; la explicación depende del modelado | Librería Python/C++/Java/.NET; sin interfaz para coordinación escolar | **Apache 2.0** |
+| **OR-Tools CP-SAT** (ejemplos) | Modelado general: restricciones duras/blandas del problema que se programe; `shift_scheduling_sat.py` como ejemplo de turnos | Objetivo scale_benchmarkr / satisfacción; **sin frente Pareto nativo** | `sat_parameters.proto` documenta `num_workers`, `random_seed` y `max_deterministic_time` (tiempo determinism, no garantía bit a bit entre versiones) | Ejemplos abiertos en GitHub; sin datos institucionales escolares | Logs del solver e INFO/INFEASIBLE; la explicación depende del modelado | Librería Python/C++/Java/.NET; sin interfaz para coordinación escolar | **Apache 2.0** |
 | **openTimetables** (`rocristoi`) | Backend Python + OR-Tools; modelo de aula fija y docentes rotativos (Europa Central/Oriental) | Generación automática de un horario; **no documenta Pareto** | No documentada públicamente | Datos de la escuela; sin dataset público; exportación PDF | Interfaz web simple de tablas | Aplicación web (`open-timetables.tech`), 2 estrellas, sin actividad desde dic. 2024 | **Sin licencia declarada** en GitHub |
-| **Horarios-Pareto** (este repositorio) | **30 reglas duras H01–H30** modeladas en CP-SAT y revalidadas por `validate()`; **0 violaciones** (línea base 485 → 0) | **6 objetivos en conflicto O1–O6**; frente no dominado auditable; **4 MOEAs con presupuesto igual** | Modo `evaluaciones`: **3/3 bit a bit idénticos** y estable con `PYTHONHASHSEED`; modo `reloj`: 1/3 (declarado) | Optimización **100 % sintética** (`seed=42`); ingesta/auditoría de **57 filas públicas reales anonimizadas** de UNAM FI, sin mezclar instituciones y sin alimentar al optimizador | `validator.counts` por regla, vectores de objetivos, `contingencia` con diff de movimientos, `explicador` con sello de grounding | Streamlit (8 pestañas) y sitio estático autocontenido; CPU local, sin red ni claves | **MIT** |
+| **No-Clash Schedules** (este repositorio) | **30 reglas duras H01–H30** modeladas en CP-SAT y revalidadas por `validate()`; **0 violaciones** (línea base 485 → 0) | **6 objetivos en conflicto O1–O6**; frente no dominado auditable; **4 MOEAs con presupuesto igual** | Modo `evaluaciones`: **3/3 bit a bit idénticos** y estable con `PYTHONHASHSEED`; modo `reloj`: 1/3 (declarado) | Optimización **100 % sintética** (`seed=42`); ingesta/auditoría de **57 filas públicas reales anonimizadas** de UNAM FI, sin mezclar instituciones y sin alimentar al optimizador | `validator.counts` por regla, vectores de objetivos, `contingency` con diff de movimientos, `explainer` con sello de grounding | Streamlit (8 pestañas) y sitio estático autocontenido; CPU local, sin red ni claves | **MIT** |
 
 **Por qué ninguno cuenta nuestra historia:** FET, UniTime, aSc y Untis resuelven
 *la operación*; OR-Tools, Timefold y Pyomo dan *el motor*; los papers comparan
@@ -213,7 +213,7 @@ documentación explícita de lo que *no* se pudo hacer.
 
 ### X1 · Frente de Pareto auditable con 30 reglas duras y 0 violaciones garantizadas
 
-En la corrida base (`data/resultados.json`, `seed=42`, `time_limit=25.0 s`), la
+En la corrida base (`data/results.json`, `seed=42`, `time_limit=25.0 s`), la
 línea base artesanal simulada acumula **485 violaciones en 15 reglas** (H14 con
 310, H03 y H04 con 42 cada una) y el horario validado cierra en **0 violaciones
 sobre las 30 reglas H01–H30**, con `cpsat_status = "FEASIBLE"`. La regla de oro
@@ -255,18 +255,18 @@ limitaciones concretas de `pymoo` 0.6.1 (MOEA/D exige `ref_dirs` explícitas
 para >3 objetivos, no soporta restricciones nativamente y usa
 `LoopwiseAlgorithm`, por lo que el presupuesto se corta desde el `Problem`).
 Frente a Hafsa et al. (2023) —que hacen tuning de cinco MOEAs—, aquí el valor
-está en el **diseño controlado y la honestidad del empate**, no en una medalla.
+está en el **diseño controlado y la nature of the tie**, no en una medalla.
 
-### X3 · Modo determinista 3/3 y presupuesto por evaluaciones
+### X3 · Modo determinism 3/3 y presupuesto por evaluaciones
 
 `docs/determinism.md` demuestra por qué «fijar la semilla» no basta: el
 optimizador principal corta por `time.monotonic()`, así que con la misma semilla
 42 y el mismo límite nominal de 25 s produjo **1/3 repeticiones idénticas**
 (frentes de 3, 14 y 7 soluciones; `hv_2d` de 0.5134 a 0.5306). El modo aditivo
-`determinista` sustituye el reloj por **160 evaluaciones exactas**, ordena toda
+`determinism` sustituye el reloj por **160 evaluaciones exactas**, ordena toda
 iteración del modelo CP-SAT (`sorted`) para eliminar la dependencia de
 `PYTHONHASHSEED`, usa `num_workers=1`, `random_seed` y
-`max_deterministic_time=1.0` (unidad determinista de OR-Tools, *no* segundos de
+`max_deterministic_time=1.0` (unidad determinism de OR-Tools, *no* segundos de
 pared) y cachea la semilla canónica:
 
 | Modo | Repeticiones idénticas a la primera | `front_size` | `hv_2d` |
@@ -293,7 +293,7 @@ aquí se separó con nitidez **optimización** de **ingesta real**:
   Facultad de Ingeniería (semestre 2027-1, docentes `DOC-###`, sin PII de
   alumnos), con URL, fecha de consulta, normalización documentada y auditoría
   informativa de traslapes.
-- Nivel 6 añade el puente (`puente_mexico.py`, `docs/mexico-data-bridge.md`):
+- Nivel 6 añade el puente (`mexico_bridge.py`, `docs/mexico-data-bridge.md`):
   cada fuente mexicana se analiza **por separado**, se publica `cobertura_agregada`
   y `brecha_para_school_instance` (falta matrícula real por grupo, aforo del
   mismo plantel, disponibilidad docente, equipamiento por aula, días completos)
@@ -306,7 +306,7 @@ cifras.
 
 ### X5 · Kit reutilizable con la misma auditoría fuera de la escuela
 
-`docs/kit.md` y `horarios_pareto/kit/` separan el vocabulario del
+`docs/kit.md` y `noclash/kit/` separan el vocabulario del
 dominio del motor: dos plantillas —guardias hospitalarias en dos sedes y
 aplicación de exámenes en aulas— se resuelven con **0 violaciones en las 30
 reglas duras** y frentes de **46** y **43** soluciones (`seed=42`), con la misma
@@ -316,13 +316,13 @@ actor fijo por tarea, colchón de un recurso libre por sede. Ninguno de los
 proyectos de §1.5 ofrece un adaptador JSON genérico sobre un motor ya auditado
 con esa explicitud de supuestos.
 
-### X6 · Honestidad de resultados negativos: DL descartado, RL y LLM fuera de la decisión
+### X6 · Negative results: DL discarded, RL and LLM outside the decision
 
 ADR-3 entrena un MLP NumPy de 2 capas sobre **320 muestras / 62 features / 130
 epochs** para estimar los objetivos y lo compite contra la media y LightGBM.
 Resultado: **no supera a LightGBM**, la pérdida de validación empeora al final
 (mientras la de entrenamiento baja, señal de sobreajuste) y
-`uses_dl = False` en las **10/10 semillas** de `data/benchmark_semillas.json`.
+`uses_dl = False` en las **10/10 semillas** de `data/seed_benchmark.json`.
 También se documenta por qué **no se usa RL** (reglas estáticas y discretas,
 sin simulador calibrado) y por qué el **LLM solo narra** cifras ya validadas con
 sello de `grounding` (ADR-4, ADR-5).
@@ -332,7 +332,7 @@ instancias de *job shop*, ni a Atias & Doychev (2025), que evalúan 11 LLMs en
 un marco multiobjetivo: la conclusión está acotada a **nuestro volumen de
 etiquetas y nuestro contrato de 0 violaciones**. La diferencia de portafolio
 está en publicar el experimento que falló con sus MAE en
-`data/resultados.json` en lugar de ocultarlo.
+`data/results.json` en lugar de ocultarlo.
 
 ---
 
@@ -352,22 +352,22 @@ está en publicar el experimento que falló con sus MAE en
 | **Timefold / OptaPlanner** | Integración real en aplicaciones Java/Kotlin, ConstraintStreams, *live coding*, documentación, comunidad y edición Enterprise con soporte; quickstart escolar y de turnos | Nosotros ofrecemos JSON/Streamlit y sitio estático, sin API de producción, sin soporte ni operación multi-usuario. |
 | **aSc / Untis** | Despliegue masivo (>200,000 escuelas según aSc; >30,000 instituciones y ISO 27001 según Untis), apps móviles, sustituciones, registro de clases, publicación a familias, diagnóstico y edición manual; en México y Chile hay distribuidores, teléfono, WhatsApp y capacitación | Cero despliegue institucional, cero soporte, cero publicación a familias, cero integración con control escolar; el "usuario" de la demo es quien lee el portafolio. |
 | **SyncroTime / SyncroEdu (BE Academic)** | Acoplamiento a **normativa local** (en Chile: Ley 20.903, 21.625, 19.070, regla 65/35, horas PIE) y editor drag & drop con detección de topes | H01–H30 no incluyen normativa de ningún país ni regulación docente; la inspiración mexicana es documental, no un módulo legal. |
-| **OR-Tools / Pyomo / Gurobi en investigación** | Escala y madurez de solver: Antunes-Batista et al. (2026) resuelven asignación de aulas con ~10,000 alumnos y >26,000 sesiones; Oukhouya et al. (2026) descomponen colegios reales en 3 fases CP-SAT | Nuestra instancia tiene 61 sesiones y corre con `time_limit=25.0 s` en CPU; el escalado medido (`escala.py`) usa **planteles disjuntos**, no un plantel gigante ni recursos compartidos entre sedes. |
+| **OR-Tools / Pyomo / Gurobi en investigación** | Escala y madurez de solver: Antunes-Batista et al. (2026) resuelven asignación de aulas con ~10,000 alumnos y >26,000 sesiones; Oukhouya et al. (2026) descomponen colegios reales en 3 fases CP-SAT | Nuestra instancia tiene 61 sesiones y corre con `time_limit=25.0 s` en CPU; el scale_benchmarkdo medido (`scale_benchmark.py`) usa **planteles disjuntos**, no un plantel gigante ni recursos compartidos entre sedes. |
 
 ### 3.2 Backlog de adaptaciones (priorizado por valor ÷ esfuerzo)
 
 La lógica no es «copiar funciones hasta parecernos a aSc». Es tomar **ideas
 concretas y comprobables** de los proyectos anteriores sin romper el contrato
-congelado de `domain.py` ni la honestidad del portafolio.
+congelado de `domain.py` nor the portfolio scope.
 
 | Prioridad | Adaptación (de quién) | Valor | Esfuerzo | Cómo encaja sin romper lo nuestro |
 |---|---|---|---|---|
 | **P0 · 1** | **Perfiles de reglas por institución + constraints personalizadas** (FET, Timefold ConstraintStreams, SyncroEdu) | **Alto**: convierte las 30 reglas fijas en un perfil declarativo (obligatorias / activables / parámetros de umbral) y abre la puerta a normativa local | **Bajo–medio**: capa de configuración sobre `validator` y `optimizer`, sin tocar `domain.py` | Un perfil `prepa-general` reproduce exactamente H01–H30 con 0 violaciones; un perfil `plantel-X` activa/desactiva reglas admitidas y declara en el reporte qué perfil se usó. Nunca se relaja una regla en silencio: el perfil es parte de la evidencia. |
-| **P0 · 2** | **Importación masiva CSV/Excel + mapeo asistido** (FET CSV/XML, SyncroTime, `puente_mexico.esquema_importacion`) | **Alto**: es el paso que hoy impide alimentar el optimizador con datos reales mexicanos | **Bajo**: `ingesta_real.py` ya valida CSV, anonimiza a `DOC-###` y registra `Procedencia`; falta el adaptador de columnas y el reporte de brecha por campo | Reutilizar `esquema_importacion` y `brecha_para_school_instance` para generar un *preview* «campo → origen → disponible/falta» antes de correr `optimize()`. Sin mezclar filas de instituciones distintas. |
-| **P0 · 3** | **Modo sombra + bitácora de cambios** (diagnóstico e historial de Untis, suplencias de aSc, `contingencia.py`) | **Alto**: permite a una coordinación comparar el frente contra el horario vigente *sin publicar nada*, y dejar registro de cada movimiento | **Bajo–medio**: `validator.validate()` ya audita horarios externos y `contingencia.py` ya produce diff de movimientos | Correr el frente en modo sombra sobre un horario vigente anonimizado, reportar `counts` por regla y delta de los 6 objetivos; añadir fecha, perfil y semilla a la bitácora. La autoridad sigue siendo humana. |
+| **P0 · 2** | **Importación masiva CSV/Excel + mapeo asistido** (FET CSV/XML, SyncroTime, `mexico_bridge.esquema_importacion`) | **Alto**: es el paso que hoy impide alimentar el optimizador con datos reales mexicanos | **Bajo**: `real_ingest.py` ya valida CSV, anonimiza a `DOC-###` y registra `Procedencia`; falta el adaptador de columnas y el reporte de brecha por campo | Reutilizar `esquema_importacion` y `brecha_para_school_instance` para generar un *preview* «campo → origen → disponible/falta» antes de correr `optimize()`. Sin mezclar filas de instituciones distintas. |
+| **P0 · 3** | **Modo sombra + bitácora de cambios** (diagnóstico e historial de Untis, suplencias de aSc, `contingency.py`) | **Alto**: permite a una coordinación comparar el frente contra el horario vigente *sin publicar nada*, y dejar registro de cada movimiento | **Bajo–medio**: `validator.validate()` ya audita horarios externos y `contingency.py` ya produce diff de movimientos | Correr el frente en modo sombra sobre un horario vigente anonimizado, reportar `counts` por regla y delta de los 6 objetivos; añadir fecha, perfil y semilla a la bitácora. La autoridad sigue siendo humana. |
 | **P1 · 4** | **Exportación y vistas para coordinación** (FET HTML/CSV, SyncroTime PDF/Excel, OpenTimetable Cloud OTF/SSO/WCAG) | **Medio**: hace que la alternativa elegida sea utilizable fuera de la demo | **Medio**: generadores de tablas por grupo/docente/aula, CSV para Excel y un visor accesible | Reutilizar `site/` y `build_site.py` como base de una exportación autocontenida; sin añadir dependencias externas en la página estática. |
 | **P1 · 5** | **Descomposición por turno/edificio cuando CP-SAT no halla semilla** (UniTime multi-departamento, Oukhouya 2026 en 3 fases CP-SAT) | **Medio–alto**: ataca el límite de factibilidad declarado en ADR-1 | **Medio–alto**: requiere coordinar submodelos y revalidar globalmente | Mantener `validate().valid == True` como puerta obligatoria; documentar que la descomposición no equivale a un solo plantel gigante. |
-| **P2 · 6** | **Escala con CP-SAT multi-worker / LNS nativa** (OR-Tools, Antunes-Batista 2026) | **Alto en producción, bajo en portafolio** | **Alto**: implicaría abandonar el modo 3/3 bit a bit o hacerlo opt-in | Explicitar el *trade-off* en vez de ocultarlo: modo determinista por evaluaciones para evidencia, modo multi-worker para escala, con la misma auditoría H01–H30 en ambos. |
+| **P2 · 6** | **Escala con CP-SAT multi-worker / LNS nativa** (OR-Tools, Antunes-Batista 2026) | **Alto en producción, bajo en portafolio** | **Alto**: implicaría abandonar el modo 3/3 bit a bit o hacerlo opt-in | Explicitar el *trade-off* en vez de ocultarlo: modo determinism por evaluaciones para evidencia, modo multi-worker para scale_benchmark, con la misma auditoría H01–H30 en ambos. |
 
 **Qué NO conviene copiar:** la IA que edita datos de aSc sin una capa de
 verificación (ADR-5: el LLM solo narra lo validado), las decenas de constraints

@@ -18,7 +18,7 @@ responder tres preguntas sin perderse — *¿qué se mueve?, ¿a quién le toca?
 línea base con la propuesta. Entonces la discusión se vuelve ideológica («el
 algoritmo quiere meter a todos en otro salón») en vez de auditable.
 
-Aquí **no se publica nada**. `modo_sombra` toma el horario vigente como entrada
+Aquí **no se publica nada**. `shadow_mode` toma el horario vigente como entrada
 de solo lectura, lo audita con `validator.validate()` y, en paralelo, corre
 `optimizer.optimize()` sobre la misma instancia y el mismo pronóstico. El único
 efecto durable es una entrada anexada a una bitácora JSONL.
@@ -26,13 +26,13 @@ efecto durable es una entrada anexada a una bitácora JSONL.
 ## 2. Cómo se ejecuta (demo reproducible)
 
 ```bash
-cd Horarios-Pareto
-python3 -m horarios_pareto.modo_sombra
-pytest tests/test_modo_sombra.py -q
+cd No-Clash Schedules
+python3 -m noclash.shadow_mode
+pytest tests/test_shadow_mode.py -q
 ```
 
-`main()` carga **solo para lectura** `data/instancia_prepa.json` (la instancia
-sintética con `seed=42` y su línea base artesanal) y `data/resultados.json` (el
+`main()` carga **solo para lectura** `data/school_instance.json` (la instancia
+sintética con `seed=42` y su línea base artesanal) y `data/results.json` (el
 pronóstico `demand.forecast` ya exportado por el pipeline). Etiqueta la corrida
 como **línea base artesanal sintética** en `procedencia`. No escribe ni modifica
 ninguno de esos JSON: su único destino es **`data/bitacora_demo.jsonl`**, en
@@ -68,17 +68,17 @@ Comparación de los **6 objetivos crudos** (`evaluate`, todos a minimizar;
 | `eficiencia_salas` | 2.00155 | 1.96551 | -0.03603 |
 | `fragilidad` | 0.46279 | 0.24859 | -0.21420 |
 
-**La conclusión honesta está en la tabla:** la propuesta elimina las 485
+**La conclusión clear está en la tabla:** la propuesta elimina las 485
 violaciones y mejora 5 de 6 objetivos, pero **aumenta los huecos del alumno**.
 No se oculta ni se maquilla: la bitácora guarda los seis pares con su delta para
 que la coordinación decida si ese compromiso le conviene. El frente de Pareto
-tiene más alternativas; `modo_sombra` muestra `front[0]` (menor ponderación
+tiene más alternativas; `shadow_mode` muestra `front[0]` (menor ponderación
 igual para los seis objetivos), no la de mínima perturbación — para eso está
-`horarios_pareto/contingencia.py`.
+`noclash/contingency.py`.
 
 ## 4. Cómo leer el diff
 
-`ModoSombraResult.diff` usa **exactamente el formato de `contingencia.cambios`**
+`ModoSombraResult.diff` usa **exactamente el formato de `contingency.cambios`**
 y solo incluye sesiones cuyo `(day, block, room_id)` cambió:
 
 ```json
@@ -92,7 +92,7 @@ y solo incluye sesiones cuyo `(day, block, room_id)` cambió:
 
 - `antes` y `despues` siempre tienen las mismas 6 claves (`dia`, `dia_indice`,
   `bloque`, `aula`, `docente`, `hora`), lo que hace comparable el diff con el de
-  contingencias y con la rejilla del sitio estático.
+  contingencys y con la rejilla del sitio estático.
 - `afectados` agrupa `alumnos` (unión ordenada de `group.student_ids` de los
   grupos de las sesiones movidas), `docentes`, `aulas` y `sesiones`
   (`== len(diff)`). No se inventan alumnos: si el catálogo no trae
@@ -117,7 +117,7 @@ Campos de `BitacoraEntry`:
 | Campo | Significado |
 |---|---|
 | `fecha` | Fecha ISO `YYYY-MM-DD` de la corrida. |
-| `accion` | Siempre `"modo_sombra"`. |
+| `accion` | Siempre `"shadow_mode"`. |
 | `perfil` | Nombre del perfil declarado (`"por_defecto"` si no se pasó uno). |
 | `semilla` | Semilla entera usada para reproducir la optimización. |
 | `procedencia` | Origen declarado del horario vigente; en la demo dice explícitamente «sintética». |
@@ -134,7 +134,7 @@ línea, **no** es un sello criptográfico ni una cadena de hashes entre entradas
 
 Si el horario vigente no encaja con la instancia —falta un `session_id` del
 catálogo, aparece uno desconocido o una clave del diccionario no coincide con
-`Meeting.session_id`— `validate` devuelve violaciones `H01` y `modo_sombra`
+`Meeting.session_id`— `validate` devuelve violaciones `H01` y `shadow_mode`
 devuelve `propuesta=None`, `validacion_propuesta=None`, `diff=[]`,
 `afectados` vacío y `violaciones_despues=-1`. `resumen.causa` explica el motivo
 y nunca se fabrica un horario ni un diff para rellenar el hueco. Lo mismo ocurre
@@ -143,7 +143,7 @@ escrita en la bitácora con el `reason` del optimizador.
 
 ### Perfiles de reglas
 
-`modo_sombra(..., perfil=...)` reenvía el perfil a `validator.validate()`
+`shadow_mode(..., perfil=...)` reenvía el perfil a `validator.validate()`
 (respetando el contrato backwards-compatible de Nivel 7) y registra en
 `resumen.validacion_actual` tanto el `perfil` como `reglas_despachadas`, para que
 una corrida con `hospital` o `examenes` sea auditable. La optimización en paralelo
@@ -153,24 +153,24 @@ propuesta, `validacion_propuesta` lo dice abiertamente.
 ## 6. API
 
 ```python
-from horarios_pareto.modo_sombra import (
-    BitacoraEntry, ModoSombraResult, modo_sombra, registrar_bitacora, main,
+from noclash.shadow_mode import (
+    BitacoraEntry, ModoSombraResult, shadow_mode, registrar_bitacora, main,
 )
 
-resultado = modo_sombra(
+resultado = shadow_mode(
     instance, schedule_actual, forecast=forecast, seed=42,
     time_limit=30.0, perfil=None, procedencia="horario vigente anonimizado",
 )
 registrar_bitacora(resultado.bitacora, "data/bitacora.jsonl")
 ```
 
-`modo_sombra` no muta `schedule_actual` ni `instance`, y `to_dict()` de ambos
+`shadow_mode` no muta `schedule_actual` ni `instance`, y `to_dict()` de ambos
 dataclasses produce estructuras planas serializables a JSON. La auditoría y la
 optimización se lanzan en un `ThreadPoolExecutor(max_workers=2)`; si la
 optimización lanza una excepción inesperada, se captura y se reporta como causa
 en la bitácora en vez de derribar la auditoría.
 
-## 7. Límites honestos
+## 7. Limits
 
 - **La demo es 100 % sintética.** La línea base es un horario artesanal
   simulado con *greedy first-fit sin validar*, defectuoso a propósito (485
@@ -182,7 +182,7 @@ en la bitácora en vez de derribar la auditoría.
   verificada reúne para un mismo plantel matrícula por grupo, aforo y
   equipamiento de aulas de docencia, disponibilidad docente y línea base sin
   PII. Los **10 ítems** concretos están en
-  [mexico-data-bridge.md](mexico-data-bridge.md); hasta cubrirlos, `modo_sombra`
+  [mexico-data-bridge.md](mexico-data-bridge.md); hasta cubrirlos, `shadow_mode`
   solo puede demostrar el método sobre la instancia sintética.
 - **Modo sombra ≠ piloto en vivo.** No publica, no envía correos ni altera
   sistemas de inscripción: es una comparación reproducible para preparar la

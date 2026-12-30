@@ -314,7 +314,7 @@ select:focus-visible, a:focus-visible, .cell:focus-visible, .point:focus-visible
 .narrative-card p { font-size: 0.96rem; color: #d4e0f0; }
 .warnings-card { border-left: 3px solid var(--amber); }
 .warnings-card ul { margin-bottom: 0; }
-.honesty-note {
+.note-box {
   padding: 0.95rem 1.25rem; border-radius: var(--radius); margin-bottom: 1.15rem;
   background: rgba(245, 158, 11, 0.1); border: 1px solid rgba(245, 158, 11, 0.42);
   color: #fde68a; font-weight: 680;

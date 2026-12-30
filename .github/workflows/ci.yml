@@ -25,7 +25,7 @@ jobs:
       - name: Install dependencies
         run: pip install -r requirements.txt
       - name: Compile package
-        run: python3 -m compileall -q horarios_pareto
+        run: python3 -m compileall -q noclash
       - name: Run tests
         run: python3 -m pytest -q
 
@@ -41,6 +41,6 @@ jobs:
           python-version: "3.12"
           cache: pip
       - name: Build static site data
-        run: python3 -m horarios_pareto.build_site
+        run: python3 -m noclash.build_site
       - name: Verify window.HORARIOS_DATA
         run: grep -q "window.HORARIOS_DATA" site/data.js

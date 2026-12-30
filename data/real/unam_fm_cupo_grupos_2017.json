@@ -1,5 +1,5 @@
 {
-  "formato": "horarios-pareto/capacidad-real",
+  "formato": "no-clash-schedules/capacidad-real",
   "version": 1,
   "Procedencia": {
     "fuente_url": "https://www.facmed.unam.mx/registro/regresa/docs/GrupoAsignHoraFecha.pdf",

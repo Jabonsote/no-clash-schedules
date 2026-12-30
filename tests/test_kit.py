@@ -7,23 +7,23 @@ from pathlib import Path
 
 import pytest
 
-from horarios_pareto import io
-from horarios_pareto.kit import (
+from noclash import io
+from noclash.kit import (
     adaptar,
     desadaptar,
     ejecutar,
     load_config,
     validate_config,
 )
-from horarios_pareto.optimizer import build_cpsat_feasible
-from horarios_pareto.validator import HARD_RULES, validate
+from noclash.optimizer import build_cpsat_feasible
+from noclash.validator import HARD_RULES, validate
 
-EXAMPLES = Path(__file__).resolve().parent.parent / "horarios_pareto" / "kit" / "ejemplos"
+EXAMPLES = Path(__file__).resolve().parent.parent / "noclash" / "kit" / "ejemplos"
 ROW_KEYS = {
     "task_id", "label", "actor_id", "resource_id", "day", "day_name",
     "block", "block_label", "time", "duration", "turno", "participants",
 }
-TEMPLATES = ("hospital_guardias.json", "examenes_aulas.json")
+TEMPLATES = ("hospital_shifts.json", "exam_rooms.json")
 
 
 @pytest.fixture(scope="module")
@@ -178,6 +178,6 @@ def test_ejecutar_escribe_json_valido(name, tmp_path):
     assert payload["validacion"]["valid"] is True
     assert payload["frente_pareto"]
     assert isinstance(payload["demanda"], dict)
-    # Sin histórico cae a baseline; con histórico también puede caer honestamente
+    # Sin histórico cae a baseline; con histórico también puede caer clearamente
     # si el modelo no baja el MAE en ≥ 2 % frente al último valor conocido.
     assert payload["demanda"]["uses_model"] in (True, False)

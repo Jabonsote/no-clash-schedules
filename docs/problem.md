@@ -6,7 +6,7 @@
 > La notación matemática se traduce a palabras justo debajo de cada fórmula.
 >
 > **Aviso de datos:** la instancia ejecutada en este repositorio es **100 % sintética y
-> reproducible** (`seed=42`). Las cifras citadas provienen de `data/resultados.json`;
+> reproducible** (`seed=42`). Las cifras citadas provienen de `data/results.json`;
 > no representan a ninguna escuela real. Los dolores documentados en instituciones
 > mexicanas están en [`docs/real-cases.md`](real-cases.md).
 
@@ -36,7 +36,7 @@ en lugar de recibir una sola respuesta impuesta.
 
 ### Instancia concreta usada en la corrida base
 
-Los datos de `data/resultados.json` (`data_summary`, semilla 42) describen una
+Los datos de `data/results.json` (`data_summary`, semilla 42) describen una
 preparatoria ficticia con:
 
 | Entidad | Cantidad |
@@ -66,7 +66,7 @@ bloques 5–8 (13:00–16:50).
 | **Docentes** | Carga razonable, disponibilidad respetada, pocos cambios de edificio, preferencias horarias atendidas | Declaran `unavailable`, `preferred`, `avoided`, topes de bloques y antigüedad |
 | **Coordinación académica / servicios escolares** | Un horario publicable, sin violaciones, con alternativas para elegir y explicar | Define la oferta de grupos, aulas, eventos y reglas; elige un punto del frente y aprueba la publicación |
 | **Dirección / protección civil** | Aforo respetado, salones de respaldo, evacuación y accesibilidad | Fija capacidades, edificios, aulas accesibles y el colchón mínimo de salas libres |
-| **Sistema (`Horarios-Pareto`)** | Producir y auditar soluciones | Pronostica matrícula, construye horarios factibles, explora compromisos y entrega evidencia |
+| **Sistema (`No-Clash Schedules`)** | Producir y auditar soluciones | Pronostica matrícula, construye horarios factibles, explora compromisos y entrega evidencia |
 
 **Qué se decide:** para cada una de las 61 sesiones de clase, elegir **un día, un
 bloque de inicio y un aula**. Esa tripleta es la única decisión del modelo; todo
@@ -81,29 +81,29 @@ viene dado por el catálogo de la instancia.
 
 - Programación semanal de sesiones de 1 o 2 bloques contiguos en dos turnos.
 - Verificación de las 30 reglas duras `H01`–`H30` sobre cualquier horario, con
-  detalle de regla, mensaje, sesiones implicadas y evidencia.
+ detalle de regla, mensaje, sesiones implicadas y evidencia.
 - Pronóstico de matrícula esperada por grupo a partir del historial, con comparación
-  honesta contra una línea base y fallback si no mejora.
+ cleara contra una línea base y fallback si no mejora.
 - Construcción de un primer horario factible y exploración de un frente de
-  soluciones no dominadas en 6 objetivos.
-- Exportación de resultados auditables (`data/resultados.json`) para la demo
-  interactiva y la página estática.
-- Extensiones de Nivel 2: reparación ante contingencias, explicación verificada y
-  medición de escala por planteles independientes.
+ soluciones no dominadas en 6 objetivos.
+- Exportación de resultados auditables (`data/results.json`) para la demo
+ interactiva y la página estática.
+- Extensiones de Nivel 2: reparación ante contingencys, explicación verificada y
+ medición de scale_benchmark por planteles independientes.
 
 ### Excluido
 
 - **Datos reales de alumnos, docentes o instituciones**: no hay nombres ni
-  matrículas reales en el repositorio; la inspiración documentada está en
-  [`docs/real-cases.md`](real-cases.md).
+ matrículas reales en el repositorio; la inspiración documentada está en
+ [`docs/real-cases.md`](real-cases.md).
 - **Asignación automática de alumnos a grupos ni diseño de malla curricular**: los
-  grupos, sus alumnos y sus prerrequisitos son datos de entrada.
+ grupos, sus alumnos y sus prerrequisitos son datos de entrada.
 - **Calendario anual, exámenes, pagos, transporte ni nómina**: solo se modelan
-  eventos institucionales que bloquean franjas (`SchoolEvent`).
+ eventos institucionales que bloquean franjas (`SchoolEvent`).
 - **Optimización en un solo plantel gigante ni acoplamiento entre sedes**: la
-  escala se mide replicando planteles disjuntos (ver `docs/decisions.md`, ADR-7).
+ scale_benchmark se mide replicando planteles disjuntos (ver `docs/decisions.md`, ADR-7).
 - **Decisiones tomadas por un modelo de lenguaje**: el LLM, si se usa, solo narra
-  cifras ya validadas; nunca asigna clases ni certifica factibilidad.
+ cifras ya validadas; nunca asigna clases ni certifica factibilidad.
 
 ---
 
@@ -255,12 +255,12 @@ cotas fijas de la instancia, para poder compararlos sin depender de la corrida.
 No existe un horario óptimo en los seis a la vez. Algunos pares en tensión:
 
 - **O1 ↔ O2:** compactar la jornada del alumno obliga a usar bloques contiguos que
-  pueden ser justo los que un docente evita.
+ pueden ser justo los que un docente evita.
 - **O3 ↔ O5:** mantener a todos en un mismo edificio evita caminatas, pero deja
-  ocioso el otro edificio y obliga a usar salones con aforo menos ajustado.
+ ocioso el otro edificio y obliga a usar salones con aforo menos ajustado.
 - **O5 ↔ O6 (el conflicto más fuerte):** asignar siempre el salón más justo
-  maximiza eficiencia, pero elimina el margen de aforo si sube la matrícula o si
-  se necesita reubicar una clase.
+ maximiza eficiencia, pero elimina el margen de aforo si sube la matrícula o si
+ se necesita reubicar una clase.
 
 Por eso se busca un **frente de Pareto**: el conjunto de horarios factibles
 $\mathcal{P}$ tales que ningún otro horario es mejor o igual en los seis
@@ -285,23 +285,23 @@ Decimos que el sistema **resolvió** una instancia solo cuando se cumplen las
 tres condiciones siguientes, en este orden:
 
 1. **Cero violaciones duras (`validate().valid == True`).** Las 30 reglas se
-   verifican con el mismo `forecast` usado para optimizar, sobre las 61 sesiones,
-   y `ValidationReport.total_violations == 0`. Ningún objetivo puede compensar
-   una regla rota. En la corrida base: **485 violaciones** en la línea base
-   artesanal (greedy first-fit sin validar) → **0** en la mejor solución.
+ verifican con el mismo `forecast` usado para optimizar, sobre las 61 sesiones,
+ y `ValidationReport.total_violations == 0`. Ningún objetivo puede compensar
+ una regla rota. En la corrida base: **485 violaciones** en la línea base
+ artesanal (greedy first-fit sin validar) → **0** en la mejor solución.
 2. **Frente no dominado con evidencia de calidad.** El optimizador devuelve un
-   frente de soluciones factibles (`front_size ≥ 4`; tamaño exacto en `data/resultados.json`),
-   todas revalidadas, con métricas reportadas: evaluaciones (121), tasa de
-   factibilidad (0.7438), hipervolumen 2D normalizado (0.5270 sobre
-   `eficiencia_salas` y `fragilidad`) y espaciamiento (0.005865).
+ frente de soluciones factibles (`front_size ≥ 4`; tamaño exacto en `data/results.json`),
+ todas revalidadas, con métricas reportadas: evaluaciones (121), tasa de
+ factibilidad (0.7438), hipervolumen 2D normalizado (0.5270 sobre
+ `eficiencia_salas` y `fragilidad`) y espaciamiento (0.005865).
 3. **Explicación auditable.** Todo número y toda afirmación debe rastrearse a
-   `data/resultados.json`: `counts` por regla, `violations` con `session_ids` y
-   `evidence`, `raw_objectives` y `objective_vector` de cada solución del frente,
-   `strategy`, `evaluations`, y las decisiones de ML y DL (`uses_model`,
-   `uses_dl`) con sus MAE y corte temporal. La validación la hace el código; un
-   LLM solo puede narrar esos hechos, nunca inventarlos ni certificarlos.
+ `data/results.json`: `counts` por regla, `violations` con `session_ids` y
+ `evidence`, `raw_objectives` y `objective_vector` de cada solución del frente,
+ `strategy`, `evaluations`, y las decisiones de ML y DL (`uses_model`,
+ `uses_dl`) con sus MAE y corte temporal. La validación la hace el código; un
+ LLM solo puede narrar esos hechos, nunca inventarlos ni certificarlos.
 
-Criterio adicional de honestidad: los resultados negativos también se reportan.
+Criterio adicional de clearidad: los resultados negativos también se reportan.
 En la corrida base el surrogate de DL se **descartó** porque no superó a
 LightGBM (ver `docs/decisions.md`, ADR-3), y la línea base se publica con sus
 485 violaciones sin disfrazarla.
@@ -318,16 +318,16 @@ la indisponibilidad docente dejan sin espacio a una sesión obligatoria.
 El comportamiento del sistema es explícito y no inventa soluciones:
 
 1. `build_cpsat_feasible()` devuelve `None` cuando CP-SAT prueba infactibilidad
-   (o agota su presupuesto de tiempo sin encontrar semilla, caso que se reporta
-   como `NONE`, no como éxito).
+ (o agota su presupuesto de tiempo sin encontrar semilla, caso que se reporta
+ como `NONE`, no como éxito).
 2. `optimize()` marca `cpsat_status = "INFEASIBLE"` y hace un último intento de
-   reparar la línea base (`BASELINE_REPAIR`). Si tampoco hay semilla válida,
-   devuelve `front = []`, `validated = False` y `metrics.reason =
-   "sin_semilla_factible"`, sin soluciones ni `violations_best`.
+ reparar la línea base (`BASELINE_REPAIR`). Si tampoco hay semilla válida,
+ devuelve `front = []`, `validated = False` y `metrics.reason =
+ "sin_semilla_factible"`, sin soluciones ni `violations_best`.
 3. `run_pipeline()` lanza `RuntimeError("El optimizador no devolvió ninguna
-   solución en el frente de Pareto.")` y **no escribe un `resultados.json` con
-   datos falsos**. Tampoco se relajan reglas duras en silencio para «salir del
-   paso».
+ solución en el frente de Pareto.")` y **no escribe un `results.json` con
+ datos falsos**. Tampoco se relajan reglas duras en silencio para «salir del
+ paso».
 
 **Qué hacer entonces:** corregir los datos de entrada con la autoridad académica
 (añadir aulas o laboratorios, revisar disponibilidades, ajustar eventos o
@@ -345,6 +345,6 @@ esa es precisamente la garantía que hace auditable al horario.
 | ¿Cuáles son las ecuaciones exactas y la matriz de conflictos? | [`docs/formulation.md`](formulation.md) |
 | ¿Cómo se conectan las capas y dónde se cargan datos reales? | [`docs/architecture.md`](architecture.md) |
 | ¿Por qué se eligió cada técnica y cuándo se revertiría? | [`docs/decisions.md`](decisions.md) |
-| Fuente ejecutable de reglas y objetivos | `horarios_pareto/validator.py`, `horarios_pareto/objectives.py` |
-| Construcción del frente | `horarios_pareto/optimizer.py` |
-| Resultados verificables de la corrida base | `data/resultados.json` (semilla 42) |
+| Fuente ejecutable de reglas y objetivos | `noclash/validator.py`, `noclash/objectives.py` |
+| Construcción del frente | `noclash/optimizer.py` |
+| Resultados verificables de la corrida base | `data/results.json` (semilla 42) |

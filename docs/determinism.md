@@ -4,8 +4,8 @@ Este documento reporta evidencia **real** de repetibilidad sobre la instancia
 sintética `prepa-sintetica-42` (26 grupos, 61 sesiones, 14 docentes, 11 aulas,
 220 alumnos, 30 reglas duras), con `seed=42`, 3 repeticiones por modo y el par
 fijo de hipervolumen 2D `('eficiencia_salas', 'fragilidad')` con referencia
-`(1.1, 1.1)`. Fuente de cifras: `data/benchmark_determinismo.json`, generado por
-`python3 -m horarios_pareto.determinista`. Entorno: Python 3.12.2, OR-Tools
+`(1.1, 1.1)`. Fuente de cifras: `data/determinism_benchmark.json`, generado por
+`python3 -m noclash.determinism`. Entorno: Python 3.12.2, OR-Tools
 9.15.6755, pymoo 0.6.1.6, NumPy 2.4.6, Linux x86_64.
 
 M3 es un **módulo paralelo de evidencia**: no modifica `optimizer.py`,
@@ -15,21 +15,21 @@ M3 es un **módulo paralelo de evidencia**: no modifica `optimizer.py`,
 
 | Componente | Estado | Mecanismo |
 |---|---|---|
-| `domain.py`, `generator.py`, `io.py` | Reproducible | `generate_instance(42)` y `data/instancia_prepa.json` producen la misma instancia. |
-| `validator.py` (`validate`, H01–H30) | Reproducible | Recorrido determinista de listas/diccionarios en orden de catálogo; sin azar ni reloj. |
+| `domain.py`, `generator.py`, `io.py` | Reproducible | `generate_instance(42)` y `data/school_instance.json` producen la misma instancia. |
+| `validator.py` (`validate`, H01–H30) | Reproducible | Recorrido determinism de listas/diccionarios en orden de catálogo; sin azar ni reloj. |
 | `objectives.py` (`evaluate`, `objective_vector`, `normalize`) | Reproducible | Cotas de normalización fijas derivadas de la instancia, sin estado de corrida. |
 | `optimizer.dominates`, `pareto_front`, `hypervolume_2d` | Reproducibles | Funciones puras sobre vectores. |
 | `optimizer.optimize(...)` con `time_limit` | **NO reproducible** | Cortes por `time.monotonic()` y por `max_time_in_seconds` (ver §3). |
-| `determinista.correr_determinismo("evaluaciones")` | **Reproducible bit a bit** | Semilla CP-SAT canónica cacheada + LNS con presupuesto exacto de evaluaciones. |
+| `determinism.correr_determinismo("evaluaciones")` | **Reproducible bit a bit** | Semilla CP-SAT canónica cacheada + LNS con presupuesto exacto de evaluaciones. |
 
-### Diseño del modo `evaluaciones` (`horarios_pareto/determinista.py`)
+### Diseño del modo `evaluaciones` (`noclash/determinism.py`)
 
-1. **Semilla factible determinista y cacheada.** `_semilla_factible()` construye
+1. **Semilla factible determinism y cacheada.** `_semilla_factible()` construye
    en `_construir_modelo_semilla()` un modelo CP-SAT sobre los dominios y costos
    de `optimizer._Context`, pero con **toda iteración ordenada** (`sorted` sobre
    sesiones, aulas, edificios, claves de ocupación y cortes), de modo que el
    modelo no depende de `PYTHONHASHSEED`. El solver usa `num_workers=1`,
-   `random_seed=seed` y **`max_deterministic_time=1.0`** (unidad determinista de
+   `random_seed=seed` y **`max_deterministic_time=1.0`** (unidad determinism de
    OR-Tools, *no* segundos de reloj); no fija límite de tiempo de pared. Si el
    modelo relaja una regla, se añaden cortes derivados de `validate()` en un
    bucle acotado a 12 rondas, también sin reloj. La asignación obtenida se
@@ -41,7 +41,7 @@ M3 es un **módulo paralelo de evidencia**: no modifica `optimizer.py`,
    `validate()` de una asignación nueva (los repetidos se sirven de caché sin
    contar). El presupuesto fijo es `PRESUPUESTO_EVALUACIONES = 160`, y
    `_PresupuestoAgotado` detiene `_busqueda_lns` exactamente al agotarlo.
-3. **LNS determinista sin reloj.** `_busqueda_lns` usa `random.Random(seed)`,
+3. **LNS determinism sin reloj.** `_busqueda_lns` usa `random.Random(seed)`,
    vecindarios de profesor/día/edificio/aleatorio y
    `_Context.quick_conflicts()` + `position_cost()` para ordenar candidatos;
    ninguna condición de corte consulta `time.monotonic()`. El frente no dominado
@@ -89,7 +89,7 @@ solo 3 soluciones incumple además la expectativa del contrato de `optimize`
 (`front >= 4`) cuando el reloj corta antes de poblar el archivo. En ambos
 modos, **todas** las soluciones devueltas tienen 0 violaciones de H01–H30.
 
-**Conclusión honesta:** la variabilidad no viene del validador ni de los
+**Conclusion:** la variabilidad no viene del validador ni de los
 objetivos, sino del criterio de corte por reloj en el optimizador.
 
 ## 3. Qué queda dependiente de reloj en `optimizer.optimize()`
@@ -103,7 +103,7 @@ objetivos, sino del criterio de corte por reloj en el optimizador.
 > violaciones H01–H30. El punto 1 de abajo queda así mitigado para llamadas de
 > ≥ 5 s; el resto del bucle de `optimize()` sigue gobernado por reloj.
 
-Referencias a `horarios_pareto/optimizer.py`:
+Referencias a `noclash/optimizer.py`:
 
 1. **`_solve_model` (línea 855–871):** fija
    `solver.parameters.max_time_in_seconds = max(0.05, time_limit)` (línea 859)
@@ -132,7 +132,7 @@ solo de reloj: `_Context` construye conjuntos de `str` (`semester3_groups`,
 `first_semester_students`) y `_build_model` itera `set(h12_morning) |
 set(h12_afternoon)`. El orden de inserción de restricciones varía con
 `PYTHONHASHSEED`, lo que cambia la trayectoria de CP-SAT aunque se fije el
-tiempo determinista. El modelo canónico de M3 evita precisamente esas
+tiempo determinism. El modelo canónico de M3 evita precisamente esas
 iteraciones sobre sets.
 
 ## 4. Propuesta concreta de migración (sin romper los 159 tests)
@@ -143,7 +143,7 @@ pop_size=40, generations=35)` y el significado de `time_limit` como valor por
 defecto. Ningún test existente (`tests/test_optimizer.py`, `test_pipeline.py`,
 `test_validator.py`, etc.) cambia de interfaz ni de expectativas.
 
-1. **Fase 1 — CP-SAT por límites deterministas.**
+1. **Fase 1 — CP-SAT por límites determinisms.**
    - En `_Context`, exponer `sorted(self.semester3_groups)` y
      `sorted(self.first_semester_students)`; en `_build_model`, sustituir las
      iteraciones sobre uniones de sets por `sorted(...)` (idéntico a
@@ -156,7 +156,7 @@ defecto. Ningún test existente (`tests/test_optimizer.py`, `test_pipeline.py`,
    - En `build_cpsat_feasible`, aceptar opcionalmente
      `deterministic_time` (y `max_cut_rounds`) y sustituir el bucle por
      `deadline` (`time.monotonic()`) por un número fijo de rondas con cortes
-     deterministas, cacheando la semilla por `(instance.id, seed, forecast)`.
+     determinisms, cacheando la semilla por `(instance.id, seed, forecast)`.
    - Los tests actuales que llaman `build_cpsat_feasible(..., time_limit=...)`
      siguen usando la rama temporal hasta que se activen los nuevos parámetros.
 
@@ -178,7 +178,7 @@ defecto. Ningún test existente (`tests/test_optimizer.py`, `test_pipeline.py`,
      cpsat_deterministic_time: float | None = None)`: cuando
      `evaluation_budget` sea `None`, se mantiene el flujo actual por reloj
      (compatibilidad total con `pipeline.run_pipeline`, `app.py` y los 159
-     tests); cuando se pase, se activa el modo determinista y se divide el
+     tests); cuando se pase, se activa el modo determinism y se divide el
      presupuesto entre fases (p. ej. 45 % LNS, 40 % NSGA-II, 15 % baselines)
      respetando el contador global exacto.
 
@@ -190,7 +190,7 @@ defecto. Ningún test existente (`tests/test_optimizer.py`, `test_pipeline.py`,
      `PYTHONHASHSEED` distinto.
    - `runtime_s` se conserva en `metrics` **solo como información**, nunca como
      criterio de corte. La migración completa permite que `pipeline.run_pipeline`
-     ofrezca un modo reproducible opcional sin cambiar `data/resultados.json`
+     ofrezca un modo reproducible opcional sin cambiar `data/results.json`
      ni el sitio estático.
 
 **Compromisos y límites:** `max_deterministic_time` es reproducible para la
@@ -204,7 +204,7 @@ reales.
 ## 5. Reproducción
 
 ```bash
-python3 -m horarios_pareto.determinista
+python3 -m noclash.determinism
 python3 -m pytest tests/test_determinismo.py -q
-ruff check horarios_pareto/determinista.py tests/test_determinismo.py
+ruff check noclash/determinism.py tests/test_determinismo.py
 ```

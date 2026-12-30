@@ -15,7 +15,7 @@
 > para cada institución habría roto la auditabilidad: tres motores distintos,
 > tres versiones del catálogo H01–H30 y ninguna manera de comparar evidencias.
 >
-> **Qué se hizo.** `horarios_pareto/perfiles.py` declara un `PerfilReglas`
+> **Qué se hizo.** `noclash/profiles.py` declara un `PerfilReglas`
 > serializable (`nombre`, `descripcion`, `parametros`, `reglas_despachadas`) y
 > `validator.validate(..., perfil=None)` aplica ese perfil sobre **diez límites
 > reales** del validador. Sin perfil, el comportamiento es idéntico al contrato
@@ -25,14 +25,14 @@
 >
 > **Evidencia.** `prepa_mx` reproduce exactamente la auditoría base de la
 > instancia sintética `seed=42` (485 violaciones de la línea base artesanal,
-> mismas lista, conteos y evidencia que `perfil=None`). Los perfiles `hospital`
-> y `examenes`, aplicados a las plantillas de `horarios_pareto/kit/ejemplos/`,
+> mismas lista, conteos y evidencia que `perfil=None`). Los profiles `hospital`
+> y `examenes`, aplicados a las plantillas de `noclash/kit/ejemplos/`,
 > validan **0 violaciones** sobre un horario CP-SAT factible (`seed=42`,
 > `time_limit=20.0`), con `hard_checked=28` porque despachan explícitamente
-> H25 y H29. Las 32 pruebas de `tests/test_perfiles.py` verifican cada uno de
+> H25 y H29. Las 32 pruebas de `tests/test_profiles.py` verifican cada uno de
 > los 10 parámetros con una mutación mínima que activa exactamente su regla.
 >
-> **Conclusión honesta.** El perfil gobierna *el validador*, todavía no el
+> **Conclusion.** El perfil gobierna *el validador*, todavía no el
 > modelo CP-SAT (`build_cpsat_feasible` y `optimize` no aceptan `perfil`). Si un
 > perfil aprieta un límite que el solver no conocía, `validate()` lo detecta y
 > lo reporta; no lo esconde. Tampoco se relaja nada en silencio: H01–H05 están
@@ -60,7 +60,7 @@ en código antes de que se evalúe una sola sesión.
 ## 2. Palancas reales (perfil × parámetro × por qué)
 
 Los diez parámetros del catálogo `PARAMETROS_PERMITIDOS` se conectan a
-constantes o umbrales concretos de `horarios_pareto/validator.py`. Un valor
+constantes o umbrales concretos de `noclash/validator.py`. Un valor
 ausente en `parametros` conserva el límite vigente.
 
 | Parámetro | Regla | Límite real en `validator.py` (base) | Rango | `prepa_mx` | `hospital` | `examenes` | Por qué cambia |
@@ -80,7 +80,7 @@ ausente en `parametros` conserva el límite vigente.
 el declarado en la entidad de la instancia. `prepa_mx` tiene `parametros={}` a
 propósito: así reproduce el comportamiento base incluso sobre instancias con
 `Professor.max_blocks_day` distinto de 4. Los valores base completos están
-publicados en `VALORES_BASE` (`horarios_pareto/perfiles.py`).
+publicados en `VALORES_BASE` (`noclash/profiles.py`).
 
 ### Reglas despachadas explícitamente
 
@@ -100,8 +100,8 @@ del reporte sabe exactamente qué se verificó y qué se omitió.
 ## 3. Cómo usar un perfil y cómo registrarlo en la bitácora
 
 ```python
-from horarios_pareto import validator
-from horarios_pareto.perfiles import cargar_perfil, perfil_por_defecto, validar_perfil
+from noclash import validator
+from noclash.profiles import cargar_perfil, perfil_por_defecto, validar_perfil
 
 perfil = perfil_por_defecto("hospital")          # o cargar_perfil("mi_plantel.json")
 assert validar_perfil(perfil) == []               # [] = catálogo, rangos y muro OK
@@ -124,7 +124,7 @@ Un perfil externo es un JSON con la misma forma que `to_dict()`:
 }
 ```
 
-**Bitácora (P3 · `modo_sombra.py`).** `BitacoraEntry` lleva el campo `perfil`;
+**Bitácora (P3 · `shadow_mode.py`).** `BitacoraEntry` lleva el campo `perfil`;
 para que la bitácora sea auditable sin inventar metadatos:
 
 1. Poblar `entry.perfil` con `reporte.to_dict().get("perfil", "base")` tanto
@@ -142,7 +142,7 @@ de resultado ni de esquema al actualizar el repositorio.
 
 ---
 
-## 4. Límites honestos
+## 4. Limits
 
 1. **El perfil no entra al solver.** `build_cpsat_feasible` y `optimize` siguen
    modelando los límites base; `validate(..., perfil=...)` es la puerta de
@@ -162,9 +162,9 @@ de resultado ni de esquema al actualizar el repositorio.
    contiguos para `needs_lab` (`H07`), un actor fijo por tarea y un solo turno
    por alumno (`H20`). Un perfil no puede crear turnos nocturnos ni minutos
    continuos.
-4. **Sin perfiles calibrados con datos institucionales reales.** Los tres
-   perfiles incluidos son declaraciones explícitas inspiradas en las plantillas
-   sintéticas de `horarios_pareto/kit/ejemplos/`; no representan normativa de
+4. **Sin profiles calibrados con datos institucionales reales.** Los tres
+   profiles incluidos son declaraciones explícitas inspiradas en las plantillas
+   sintéticas de `noclash/kit/ejemplos/`; no representan normativa de
    un hospital ni de un centro de exámenes reales, y los rangos de
    `PARAMETROS_PERMITIDOS` son límites de seguridad del motor, no estándares
    legales.

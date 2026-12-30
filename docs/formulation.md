@@ -1,10 +1,10 @@
 # Formulación matemática y método híbrido
 
 Este documento describe el problema de horarios de la preparatoria sintética de
-`Horarios-Pareto`, sus 30 restricciones duras, sus seis objetivos en conflicto y
+`No-Clash Schedules`, sus 30 restricciones duras, sus seis objetivos en conflicto y
 el mapa de decisión de técnicas. La fuente de verdad ejecutable es `HARD_RULES` y
-`validate()` en `horarios_pareto/validator.py`, y `OBJECTIVE_NAMES` y `evaluate()`
-en `horarios_pareto/objectives.py`; la notación de abajo formaliza esas reglas
+`validate()` en `noclash/validator.py`, y `OBJECTIVE_NAMES` y `evaluate()`
+en `noclash/objectives.py`; la notación de abajo formaliza esas reglas
 para que cualquier horario pueda auditarse a mano y con código.
 
 ---
@@ -38,7 +38,7 @@ asignación concreta $(s,d,b,r)$ con bloques $b,\dots,b+\delta_s-1$.
 
 | Parámetro | Definición |
 |---|---|
-| $\hat n_g$ | matrícula **esperada/pronosticada** del grupo $g$ (salida de `ml_demanda` o del baseline, acotada a $[n_g^{\min},\,\max_r c_r]$); sustituye a $n_g$ para el chequeo de aforo |
+| $\hat n_g$ | matrícula **esperada/pronosticada** del grupo $g$ (salida de `demand_ml` o del baseline, acotada a $[n_g^{\min},\,\max_r c_r]$); sustituye a $n_g$ para el chequeo de aforo |
 | $c_r$ | aforo del aula $r$ (`Room.capacity`) |
 | $\beta_r$ | edificio del aula $r$ (`Room.building`) |
 | $\mathcal{E}_r$ | equipo instalado en el aula $r$ (`Room.equipment`) |
@@ -433,7 +433,7 @@ $$
 `objectives.OBJECTIVE_NAMES` fija el orden del vector normalizado
 $v(x)=(v_1,\dots,v_6)\in[0,1]^6$ usado por el MOEA. `evaluate()` devuelve los
 valores crudos $f_1,\dots,f_6$ y `normalize()` los lleva a $[0,1]$ con cotas
-fijas deterministas de la instancia (sin depender de la corrida).
+fijas determinisms de la instancia (sin depender de la corrida).
 
 ### O1 · `huecos_alumno` — huecos en la jornada
 
@@ -577,14 +577,14 @@ subproblema donde es competente y se descarta explícitamente donde no lo es.
 
 | Subproblema | Técnica que se usa | Qué aporta | **Cuándo NO usarla** |
 |---|---|---|---|
-| Auditoría de cualquier horario | **Validación determinista** (`validator.validate`) | Verifica H01–H30 y produce `counts` por regla; es la puerta de entrada y de salida de todo el pipeline | Nunca se omite; no se sustituye por un modelo que «parezca válido» ni por el juicio de un LLM |
+| Auditoría de cualquier horario | **Validación determinism** (`validator.validate`) | Verifica H01–H30 y produce `counts` por regla; es la puerta de entrada y de salida de todo el pipeline | Nunca se omite; no se sustituye por un modelo que «parezca válido» ni por el juicio de un LLM |
 | Pronóstico de matrícula $\hat n_g$ | **ML tabular** (LightGBM; fallback `HistGradientBoostingRegressor`) sobre `HistoricalRecord` con corte temporal | Ajusta el parámetro de aforo para optativas; se acepta solo si baja el MAE frente al baseline en el corte temporal | Con poco historial (menos de 2–3 periodos), si no supera al baseline (`uses_model=False`, se usa baseline), o si no hay señal de demanda en los datos |
 | Factibilidad de restricciones duras | **CP-SAT** (`ortools.sat.python.cp_model`) con $x_{s,d,b,r}$ | Encuentra una semilla factible garantizada (o devuelve `None` si no la hay) | Con preferencias blandas masivas u objetivos no lineales difíciles de linealizar; tampoco para enumerar todo el frente de Pareto |
 | Reparación y mejora local | **LNS** (Large Neighborhood Search / vecindarios sobre horarios factibles) | Destructura y recompone vecindarios para mejorar objetivos sin romper lo que ya era válido | Para probar **infactibilidad global**: LNS es heurística y no es completa, solo explora desde una semilla factible |
 | Frente de Pareto multiobjetivo | **MOEA / NSGA-II** (`pymoo`) sobre individuos **ya factibles**, con reparación y revalidación | Genera ≥ 4 soluciones no dominadas y explora el frente en 6 dimensiones | **Nunca arrancar desde cero** con restricciones duras: una población inicial aleatoria viola H01–H30 y los operadores de cruce/mutación no respetan el dominio factible |
-| Surrogate de evaluación multiobjetivo | **DL: MLP 2 capas con retropropagación y Adam** (`dl_surrogate.py`, NumPy) | Entrena sobre horarios candidatos sintéticos generados por el optimizador para estimar los 6 objetivos normalizados y compite contra LightGBM y la media en el mismo corte de validación; si gana con margen ≥ 2 %, se adopta para prefiltrar evaluaciones del MOEA | Se descarta si no supera a LightGBM en validación (MAE reales en `data/resultados.json`, `uses_dl`); **nunca** para predecir reglas duras ni decidir asignaciones: el validador determinista es la única fuente de verdad |
+| Surrogate de evaluación multiobjetivo | **DL: MLP 2 capas con retropropagación y Adam** (`dl_surrogate.py`, NumPy) | Entrena sobre horarios candidatos sintéticos generados por el optimizador para estimar los 6 objetivos normalizados y compite contra LightGBM y la media en el mismo corte de validación; si gana con margen ≥ 2 %, se adopta para prefiltrar evaluaciones del MOEA | Se descarta si no supera a LightGBM en validación (MAE reales en `data/results.json`, `uses_dl`); **nunca** para predecir reglas duras ni decidir asignaciones: el validador determinism es la única fuente de verdad |
 | Ajuste interactivo en bucle | **RL** | Solo con un simulador fiel del plantel, recompensas verificadas y un bucle continuo de ejecución real | Hoy **NO aplica**: no hay simulador calibrado ni entorno en línea; las reglas duras se resuelven mejor con CP-SAT |
-| Narración, explicación y ayuda a la interfaz | **LLM** | Explicar en lenguaje llano un `resultados.json` ya validado, redactar textos y responder preguntas sobre el método | **NUNCA calcular horarios, decidir asignaciones ni «inventar» violaciones**: solo narra a partir de datos validados por el código («el código calcula, el LLM solo narra») |
+| Narración, explicación y ayuda a la interfaz | **LLM** | Explicar en lenguaje llano un `results.json` ya validado, redactar textos y responder preguntas sobre el método | **NUNCA calcular horarios, decidir asignaciones ni «inventar» violaciones**: solo narra a partir de datos validados por el código («el código calcula, el LLM solo narra») |
 
 ### 4.1 Tres reglas de oro de hibridación
 
@@ -598,7 +598,7 @@ subproblema donde es competente y se descarta explícitamente donde no lo es.
    que entra o sale del MOEA pasa por validación; si una mutación rompe una
    dura, se repara o se descarta. El MOEA nunca tiene que aprender a cumplir la
    ley.
-3. **ML solo da parámetros.** `ml_demanda` produce $\hat n_g$ y, si no mejora al
+3. **ML solo da parámetros.** `demand_ml` produce $\hat n_g$ y, si no mejora al
    baseline, devuelve el baseline. El modelo jamás decide $(d,b,r)$ ni modifica
    aforos, disponibilidades ni reglas; el optimizador consume $\hat n_g$ como
    dato y el validador audita el resultado.
@@ -615,7 +615,7 @@ se ejecuta en **CPU local, sin GPU, sin CUDA/PyTorch y sin servicios externos**:
   LightGBM entrena en CPU; el surrogate neuronal se implementa con NumPy
   (backprop + Adam) y se entrena sobre **horarios candidatos sintéticos generados
   por el optimizador** (320 muestras). Se midió y **descartó** frente a LightGBM
-  con los MAE reales de `data/resultados.json` (ADR-3). Una **GNN en PyTorch es
+  con los MAE reales de `data/results.json` (ADR-3). Una **GNN en PyTorch es
   solo una hipótesis futura, no está implementada**: exigiría muchas más
   instancias etiquetadas y features estructurados de grafo que justifiquen
   añadir PyTorch/CUDA.
@@ -624,25 +624,25 @@ se ejecuta en **CPU local, sin GPU, sin CUDA/PyTorch y sin servicios externos**:
   time_limit=30.0)` y `optimize(..., time_limit=25.0)` acotan la búsqueda;
   `seed=42` hace los resultados reproducibles en la misma máquina.
 - **Sin red ni inferencia pesada:** todas las librerías de `requirements.txt`
-  son locales; la demo Streamlit y la página estática leen `data/resultados.json`.
+  son locales; la demo Streamlit y la página estática leen `data/results.json`.
 
 ---
 
-## 5. Métricas de evaluación y línea base honesta
+## 5. Métricas de evaluación y baseline
 
 ### 5.1 Qué se mide
 
 | Métrica | Dónde se reporta | Interpretación |
 |---|---|---|
-| Violaciones por regla (`counts`) y `valid` | `ValidationReport`, `data/resultados.json` | Auditoría dura: la solución aceptada debe tener **0** violaciones |
-| Línea base artesanal vs mejor solución | `data/resultados.json` (sección de línea base y mejor solución) | Horario greedy first-fit **sin validar**, comparado con la mejor solución validada |
-| MAE del modelo vs MAE del baseline y `uses_model` | `DemandResult`, `data/resultados.json` | Honestidad del pronóstico: si el modelo no baja el MAE en el corte temporal, no se usa |
-| MAE de la media, LightGBM y MLP, R² y `uses_dl` | `SurrogateResult`, `data/resultados.json` | Honestidad del DL: se adopta como surrogate solo si supera a LightGBM en el corte de validación; si no, se reporta el resultado negativo |
+| Violaciones por regla (`counts`) y `valid` | `ValidationReport`, `data/results.json` | Auditoría dura: la solución aceptada debe tener **0** violaciones |
+| Línea base artesanal vs mejor solución | `data/results.json` (sección de línea base y mejor solución) | Horario greedy first-fit **sin validar**, comparado con la mejor solución validada |
+| MAE del modelo vs MAE del baseline y `uses_model` | `DemandResult`, `data/results.json` | Forecast check: si el modelo no baja el MAE en el corte temporal, no se usa |
+| MAE de la media, LightGBM y MLP, R² y `uses_dl` | `SurrogateResult`, `data/results.json` | DL check: se adopta como surrogate solo si supera a LightGBM en el corte de validación; si no, se reporta el resultado negativo |
 | Hipervolumen 2D normalizado y espaciamiento | `OptimizationResult.metrics` | Cobertura y distribución del frente de Pareto |
 | Número de evaluaciones, tasa de factibilidad y tiempo | `OptimizationResult.metrics`, `runtime_s` | Costo computacional y estabilidad del híbrido |
-| Seis valores crudos y normalizados por solución del frente | `Schedule.meta`, `data/resultados.json` | Permite comparar soluciones y elegir pesos |
+| Seis valores crudos y normalizados por solución del frente | `Schedule.meta`, `data/results.json` | Permite comparar soluciones y elegir pesos |
 
-### 5.2 Línea base honesta y datos sintéticos
+### 5.2 Línea base clear y datos sintéticos
 
 **Este repositorio no contiene datos reales de ninguna escuela.** La instancia
 se genera con `generate_instance(seed=42)`: nombres, matrículas, eventos,
@@ -654,13 +654,13 @@ deben presentarse como un logro sobre datos de una preparatoria real.
 Por lo tanto **no se reportan cifras de desempeño inventadas** en esta
 documentación: las cifras concretas (violaciones de la línea base por regla,
 MAE de ML, hipervolumen, tamaño del frente, tiempos) se consultan en
-`data/resultados.json` o en la salida de
-`python3 -m horarios_pareto.pipeline` y se regeneran con esa semilla.
+`data/results.json` o en la salida de
+`python3 -m noclash.pipeline` y se regeneran con esa semilla.
 
 ### 5.3 Cómo se mediría con datos reales
 
 1. **Ingesta y anonimización:** cargar catálogos reales a `SchoolInstance` con
-   `horarios_pareto.io.load_instance`, sustituyendo nombres por identificadores
+   `noclash.io.load_instance`, sustituyendo nombres por identificadores
    y aplicando políticas de privacidad; nunca mezclar datos personales en el
    repositorio.
 2. **Corte temporal:** entrenar el modelo de demanda con periodos pasados y

@@ -26,10 +26,10 @@
 > violaciones en las 30 reglas duras** y un frente de decenas de alternativas
 > válidas (cifras reales al final de este documento).
 >
-> **Conclusión honesta.** El kit reutiliza el motor con sus supuestos, no los
+> **Conclusion.** El kit reutiliza el motor con sus supuestos, no los
 > esconde: bloques discretos, dos turnos, un actor fijo por tarea y cinco días.
 > Si su problema necesita minutos continuos o reasignar médicos entre guardias,
-> ahí el motor actual no alcanza; se documenta en «Límites honestos».
+> ahí el motor actual no alcanza; se documenta en «Limits».
 
 ---
 
@@ -39,25 +39,25 @@ No hay instalación ni código nuevo: basta el entorno del repositorio.
 
 ```bash
 # 1. Copie una plantilla como punto de partida
-cp horarios_pareto/kit/ejemplos/hospital_guardias.json mi_dominio.json
+cp noclash/kit/ejemplos/hospital_shifts.json mi_dominio.json
 
 # 2. Edite mi_dominio.json con sus datos (sintéticos o sin PII)
 # 3. Corra el comando; si omite --out, escribe mi_dominio-horario.json junto al JSON
-python3 -m horarios_pareto.kit mi_dominio.json --out mi_horario.json --time-limit 30
+python3 -m noclash.kit mi_dominio.json --out mi_horario.json --time-limit 30
 ```
 
 Para verificar las plantillas incluidas sin editar nada:
 
 ```bash
-python3 -m horarios_pareto.kit horarios_pareto/kit/ejemplos/hospital_guardias.json --out hospital-horario.json
-python3 -m horarios_pareto.kit horarios_pareto/kit/ejemplos/examenes_aulas.json --out examenes-horario.json
+python3 -m noclash.kit noclash/kit/ejemplos/hospital_shifts.json --out hospital-horario.json
+python3 -m noclash.kit noclash/kit/ejemplos/exam_rooms.json --out examenes-horario.json
 python3 -m pytest tests/test_kit.py -q
 ```
 
 También puede usar la API desde Python:
 
 ```python
-from horarios_pareto.kit import load_config, validate_config, adaptar, ejecutar, desadaptar
+from noclash.kit import load_config, validate_config, adaptar, ejecutar, desadaptar
 
 config = load_config("mi_dominio.json")
 errores = validate_config(config)        # [] significa dominio coherente
@@ -119,7 +119,7 @@ debe ser ≤ la capacidad de algún recurso compatible. Si una sesión tiene
 **Paso 7 · Declare ventanas y, si existen, histórico.** `EventSpec` lleva `id`,
 `name`, `day`, `block`, `scope` (`"all"`, `"M"`, `"V"` o `"group"`) y
 `group_ids` (ids de tareas cuando `scope == "group"`). `historical` es opcional:
-si lo deja vacío, el pipeline **cae honestamente al baseline** y lo dice en el
+si lo deja vacío, el pipeline **falls back to the baseline** y lo dice en el
 campo `demanda.note`; si lo llena con al menos 2 periodos, se entrena el modelo
 de demanda con corte temporal y **solo se adopta si baja el MAE ≥ 2 %** frente
 al último valor conocido.
@@ -199,7 +199,7 @@ grupos de examen tienen «primer año» ni «tercer semestre».
   `total_violations`, `counts` por código H01–H30 y `violations` con evidencia).
 - `resumen`: `filas`, `tareas`, `recursos_usados`, `violaciones`,
   `reglas_verificadas`.
-- `demanda`: resultado honesto del ML (`uses_model`, `mae_model`,
+- `demanda`: ML result (`uses_model`, `mae_model`,
   `mae_baseline`, `split_info`, `note`, `forecast`).
 - `optimizacion`: métricas del motor (`front_size`, `evaluations`, `hv_2d`,
   `cpsat_status`, `runtime_s`, `violations_best`, …).
@@ -208,7 +208,7 @@ grupos de examen tienen «primer año» ni «tercer semestre».
 
 ---
 
-## 6. Límites honestos
+## 6. Limits
 
 1. **Bloques discretos, no minutos continuos.** El motor decide sobre 9 bloques
    de 50 minutos (o las etiquetas de hora que usted ponga, pero sobre esos mismos
@@ -245,19 +245,19 @@ grupos de examen tienen «primer año» ni «tercer semestre».
 Comandos ejecutados sobre este repositorio:
 
 ```bash
-python3 -m horarios_pareto.kit horarios_pareto/kit/ejemplos/hospital_guardias.json --out <scratchpad>/hospital_salida.json
-python3 -m horarios_pareto.kit horarios_pareto/kit/ejemplos/examenes_aulas.json --out <scratchpad>/examenes_salida.json
+python3 -m noclash.kit noclash/kit/ejemplos/hospital_shifts.json --out <scratchpad>/hospital_salida.json
+python3 -m noclash.kit noclash/kit/ejemplos/exam_rooms.json --out <scratchpad>/examenes_salida.json
 python3 -m pytest tests/test_kit.py -q
 ```
 
 | Plantilla | Tareas / sesiones | Recursos / actores / participantes | Frente de Pareto | Auditoría H01–H30 | Demanda |
 |---|---:|---:|---:|---:|---|
-| `hospital_guardias.json` | 8 / 14 | 8 / 5 / 6 | 46 soluciones (1164 evaluaciones, CP-SAT `FEASIBLE`) | **0 violaciones** (30 reglas) | `baseline` (sin histórico; declaración directa) |
-| `examenes_aulas.json` | 10 / 10 | 6 / 5 / 6 | 43 soluciones (1255 evaluaciones, CP-SAT `FEASIBLE`) | **0 violaciones** (30 reglas) | `baseline` con 30 filas históricas: MAE modelo 0.9951 vs baseline 1.0000 → mejora 0.49 %, por debajo del umbral del 2 %, modelo descartado con nota explícita |
+| `hospital_shifts.json` | 8 / 14 | 8 / 5 / 6 | 46 soluciones (1164 evaluaciones, CP-SAT `FEASIBLE`) | **0 violaciones** (30 reglas) | `baseline` (sin histórico; declaración directa) |
+| `exam_rooms.json` | 10 / 10 | 6 / 5 / 6 | 43 soluciones (1255 evaluaciones, CP-SAT `FEASIBLE`) | **0 violaciones** (30 reglas) | `baseline` con 30 filas históricas: MAE modelo 0.9951 vs baseline 1.0000 → mejora 0.49 %, por debajo del umbral del 2 %, modelo descartado con nota explícita |
 
 En el segundo caso el historial existe, el modelo LightGBM se entrena con corte
 temporal (20 filas para entrenar, 10 para probar) y **no se adopta** porque no
-baja lo suficiente el error: es el mismo contrato de honestidad del pipeline
+baja lo suficiente el error: es el mismo same contract del pipeline
 principal, aplicado a un dominio que no es una escuela.
 
 `tests/test_kit.py` cubre 13 pruebas: referencias rotas en `validate_config`,

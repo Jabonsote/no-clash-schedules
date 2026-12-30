@@ -16145,6 +16145,6 @@
       }
     ],
     "alpha": 0.05,
-    "interpretation": "Friedman test detects a global difference (p=0.007496, alpha=0.05), but after Holm correction no pairwise difference remains significant (smallest adjusted p=0.0546: RVEA vs NSGA-III / SMS-EMOA / MOEA/D). Medians and IQRs overlap heavily (0.53057–0.53060), so practical difference is negligible on this one synthetic instance/budget. Reported honestly: no clear winner."
+    "interpretation": "Friedman test detects a global difference (p=0.007496, alpha=0.05), but after Holm correction no pairwise difference remains significant (smallest adjusted p=0.0546: RVEA vs NSGA-III / SMS-EMOA / MOEA/D). Medians and IQRs overlap heavily (0.53057–0.53060), so practical difference is negligible on this one synthetic instance/budget. Reported: no clear winner."
   }
 }

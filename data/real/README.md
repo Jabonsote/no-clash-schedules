@@ -31,7 +31,7 @@ universitarios mexicanos, normalizado y sin PII, para complementar la instancia
   `codigo,asignatura,grupo,dia,bloque,aula,docente`.
 - `unam_fi_2027_1.json`: mismo fragmento con `Procedencia`, `conteos`,
   `registros` y `descartadas`, generado por
-  `python3 -m horarios_pareto.ingesta_real`.
+  `python3 -m noclash.real_ingest`.
 
 ## Normalización aplicada
 
@@ -47,7 +47,7 @@ universitarios mexicanos, normalizado y sin PII, para complementar la instancia
 
 - La fuente pública lista nombres completos de profesores en la columna
   `Profesor`. **Ningún nombre real se guarda en este repositorio**: cada
-  docente recibe un seudónimo determinista `DOC-###` (hash del nombre en
+  docente recibe un seudónimo determinism `DOC-###` (hash del nombre en
   memoria), estable entre asignaturas y corridas.
 - No se incluyen nombres, matrículas ni datos personales de alumnos. El
   validador `validar_registros` rechaza además correos, números de 8–12 dígitos,
@@ -78,7 +78,7 @@ vacíos; `docente` es opcional y cualquier nombre real se anonimiza a `DOC-###`.
 Luego:
 
 ```python
-from horarios_pareto.ingesta_real import (
+from noclash.real_ingest import (
     Procedencia, cargar_csv_real, exportar_json,
 )
 

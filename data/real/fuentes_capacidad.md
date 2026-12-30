@@ -12,7 +12,7 @@ No existe **una única fuente pública mexicana** que publique simultáneamente 
 4. **Horarios por grupo con salón y docente** en IPN CECyT 6 (`HTTP 200`, 2025_2) y UNAM CCH Naucalpan (`HTTP 200`, 2027-1), sin cupo ni matrícula.
 5. **Matrícula por grupo** y **disponibilidad docente**: no se encontró ninguna tabla pública verificable; las fichas de disponibilidad de CONALEP devolvieron `403`/`404`, SIGED SEP `521`, SIIAU UDG `504` y BUAP `504`.
 
-**Honestidad:** `CUPO` no se ha confundido con matrícula ni con aforo de salón; no se infieren días de la semana, aforos, matrículas ni disponibilidades ausentes en la fuente. Tampoco se mezclan fragmentos de dependencias distintas como si fueran un mismo plantel: el CSV/JSON extraído pertenece **solo** a UNAM Facultad de Medicina.
+**Note:** `CUPO` no se ha confundido con matrícula ni con aforo de salón; no se infieren días de la semana, aforos, matrículas ni disponibilidades ausentes en la fuente. Tampoco se mezclan fragmentos de dependencias distintas como si fueran un mismo plantel: el CSV/JSON extraído pertenece **solo** a UNAM Facultad de Medicina.
 
 ---
 
@@ -49,7 +49,7 @@ Además, se consultaron búsquedas focalizadas sobre ESIQIE/UPIIG, UABC, CECyTE,
 
 ### Contexto propio del repositorio (no re-verificado hoy)
 
-`data/real/unam_fi_2027_1.csv` / `.json` (57 filas, `fecha_consulta: 2026-12-28`, procedencia en `horarios_pareto/ingesta_real.py`) contiene `codigo,asignatura,grupo,dia,bloque,aula,docente` anonimizado a `DOC-###` de la UNAM Facultad de Ingeniería. **No contiene cupo, matrícula, disponibilidad ni equipamiento**, según `horarios_pareto/auditoria_real.py` y `tests/test_auditoria_real.py`.
+`data/real/unam_fi_2027_1.csv` / `.json` (57 filas, `fecha_consulta: 2026-12-28`, procedencia en `noclash/real_ingest.py`) contiene `codigo,asignatura,grupo,dia,bloque,aula,docente` anonimizado a `DOC-###` de la UNAM Facultad de Ingeniería. **No contiene cupo, matrícula, disponibilidad ni equipamiento**, según `noclash/real_audit.py` y `tests/test_real_audit.py`.
 
 ---
 
@@ -84,7 +84,7 @@ Además, se consultaron búsquedas focalizadas sobre ESIQIE/UPIIG, UABC, CECyTE,
 
 ## 4. Plan concreto de mapeo a `SchoolInstance`
 
-Referencia: `horarios_pareto/domain.py`. No se puede construir hoy una `SchoolInstance` **100 % real** sin inventar valores: los campos obligatorios `Group.enrollment` (matrícula), `Room.capacity` y `Professor.unavailable` no tienen fuente verificada para un mismo plantel. El mapeo viable y honesto es:
+Referencia: `noclash/domain.py`. No se puede construir hoy una `SchoolInstance` **100 % real** sin inventar valores: los campos obligatorios `Group.enrollment` (matrícula), `Room.capacity` y `Professor.unavailable` no tienen fuente verificada para un mismo plantel. El mapeo viable y clear es:
 
 | Entidad / campo | Se llenaría con | Fuente | Qué queda vacío o sin llenar |
 |---|---|---|---|
@@ -97,7 +97,7 @@ Referencia: `horarios_pareto/domain.py`. No se puede construir hoy una `SchoolIn
 | `Group.min_enrollment` | **Nada hoy** | — | La regla «cupo mínimo 10» de F10 aplica a CTP de FI, no a los grupos de F1. |
 | `Group.student_ids` | `()` | — | Prohibido almacenar nombres/matrículas de alumnos (sin PII). |
 | `Group.sessions` | `SessionSpec` requiere `(day, block)` | F2/F3/F4 tienen día+rango; F1 solo bloque+rango | F1 **no permite** construir `sessions` sin inferir día; las fuentes con día pertenecen a otros planteles. |
-| `Professor.id`, `Professor.name` | `DOC-###` anonimizado determinista, `name=""` o `DOC-###` | F2, F3 (anonimizar antes de escribir) | No conservar nombres reales; F1 no tiene docente. |
+| `Professor.id`, `Professor.name` | `DOC-###` anonimizado determinism, `name=""` o `DOC-###` | F2, F3 (anonimizar antes de escribir) | No conservar nombres reales; F1 no tiene docente. |
 | `Professor.unavailable`, `preferred`, `avoided`, `max_blocks_day`, `max_blocks_week`, `home_building`, `seniority` | **Nada hoy** | — | No derivar de horarios asignados; las fichas de disponibilidad (CONALEP) no fueron accesibles (403/404). |
 | `Student`, `SchoolEvent`, `HistoricalRecord`, `baseline` | **Nada hoy** | — | Sin datos públicos verificables sin PII. |
 

@@ -1,6 +1,6 @@
 # Tutorial: cómo usarlo en una escuela (o en otro horario real)
 
-> Guía corta, honesta y práctica. No necesitas saber optimización para probar el flujo; sí necesitas los datos mínimos de tu plantel.
+> Short practical guide. No necesitas saber optimización para probar el flujo; sí necesitas los datos mínimos de tu plantel.
 
 ## La idea en una frase
 
@@ -17,7 +17,7 @@ Piensa en cuatro listas. Puedes empezar en Excel y exportar a CSV/JSON.
 | Grupos/participantes | 2°A matutino, equipo de guardia | nombre, turno, tamaño |
 | Tareas/sesiones | Matemáticas 5 h/semana, guardia nocturna | qué, quién, para quién, cuántas horas, qué recurso necesita |
 
-Formato de ejemplo (JSON, kit reutilizable): `horarios_pareto/kit/ejemplos/hospital_guardias.json` y `examenes_aulas.json`.
+Formato de ejemplo (JSON, kit reutilizable): `noclash/kit/ejemplos/hospital_shifts.json` y `exam_rooms.json`.
 
 ### Formato mínimo (esquema)
 
@@ -40,10 +40,10 @@ Regla de oro: **no inventes datos**. Si no tienes aforo real, disponibilidad o e
 ## Paso a paso (modo sombra, recomendado)
 
 1. **Exporta tu horario actual** (aunque sea en Excel) y la lista de aulas/docentes/grupos.
-2. **Mapea columnas** con el importador: `python3 -m horarios_pareto.importador data/real/unam_fi_2027_1.csv` (ejemplo real).
+2. **Mapea columnas** con el importer: `python3 -m noclash.importer data/real/unam_fi_2027_1.csv` (ejemplo real).
 3. **Ejecuta el kit** con un ejemplo parecido al tuyo:
    ```bash
-   python3 -m horarios_pareto.kit horarios_pareto/kit/ejemplos/hospital_guardias.json --out /tmp/resultado.json
+   python3 -m noclash.kit noclash/kit/ejemplos/hospital_shifts.json --out /tmp/resultado.json
    ```
 4. **Revisa el reporte**: `horario_por_recurso.csv` (para la coordinadora), `carga_por_actor.csv` (carga docente), `horario.ics` (calendario), `reporte.html` (resumen).
 5. **Modo sombra 1 semana**: compara el horario actual vs la propuesta sin publicarla. Mira el diff de movimientos y la bitácora.
@@ -54,7 +54,7 @@ Regla de oro: **no inventes datos**. Si no tienes aforo real, disponibilidad o e
 - **Frente de Pareto** = varias opciones válidas. Ejemplo: la opción A reduce huecos de alumnos; la opción B reduce traslados. La coordinación elige.
 - **HV / spacing** = métricas técnicas para comparar algoritmos (no para decidir el horario de una escuela).
 
-## Límites honestos
+## Limits
 
 - Este demo usa una instancia sintética; para un plantel real faltan matrícula, aforo por aula, disponibilidad docente y equipo en una misma fuente.
 - No sustituye a sistemas escolares en producción (inscripciones, suplencias, publicación oficial).

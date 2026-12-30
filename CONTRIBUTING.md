@@ -5,7 +5,7 @@ Gracias por el interés. Este repo es un **prototipo de portafolio** (demo técn
 ## Antes de abrir un cambio
 
 - Lee el [README](README.md) y la [definición del problema](docs/problem.md).
-- Respeta el contrato de dominio en `horarios_pareto/domain.py` y los contratos `CONTRATO*.md` (no romper APIs sin actualizar tests/docs).
+- Respeta el contrato de dominio en `noclash/domain.py` y los contratos `CONTRATO*.md` (no romper APIs sin actualizar tests/docs).
 - No agregues datos personales reales. Los datos públicos deben ir anonimizados y con procedencia en `data/real/README.md`.
 
 ## Desarrollo local
@@ -16,14 +16,14 @@ source .venv/bin/activate
 pip install -r requirements.txt
 python -m pytest -q
 python -m ruff check .
-python -m horarios_pareto.build_site
+python -m noclash.build_site
 ```
 
 ## Buenas prácticas del proyecto
 
-- **Reglas duras = validador determinista.** Nunca “arreglar” una violación relajando `validator.py` en silencio.
+- **Reglas duras = validador determinism.** Nunca “arreglar” una violación relajando `validator.py` en silencio.
 - **Sin humo:** si un modelo (ML/DL/MOEA) no gana, se reporta el resultado negativo.
-- **Storytelling honesto:** toda cifra en README/docs debe salir de un JSON/artefacto reproducible o declararse como sintética.
+- **Clear storytelling:** toda cifra en README/docs debe salir de un JSON/artefacto reproducible o declararse como sintética.
 - **Reproducibilidad:** fija semilla; documenta presupuesto (evaluaciones/tiempo) y limitaciones.
 - **Sin PII:** no nombres reales, correos, matrículas ni datos sensibles.
 

@@ -6,7 +6,7 @@ import json
 
 import pytest
 
-from horarios_pareto import generator, objectives, pipeline, validator
+from noclash import generator, objectives, pipeline, validator
 
 
 @pytest.fixture(scope="module")
@@ -54,7 +54,7 @@ def test_run_pipeline_devuelve_auditoria_y_frente(result):
 )
 def test_export_results_claves_acordadas(result, tmp_path, key):
     """El JSON exportado incluye las secciones acordadas en el contrato."""
-    path = tmp_path / "resultados.json"
+    path = tmp_path / "results.json"
     pipeline.export_results(result, path)
     data = json.loads(path.read_text(encoding="utf-8"))
     assert key in data
@@ -62,7 +62,7 @@ def test_export_results_claves_acordadas(result, tmp_path, key):
 
 def test_export_results_best_violations_vacio_y_reuniones(result, tmp_path):
     """La mejor solución no tiene violaciones y sus reuniones se exportan para el sitio."""
-    path = tmp_path / "resultados.json"
+    path = tmp_path / "results.json"
     pipeline.export_results(result, path)
     data = json.loads(path.read_text(encoding="utf-8"))
 

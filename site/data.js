@@ -1,7 +1,7 @@
 window.HORARIOS_DATA = {
   "summary": {
     "instance_id": "prepa-sintetica-42",
-    "instance_name": "Preparatoria Sintética de Dos Turnos · Horarios-Pareto",
+    "instance_name": "Preparatoria Sintética de Dos Turnos · No-Clash Schedules",
     "seed": 42,
     "counts": {
       "groups": 26,
@@ -330,7 +330,7 @@ window.HORARIOS_DATA = {
         "etapa": "Surrogate de evaluación multiobjetivo (DL medido)",
         "tecnica": "DL: MLP 2 capas con retropropagación y Adam (NumPy)",
         "por_que": "Entrena sobre horarios candidatos reales del optimizador para estimar los 6 objetivos y se compite contra LightGBM y la media en un corte de validación; si gana con margen, acelera el filtrado del MOEA.",
-        "cuando_no_usarla": "Cuando no supera a LightGBM en el corte de validación (medición real en data/resultados.json) o no hay suficientes instancias etiquetadas; entonces se usa cómputo exacto y se documenta el resultado negativo."
+        "cuando_no_usarla": "Cuando no supera a LightGBM en el corte de validación (medición real en data/results.json) o no hay suficientes instancias etiquetadas; entonces se usa cómputo exacto y se documenta el resultado negativo."
       },
       {
         "etapa": "Política secuencial de asignación",
@@ -348,7 +348,7 @@ window.HORARIOS_DATA = {
   },
   "metadata": {
     "instance_id": "prepa-sintetica-42",
-    "instance_name": "Preparatoria Sintética de Dos Turnos · Horarios-Pareto",
+    "instance_name": "Preparatoria Sintética de Dos Turnos · No-Clash Schedules",
     "seed": 42
   },
   "data_summary": {
@@ -703,7 +703,7 @@ window.HORARIOS_DATA = {
       "etapa": "Surrogate de evaluación multiobjetivo (DL medido)",
       "tecnica": "DL: MLP 2 capas con retropropagación y Adam (NumPy)",
       "por_que": "Entrena sobre horarios candidatos reales del optimizador para estimar los 6 objetivos y se compite contra LightGBM y la media en un corte de validación; si gana con margen, acelera el filtrado del MOEA.",
-      "cuando_no_usarla": "Cuando no supera a LightGBM en el corte de validación (medición real en data/resultados.json) o no hay suficientes instancias etiquetadas; entonces se usa cómputo exacto y se documenta el resultado negativo."
+      "cuando_no_usarla": "Cuando no supera a LightGBM en el corte de validación (medición real en data/results.json) o no hay suficientes instancias etiquetadas; entonces se usa cómputo exacto y se documenta el resultado negativo."
     },
     {
       "etapa": "Política secuencial de asignación",
@@ -15285,7 +15285,7 @@ window.HORARIOS_DATA = {
     }
   ],
   "best_violations": [],
-  "contingencia": {
+  "contingency": {
     "incidente": {
       "tipo": "docente_ausente",
       "dia": 0,
@@ -15367,7 +15367,7 @@ window.HORARIOS_DATA = {
     "nota": "CP-SAT probó la mínima perturbación global con 1 movimientos."
   },
   "explicacion": {
-    "titulo": "Explicación verificada · Preparatoria Sintética de Dos Turnos · Horarios-Pareto",
+    "titulo": "Explicación verificada · Preparatoria Sintética de Dos Turnos · No-Clash Schedules",
     "parrafos": [
       "Se resolvió la asignación de 61 sesiones de 26 grupos para 220 alumnos y 14 docentes en 11 aulas, cumpliendo 30 reglas duras de traslapes, aforos, laboratorios, turnos, disponibilidad y eventos, con un pronóstico de matrícula apoyado en 140 registros históricos. Todo proviene de la instancia sintética prepa-sintetica-42, reproducible con semilla 42: ninguna cifra pertenece a una escuela real.",
       "Antes, el horario artesanal simulado acumulaba 485 violaciones de esas reglas; después, la mejor solución (estrategia lns_day) quedó en 0 violaciones, es decir 485 menos, una reducción del 100 por ciento. No hay un óptimo único: el frente de Pareto conserva 42 horarios válidos para que la coordinadora elija según lo que más le convenga.",
@@ -15467,7 +15467,7 @@ window.HORARIOS_DATA = {
     ],
     "provider": "plantilla"
   },
-  "escala": {
+  "scale_benchmark": {
     "meta": {
       "fecha_utc": "2026-12-28T07:21:01+00:00",
       "seed": 42,
@@ -15510,7 +15510,7 @@ window.HORARIOS_DATA = {
         "runtime_s": 27.593,
         "violations_best": -1,
         "status": "SIN_FACTIBLE/BASELINE_REPAIR",
-        "nota": "Medición honesta por réplica de planteles independientes sin acoplamiento entre ellos: mide el crecimiento del modelo (sesiones, variables CP-SAT y tiempo), NO simula un plantel único gigante ni traslados, docentes compartidos o contención de aulas entre sedes. Recorte determinista de grupos por plantel (P1=26, P2=13 sobre 26 del base); los recursos de cada plantel se replican completos y no se comparten entre sedes. CP-SAT=BASELINE_REPAIR, LNS=0, NSGA-II=0, evaluaciones=0."
+        "nota": "Medición honesta por réplica de planteles independientes sin acoplamiento entre ellos: mide el crecimiento del modelo (sesiones, variables CP-SAT y tiempo), NO simula un plantel único gigante ni traslados, docentes compartidos o contención de aulas entre sedes. Recorte determinism de grupos por plantel (P1=26, P2=13 sobre 26 del base); los recursos de cada plantel se replican completos y no se comparten entre sedes. CP-SAT=BASELINE_REPAIR, LNS=0, NSGA-II=0, evaluaciones=0."
       },
       {
         "factor": 2.0,
@@ -15522,7 +15522,7 @@ window.HORARIOS_DATA = {
         "runtime_s": 31.466,
         "violations_best": 0,
         "status": "FEASIBLE",
-        "nota": "Medición honesta por réplica de planteles independientes sin acoplamiento entre ellos: mide el crecimiento del modelo (sesiones, variables CP-SAT y tiempo), NO simula un plantel único gigante ni traslados, docentes compartidos o contención de aulas entre sedes. Recorte determinista de grupos por plantel (P1=26, P2=26 sobre 26 del base); los recursos de cada plantel se replican completos y no se comparten entre sedes. CP-SAT=FEASIBLE, LNS=3, NSGA-II=1, evaluaciones=20."
+        "nota": "Medición honesta por réplica de planteles independientes sin acoplamiento entre ellos: mide el crecimiento del modelo (sesiones, variables CP-SAT y tiempo), NO simula un plantel único gigante ni traslados, docentes compartidos o contención de aulas entre sedes. Recorte determinism de grupos por plantel (P1=26, P2=26 sobre 26 del base); los recursos de cada plantel se replican completos y no se comparten entre sedes. CP-SAT=FEASIBLE, LNS=3, NSGA-II=1, evaluaciones=20."
       }
     ],
     "runs": [
@@ -15548,7 +15548,7 @@ window.HORARIOS_DATA = {
         "runtime_s": 27.593,
         "violations_best": -1,
         "status": "SIN_FACTIBLE/BASELINE_REPAIR",
-        "nota": "Medición honesta por réplica de planteles independientes sin acoplamiento entre ellos: mide el crecimiento del modelo (sesiones, variables CP-SAT y tiempo), NO simula un plantel único gigante ni traslados, docentes compartidos o contención de aulas entre sedes. Recorte determinista de grupos por plantel (P1=26, P2=13 sobre 26 del base); los recursos de cada plantel se replican completos y no se comparten entre sedes. CP-SAT=BASELINE_REPAIR, LNS=0, NSGA-II=0, evaluaciones=0."
+        "nota": "Medición honesta por réplica de planteles independientes sin acoplamiento entre ellos: mide el crecimiento del modelo (sesiones, variables CP-SAT y tiempo), NO simula un plantel único gigante ni traslados, docentes compartidos o contención de aulas entre sedes. Recorte determinism de grupos por plantel (P1=26, P2=13 sobre 26 del base); los recursos de cada plantel se replican completos y no se comparten entre sedes. CP-SAT=BASELINE_REPAIR, LNS=0, NSGA-II=0, evaluaciones=0."
       },
       {
         "factor": 2.0,
@@ -15560,7 +15560,7 @@ window.HORARIOS_DATA = {
         "runtime_s": 31.466,
         "violations_best": 0,
         "status": "FEASIBLE",
-        "nota": "Medición honesta por réplica de planteles independientes sin acoplamiento entre ellos: mide el crecimiento del modelo (sesiones, variables CP-SAT y tiempo), NO simula un plantel único gigante ni traslados, docentes compartidos o contención de aulas entre sedes. Recorte determinista de grupos por plantel (P1=26, P2=26 sobre 26 del base); los recursos de cada plantel se replican completos y no se comparten entre sedes. CP-SAT=FEASIBLE, LNS=3, NSGA-II=1, evaluaciones=20."
+        "nota": "Medición honesta por réplica de planteles independientes sin acoplamiento entre ellos: mide el crecimiento del modelo (sesiones, variables CP-SAT y tiempo), NO simula un plantel único gigante ni traslados, docentes compartidos o contención de aulas entre sedes. Recorte determinism de grupos por plantel (P1=26, P2=26 sobre 26 del base); los recursos de cada plantel se replican completos y no se comparten entre sedes. CP-SAT=FEASIBLE, LNS=3, NSGA-II=1, evaluaciones=20."
       }
     ],
     "resumen": {
@@ -15569,13 +15569,13 @@ window.HORARIOS_DATA = {
       "runtime_total_s": 89.325
     }
   },
-  "auditoria_real": {
+  "real_audit": {
     "procedencia": {
       "fuente_url": "https://www.ssa.ingenieria.unam.mx/horarios.html",
       "institucion": "Universidad Nacional Autónoma de México — Facultad de Ingeniería (SSA)",
       "documento": "Horarios de asignaturas, semestre 2027-1; tablas HTML públicas de https://www.ssa.ingenieria.unam.mx/cj/tmp/programacion_horarios/1433.html (ANÁLISIS NUMÉRICO), https://www.ssa.ingenieria.unam.mx/cj/tmp/programacion_horarios/1644.html (BASES DE DATOS y LAB. BASES DE DATOS 6644), https://www.ssa.ingenieria.unam.mx/cj/tmp/programacion_horarios/406.html (INTELIGENCIA ARTIFICIAL) e índice https://www.ssa.ingenieria.unam.mx/cj/tmp/programacion_horarios/listaAsignatura.js; sello en la fuente: 'Horario Actualizado: 20:00:02 11-12-2026'. Fragmento de 57 filas, días Lun-Vie, con 'Mie' normalizado a 'Mié' y rangos 'HH:MM a HH:MM' normalizados a 'HH:MM-HH:MM'.",
       "fecha_consulta": "2026-12-28",
-      "licencia_o_nota": "Fuente institucional pública de consulta académica; la página no declara una licencia de reutilización, por lo que se usa un fragmento pequeño con fines de demostración académica y atribución explícita, sin fines comerciales. Sin datos personales de alumnos; docentes anonimizados de forma determinista a DOC-###. Consultar la fuente antes de cualquier uso posterior: las Divisiones Académicas pueden modificar los grupos en cualquier momento."
+      "licencia_o_nota": "Fuente institucional pública de consulta académica; la página no declara una licencia de reutilización, por lo que se usa un fragmento pequeño con fines de demostración académica y atribución explícita, sin fines comerciales. Sin datos personales de alumnos; docentes anonimizados de forma determinism a DOC-###. Consultar la fuente antes de cualquier uso posterior: las Divisiones Académicas pueden modificar los grupos en cualquier momento."
     },
     "filas": 57,
     "filas_validas": 57,
@@ -15600,7 +15600,7 @@ window.HORARIOS_DATA = {
       "hora_fuera_de_rango": 0,
       "total": 0
     },
-    "nota": "Estos son datos públicos reales de muestra (fragmento verificado de horarios de la UNAM Facultad de Ingeniería, semestre 2027-1), normalizados y sin datos personales: los docentes se anonimizan de forma determinista a DOC-### y no hay nombres, matrículas ni información de alumnos. Los hallazgos son informativos sobre la fuente pública: hallazgo sobre datos públicos, no validación institucional ni fallo del optimizador (la instancia optimizada es 100 % sintética). Solo se auditan los campos verificados (día, bloque, aula, docente anonimizado, asignatura y grupo); aforo, matrícula (matricula), disponibilidad docente (disponibilidad_docente), prerrequisitos y equipamiento no aparecen en la fuente y se marcan como no_disponible_en_fuente, por lo que no se emite ningún juicio sobre factibilidad académica, capacidad ni restricciones institucionales. Las Divisiones Académicas pueden modificar los grupos en cualquier momento: consulte la fuente antes de cualquier uso posterior."
+    "nota": "Estos son datos públicos reales de muestra (fragmento verificado de horarios de la UNAM Facultad de Ingeniería, semestre 2027-1), normalizados y sin datos personales: los docentes se anonimizan de forma determinism a DOC-### y no hay nombres, matrículas ni información de alumnos. Los hallazgos son informativos sobre la fuente pública: hallazgo sobre datos públicos, no validación institucional ni fallo del optimizador (la instancia optimizada es 100 % sintética). Solo se auditan los campos verificados (día, bloque, aula, docente anonimizado, asignatura y grupo); aforo, matrícula (matricula), disponibilidad docente (disponibilidad_docente), prerrequisitos y equipamiento no aparecen en la fuente y se marcan como no_disponible_en_fuente, por lo que no se emite ningún juicio sobre factibilidad académica, capacidad ni restricciones institucionales. Las Divisiones Académicas pueden modificar los grupos en cualquier momento: consulte la fuente antes de cualquier uso posterior."
   },
   "moea": {
     "meta": {
@@ -18774,7 +18774,7 @@ window.HORARIOS_DATA = {
       "semilla_deterministic_time": 1.0,
       "semilla_max_cut_rounds": 12,
       "semilla_cache_activa": 1,
-      "metodo_evaluaciones": "Presupuesto fijo de 160 evaluaciones (cada evaluación = una llamada distinta a validate() sobre H01-H30); semilla CP-SAT canónica con max_deterministic_time=1.0, num_workers=1 y cacheada en el módulo; LNS determinista con random.Random(seed) sin time.monotonic() en el bucle.",
+      "metodo_evaluaciones": "Presupuesto fijo de 160 evaluaciones (cada evaluación = una llamada distinta a validate() sobre H01-H30); semilla CP-SAT canónica con max_deterministic_time=1.0, num_workers=1 y cacheada en el módulo; LNS determinism con random.Random(seed) sin time.monotonic() en el bucle.",
       "metodo_reloj": "optimizer.optimize(instance, seed=42, time_limit=25.0) sin cambios; CP-SAT con max_time_in_seconds, LNS y NSGA-II cortados por time.monotonic().",
       "limitacion": "Una sola instancia sintética (prepa-sintetica-42) con 61 sesiones y 30 reglas duras; la repetibilidad exacta se garantiza para la misma versión de Python/OR-Tools y el mismo presupuesto, no para otras versiones de los solvers ni para instancias distintas."
     },
@@ -18788,7 +18788,7 @@ window.HORARIOS_DATA = {
         "hv_2d": 0.5155098321033789,
         "runtime_s": 3.274,
         "identical_to_first": true,
-        "nota": "Presupuesto fijo de 160 evaluaciones (cada evaluación = una llamada distinta a validate() sobre H01-H30); semilla CP-SAT canónica con max_deterministic_time=1.0, num_workers=1 y cacheada en el módulo; LNS determinista con random.Random(seed) sin time.monotonic() en el bucle. Semilla CP-SAT obtenida por max_deterministic_time (rondas de corte acotadas, sin reloj) y reutilizada desde la caché; validas=52, violaciones_front=0."
+        "nota": "Presupuesto fijo de 160 evaluaciones (cada evaluación = una llamada distinta a validate() sobre H01-H30); semilla CP-SAT canónica con max_deterministic_time=1.0, num_workers=1 y cacheada en el módulo; LNS determinism con random.Random(seed) sin time.monotonic() en el bucle. Semilla CP-SAT obtenida por max_deterministic_time (rondas de corte acotadas, sin reloj) y reutilizada desde la caché; validas=52, violaciones_front=0."
       },
       {
         "modo": "evaluaciones",
@@ -18799,7 +18799,7 @@ window.HORARIOS_DATA = {
         "hv_2d": 0.5155098321033789,
         "runtime_s": 1.226,
         "identical_to_first": true,
-        "nota": "Presupuesto fijo de 160 evaluaciones (cada evaluación = una llamada distinta a validate() sobre H01-H30); semilla CP-SAT canónica con max_deterministic_time=1.0, num_workers=1 y cacheada en el módulo; LNS determinista con random.Random(seed) sin time.monotonic() en el bucle. Semilla CP-SAT obtenida por max_deterministic_time (rondas de corte acotadas, sin reloj) y reutilizada desde la caché; validas=52, violaciones_front=0."
+        "nota": "Presupuesto fijo de 160 evaluaciones (cada evaluación = una llamada distinta a validate() sobre H01-H30); semilla CP-SAT canónica con max_deterministic_time=1.0, num_workers=1 y cacheada en el módulo; LNS determinism con random.Random(seed) sin time.monotonic() en el bucle. Semilla CP-SAT obtenida por max_deterministic_time (rondas de corte acotadas, sin reloj) y reutilizada desde la caché; validas=52, violaciones_front=0."
       },
       {
         "modo": "evaluaciones",
@@ -18810,7 +18810,7 @@ window.HORARIOS_DATA = {
         "hv_2d": 0.5155098321033789,
         "runtime_s": 1.232,
         "identical_to_first": true,
-        "nota": "Presupuesto fijo de 160 evaluaciones (cada evaluación = una llamada distinta a validate() sobre H01-H30); semilla CP-SAT canónica con max_deterministic_time=1.0, num_workers=1 y cacheada en el módulo; LNS determinista con random.Random(seed) sin time.monotonic() en el bucle. Semilla CP-SAT obtenida por max_deterministic_time (rondas de corte acotadas, sin reloj) y reutilizada desde la caché; validas=52, violaciones_front=0."
+        "nota": "Presupuesto fijo de 160 evaluaciones (cada evaluación = una llamada distinta a validate() sobre H01-H30); semilla CP-SAT canónica con max_deterministic_time=1.0, num_workers=1 y cacheada en el módulo; LNS determinism con random.Random(seed) sin time.monotonic() en el bucle. Semilla CP-SAT obtenida por max_deterministic_time (rondas de corte acotadas, sin reloj) y reutilizada desde la caché; validas=52, violaciones_front=0."
       },
       {
         "modo": "reloj",
@@ -18856,7 +18856,7 @@ window.HORARIOS_DATA = {
         "hv_2d": 0.5155098321033789,
         "runtime_s": 3.274,
         "identical_to_first": true,
-        "nota": "Presupuesto fijo de 160 evaluaciones (cada evaluación = una llamada distinta a validate() sobre H01-H30); semilla CP-SAT canónica con max_deterministic_time=1.0, num_workers=1 y cacheada en el módulo; LNS determinista con random.Random(seed) sin time.monotonic() en el bucle. Semilla CP-SAT obtenida por max_deterministic_time (rondas de corte acotadas, sin reloj) y reutilizada desde la caché; validas=52, violaciones_front=0."
+        "nota": "Presupuesto fijo de 160 evaluaciones (cada evaluación = una llamada distinta a validate() sobre H01-H30); semilla CP-SAT canónica con max_deterministic_time=1.0, num_workers=1 y cacheada en el módulo; LNS determinism con random.Random(seed) sin time.monotonic() en el bucle. Semilla CP-SAT obtenida por max_deterministic_time (rondas de corte acotadas, sin reloj) y reutilizada desde la caché; validas=52, violaciones_front=0."
       },
       {
         "modo": "evaluaciones",
@@ -18867,7 +18867,7 @@ window.HORARIOS_DATA = {
         "hv_2d": 0.5155098321033789,
         "runtime_s": 1.226,
         "identical_to_first": true,
-        "nota": "Presupuesto fijo de 160 evaluaciones (cada evaluación = una llamada distinta a validate() sobre H01-H30); semilla CP-SAT canónica con max_deterministic_time=1.0, num_workers=1 y cacheada en el módulo; LNS determinista con random.Random(seed) sin time.monotonic() en el bucle. Semilla CP-SAT obtenida por max_deterministic_time (rondas de corte acotadas, sin reloj) y reutilizada desde la caché; validas=52, violaciones_front=0."
+        "nota": "Presupuesto fijo de 160 evaluaciones (cada evaluación = una llamada distinta a validate() sobre H01-H30); semilla CP-SAT canónica con max_deterministic_time=1.0, num_workers=1 y cacheada en el módulo; LNS determinism con random.Random(seed) sin time.monotonic() en el bucle. Semilla CP-SAT obtenida por max_deterministic_time (rondas de corte acotadas, sin reloj) y reutilizada desde la caché; validas=52, violaciones_front=0."
       },
       {
         "modo": "evaluaciones",
@@ -18878,7 +18878,7 @@ window.HORARIOS_DATA = {
         "hv_2d": 0.5155098321033789,
         "runtime_s": 1.232,
         "identical_to_first": true,
-        "nota": "Presupuesto fijo de 160 evaluaciones (cada evaluación = una llamada distinta a validate() sobre H01-H30); semilla CP-SAT canónica con max_deterministic_time=1.0, num_workers=1 y cacheada en el módulo; LNS determinista con random.Random(seed) sin time.monotonic() en el bucle. Semilla CP-SAT obtenida por max_deterministic_time (rondas de corte acotadas, sin reloj) y reutilizada desde la caché; validas=52, violaciones_front=0."
+        "nota": "Presupuesto fijo de 160 evaluaciones (cada evaluación = una llamada distinta a validate() sobre H01-H30); semilla CP-SAT canónica con max_deterministic_time=1.0, num_workers=1 y cacheada en el módulo; LNS determinism con random.Random(seed) sin time.monotonic() en el bucle. Semilla CP-SAT obtenida por max_deterministic_time (rondas de corte acotadas, sin reloj) y reutilizada desde la caché; validas=52, violaciones_front=0."
       },
       {
         "modo": "reloj",
@@ -19126,7 +19126,7 @@ window.HORARIOS_DATA = {
       ]
     }
   },
-  "puente_mexico": {
+  "mexico_bridge": {
     "fuentes": [
       {
         "institucion": "Universidad Nacional Autónoma de México — Facultad de Ingeniería (SSA)",
@@ -19174,7 +19174,7 @@ window.HORARIOS_DATA = {
             "detalle": "Verifica codigo_asignatura, asignatura, grupo, dia, bloque, aula y docente anonimizado a DOC-###. No publica cupo, matrícula, aforo, disponibilidad docente, equipamiento ni prerrequisitos."
           }
         ],
-        "nota": "Fragmento real de 57 filas, semestre 2027-1, extraído de tablas HTML públicas (HTTP 200) y validado con ingesta_real.validar_registros y auditoria_real.auditar_registros. Los nombres de profesores de la fuente se anonimizan de forma determinista a DOC-### antes de guardarse; no hay datos de alumnos. Fuente institucional pública de consulta académica; la página no declara una licencia de reutilización, por lo que se usa un fragmento pequeño con fines de demostración académica y atribución explícita, sin fines comerciales. Sin datos personales de alumnos; docentes anonimizados de forma determinista a DOC-###. Consultar la fuente antes de cualquier uso posterior: las Divisiones Académicas pueden modificar los grupos en cualquier momento."
+        "nota": "Fragmento real de 57 filas, semestre 2027-1, extraído de tablas HTML públicas (HTTP 200) y validado con real_ingest.validar_registros y real_audit.auditar_registros. Los nombres de profesores de la fuente se anonimizan de forma determinism a DOC-### antes de guardarse; no hay datos de alumnos. Fuente institucional pública de consulta académica; la página no declara una licencia de reutilización, por lo que se usa un fragmento pequeño con fines de demostración académica y atribución explícita, sin fines comerciales. Sin datos personales de alumnos; docentes anonimizados de forma determinism a DOC-###. Consultar la fuente antes de cualquier uso posterior: las Divisiones Académicas pueden modificar los grupos en cualquier momento."
       },
       {
         "institucion": "Universidad Nacional Autónoma de México — Facultad de Medicina (Secretaría de Servicios Escolares)",
@@ -19204,7 +19204,7 @@ window.HORARIOS_DATA = {
         "hallazgos": [
           {
             "tipo": "auditoria_no_aplicable",
-            "detalle": "No se ejecuta ingesta_real.validar_registros ni auditoria_real.auditar_registros porque el esquema no encaja: este CSV no tiene columna 'dia' de la semana (solo BLOQUE HORARIO numérico 1..11 con rango '7-9', que no es 'B0'..'B8' ni 'HH:MM-HH:MM'), ni 'aula', ni 'docente'. Forzar el parser inventaría día y salón; por eso solo se verifican los campos realmente presentes y la semántica del cupo."
+            "detalle": "No se ejecuta real_ingest.validar_registros ni real_audit.auditar_registros porque el esquema no encaja: este CSV no tiene columna 'dia' de la semana (solo BLOQUE HORARIO numérico 1..11 con rango '7-9', que no es 'B0'..'B8' ni 'HH:MM-HH:MM'), ni 'aula', ni 'docente'. Forzar el parser inventaría día y salón; por eso solo se verifican los campos realmente presentes y la semántica del cupo."
           },
           {
             "tipo": "semantica_cupo",
@@ -19255,7 +19255,7 @@ window.HORARIOS_DATA = {
           },
           {
             "tipo": "auditoria_no_aplicable",
-            "detalle": "No se ejecuta auditoria_real.auditar_registros: el documento no fue transcrito a filas normalizadas codigo,asignatura,grupo,dia,bloque,aula,docente en data/real/, y forzar ese esquema inventaría valores (por ejemplo docente_anonimizado o día). Solo se declaran los campos observados en la ficha verificada."
+            "detalle": "No se ejecuta real_audit.auditar_registros: el documento no fue transcrito a filas normalizadas codigo,asignatura,grupo,dia,bloque,aula,docente en data/real/, y forzar ese esquema inventaría valores (por ejemplo docente_anonimizado o día). Solo se declaran los campos observados en la ficha verificada."
           }
         ],
         "nota": "Entrada F2 de data/real/fuentes_capacidad.md (HTTP 200, consultada el 2026-12-29). filas=0 indica que no se transcribieron filas de este documento al repositorio; los valores citados en hallazgos se leen literalmente de la ficha verificada. Cada documento se analiza por separado: sus campos no se combinan con los de otros planteles."
@@ -19298,7 +19298,7 @@ window.HORARIOS_DATA = {
           },
           {
             "tipo": "auditoria_no_aplicable",
-            "detalle": "No se ejecuta auditoria_real.auditar_registros: el documento no fue transcrito a filas normalizadas codigo,asignatura,grupo,dia,bloque,aula,docente en data/real/, y forzar ese esquema inventaría valores (por ejemplo docente_anonimizado o día). Solo se declaran los campos observados en la ficha verificada."
+            "detalle": "No se ejecuta real_audit.auditar_registros: el documento no fue transcrito a filas normalizadas codigo,asignatura,grupo,dia,bloque,aula,docente en data/real/, y forzar ese esquema inventaría valores (por ejemplo docente_anonimizado o día). Solo se declaran los campos observados en la ficha verificada."
           }
         ],
         "nota": "Entrada F3 de data/real/fuentes_capacidad.md (HTTP 200, consultada el 2026-12-29). filas=0 indica que no se transcribieron filas de este documento al repositorio; los valores citados en hallazgos se leen literalmente de la ficha verificada. Cada documento se analiza por separado: sus campos no se combinan con los de otros planteles."
@@ -19341,7 +19341,7 @@ window.HORARIOS_DATA = {
           },
           {
             "tipo": "auditoria_no_aplicable",
-            "detalle": "No se ejecuta auditoria_real.auditar_registros: el documento no fue transcrito a filas normalizadas codigo,asignatura,grupo,dia,bloque,aula,docente en data/real/, y forzar ese esquema inventaría valores (por ejemplo docente_anonimizado o día). Solo se declaran los campos observados en la ficha verificada."
+            "detalle": "No se ejecuta real_audit.auditar_registros: el documento no fue transcrito a filas normalizadas codigo,asignatura,grupo,dia,bloque,aula,docente en data/real/, y forzar ese esquema inventaría valores (por ejemplo docente_anonimizado o día). Solo se declaran los campos observados en la ficha verificada."
           }
         ],
         "nota": "Entrada F4 de data/real/fuentes_capacidad.md (HTTP 200, consultada el 2026-12-29). filas=0 indica que no se transcribieron filas de este documento al repositorio; los valores citados en hallazgos se leen literalmente de la ficha verificada. Cada documento se analiza por separado: sus campos no se combinan con los de otros planteles."
@@ -19384,7 +19384,7 @@ window.HORARIOS_DATA = {
           },
           {
             "tipo": "auditoria_no_aplicable",
-            "detalle": "No se ejecuta auditoria_real.auditar_registros: el documento no fue transcrito a filas normalizadas codigo,asignatura,grupo,dia,bloque,aula,docente en data/real/, y forzar ese esquema inventaría valores (por ejemplo docente_anonimizado o día). Solo se declaran los campos observados en la ficha verificada."
+            "detalle": "No se ejecuta real_audit.auditar_registros: el documento no fue transcrito a filas normalizadas codigo,asignatura,grupo,dia,bloque,aula,docente en data/real/, y forzar ese esquema inventaría valores (por ejemplo docente_anonimizado o día). Solo se declaran los campos observados en la ficha verificada."
           }
         ],
         "nota": "Entrada F5 de data/real/fuentes_capacidad.md (HTTP 200, consultada el 2026-12-29). filas=0 indica que no se transcribieron filas de este documento al repositorio; los valores citados en hallazgos se leen literalmente de la ficha verificada. Cada documento se analiza por separado: sus campos no se combinan con los de otros planteles."
@@ -19427,7 +19427,7 @@ window.HORARIOS_DATA = {
           },
           {
             "tipo": "auditoria_no_aplicable",
-            "detalle": "No se ejecuta auditoria_real.auditar_registros: el documento no fue transcrito a filas normalizadas codigo,asignatura,grupo,dia,bloque,aula,docente en data/real/, y forzar ese esquema inventaría valores (por ejemplo docente_anonimizado o día). Solo se declaran los campos observados en la ficha verificada."
+            "detalle": "No se ejecuta real_audit.auditar_registros: el documento no fue transcrito a filas normalizadas codigo,asignatura,grupo,dia,bloque,aula,docente en data/real/, y forzar ese esquema inventaría valores (por ejemplo docente_anonimizado o día). Solo se declaran los campos observados en la ficha verificada."
           }
         ],
         "nota": "Entrada F6 de data/real/fuentes_capacidad.md (HTTP 200, consultada el 2026-12-29). filas=0 indica que no se transcribieron filas de este documento al repositorio; los valores citados en hallazgos se leen literalmente de la ficha verificada. Cada documento se analiza por separado: sus campos no se combinan con los de otros planteles."
@@ -19470,7 +19470,7 @@ window.HORARIOS_DATA = {
           },
           {
             "tipo": "auditoria_no_aplicable",
-            "detalle": "No se ejecuta auditoria_real.auditar_registros: el documento no fue transcrito a filas normalizadas codigo,asignatura,grupo,dia,bloque,aula,docente en data/real/, y forzar ese esquema inventaría valores (por ejemplo docente_anonimizado o día). Solo se declaran los campos observados en la ficha verificada."
+            "detalle": "No se ejecuta real_audit.auditar_registros: el documento no fue transcrito a filas normalizadas codigo,asignatura,grupo,dia,bloque,aula,docente en data/real/, y forzar ese esquema inventaría valores (por ejemplo docente_anonimizado o día). Solo se declaran los campos observados en la ficha verificada."
           }
         ],
         "nota": "Entrada F7 de data/real/fuentes_capacidad.md (HTTP 200, consultada el 2026-12-29). filas=0 indica que no se transcribieron filas de este documento al repositorio; los valores citados en hallazgos se leen literalmente de la ficha verificada. Cada documento se analiza por separado: sus campos no se combinan con los de otros planteles."
@@ -19837,7 +19837,7 @@ window.HORARIOS_DATA = {
         "observacion": "Únicamente para el plantel de UNAM FI; UNAM FM no publica día."
       },
       "Professor.id": {
-        "origen_requerido": "Seudónimo determinista DOC-### (sin nombre real)",
+        "origen_requerido": "Seudónimo determinism DOC-### (sin nombre real)",
         "estado": "disponible_en_algunos_documentos",
         "fuentes": [
           "data/real/unam_fi_2027_1.csv"
@@ -19945,9 +19945,9 @@ window.HORARIOS_DATA = {
       "instituciones_distintas": 11,
       "archivos_locales_analizados": [
         "README.md",
-        "auditoria_unam_fi.json",
+        "unam_fi_audit.json",
         "fuentes_capacidad.md",
-        "puente_mexico.json",
+        "mexico_bridge.json",
         "unam_fi_2027_1.csv",
         "unam_fi_2027_1.json",
         "unam_fm_cupo_grupos_2017.csv",
@@ -19955,7 +19955,7 @@ window.HORARIOS_DATA = {
       ],
       "filas_fragmentos_tabulares": 117,
       "hallazgos_totales": 33,
-      "auditoria_unam_fi": {
+      "unam_fi_audit": {
         "sala_simultanea": 0,
         "docente_simultaneo": 0,
         "grupo_simultaneo": 0,

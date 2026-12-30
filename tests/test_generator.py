@@ -1,11 +1,11 @@
-"""Pruebas deterministas del generador, la instancia y el módulo de E/S."""
+"""Pruebas determinisms del generador, la instancia y el módulo de E/S."""
 
 from __future__ import annotations
 
 from dataclasses import asdict
 
-from horarios_pareto import domain as D
-from horarios_pareto import generator, io, validator
+from noclash import domain as D
+from noclash import generator, io, validator
 
 
 def _instance():

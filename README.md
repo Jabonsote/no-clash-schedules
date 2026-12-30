@@ -1,58 +1,54 @@
-# No-Clash Schedules (Horarios-Pareto)
+# No-Clash Schedules
 
-Build **valid schedules** (0 hard-rule violations) for schools, hospitals, or exams, then choose the best option from a **Pareto front** of trade-offs.
+Build valid schedules for schools, hospitals, or exams, then choose from a **Pareto front** of trade-offs.
 
 ## Why
 Scheduling fails in real life because of hard conflicts (room/teacher/group clashes, capacity, availability, shifts) and conflicting goals (fewer student gaps vs. better room use vs. teacher preferences). This project makes those trade-offs explicit and auditable.
 
-**30 hard rules:** every solution must pass H01–H30 (no clashes, capacity, availability, shifts, labs, accessibility, completeness). See [`docs/30-hard-rules.svg`](docs/30-hard-rules.svg).
+**Hard rules (H01–H30):** no clashes, capacity limits, availability, shifts, labs, accessibility, completeness.
 
 ## What it does
-- Generates a feasible timetable with **CP-SAT** (satisfies all 30 hard rules) and improves it with **LNS + NSGA-III/SMS-EMOA** (indicator-based). For evidence, it also compares **MOEA/D** and **RVEA** under the same budget.
-- Returns multiple valid solutions (Pareto front) instead of one “perfect” answer.
-- Lets a human decision maker pick by priorities (students/teachers/operations/custom) or knee point.
-- Supports other domains via a JSON kit (school / hospital shifts / exams) and **shadow mode** (test changes without touching the official schedule).
+- Builds a feasible timetable with **CP-SAT**, then improves it with **LNS + NSGA-III/SMS-EMOA**. It also compares **MOEA/D** and **RVEA** under the same budget.
+- Returns multiple valid solutions (Pareto front), not one answer.
+- Lets a decision maker pick by priorities or knee point.
+- Includes a JSON kit (school / hospital shifts / exams) and **shadow mode**.
 
 ## Real context
-- **Mexico (primary):** public cases show wave-based schedule changes (UNAM), short enrollment windows (IPN), unassigned slots like `VACANTE` (CONALEP), and two-shift shared resources (CECyT/secondary). Sources/rule mapping: [`docs/real-cases.md`](docs/real-cases.md).
-- **Real data used :** 57 UNAM FI schedule rows (`data/real/unam_fi_horarios_2026_1_I.csv`) + 60 UNAM FM group-capacity rows (`data/real/unam_fm_cupo_grupos_2017.csv`), public/anonymized, plus Mexico source bridge (`data/real/puente_mexico.json`). Still fragmented: no single public source gives enrollment + room capacity + teacher availability + equipment for the same campus. The optimizer runs on a **synthetic instance that simulates Mexican structure** (2 shifts, shared rooms/labs). No invented data.
-- **Other countries (same problem, different context):** university course timetabling (ITC benchmarks) and nurse rostering (INRC) use the same pattern—hard constraints + optimization + human decision—but Mexico adds shift-based secondary/prepa scheduling and fragmented public data.
+- **Mexico (primary):** public cases from UNAM, IPN, CONALEP, CECyT (wave-based changes, short enrollment windows, unassigned slots like `VACANTE`, two-shift shared resources). See [`docs/real-cases.md`](docs/real-cases.md).
+- **Real data used:** 57 UNAM FI schedule rows (`data/real/unam_fi_horarios_2026_1_I.csv`) + 60 UNAM FM group-capacity rows (`data/real/unam_fm_cupo_grupos_2017.csv`) + source bridge (`data/real/mexico_bridge.json`). Public/anonymized. No single public source gives enrollment + room capacity + teacher availability + equipment for the same campus, so optimization runs on a **synthetic instance that simulates Mexican structure** (2 shifts, shared rooms/labs).
+- **Other countries:** university course timetabling (ITC) and nurse rostering (INRC) use the same pattern (hard constraints + optimization + human decision), with different local context.
 
-## Demo / visualization
-- Interactive (recommended): `streamlit run horarios_pareto/app.py` — schedule grid, Pareto front (click a point to inspect), Decision Maker, rules audit, real-data bridge.
+## Demo
+- Interactive: `streamlit run noclash/app.py` (schedule grid, Pareto front, decision maker, rule check).
 - Static: open `site/index.html`.
-
-![Results summary](docs/results-summary.svg)
 
 ![Pipeline](docs/pipeline.svg)
 
-![ML evidence](docs/ml-evidence.svg)
-
-![MOEA comparison (31 runs/algorithm, consolidated non-dominated front, HV 2D)](docs/moea-results.svg)
+![MOEA comparison](docs/moea-results.svg)
 
 ## Quick start
 ```bash
 pip install -r requirements.txt
-python3 -m horarios_pareto.pipeline          # generates data/resultados.json
-streamlit run horarios_pareto/app.py         # upload JSON, run, see progress + schedule + Pareto + decision maker
-python3 -m horarios_pareto.kit horarios_pareto/kit/ejemplos/hospital_guardias.json --out /tmp/result.json
+python3 -m noclash.pipeline      # build results
+streamlit run noclash/app.py     # open interactive demo
 ```
 
-Dataset template (fill and run): `horarios_pareto/kit/ejemplos/plantilla_horario_escolar.json` (school instance) or `horarios_pareto/kit/ejemplos/*.json` (hospital/exams kit).
+Optional (run a kit example):
+```bash
+python3 -m noclash.kit noclash/kit/ejemplos/school_template.json --out result.json
+```
 
 ## Evidence
-- `data/resultados.json` (seed 42): **485 → 0 hard-rule violations** across 30 hard rules. Trade-offs (baseline → selected valid solution): teacher-preference 33.5→2.5, room changes 462→142, load std 4.68→2.67, room efficiency 2.00→1.92, fragility 0.463→0.267; student gaps 0.049→0.399 (worse in this pick — that’s why a Pareto front is shown).
-- `data/benchmark_semillas.json`: 10/10 seeds valid (0 violations).
-- `data/benchmark_moea_31.json` (+ CSVs/POFs): 31 paired runs/algorithm, same feasible seed pool, consolidated non-dominated front, **HV 2D only**. Statistical test (Friedman + Wilcoxon-Holm): global p=0.0075, but **no pairwise difference remains significant after Holm correction** (smallest adjusted p=0.0546); medians/IQR overlap (0.53057–0.53060) => **no clear winner**. Limitation: one synthetic instance/budget.
-- ML: LightGBM demand forecast used only when it beats baseline; DL surrogate tested and discarded (negative result reported).
+- `data/results.json` (seed 42): hard-rule violations 485 → 0 (30 rules). Selected trade-off vs baseline: teacher-preference 33.5→2.5, room changes 462→142, load std 4.68→2.67, room efficiency 2.00→1.92, fragility 0.463→0.267; student gaps 0.049→0.399 (worse in this pick; the Pareto front shows alternatives).
+- `data/seed_benchmark.json`: 10/10 seeds valid.
+- `data/benchmark_moea_31.json`: 31 runs/algorithm, same feasible seed pool, consolidated non-dominated front, HV 2D. Friedman p=0.0075; no pairwise difference after Holm correction (smallest adjusted p=0.0546). Medians overlap (0.53057–0.53060) — no clear winner (one synthetic instance/budget).
+- ML: LightGBM demand forecast (temporal holdout) MAE 0.80 vs baseline 1.00 (last known value) → adopted. Used only for capacity (H05/H21).
 
-![30 hard rules](docs/30-hard-rules.svg)
-
-## What an institution can do
-1. Fill/export data in the JSON kit format (groups, teachers, rooms, availability/preferences).
-2. Generate a feasible schedule and review the rule audit.
-3. Compare Pareto trade-offs and pick a solution (DM).
-4. Test changes in shadow mode and export (JSON/CSV/ICS/HTML).
+## For an institution
+1. Fill the JSON kit (groups, teachers, rooms, availability/preferences).
+2. Generate a schedule and review the rule check.
+3. Compare Pareto options and pick one.
+4. Test in shadow mode and export (JSON/CSV/ICS/HTML).
 
 ## Quality
 ```bash
@@ -60,4 +56,3 @@ python3 -m pytest -q
 python3 -m ruff check .
 ```
 
-Portfolio/demo project. Not a production school system.
