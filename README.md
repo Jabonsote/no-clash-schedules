@@ -26,6 +26,9 @@ python3 -m horarios_pareto.kit horarios_pareto/kit/ejemplos/hospital_guardias.js
 
 ![MOEA comparison: 31 runs per algorithm](docs/moea_31_resultados.svg)
 
+- **Static demo (GitHub Pages):** `site/index.html` (interactive schedule, Pareto front, rules, Mexico data). Once Pages is enabled, it will be served from the repo.
+- **Local demo:** `streamlit run horarios_pareto/app.py` (includes Decision Maker tab).
+
 ## Real-world context (Mexico)
 
 **1 de julio**, la [Facultad de Ingeniería de la UNAM](https://www.ssa.ingenieria.unam.mx/horarios.html)
