@@ -1177,7 +1177,20 @@ def _show_tab_pareto(view: dict[str, Any]) -> None:
             v=_objective_vector(e); dx=(v[index_of[x_axis]]-float(px)); dy=(v[index_of[y_axis]]-float(py)); d=dx*dx+dy*dy
             if d < best_d: best_d, best_i = d, i
         view['selected_front_idx'] = best_i
-        st.success(f"Selected solution #{front[best_i].get('idx', best_i+1)} ({front[best_i].get('strategy','')}). Open “Horario semanal” or “Tomador de decisiones” to inspect it.")
+        st.session_state['selected_front_idx'] = best_i
+        st.success(f"Selected solution #{front[best_i].get('idx', best_i+1)} ({front[best_i].get('strategy','')}). Showing its schedule below; you can also open “Horario semanal” / “Decision Maker”.")
+        # quick preview
+        sol = front[best_i]
+        vec = _objective_vector(sol)
+        cols = st.columns(6)
+        for i,name in enumerate(OBJECTIVE_NAMES):
+            cols[i].metric(OBJ_LABELS[name], f"{vec[i]:.3f}")
+        meetings = _solution_meetings(view, sol)
+        if meetings:
+            st.markdown("##### Selected solution schedule (preview)")
+            _render_weekly_grid(meetings, view)
+        else:
+            st.info("This exported front entry has no meeting-level schedule; open Horario semanal to view the best exported schedule.")
     st.markdown("#### Coordenadas paralelas (6 objetivos normalizados)")
     st.plotly_chart(_parcoords(front), width="stretch")
     st.markdown("#### Tabla del frente")
@@ -1648,32 +1661,32 @@ def _show_tab_decisor(view: dict[str, Any]) -> None:
         return
 
     perfiles = {
-        "Equilibrado (recomendado)": {k: 1.0 for k in OBJECTIVE_NAMES},
-        "Priorizar alumnos (menos huecos/traslados)": {"huecos_alumno": 3.0, "traslados": 2.5, "preferencias_docente": 0.8, "equidad_carga": 0.8, "eficiencia_salas": 0.8, "fragilidad": 0.8},
-        "Priorizar docentes (preferencias/carga)": {"huecos_alumno": 0.8, "traslados": 0.8, "preferencias_docente": 3.0, "equidad_carga": 2.5, "eficiencia_salas": 0.8, "fragilidad": 1.0},
-        "Priorizar operación (aulas/respaldo)": {"huecos_alumno": 0.8, "traslados": 1.0, "preferencias_docente": 0.8, "equidad_carga": 1.0, "eficiencia_salas": 3.0, "fragilidad": 2.5},
-        "Personalizado": None,
+        "Balanced (recommended)": {k: 1.0 for k in OBJECTIVE_NAMES},
+        "Students first (fewer gaps/moves)": {"huecos_alumno": 3.0, "traslados": 2.5, "preferencias_docente": 0.8, "equidad_carga": 0.8, "eficiencia_salas": 0.8, "fragilidad": 0.8},
+        "Teachers first (preferences/load)": {"huecos_alumno": 0.8, "traslados": 0.8, "preferencias_docente": 3.0, "equidad_carga": 2.5, "eficiencia_salas": 0.8, "fragilidad": 1.0},
+        "Operations first (rooms/backup)": {"huecos_alumno": 0.8, "traslados": 1.0, "preferencias_docente": 0.8, "equidad_carga": 1.0, "eficiencia_salas": 3.0, "fragilidad": 2.5},
+        "Custom": None,
     }
     c1, c2 = st.columns([1.2, 1])
     with c1:
-        perfil = st.selectbox("Perfil de preferencia (DM)", list(perfiles.keys()), index=0)
-        animar = st.toggle("Animar comparación", value=True)
+        perfil = st.selectbox("Preference profile (DM)", list(perfiles.keys()), index=0)
+        animar = st.toggle("Animate comparison", value=True)
     with c2:
-        metodo = st.radio("Método", ["Pesos (a priori/interactivo)", "Knee point (equilibrio automático)"], horizontal=False)
+        metodo = st.radio("Method", ["Weights (a priori / interactive)", "Knee point (automatic balance)"], horizontal=False)
 
     weights = dict(perfiles[perfil] or {k: 1.0 for k in OBJECTIVE_NAMES})
     if perfil == "Personalizado" or metodo.startswith("Pesos"):
-        st.caption("Ajusta importancia (mayor = más importante). Todos los objetivos se minimizan.")
+        st.caption("Set importance (higher = more important). All objectives are minimized.")
         cols = st.columns(3)
         for i, name in enumerate(OBJECTIVE_NAMES):
             with cols[i % 3]:
                 weights[name] = st.slider(OBJ_LABELS[name], 0.0, 5.0, float(weights.get(name, 1.0)), 0.1, key=f"dm_w_{name}")
 
-    # normalizar pesos
+    # normalize weights
     total_w = sum(max(0.0, float(v)) for v in weights.values()) or 1.0
     wnorm = {k: max(0.0, float(weights.get(k, 0.0))) / total_w for k in OBJECTIVE_NAMES}
 
-    # score por pesos (menor mejor)
+    # weighted score (lower is better)
     scored = []
     for e in front:
         vec = _objective_vector(e)
@@ -1681,6 +1694,7 @@ def _show_tab_decisor(view: dict[str, Any]) -> None:
         scored.append((score, e, vec))
     scored.sort(key=lambda x: x[0])
     _best_score, best, best_vec = scored[0]
+    view["selected_front_idx"] = next((i for i,x in enumerate(front) if x is best), 0)
 
     # knee point (max distancia a la recta ideal-nadir en espacio normalizado)
     vecs = [s[2] for s in scored]
