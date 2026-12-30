@@ -26,7 +26,7 @@ No single public source provides, for the same campus, real enrollment + room ca
 
 | ID | Institution | Document | Link | Status |
 |---|---|---|---|---|
-| F1 | UNAM ENP (Prepa 8) | Reinscription process 2025–2026 / 2026–2027 | http://prepa8.unam.mx/p8a/insc2026/Inscripcion_de_alumnos_2025.pdf | Public PDF (index-verified) |
+| F1 | UNAM ENP (Prepa 8) | Reinscription process (official page) | http://prepa8.unam.mx/ | Official site (PDF link may be intermittent) |
 | F2 | UNAM ENP (Prepa 9) | Reinscriptions 2025–2026 | https://www.prepa9.unam.mx/alumno/info/Reinscripcion2026.pdf | Public PDF (HTTP 200) |
 | F3 | UNAM Engineering | Schedules / SSA | https://www.ssa.ingenieria.unam.mx/horarios.html | Public page (HTTP 200) |
 | F4 | IPN ESIQIE | Reinscription call 2026-1 | https://www.esiqie.ipn.mx/assets/files/esiqie/docs/inicio/banner/26-1/convocatoria-26-1.pdf | Public PDF (HTTP 200) |
