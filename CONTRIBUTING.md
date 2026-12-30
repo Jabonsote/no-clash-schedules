@@ -4,7 +4,7 @@ Gracias por el interés. Este repo es un **prototipo de portafolio** (demo técn
 
 ## Antes de abrir un cambio
 
-- Lee el [README](README.md) y la [definición del problema](docs/DEFINICION-DEL-PROBLEMA.md).
+- Lee el [README](README.md) y la [definición del problema](docs/problem.md).
 - Respeta el contrato de dominio en `horarios_pareto/domain.py` y los contratos `CONTRATO*.md` (no romper APIs sin actualizar tests/docs).
 - No agregues datos personales reales. Los datos públicos deben ir anonimizados y con procedencia en `data/real/README.md`.
 

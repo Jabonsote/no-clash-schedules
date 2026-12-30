@@ -124,7 +124,7 @@ comparable entre corridas.
 | ML con corte temporal frente a baseline explícita | `uses_model == True` y `mae_ml < mae_ml_baseline` en las 10 | ✅ |
 | DL medido y descartado con honestidad | `uses_dl == False` en las 10, con `mae_dl` y `mae_lgbm` registrados | ✅ |
 | Sin red, sin datos personales, metadatos reales | `meta` con python/ortools/pymoo/lightgbm/semillas/presupuesto/fecha; tests bloquean `socket.create_connection` | ✅ |
-| Coherencia con `docs/ESCALABILIDAD.md` | Misma sensibilidad a CP-SAT y presupuesto de reloj; se reportan límites y negativos sin interpolarlos | ✅ |
+| Coherencia con `docs/scalability.md` | Misma sensibilidad a CP-SAT y presupuesto de reloj; se reportan límites y negativos sin interpolarlos | ✅ |
 
 ## Qué NO se puede afirmar
 
@@ -138,7 +138,7 @@ comparable entre corridas.
   turnos (26 grupos, 61 sesiones, 11 aulas, 14 docentes, 220 alumnos, 30 reglas).
   No se puede extrapolar a otras escuelas, reglas distintas, planteles únicos
   grandes ni traslados entre sedes; véanse los límites de
-  [`docs/ESCALABILIDAD.md`](ESCALABILIDAD.md).
+  [`docs/scalability.md`](scalability.md).
 - **Sin validación institucional.** No hay convenio, autorización ni comparación
   contra el horario vigente de una escuela real; por tanto no se afirma que el
   modelo «resuelva» un caso institucional ni que sea aplicable en producción.

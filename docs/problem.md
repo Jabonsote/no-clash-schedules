@@ -344,7 +344,7 @@ esa es precisamente la garantía que hace auditable al horario.
 | ¿De dónde salen estos dolores en instituciones mexicanas? | [`docs/real-cases.md`](real-cases.md) |
 | ¿Cuáles son las ecuaciones exactas y la matriz de conflictos? | [`docs/formulation.md`](formulation.md) |
 | ¿Cómo se conectan las capas y dónde se cargan datos reales? | [`docs/architecture.md`](architecture.md) |
-| ¿Por qué se eligió cada técnica y cuándo se revertiría? | [`docs/decisions.md`](DECISIONES.md) |
+| ¿Por qué se eligió cada técnica y cuándo se revertiría? | [`docs/decisions.md`](decisions.md) |
 | Fuente ejecutable de reglas y objetivos | `horarios_pareto/validator.py`, `horarios_pareto/objectives.py` |
 | Construcción del frente | `horarios_pareto/optimizer.py` |
 | Resultados verificables de la corrida base | `data/resultados.json` (semilla 42) |

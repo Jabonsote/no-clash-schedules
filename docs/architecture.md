@@ -1,8 +1,8 @@
 # Arquitectura de Horarios-Pareto
 
 > Documentación de capas, contratos y puntos de extensión. Los contratos
-> ejecutables están congelados en [`CONTRATO.md`](../CONTRATO.md) y
-> [`CONTRATO-NIVEL2.md`](../CONTRATO-NIVEL2.md): **`horarios_pareto/domain.py` no
+> ejecutables están congelados en [`CONTRATO.md`](../README.md) y
+> [`CONTRATO-NIVEL2.md`](../README.md): **`horarios_pareto/domain.py` no
 > se modifica**. Para el planteamiento formal, ver
 > [`docs/formulation.md`](formulation.md); para el caso de estudio legible,
 > [`docs/problem.md`](problem.md).
@@ -365,4 +365,4 @@ El sistema está preparado para sustituir la instancia sintética sin tocar
 **Límite de escala honesto:** el benchmark por planteles disjuntos mide el
 crecimiento del modelo CP-SAT y del híbrido, **no** simula una sola preparatoria
 gigante ni interacción entre sedes. Ver [`docs/scalability.md`](scalability.md) y
-[`docs/decisions.md`](DECISIONES.md) (ADR-7).
+[`docs/decisions.md`](decisions.md) (ADR-7).
