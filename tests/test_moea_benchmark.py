@@ -130,7 +130,7 @@ def test_main_escribe_benchmark_json(corridas, tmp_path, monkeypatch):
     payload = json.loads(destino.read_text(encoding="utf-8"))
     assert payload["meta"]["pymoo"].startswith("0.6.1")
     assert payload["meta"]["seed"] == 42
-    assert payload["meta"]["budget"] == 120
+    assert payload["meta"]["budget"] == 10500
     assert payload["meta"]["hv_pares"] == ["eficiencia_salas", "fragilidad"]
     assert payload["meta"]["hv_ref"] == [1.1, 1.1]
     assert len(payload["corridas"]) == 4

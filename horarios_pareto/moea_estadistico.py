@@ -114,15 +114,13 @@ def run_estadistico(*, runs: int = 31, budget: int = 120, time_limit: float = 30
     )
     corridas = []
     todos_vectores = []  # para consolidado
+    run_fronts = []
     for run_idx in range(1, runs + 1):
         run_seed = run_idx
         deadline = time.monotonic() + max(1.0, float(time_limit))
         for alg_idx, name in enumerate(ALGORITMOS):
             remaining = max(0.2, deadline - time.monotonic())
             run_deadline = time.monotonic() + max(0.2, remaining / (len(ALGORITMOS) - alg_idx))
-            # ejecutamos y luego extraemos frente del evaluador recreando con misma lógica
-            # Reutilizamos _run_one para métricas; para vectores hacemos extracción ligera
-            # llamando a la ruta interna: repetimos con captura.
             run, front_vectors = _run_one_collect(
                 name, instance, ctx, seed_assignments, run_seed, budget, run_deadline, lns_improvements
             )
@@ -140,12 +138,9 @@ def run_estadistico(*, runs: int = 31, budget: int = 120, time_limit: float = 30
             }
             corridas.append(row)
             for vec in front_vectors:
-                todos_vectores.append({
-                    "objective_vector": [float(v) for v in vec],
-                    "algoritmo": name,
-                    "run": run_idx,
-                    "seed_moea": run_seed,
-                })
+                item = {"objective_vector": [float(v) for v in vec], "algoritmo": name, "run": run_idx, "seed_moea": run_seed}
+                todos_vectores.append(item)
+                run_fronts.append(item)
         print(f"  corrida {run_idx}/{runs} lista ({len(todos_vectores)} vectores acumulados)")
 
     consolidado_items = _consolidar_frentes(todos_vectores)
@@ -201,6 +196,7 @@ def run_estadistico(*, runs: int = 31, budget: int = 120, time_limit: float = 30
             "objetivos": list(HV_OBJECTIVE_NAMES),
             "soluciones": consolidado_items,
         },
+        "_run_vectors": run_fronts,
     }
     return payload
 
@@ -268,9 +264,33 @@ def main() -> None:
             v = sol["objective_vector"]
             w.writerow({"algoritmo": sol["algoritmo"], "run": sol["run"], "seed_moea": sol["seed_moea"],
                         "eficiencia_salas": v[i], "fragilidad": v[j]})
+    # POF exports (compatible with MOEA benchmark apps): one point per line, 2 objectives
+    pof_dir = DATA_DIR / "pof"
+    pof_dir.mkdir(parents=True, exist_ok=True)
+    # consolidated non-dominated front (filtered)
+    cons = payload["frente_consolidado"]["soluciones"]
+    cons_lines = [f"# {len(cons)} 2", *[f"{sol['objective_vector'][i]:.10f} {sol['objective_vector'][j]:.10f} " for sol in cons]]
+    (pof_dir / "CONSOLIDATED_HorariosPareto_02D_N0_R0.pof").write_text("\n".join(cons_lines) + "\n", encoding="utf-8")
+    # per algorithm median-run representative: pick run whose HV is closest to median
+    for name in ALGORITMOS:
+        vals = [c for c in payload["corridas"] if c["algoritmo"] == name]
+        med = payload["resumen"][name]["hv_2d"]["median"]
+        rep = min(vals, key=lambda c: abs(c["hv_2d"] - med)) if vals else None
+        if not rep:
+            continue
+        # collect vectors for that run
+        run_vecs = [s["objective_vector"] for s in payload.get("_run_vectors", []) if s.get("algoritmo")==name and s.get("run")==rep["run"]]
+        # fallback: filter from consolidado source not stored; store not needed
+        if not run_vecs:
+            # reconstruct by re-filtering todos_vectores isn't stored; skip representative pof when absent
+            continue
+        lines = [f"# {len(run_vecs)} 2", *[f"{v[i]:.10f} {v[j]:.10f} " for v in run_vecs]]
+        safe = name.replace('/', '-')
+        (pof_dir / f"{safe}_HorariosPareto_02D_N{len(run_vecs)}_R{rep['run']}.pof").write_text("\n".join(lines) + "\n", encoding="utf-8")
     print(f"Escrito {OUT_JSON}")
     print(f"Escrito {OUT_CSV}")
     print(f"Escrito {OUT_FRONT_CSV}")
+    print(f"Escrito {pof_dir / 'CONSOLIDATED_HorariosPareto_02D_N0_R0.pof'}")
     print(f"Frente consolidado: {payload['frente_consolidado']['size']} soluciones, HV_2d={payload['frente_consolidado']['hv_2d']}")
     for name, s in payload["resumen"].items():
         h = s["hv_2d"]

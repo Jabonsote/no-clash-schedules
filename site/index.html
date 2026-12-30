@@ -30,17 +30,14 @@
   <main id="contenido">
     <section id="inicio" class="hero wrap">
       <div class="hero-copy">
-        <p class="eyebrow">Gancho real México · UNAM por oleadas · IPN en 60 min · CONALEP VACANTE · secundaria por turno</p>
-        <h1>El lunes se rompe: un horario auditable, no una tabla perfecta</h1>
+        <p class="eyebrow">Real scheduling cases in Mexico · UNAM / IPN / CECyT / public documents</p>
+        <h1>Build a valid school schedule, then choose the best trade-off.</h1>
         <p class="lead">
-          En México el horario sale por oleadas (la UNAM publica salones hasta el 15 de agosto y no valida
-          traslapes en cambios tardíos), se arma en citas de 60 minutos (IPN ESIQIE) y a veces se publica
-          con <code>VACANTE 17</code> (CONALEP Coyoacán); en secundaria lo formula el subdirector de cada
-          turno. <strong>No prometo el horario perfecto: prometo un horario auditable con 0 violaciones y
-          un menú de compromisos explicables, repetible y portable a otros dominios.</strong> Sobre una
-          preparatoria sintética de dos turnos (61 sesiones, 11 aulas, 30 reglas duras, 6 objetivos en
-          conflicto), construimos primero una solución válida con CP-SAT, exploramos compromisos con LNS
-          y NSGA-II y revalidamos cada alternativa antes de mostrarla.
+          Scheduling is not “placing subjects”. It means satisfying hard rules (no clashes, capacity, availability, shifts)
+          while balancing conflicting goals (student gaps, teacher preferences, room use, workload, backup room).
+          <strong>This prototype builds schedules with 0 hard-rule violations and shows a Pareto front</strong> so a coordinator
+          can choose the trade-off. Demo case: a synthetic 2-shift high school (61 sessions, 11 rooms, 30 hard rules, 6 objectives),
+          solved with CP-SAT + LNS + NSGA-II and validated after every candidate.
         </p>
         <div class="badges" id="stackBadges">
           <span class="badge">Python 3.12</span>

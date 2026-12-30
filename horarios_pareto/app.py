@@ -4,7 +4,6 @@ from __future__ import annotations
 
 import html
 import json
-import math
 import sys
 import time
 from pathlib import Path
@@ -748,6 +747,169 @@ def _show_tab_resumen(view: dict[str, Any]) -> None:
         st.info("Sin medición de DL en esta ejecución.")
 
 
+def _solution_meetings(view: dict[str, Any], sol: dict[str, Any]) -> list[dict[str, Any]]:
+    meetings = sol.get("meetings") or (view.get("best_meetings") if sol is view.get("best") else []) or view.get("best_meetings") or []
+    return [_normalize_meeting(m) for m in meetings if isinstance(m, dict)]
+
+
+def _render_schedule_compare(view: dict[str, Any], a: dict[str, Any], b: dict[str, Any], label_a: str, label_b: str) -> None:
+    ma = _solution_meetings(view, a)
+    mb = _solution_meetings(view, b)
+    if not ma or not mb:
+        st.info("Selecciona soluciones con horario disponible para comparar (la demo usa la mejor solución exportada).")
+        return
+    def key(m):
+        return (m.get("group_name"), m.get("subject"), m.get("day"), m.get("block"), m.get("room_name"), m.get("professor_name"))
+    sa, sb = {key(m) for m in ma}, {key(m) for m in mb}
+    same = len(sa & sb)
+    moved = len(sa - sb)
+    c1,c2,c3 = st.columns(3)
+    c1.metric("Sesiones iguales", str(same))
+    c2.metric("Sesiones diferentes (A)", str(moved))
+    c3.metric("Total sesiones", str(max(len(ma),len(mb))))
+    ca, cb = st.columns(2)
+    with ca:
+        st.markdown(f"**{label_a}**")
+        _render_weekly_grid(ma, view)
+    with cb:
+        st.markdown(f"**{label_b}**")
+        _render_weekly_grid(mb, view)
+
+
+def _show_tab_cargar_ejecutar(view: dict[str, Any]) -> None:
+    st.markdown("### Cargar datos y ejecutar")
+    st.caption("Load a dataset (JSON), set parameters, run the pipeline, and inspect the resulting schedule. Runs locally; no data leaves your machine.")
+
+    c1, c2 = st.columns(2)
+    with c1:
+        st.markdown("#### 1) Dataset template")
+        st.write("Use the school template (full instance) or the kit examples (hospital/exams). Fill groups, teachers, rooms, availability/preferences, then upload.")
+        # template download
+        tmpl_path = ROOT / "horarios_pareto" / "kit" / "ejemplos" / "plantilla_horario_escolar.json"
+        if not tmpl_path.exists():
+            try:
+                from horarios_pareto import generator as _gen
+                from horarios_pareto import io as _io
+                _io.save_instance(_gen.generate_instance(42), tmpl_path)
+            except (OSError, ValueError, TypeError):
+                pass  # template is optional convenience
+        if tmpl_path.exists():
+            st.download_button("Download school template (JSON)", data=tmpl_path.read_bytes(), file_name="plantilla_horario_escolar.json", mime="application/json")
+        ex_dir = ROOT / "horarios_pareto" / "kit" / "ejemplos"
+        examples = sorted(ex_dir.glob("*.json")) if ex_dir.exists() else []
+        ex_name = st.selectbox("Example dataset", options=["(none)"] + [p.name for p in examples])
+        if ex_name != "(none)":
+            ex_path = ex_dir / ex_name
+            st.download_button("Download selected example", data=ex_path.read_bytes(), file_name=ex_name, mime="application/json")
+            with st.expander("Preview example"):
+                st.code(ex_path.read_text(encoding="utf-8")[:6000], language="json")
+
+    with c2:
+        st.markdown("#### 2) Run")
+        up = st.file_uploader("Upload dataset JSON (school instance or kit config)", type=["json"])
+        seed = int(st.number_input("Seed", min_value=0, max_value=999999, value=42, step=1))
+        time_limit = float(st.slider("Time limit (seconds)", 5, 120, 30))
+        run_btn = st.button("Run pipeline", type="primary")
+        st.caption("Tip: start with the template, change groups/rooms/teachers/preferences, then run. The result is validated (0 hard-rule violations required).")
+
+    if run_btn:
+        if up is None:
+            st.error("Upload a JSON dataset first (or download the template).")
+            return
+        try:
+            payload = json.loads(up.getvalue().decode("utf-8"))
+        except Exception as e:  # noqa: BLE001 - show parse error
+            st.error(f"Invalid JSON: {e}")
+            return
+        prog = st.progress(0, text="Starting...")
+        status = st.status("Running pipeline...", expanded=True)
+        try:
+            prog.progress(10, text="Loading dataset...")
+            # detect kit config vs instance
+            is_kit = isinstance(payload, dict) and "resources" in payload and "tasks" in payload
+            if is_kit:
+                status.write("Detected kit config (generic domain). Running kit solver...")
+                prog.progress(25, text="Solving kit config...")
+                from horarios_pareto.kit.cli import _resolver as _kit_resolver
+                res_payload, inst, best = _kit_resolver(payload, out_path=None, time_limit=time_limit, seed=seed)
+                prog.progress(85, text="Building view...")
+                # Build a minimal view from kit result
+                view2 = dict(view)
+                view2["meta"] = {"instance_id": inst.id, "seed": seed, "source": "uploaded kit run"}
+                view2["export"] = res_payload
+                view2["best_meetings"] = [
+                    {"group_name": m.get("group_name", m.get("group_id")), "professor_name": m.get("professor_name", m.get("professor_id")),
+                     "room_name": m.get("room_name", m.get("room_id")), "day": m.get("day"), "block": m.get("block"), "duration": m.get("duration",1),
+                     "subject": m.get("subject", m.get("course_id")), "course_id": m.get("course_id")}
+                    for m in res_payload.get("assignments", [])
+                ]
+                st.session_state["live_view"] = view2
+                prog.progress(100, text="Done")
+                status.update(label="Run complete (kit)", state="complete", expanded=False)
+                st.success(f"Done. Valid={res_payload.get('validation',{}).get('valid')} violations={res_payload.get('validation',{}).get('total_violations')}.")
+                st.json({k: res_payload.get(k) for k in ["domain","validation","objective_vector","resumen"] if k in res_payload})
+            else:
+                status.write("Detected school instance. Loading instance...")
+                import os
+
+                # write temp then load to reuse validation
+                import tempfile
+
+                from horarios_pareto.io import load_instance as _load_instance
+                fd, tmp = tempfile.mkstemp(suffix=".json")
+                os.close(fd)
+                Path(tmp).write_text(json.dumps(payload, ensure_ascii=False), encoding="utf-8")
+                try:
+                    inst = _load_instance(tmp)
+                finally:
+                    try: os.remove(tmp)
+                    except Exception: pass
+                prog.progress(25, text="Running CP-SAT + LNS + NSGA-II...")
+                status.write("Running optimizer (this may take the selected time limit)...")
+                from horarios_pareto import pipeline as _pipeline
+                result = _pipeline.run_pipeline(seed=seed, time_limit=time_limit, instance=inst)
+                prog.progress(85, text="Preparing results...")
+                view2 = _view_from_pipeline(result)
+                st.session_state["live_view"] = view2
+                prog.progress(100, text="Done")
+                status.update(label="Run complete", state="complete", expanded=False)
+                best = view2.get("best",{}).get("validation",{})
+                st.success(f"Done. {best.get('hard_checked',0)} hard rules checked, {best.get('total_violations',0)} violations. Front size: {len(view2.get('front') or [])}.")
+                _show_improvement(view2)
+        except Exception as e:  # noqa: BLE001 - UI boundary: show run failure
+            prog.progress(100, text="Failed")
+            status.update(label="Run failed", state="error", expanded=True)
+            st.error(f"Run failed: {type(e).__name__}: {e}")
+
+    if st.session_state.get("live_view"):
+        st.info("A live run result is loaded in this session. The tabs below will show it.")
+        if st.button("Clear live result"):
+            st.session_state.pop("live_view", None)
+            st.rerun()
+
+
+def _show_improvement(view: dict[str, Any]) -> None:
+    baseline = _validation_of(view, "baseline")
+    best = _validation_of(view, "best")
+    before = _violation_count(baseline)
+    after = _violation_count(best)
+    base_obj = _objectives_of(view, "baseline")
+    best_obj = _objectives_of(view, "best")
+    rows = []
+    for name in OBJECTIVE_NAMES:
+        b = float(base_obj.get(name, 0.0))
+        a = float(best_obj.get(name, 0.0))
+        delta = a - b
+        pct = ((b - a) / b * 100.0) if b else 0.0
+        rows.append({"Objective": OBJ_LABELS[name], "Baseline": round(b,4), "Best": round(a,4), "Delta (lower=better)": round(delta,4), "Improvement %": round(pct,2)})
+    st.markdown("#### How much it improved")
+    c1,c2,c3 = st.columns(3)
+    c1.metric("Hard-rule violations", f"{after}", delta=f"{after-before}")
+    c2.metric("Sessions placed", str(sum(1 for m in (view.get('best_meetings') or []) if isinstance(m,dict))))
+    c3.metric("Pareto options", str(len(view.get('front') or [])))
+    st.dataframe(pd.DataFrame(rows), width="stretch", hide_index=True)
+
+
 def _show_tab_horario(view: dict[str, Any]) -> None:
     front = view.get("front") or []
     if not front:
@@ -757,16 +919,24 @@ def _show_tab_horario(view: dict[str, Any]) -> None:
     def _front_label(entry: dict[str, Any]) -> str:
         return f"#{entry.get('idx', '?')} · {entry.get('strategy', 'frente')} · score {_to_float(entry.get('weighted_score')):.4f}"
 
+    idx_default = int(view.get("selected_front_idx", 0))
+    idx_default = max(0, min(idx_default, len(front)-1))
     chosen = st.selectbox(
         "Solución del frente de Pareto",
         options=list(range(len(front))),
+        index=idx_default,
         format_func=lambda i: _front_label(front[i]),
+        key="horario_solution",
     )
-    all_meetings = [
-        _normalize_meeting(m)
-        for m in (front[chosen].get("meetings") or view.get("best_meetings") or [])
-        if isinstance(m, dict)
-    ]
+    view["selected_front_idx"] = chosen
+    compare = st.toggle("Comparar con otra solución", value=False)
+    other = chosen
+    if compare:
+        other = st.selectbox("Comparar contra", options=list(range(len(front))), index=0 if chosen!=0 else min(1,len(front)-1), format_func=lambda i: _front_label(front[i]), key="horario_compare")
+        st.caption("Comparación lado a lado (misma rejilla/semana). Útil para ver el trade-off como solución concreta.")
+        _render_schedule_compare(view, front[chosen], front[other], _front_label(front[chosen]), _front_label(front[other]))
+        st.divider()
+    all_meetings = _solution_meetings(view, front[chosen])
     if not all_meetings:
         st.info("Esta solución no incluye detalle de reuniones. Selecciona otra o ejecuta el pipeline en vivo.")
         return
@@ -990,7 +1160,22 @@ def _show_tab_pareto(view: dict[str, Any]) -> None:
     with col3:
         color_by = st.selectbox("Colorear por", ["strategy", "weighted_score"])
 
-    st.plotly_chart(_pareto_scatter(front, x_axis, y_axis, color_by), width="stretch")
+    fig = _pareto_scatter(front, x_axis, y_axis, color_by)
+    selected = st.plotly_chart(fig, width="stretch", on_select="rerun", key="pareto_scatter")
+    try:
+        pts = selected.selection.points or []
+    except (AttributeError, TypeError):
+        pts = []
+    if pts:
+        # map point to closest front item by coords
+        px, py = pts[0].get('x'), pts[0].get('y')
+        best_i = 0; best_d = 1e18
+        index_of = {name:i for i,name in enumerate(OBJECTIVE_NAMES)}
+        for i, e in enumerate(front):
+            v=_objective_vector(e); dx=(v[index_of[x_axis]]-float(px)); dy=(v[index_of[y_axis]]-float(py)); d=dx*dx+dy*dy
+            if d < best_d: best_d, best_i = d, i
+        view['selected_front_idx'] = best_i
+        st.success(f"Selected solution #{front[best_i].get('idx', best_i+1)} ({front[best_i].get('strategy','')}). Open “Horario semanal” or “Tomador de decisiones” to inspect it.")
     st.markdown("#### Coordenadas paralelas (6 objetivos normalizados)")
     st.plotly_chart(_parcoords(front), width="stretch")
     st.markdown("#### Tabla del frente")
@@ -1493,7 +1678,7 @@ def _show_tab_decisor(view: dict[str, Any]) -> None:
         score = sum(wnorm[n] * vec[i] for i, n in enumerate(OBJECTIVE_NAMES))
         scored.append((score, e, vec))
     scored.sort(key=lambda x: x[0])
-    best_score, best, best_vec = scored[0]
+    _best_score, best, best_vec = scored[0]
 
     # knee point (max distancia a la recta ideal-nadir en espacio normalizado)
     vecs = [s[2] for s in scored]
@@ -2039,6 +2224,8 @@ def main() -> None:
         except Exception as exc:  # noqa: BLE001 - frontera de UI: se informa el fallo sin romper la app
             st.error(f"No se pudo ejecutar el pipeline: {type(exc).__name__}: {exc}")
             return
+    if isinstance(st.session_state.get("live_view"), dict):
+        view = st.session_state["live_view"]
 
     best_val = _validation_of(view, "best")
     before_viol = _violation_count(_validation_of(view, "baseline"))
@@ -2068,6 +2255,7 @@ def main() -> None:
     tabs = st.tabs(
         [
             "Resumen",
+            "Cargar y ejecutar",
             "Horario semanal",
             "Frente de Pareto",
             "Tomador de decisiones",
@@ -2075,27 +2263,29 @@ def main() -> None:
             "Método y datos",
             "Contingencias",
             "Explicación verificada",
-            "Datos reales (UNAM FI)",
+            "Datos reales (México)",
         ]
     )
     with tabs[0]:
         _show_tab_resumen(view)
     with tabs[1]:
-        _show_tab_horario(view)
+        _show_tab_cargar_ejecutar(view)
     with tabs[2]:
-        _show_tab_pareto(view)
+        _show_tab_horario(view)
     with tabs[3]:
-        _show_tab_decisor(view)
+        _show_tab_pareto(view)
     with tabs[4]:
-        _show_tab_reglas(view)
+        _show_tab_decisor(view)
     with tabs[5]:
+        _show_tab_reglas(view)
+    with tabs[6]:
         _show_tab_metodo(view)
         _show_escala_card()
-    with tabs[6]:
-        _show_tab_contingencias(view)
     with tabs[7]:
-        _show_tab_explicacion(view)
+        _show_tab_contingencias(view)
     with tabs[8]:
+        _show_tab_explicacion(view)
+    with tabs[9]:
         _show_tab_datos_reales(view)
 
 
