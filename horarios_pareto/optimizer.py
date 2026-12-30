@@ -1,4 +1,4 @@
-"""Optimización híbrida CP-SAT + LNS + NSGA-II para horarios escolares.
+"""Optimización híbrida CP-SAT + LNS + NSGA-III/SMS-EMOA para horarios escolares.
 
 **El perfil no es un adorno del auditor: cambia las reglas con las que el
 solver construye el horario.** Hasta Nivel 7 el perfil solo ajustaba la
@@ -29,13 +29,15 @@ from dataclasses import dataclass, field
 
 import numpy as np
 from ortools.sat.python import cp_model
-from pymoo.algorithms.moo.nsga2 import NSGA2
+from pymoo.algorithms.moo.nsga3 import NSGA3
+from pymoo.algorithms.moo.sms import SMSEMOA
 from pymoo.core.mutation import Mutation
 from pymoo.core.problem import Problem
 from pymoo.core.sampling import Sampling
 from pymoo.core.variable import Integer
 from pymoo.operators.crossover.ux import UniformCrossover
 from pymoo.optimize import minimize
+from pymoo.util.ref_dirs import get_reference_directions
 
 try:
     from .domain import (
@@ -1524,7 +1526,7 @@ class _ScheduleProblem(Problem):
             if time.monotonic() >= self.deadline:
                 raise _BudgetExceeded()
             assign = self._decode(row)
-            result = self.evaluator.get_meta(assign, "nsga2")
+            result = self.evaluator.get_meta(assign, "moea")
             if result is not None:
                 values.append(result[1]["objective_vector"])
                 continue
@@ -1537,7 +1539,7 @@ class _ScheduleProblem(Problem):
                 if repaired is None:
                     repaired = self._cpsat_repair(assign)
                 if repaired is not None:
-                    result = self.evaluator.get_meta(repaired, "nsga2")
+                    result = self.evaluator.get_meta(repaired, "moea")
                     if result is not None:
                         values.append(result[1]["objective_vector"])
                         continue
@@ -1648,7 +1650,152 @@ def _run_lns(
     return current, improvements
 
 
-def _run_nsga2(
+def _run_moea(
+    ctx: _Context,
+    evaluator: _Evaluator,
+    seeds_or_genes,
+    seed_or_base_assign,
+    deadline: float,
+    seed: int | None = None,
+    pop_size: int = 21,
+    generations: int = 8,
+    rng: random.Random | None = None,
+):
+    """Multi-objective search over feasible candidates (pymoo).
+
+    Uses NSGA-III (reference directions, good for 6 objectives) and SMS-EMOA
+    (hypervolume-indicator based, fast for small budgets). NSGA-II is not used.
+
+    Supports both call styles:
+    - new: (ctx,evaluator,seeds,seed,deadline)
+    - legacy optimize(): (ctx,evaluator,seed_genes,base_assign,deadline,seed,pop_size,generations,rng)
+    """
+    # legacy signature
+    if rng is not None or seed is not None and isinstance(seed_or_base_assign, dict):
+        seed_genes = seeds_or_genes
+        base_assign = seed_or_base_assign
+        rng = rng or random.Random(int(seed or 0))
+        problem = _ScheduleProblem(ctx, evaluator, deadline, rng, base_assign)
+        initial = np.array(list(seed_genes)[: max(4, int(pop_size))], dtype=int)
+        mutation = _IntegerElementwiseMutation(prob=0.85, prob_var=0.08)
+        crossover = UniformCrossover(prob=0.75)
+        ref_dirs = get_reference_directions("das-dennis", len(OBJECTIVE_NAMES), n_partitions=2)
+        before = len(evaluator.cache)
+        for name, algorithm in [
+            ("NSGA-III", NSGA3(pop_size=max(8, int(pop_size), len(ref_dirs)), ref_dirs=ref_dirs, sampling=initial, crossover=crossover, mutation=mutation, eliminate_duplicates=True)),
+            ("SMS-EMOA", SMSEMOA(pop_size=max(8, min(21, int(pop_size))), sampling=initial[:max(8,min(len(initial),21))], crossover=crossover, mutation=mutation, eliminate_duplicates=True)),
+        ]:
+            if time.monotonic() >= deadline:
+                break
+            try:
+                minimize(problem, algorithm, ("n_gen", max(1, int(generations)//2)), seed=int(seed or 0), verbose=False)
+            except _BudgetExceeded:
+                logger.debug("Budget exhausted during %s", name)
+            except Exception:
+                logger.exception("%s failed; keeping feasible front", name)
+        return len(evaluator.cache) - before
+
+    # new signature
+    seeds = seeds_or_genes
+    real_seed = int(seed_or_base_assign)
+    rng = random.Random(real_seed)
+    base_assign = seeds[0] if seeds else {}
+    problem = _ScheduleProblem(ctx, evaluator, deadline, rng, base_assign)
+    X0 = []
+    for assign in seeds:
+        row = [ctx.session_index[sid][assign[sid]] for sid in ctx.session_ids]
+        X0.append(row)
+    while len(X0) < 21 and X0:
+        base = list(X0[len(X0) % max(1,len(seeds))])
+        for _ in range(max(1, len(base)//10)):
+            j = rng.randrange(len(base))
+            base[j] = rng.randrange(ctx.domain_sizes[j])
+        X0.append(base)
+    X0 = np.array(X0, dtype=int)
+    ref_dirs = get_reference_directions("das-dennis", len(OBJECTIVE_NAMES), n_partitions=2)
+    pop_n = max(12, len(ref_dirs))
+    mutation = _IntegerElementwiseMutation(prob=0.85, prob_var=0.10)
+    crossover = UniformCrossover(prob=0.9)
+    for name, algorithm in [
+        ("NSGA-III", NSGA3(pop_size=pop_n, ref_dirs=ref_dirs, sampling=X0, crossover=crossover, mutation=mutation, eliminate_duplicates=True)),
+        ("SMS-EMOA", SMSEMOA(pop_size=12, sampling=X0[:12], crossover=crossover, mutation=mutation, eliminate_duplicates=True)),
+    ]:
+        if time.monotonic() >= deadline:
+            break
+        try:
+            minimize(problem, algorithm, ("n_gen", 8), seed=real_seed, verbose=False)
+        except _BudgetExceeded:
+            logger.debug("Budget exhausted during %s", name)
+        except Exception:
+            logger.exception("%s failed; keeping feasible front", name)
+    return list(evaluator.archive.values())
+def _run_lns(
+    ctx: _Context,
+    evaluator: _Evaluator,
+    seed_assign: dict[str, tuple[int, int, str]],
+    deadline: float,
+    seed: int,
+    rng: random.Random,
+    cuts: list[frozenset],
+) -> tuple[dict[str, tuple[int, int, str]], int]:
+    """LNS: desasigna vecindarios y reasigna con CP-SAT fijando el resto."""
+    current = dict(seed_assign)
+    current_meta = evaluator.get_meta(current, "cpsat")
+    current_score = current_meta[1]["weighted_score"] if current_meta else math.inf
+    baseline_front = [m["objective_vector"] for m in evaluator.cache.values()]
+    improvements = 0
+    iteration = 0
+    while time.monotonic() < deadline:
+        iteration += 1
+        mode, unlocked = _neighborhood(ctx, current, rng)
+        fixed = {sid: pos for sid, pos in current.items() if sid not in unlocked}
+        profile = rng.choice(("balanced", "preferences", "efficiency", "compact"))
+        model, x = _build_model(
+            ctx,
+            unlocked=unlocked,
+            fixed=fixed,
+            cuts=cuts[-30:],
+            profile=profile,
+        )
+        solved, _status = _solve_model(
+            model, x, min(0.45, max(0.05, deadline - time.monotonic())), seed + iteration
+        )
+        if solved is None:
+            continue
+        trial = dict(fixed)
+        trial.update(solved)
+        report = ctx.validate_assignment(trial)
+        if not report.valid:
+            new_cuts = _cuts_from_report(ctx, report, trial)
+            for cut in new_cuts:
+                if cut not in cuts:
+                    cuts.append(cut)
+            if len(cuts) > 60:
+                cuts = cuts[-60:]
+            repaired = _repair_assignment(
+                ctx, trial, min(deadline, time.monotonic() + 0.05), rng,
+                max_rounds=3, max_validations=10,
+            )
+            if repaired is None:
+                continue
+            trial = repaired
+        result = evaluator.get_meta(trial, f"lns_{mode}")
+        if result is None:
+            continue
+        meta = result[1]
+        vec = meta["objective_vector"]
+        adds_pareto = not any(dominates(v, vec) for v in baseline_front)
+        if meta["weighted_score"] < current_score - 1e-9 or adds_pareto:
+            if adds_pareto:
+                baseline_front.append(vec)
+            if meta["weighted_score"] < current_score - 1e-9:
+                current_score = meta["weighted_score"]
+            current = trial
+            improvements += 1
+    return current, improvements
+
+
+def _run_moea_legacy(
     ctx: _Context,
     evaluator: _Evaluator,
     seed_genes: list[np.ndarray],
@@ -1659,13 +1806,15 @@ def _run_nsga2(
     generations: int,
     rng: random.Random,
 ) -> int:
-    """NSGA-II con representación entera y reparación sobre individuos factibles."""
+    """Legacy MOEA loop (NSGA-III) over integer genes."""
     problem = _ScheduleProblem(ctx, evaluator, deadline, rng, base_assign)
-    initial = _SeededInitialization(seed_genes[: max(4, pop_size // 2)], rng)
+    initial = np.array(seed_genes[: max(4, pop_size)], dtype=int)
     mutation = _IntegerElementwiseMutation(prob=0.85, prob_var=0.08)
     crossover = UniformCrossover(prob=0.75)
-    algorithm = NSGA2(
-        pop_size=max(8, int(pop_size)),
+    ref_dirs = get_reference_directions("das-dennis", len(OBJECTIVE_NAMES), n_partitions=2)
+    algorithm = NSGA3(
+        pop_size=max(8, int(pop_size), len(ref_dirs)),
+        ref_dirs=ref_dirs,
         sampling=initial,
         crossover=crossover,
         mutation=mutation,
@@ -1673,13 +1822,7 @@ def _run_nsga2(
     )
     before = len(evaluator.cache)
     try:
-        minimize(
-            problem,
-            algorithm,
-            ("n_gen", max(1, int(generations))),
-            seed=seed,
-            verbose=False,
-        )
+        minimize(problem, algorithm, ("n_gen", max(1, int(generations))), seed=seed, verbose=False)
     except _BudgetExceeded:
         pass
     return len(evaluator.cache) - before
@@ -1829,7 +1972,7 @@ def optimize(
     generations: int = 35,
     perfil: dict | PerfilReglas | None = None,
 ) -> OptimizationResult:
-    """Ejecuta el flujo híbrido CP-SAT → LNS → NSGA-II → frente de Pareto.
+    """Runs hybrid CP-SAT → LNS → NSGA-III/SMS-EMOA → Pareto front.
 
     Con ``perfil`` válido, el perfil gobierna todo el flujo (dominios, modelos
     CP-SAT, reparaciones y auditoría) y cada solución devuelta se verifica con
@@ -1930,7 +2073,7 @@ def optimize(
     _, lns_improvements = _run_lns(ctx, evaluator, seed_assign, lns_deadline, seed, rng, cuts)
 
     moea_deadline = min(deadline, max(time.monotonic() + 0.4, started + 0.68 * float(time_limit)))
-    moea_improvements = _run_nsga2(
+    moea_improvements = _run_moea(
         ctx, evaluator, diverse_genes, seed_assign, moea_deadline,
         seed, pop_size, generations, rng,
     )

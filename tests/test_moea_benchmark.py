@@ -9,9 +9,9 @@ from dataclasses import fields
 import numpy as np
 import pytest
 from pymoo.algorithms.moo.moead import MOEAD
-from pymoo.algorithms.moo.nsga2 import NSGA2
 from pymoo.algorithms.moo.nsga3 import NSGA3
 from pymoo.algorithms.moo.rvea import RVEA
+from pymoo.algorithms.moo.sms import SMSEMOA
 
 from horarios_pareto import moea_benchmark as mb
 
@@ -47,7 +47,7 @@ def test_api_exacta():
     assert firma.parameters["budget"].default == 120
     assert firma.parameters["time_limit"].default == 30.0
     assert callable(mb.main)
-    assert mb.ALGORITMOS == ("NSGA-II", "NSGA-III", "RVEA", "MOEA/D")
+    assert mb.ALGORITMOS == ("NSGA-III", "SMS-EMOA", "MOEA/D", "RVEA")
     assert mb.HV_OBJECTIVE_NAMES == ("eficiencia_salas", "fragilidad")
     assert mb.HV_REF == (1.1, 1.1)
 
@@ -66,20 +66,20 @@ def test_pool_semilla_cacheado_tiene_cero_violaciones():
         assert report.valid and not report.violations
 
 
-def test_clases_reales_de_pymoo_y_ref_dirs():
+def test_real_pymoo_classes_and_ref_dirs():
     """Se instancian las cuatro clases reales con 21 direcciones 6D compartidas."""
     genes = [np.zeros(61, dtype=int)]
     esperadas = {
-        "NSGA-II": NSGA2,
         "NSGA-III": NSGA3,
-        "RVEA": RVEA,
+        "SMS-EMOA": SMSEMOA,
         "MOEA/D": MOEAD,
+        "RVEA": RVEA,
     }
     for name, cls in esperadas.items():
         alg = mb._make_algorithm(name, genes)
         assert isinstance(alg, cls)
         assert alg.pop_size == mb.POP_SIZE
-        if name != "NSGA-II":
+        if name not in ("SMS-EMOA",):
             assert alg.ref_dirs.shape == (mb.POP_SIZE, 6)
     assert mb.REF_DIRS.shape == (21, 6)
 
@@ -110,10 +110,10 @@ def test_presupuesto_igual_y_configuracion_documentada(corridas):
     """Todos consumen el mismo presupuesto y documentan su parametrización."""
     assert len({run.evaluaciones for run in corridas}) == 1
     tokens = {
-        "NSGA-II": "sin referencias",
         "NSGA-III": "Das-Dennis",
-        "RVEA": "APDSurvival",
+        "SMS-EMOA": "hypervolume",
         "MOEA/D": "PBI(theta=5.0)",
+        "RVEA": "APDSurvival",
     }
     for run in corridas:
         assert tokens[run.algoritmo] in run.nota

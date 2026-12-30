@@ -25,6 +25,27 @@ brecha que ninguna de esas fuentes cierra por sí sola.
 
 ---
 
+
+## English summary (short)
+
+**Why this exists (real Mexico cases).** Public Mexican documents show scheduling is hard in practice: schedules are published in waves and change late (UNAM), enrollment windows are tight and require conflict-free proposals (IPN), groups can be published with unassigned teachers (`VACANTE`, CONALEP), and two shifts share rooms/labs (CECyT/secondary). 
+
+**How it maps to this project.** These cases motivate the hard rules (H01–H30: no clashes, capacity, availability, shift/buffer, accessibility, lab/equipment) and the 6 conflicting objectives (student gaps, teacher preferences, room changes, load balance, room efficiency, fragility/backup). The optimizer returns a valid Pareto front so a human decision maker chooses.
+
+**Real data (honest).** Public data exists but is fragmented. We use real public/anonymized rows: UNAM FI schedules (57 rows) and UNAM FM group-capacity (60 rows) in `data/real/`; they are evidence/bridge only. No single source gives enrollment + room capacity + teacher availability + equipment for the same campus, so optimization runs on a synthetic instance that simulates Mexican 2-shift structure. No personal data.
+
+**Sources (links):**
+- UNAM ENP Prepa 8 reinscription: http://prepa8.unam.mx/p8a/insc2026/Inscripcion_de_alumnos_2025.pdf
+- UNAM ENP Prepa 9 reinscription: https://www.prepa9.unam.mx/alumno/info/Reinscripcion2026.pdf
+- UNAM Engineering schedules (SSA): https://www.ssa.ingenieria.unam.mx/horarios.html
+- IPN ESIQIE 2026-1 reinscription: https://www.esiqie.ipn.mx/assets/files/esiqie/docs/inicio/banner/26-1/convocatoria-26-1.pdf
+- IPN CECyT 7 schedules 2026-1: https://www.cecyt7.ipn.mx/assets/files/cecyt7/docs/estudiantes/horarios-guias/horarios-2026-1.pdf
+- EdoMex EPO 34: https://epo34.edomex.gob.mx/acerca_institucion
+- EdoMex EPOANCI: https://epoanci.edomex.gob.mx/organigrama
+- UDG SIIAU: https://siiau.udg.mx/ | https://siiauescolar.siiau.udg.mx/wse/siphora.pcodigo | http://consulta.siiau.udg.mx/wco/sspseca.forma_consulta
+
+(Spanish detail remains below for traceability.)
+
 ## 1. Fuentes verificadas
 
 | ID | Institución | Documento | Enlace | Verificación |

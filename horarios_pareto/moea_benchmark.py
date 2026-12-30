@@ -1,6 +1,6 @@
 """Comparación de cuatro MOEAs reales de pymoo sobre el mismo conjunto factible.
 
-Los cuatro algoritmos (NSGA-II, NSGA-III, RVEA y MOEA/D) compiten con:
+Los cuatro algoritmos (NSGA-III, SMS-EMOA, MOEA/D, RVEA) compiten con:
 - la misma instancia sintética (``generate_instance(seed)``),
 - la misma semilla común de horarios factibles (CP-SAT + LNS breve),
 - la misma representación entera por sesión (índice en el dominio de
@@ -24,9 +24,9 @@ from pathlib import Path
 
 import numpy as np
 from pymoo.algorithms.moo.moead import MOEAD
-from pymoo.algorithms.moo.nsga2 import NSGA2
 from pymoo.algorithms.moo.nsga3 import NSGA3
 from pymoo.algorithms.moo.rvea import RVEA
+from pymoo.algorithms.moo.sms import SMSEMOA
 from pymoo.core.problem import Problem
 from pymoo.core.sampling import Sampling
 from pymoo.core.variable import Integer
@@ -61,7 +61,7 @@ PROJECT_ROOT = Path(__file__).resolve().parent.parent
 DATA_DIR = PROJECT_ROOT / "data"
 BENCHMARK_PATH = DATA_DIR / "benchmark_moea.json"
 
-ALGORITMOS: tuple[str, ...] = ("NSGA-II", "NSGA-III", "RVEA", "MOEA/D")
+ALGORITMOS: tuple[str, ...] = ("NSGA-III", "SMS-EMOA", "MOEA/D", "RVEA")
 HV_REF: tuple[float, float] = (1.1, 1.1)
 N_PARTITIONS = 2  # 6 objetivos -> 21 direcciones Das-Dennis
 POP_SIZE = 21  # igual para los 4 algoritmos y == len(REF_DIRS)
@@ -100,7 +100,7 @@ LNS_IMPROVEMENTS_42 = 10
 class MoeaRun:
     """Cifras reales de un MOEA sobre la semilla común y presupuesto igual."""
 
-    algoritmo: str  # "NSGA-II" | "NSGA-III" | "RVEA" | "MOEA/D"
+    algoritmo: str  # "NSGA-III" | "SMS-EMOA" | "MOEA/D" | "RVEA"
     seed: int
     evaluaciones: int  # presupuesto IGUAL para todos (semilla común + evaluaciones del MOEA)
     front_size: int
@@ -217,17 +217,24 @@ class _MoeaProblem(Problem):
 
 
 def _make_algorithm(name: str, genes: list[np.ndarray]) -> object:
-    """Construye la clase real de pymoo con la configuración documentada."""
+    """Builds the pymoo algorithm (comparable config)."""
     common = {
         "sampling": _FeasibleSeedSampling(genes),
         "crossover": UniformCrossover(prob=0.75),
         "mutation": _IntegerElementwiseMutation(prob=0.85, prob_var=0.10),
     }
-    if name == "NSGA-II":
-        return NSGA2(pop_size=POP_SIZE, eliminate_duplicates=True, **common)
     if name == "NSGA-III":
-        return NSGA3(
-            ref_dirs=REF_DIRS, pop_size=POP_SIZE, eliminate_duplicates=True, **common
+        return NSGA3(ref_dirs=REF_DIRS, pop_size=POP_SIZE, eliminate_duplicates=True, **common)
+    if name == "SMS-EMOA":
+        # Indicator-based (hypervolume contribution). Good for small budgets.
+        return SMSEMOA(pop_size=POP_SIZE, eliminate_duplicates=True, **common)
+    if name == "MOEA/D":
+        return MOEAD(
+            ref_dirs=REF_DIRS,
+            n_neighbors=7,
+            decomposition=PBI(theta=5.0),
+            prob_neighbor_mating=0.9,
+            **common,
         )
     if name == "RVEA":
         return RVEA(
@@ -238,45 +245,24 @@ def _make_algorithm(name: str, genes: list[np.ndarray]) -> object:
             eliminate_duplicates=True,
             **common,
         )
-    if name == "MOEA/D":
-        # pymoo 0.6.1 no tiene ref_dirs por defecto para >3 objetivos y usa PBI
-        # por defecto; se fijan explícitamente para que la configuración sea auditing.
-        return MOEAD(
-            ref_dirs=REF_DIRS,
-            n_neighbors=7,
-            decomposition=PBI(theta=5.0),
-            prob_neighbor_mating=0.9,
-            **common,
-        )
-    raise ValueError(f"Algoritmo desconocido: {name}")
+    raise ValueError(f"Unknown algorithm: {name}")
 
 
 def _config_text(name: str) -> str:
-    """Descripción exacta de la configuración usada, para ``MoeaRun.nota``."""
+    """Exact config used (for reporting)."""
     base = (
-        f"pop={POP_SIZE}, 6 objetivos normalizados, genes enteros de dominio "
-        "(day, block, room), UniformCrossover(0.75), mutación elemento a elemento "
-        "(prob=0.85, prob_var=0.10)"
+        f"pop={POP_SIZE}, 6 normalized objectives, integer genes (day,block,room), "
+        f"UniformCrossover(0.75), elementwise mutation (prob=0.85, prob_var=0.10)"
     )
-    if name == "NSGA-II":
-        return f"NSGA-II sin referencias ({base}, RankAndCrowding 6D)."
     if name == "NSGA-III":
-        return (
-            f"NSGA-III ({base}, ref_dirs=Das-Dennis 6D n_partitions={N_PARTITIONS} "
-            f"→ {len(REF_DIRS)} direcciones, ReferenceDirectionSurvival)."
-        )
-    if name == "RVEA":
-        return (
-            f"RVEA ({base}, mismas {len(REF_DIRS)} ref_dirs Das-Dennis 6D, "
-            "alpha=2.0, adapt_freq=0.1, APDSurvival)."
-        )
+        return f"NSGA-III ({base}, ref_dirs=Das-Dennis 6D n_partitions={N_PARTITIONS} -> {len(REF_DIRS)} dirs)."
+    if name == "SMS-EMOA":
+        return f"SMS-EMOA ({base}, indicator-based hypervolume contribution, no ref dirs)."
     if name == "MOEA/D":
-        return (
-            f"MOEA/D ({base}, mismas {len(REF_DIRS)} ref_dirs Das-Dennis 6D, "
-            "descomposición PBI(theta=5.0), n_neighbors=7, prob_neighbor_mating=0.9; "
-            "pymoo 0.6.1 exige ref_dirs explícitas para >3 objetivos)."
-        )
-    raise ValueError(f"Algoritmo desconocido: {name}")
+        return f"MOEA/D ({base}, Das-Dennis {len(REF_DIRS)} dirs, PBI(theta=5.0), n_neighbors=7)."
+    if name == "RVEA":
+        return f"RVEA ({base}, Das-Dennis {len(REF_DIRS)} dirs, alpha=2.0, adapt_freq=0.1, APDSurvival)."
+    raise ValueError(f"Unknown algorithm: {name}")
 
 
 def _run_lns_determinista(
@@ -495,7 +481,7 @@ def _run_one(
 def comparar_moeas(
     seed: int = 42, budget: int = 120, time_limit: float = 30.0
 ) -> list[MoeaRun]:
-    """Compara NSGA-II, NSGA-III, RVEA y MOEA/D con semilla y presupuesto iguales."""
+    """Compare NSGA-III, SMS-EMOA, MOEA/D, RVEA with same seed/budget."""
     started = time.monotonic()
     instance = generate_instance(seed=seed)
     ctx, seed_assignments, lns_improvements, _info = _build_seed_pool(

@@ -6,7 +6,7 @@ Build **valid schedules** (0 hard-rule violations) for schools, hospitals, or ex
 Scheduling fails in real life because of hard conflicts (room/teacher/group clashes, capacity, availability, shifts) and conflicting goals (fewer student gaps vs. better room use vs. teacher preferences). This project makes those trade-offs explicit and auditable.
 
 ## What it does
-- Generates a feasible timetable with **CP-SAT** (30 hard rules) and improves it with **LNS + NSGA-II**.
+- Generates a feasible timetable with **CP-SAT** (30 hard rules) and improves it with **LNS + NSGA-III/SMS-EMOA** (and compares MOEA/D, RVEA).
 - Returns multiple valid solutions (Pareto front) instead of one “perfect” answer.
 - Lets a human decision maker pick by priorities (students/teachers/operations/custom) or knee point.
 - Supports other domains via a JSON kit (school / hospital shifts / exams) and **shadow mode** (test changes without touching the official schedule).

@@ -83,7 +83,7 @@ TECHNIQUE_MAP_DEFAULT = [
     },
     {
         "etapa": "Exploración de compromisos",
-        "tecnica": "MOEA (NSGA-II / NSGA-III)",
+        "tecnica": "MOEA (NSGA-IIII / SMS-EMOA / MOEA/D)",
         "por_que": "Busca un frente de soluciones no dominadas para que el decisor elija entre menos huecos, menos traslados y más preferencias docentes.",
         "cuando_no_usarla": "Si solo importa un único objetivo o se necesita una respuesta inmediata; un método voraz o un solo CP-SAT resuelve más barato.",
     },
@@ -111,7 +111,7 @@ STAGES = [
     "Instancia sintética · semilla 42",
     "Pronóstico de demanda (ML / baseline)",
     "CP-SAT · semilla factible",
-    "LNS + NSGA-II · frente Pareto",
+    "LNS + NSGA-IIII/SMS-EMOA · Pareto front",
     "Validador · 0 violaciones",
     "Demo + auditoría",
 ]
@@ -866,7 +866,7 @@ def _show_tab_cargar_ejecutar(view: dict[str, Any]) -> None:
                         os.remove(tmp)
                     except OSError:
                         pass
-                prog.progress(25, text="Running CP-SAT + LNS + NSGA-II...")
+                prog.progress(25, text="Running CP-SAT + LNS + NSGA-IIII/SMS-EMOA...")
                 status.write("Running optimizer (this may take the selected time limit)...")
                 from horarios_pareto import pipeline as _pipeline
                 result = _pipeline.run_pipeline(seed=seed, time_limit=time_limit, instance=inst)
@@ -1321,8 +1321,8 @@ def _display_technique_text(value: str) -> str:
 
 
 MOEA_IDEAS = {
-    "NSGA-II": "sin referencias (baseline)",
-    "NSGA-III": "21 direcciones fijas",
+    "NSGA-IIII": "reference directions (Das-Dennis)",
+    "SMS-EMOA": "hypervolume-indicator based (fast)",
     "RVEA": "direcciones adaptativas",
     "MOEA/D": "descomposición PBI",
 }
@@ -1359,10 +1359,10 @@ def _show_bloque_moea_determinismo() -> None:
     first = (
         f"Corrimos los cuatro MOEAs de `pymoo` sobre la misma semilla factible y el mismo presupuesto "
         f"de {evals_budget} evaluaciones para no elegir a ciegas; a ese presupuesto **no hay un ganador "
-        "claro**, así que conservamos NSGA-II por simplicidad."
+        "claro**, así que we keep NSGA-IIII/SMS-EMOA/MOEA/D/RVEA as comparable options (no clear winner)."
         if moea_runs and evals_budget
         else "Corrimos los cuatro MOEAs de `pymoo` sobre la misma semilla factible para no elegir a ciegas; "
-        "a presupuesto corto no hay un ganador claro, así que conservamos NSGA-II por simplicidad."
+        "a presupuesto corto no hay un ganador claro, así que we keep NSGA-IIII/SMS-EMOA/MOEA/D/RVEA as comparable options (no clear winner)."
     )
     second = (
         f"Para repetir la corrida, **contar evaluaciones** da {ident_eval}/{total_eval} frentes idénticos "
@@ -2254,7 +2254,7 @@ def main() -> None:
     st.title("No-Clash Schedules")
     st.markdown(
         '<div class="hp-badge">datos sintéticos reproducibles · semilla 42</div> '
-        '<div class="hp-badge">CP-SAT + LNS + NSGA-II</div> '
+        '<div class="hp-badge">CP-SAT + LNS + NSGA-III</div> '
         '<div class="hp-badge">auditoría de reglas duras</div> '
         '<div class="hp-badge">DM: tomador de decisiones</div>',
         unsafe_allow_html=True,
