@@ -352,7 +352,7 @@
       <div class="section-head">
         <p class="eyebrow">Method</p>
         <h2>Method</h2>
-        <p class="muted">Why each technique is used.</p>
+        <p class="muted">What each technique does and when to use it.</p>
       </div>
       <div class="card table-card">
         <div class="table-scroll">
@@ -1977,7 +1977,7 @@ streamlit run streamlit_app.py</pre>
         map.forEach((item) => {
           if (item && typeof item === "object") rows.push({
             name: String(item.name || item.tecnica || item.technique || ""),
-            role: String(item.role || item.etapa || item.stage || ""),
+            role: String(item.role || item.etapa || item.stage || item.phase || ""),
             when_use: String(item.when_use || item.why_use || item.por_que || item.cuando_usar || ""),
             when_not: String(item.when_not || item.when_not_to_use || item.cuando_no_usarla || item.cuando_no || "")
           });
@@ -1986,9 +1986,9 @@ streamlit run streamlit_app.py</pre>
         Object.keys(map).forEach((k) => {
           const item = asObj(map[k]);
           rows.push({
-            name: k, role: String(item.role || item.etapa || ""),
-            when_use: String(item.when_use || item.por_que || item.cuando_usar || ""),
-            when_not: String(item.when_not || item.cuando_no_usarla || item.cuando_no || "")
+            name: k, role: String(item.role || item.etapa || item.stage || item.phase || ""),
+            when_use: String(item.when_use || item.why_use || item.por_que || item.cuando_usar || ""),
+            when_not: String(item.when_not || item.when_not_to_use || item.cuando_no_usarla || item.cuando_no || "")
           });
         });
       }
