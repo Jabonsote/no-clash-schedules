@@ -142,9 +142,9 @@
 
       <article class="card">
         <p class="card-kicker">Trade-offs</p>
-        <h3>Seis objetivos en conflicto (todos se minimizan)</h3>
+        <h3>Six conflicting objectives (all minimized)</h3>
         <p class="muted">
-          Comprimir la jornada para reducir huecos puede concentrar rooms, empeorar la eficiencia o sacrificar
+          Reducing gaps can worsen room use or preferences.
           teacher preferences. So the result is not one schedule but a set of valid alternatives.
         </p>
         <div class="objectives-grid" id="objectiveCards"></div>
@@ -175,7 +175,7 @@
         <label for="turnoFilter">Turno
           <select id="turnoFilter" aria-label="Filter by shift"></select>
         </label>
-        <label for="docenteFilter">Docente
+        <label for="docenteFilter">Teacher
           <select id="docenteFilter" aria-label="Filter by teacher"></select>
         </label>
         <span class="controls-note" id="scheduleCount"></span>
@@ -253,7 +253,7 @@
           <div>
             <p class="card-kicker" style="margin-top:1rem">How to read</p>
             <ul class="bullets" id="moea31How">
-              <li><strong>Cada punto</strong> es un horario valid schedule (passes hard rules) not dominated on the shown objectives en los dos objetivos mostrados.</li>
+              <li><strong>Cada punto</strong> es un schedule valid schedule (passes hard rules) not dominated on the shown objectives en los dos objetivos mostrados.</li>
               <li><strong>The consolidated front</strong> merges 31×4 runs and removes dominated solutions: more reliable than one run.</li>
               <li><strong>Use:</strong> pick by priority and export.</li>
             </ul>
@@ -421,15 +421,15 @@ streamlit run streamlit_app.py</pre>
     const OBJECTIVE_NAMES = ["huecos_alumno", "preferencias_docente", "traslados", "equidad_carga", "eficiencia_salas", "fragility"];
     const OBJ_LABELS = {
       huecos_alumno: "Student gaps", preferencias_docente: "Teacher preferences",
-      traslados: "Room changes", equidad_carga: "Equidad de carga",
+      traslados: "Room changes", equidad_carga: "Load balance",
       eficiencia_salas: "Room efficiency", fragilidad: "Fragility"
     };
     const OBJ_PLAIN = {
-      huecos_alumno: "Huecos entre clases para los students",
-      preferencias_docente: "Preferencias de horario de los docentes",
+      huecos_alumno: "Student gaps between classes",
+      preferencias_docente: "Teacher schedule preferences",
       traslados: "Building/room changes",
       equidad_carga: "Balanced teacher load",
-      eficiencia_salas: "Room-capacity waste / idle labs (minimized)",
+      eficiencia_salas: "Room-capacity waste / idle labs",
       fragilidad: "Schedule fragility under changes"
     };
     const OBJ_CONFLICT = {
@@ -442,6 +442,8 @@ streamlit run streamlit_app.py</pre>
     };
     const DAYS = ["Mon", "Tue", "Wed", "Thu", "Fri"];
     const DAY_ES = {"Lun":"Mon","Mar":"Tue","Mié":"Wed","Mie":"Wed","Jue":"Thu","Vie":"Fri"};
+    const SUBJECT_EN = {"Biología General":"General Biology","Cálculo Diferencial":"Differential Calculus","Estadística Aplicada":"Applied Statistics","Física I":"Physics I","Física II":"Physics II","Geometría Analítica":"Analytic Geometry","Historia de México":"Mexican History","Inglés para Ciencias":"English for Science","Introducción a la Computación":"Intro to Computing","Programación en Python":"Python Programming"};
+    function enSubject(name){ return SUBJECT_EN[name] || name; }
     const BLOCK_TIMES = {
       0: ["07:00", "07:50"], 1: ["08:00", "08:50"], 2: ["09:00", "09:50"], 3: ["10:00", "10:50"],
       4: ["11:00", "11:50"], 5: ["13:00", "13:50"], 6: ["14:00", "14:50"], 7: ["15:00", "15:50"], 8: ["16:00", "16:50"]
@@ -557,7 +559,7 @@ streamlit run streamlit_app.py</pre>
       } else if (rulesRaw && typeof rulesRaw === "object") {
         Object.keys(rulesRaw).forEach((k) => { hard_rules[k] = String(rulesRaw[k]); });
       }
-      const meetingsRaw = findKey(raw, ["best_meetings", "reuniones_mejor", "meetings", "reuniones", "best_schedule", "horario_mejor"]);
+      const meetingsRaw = findKey(raw, ["best_meetings", "reuniones_mejor", "meetings", "reuniones", "best_schedule", "schedule_mejor"]);
       const meetings = meetingsRaw && Array.isArray(meetingsRaw.meetings) ? meetingsRaw.meetings : asList(meetingsRaw);
       const technique_map = findKey(raw, ["technique_map", "mapa_tecnicas", "decision_map", "mapa_decision", "techniques", "tecnicas"]);
       const data_summary = asObj(findKey(raw, ["data_summary", "dataset", "datos", "resumen_datos", "instance", "instancia"]));
@@ -632,7 +634,7 @@ streamlit run streamlit_app.py</pre>
       const duration = Math.max(1, num(m.duration, 1));
       const times = BLOCK_TIMES[block] || ["", ""];
       const endTimes = BLOCK_TIMES[block + duration - 1] || ["", ""];
-      const subject = m.course_name || m.subject || m.course_id || m.group_id || "Session";
+      const subject = enSubject(m.course_name || m.subject || m.course_id || m.group_id || "Session");
       return {
         session_id: String(m.session_id || ""), group_name: String(m.group_name || m.group_id || ""),
         subject: String(subject), professor_name: String(m.professor_name || m.professor_id || ""),
@@ -688,8 +690,8 @@ streamlit run streamlit_app.py</pre>
       const runtime = num(view.metrics.runtime_s !== undefined ? view.metrics.runtime_s : view.metrics.tiempo_s);
       addKpi(parent, "Hard rules passed", checked ? String(checked) : "—", afterV === 0 && checked ? "Selected solution: 0 rule violations" : "deterministic check");
       addKpi(parent, "Violations before → after", hasResults ? beforeV + " → " + afterV : "—", "manual baseline vs. selected solution");
-      addKpi(parent, "Pareto front", view.front.length ? view.front.length + " alternativas" : "—", "non-dominated (6 objectives)");
-      addKpi(parent, "Tiempo de cómputo", runtime ? fmt(runtime, 1) + " s" : "—", "reproducible run (seed 42)");
+      addKpi(parent, "Pareto front", view.front.length ? view.front.length + " options" : "—", "non-dominated (6 objectives)");
+      addKpi(parent, "Runtime", runtime ? fmt(runtime, 1) + " s" : "—", "seed 42");
       const nRules = Object.keys(view.hard_rules).length || 30;
       ["ruleCount", "ruleCountFamilies"].forEach((id) => {
         const node = document.getElementById(id);
@@ -821,10 +823,10 @@ streamlit run streamlit_app.py</pre>
       const card = el("div", { class: "ml-card" + (uses === false ? " is-fallback" : "") });
       const state = uses === true ? "✅ Se usa el modelo de ML" : (uses === false ? "⚠️ Fallback al baseline" : "ℹ️ ML de demanda");
       const reason = uses === true
-        ? "El modelo reduce el MAE frente al baseline y su pronóstico alimenta el control de aforo."
+        ? "Model beats baseline MAE; forecast is used for capacity only."
         : (uses === false
-          ? "El modelo NO bajó el MAE frente al baseline: se descarta y se usa el pronóstico baseline (fallback)."
-          : "Ejecuta el pipeline para generar el pronóstico de demanda y su evaluación con corte temporal.");
+          ? "Model did not beat baseline MAE; baseline forecast is used (fallback)."
+          : "Run the pipeline to generate the demand forecast and holdout evaluation.");
       card.appendChild(el("strong", null, state));
       card.appendChild(el("div", null, "MAE modelo: " + (ml.mae_model !== undefined ? fmt(ml.mae_model) : "n/d") + " · MAE baseline: " + (ml.mae_baseline !== undefined ? fmt(ml.mae_baseline) : "n/d")));
       card.appendChild(el("p", { class: "muted" }, reason));
@@ -842,7 +844,7 @@ streamlit run streamlit_app.py</pre>
           " · MLP: " + fmt(dl.mae_dl) + " · R²: " + fmt(dl.r2_dl)));
         dlCard.appendChild(el("p", { class: "muted" }, String(dl.note || "")));
         if (dl.split_info) dlCard.appendChild(el("div", { class: "muted" },
-          String(dl.backend || "") + " · " + String(dl.split_info) + " · " + String(dl.n_samples || 0) + " horarios"));
+          String(dl.backend || "") + " · " + String(dl.split_info) + " · " + String(dl.n_samples || 0) + " schedules"));
         parent.appendChild(dlCard);
       }
     }
@@ -871,6 +873,22 @@ streamlit run streamlit_app.py</pre>
       professors.forEach((p) => addOption(docenteSelect, p, p));
 
       const cellMap = {};
+      function renderLegend(filtered) {
+        const src = (filtered && filtered.length) ? filtered : meetings;
+        const subjects = Array.from(new Set(src.map((m) => m.subject))).sort();
+        legend.replaceChildren();
+        [["Morning: 0–3",null],["Break: 4",null],["Afternoon: 5–8",null],["pref ✓/✕ preference",null]].forEach(([t])=>{
+          legend.appendChild(el("span",{class:"legend-item"},t));
+        });
+        subjects.slice(0, 12).forEach((s) => {
+          const item = el("span", { class: "legend-item" });
+          const sw = el("span", { class: "swatch" });
+          sw.style.backgroundColor = subjectColor(s);
+          item.appendChild(sw);
+          item.appendChild(document.createTextNode(s));
+          legend.appendChild(item);
+        });
+      }
       function draw() {
         const turn = turnoSelect ? turnoSelect.value : "All";
         const prof = docenteSelect ? docenteSelect.value : "All";
@@ -951,25 +969,12 @@ streamlit run streamlit_app.py</pre>
         }
         table.appendChild(tbody);
         grid.appendChild(table);
+        renderLegend(filtered);
       }
       turnoSelect.addEventListener("change", draw);
       docenteSelect.addEventListener("change", draw);
       draw();
 
-      const subjects = Array.from(new Set(meetings.map((m) => m.subject))).sort();
-      legend.replaceChildren();
-      legend.appendChild(el("span", { class: "legend-item" }, "Morning: blocks 0–3"));
-      legend.appendChild(el("span", { class: "legend-item" }, "Break/cleaning: block 4"));
-      legend.appendChild(el("span", { class: "legend-item" }, "Afternoon: blocks 5–8"));
-      legend.appendChild(el("span", { class: "legend-item" }, "pref ✓/✕ = teacher preference"));
-      subjects.slice(0, 10).forEach((s) => {
-        const item = el("span", { class: "legend-item" });
-        const sw = el("span", { class: "swatch" });
-        sw.style.backgroundColor = subjectColor(s);
-        item.appendChild(sw);
-        item.appendChild(el("span", null, s));
-        legend.appendChild(item);
-      });
     }
 
     function renderImpact() {
@@ -995,8 +1000,8 @@ streamlit run streamlit_app.py</pre>
         const relojRuns = detRuns.filter(r => String(r.modo||'').toLowerCase().indexOf('reloj') >= 0);
         const uniq = new Set(relojRuns.map(r => String(r.front_size) + '|' + String(r.hv_2d)));
         const items = [
-          [String(view.front.length || '—'), 'alternativas en el frente'],
-          [runs.length ? String(runs.length) : '4', 'MOEAs comparados (pymoo)'],
+          [String(view.front.length || '—'), 'options en el frente'],
+          [runs.length ? String(runs.length) : '4', 'MOEAs compared (pymoo)'],
           [(view.semillas && view.semillas.resumen && view.semillas.resumen.validas) ? (view.semillas.resumen.validas + '/' + (view.semillas.resumen.total||10)) : '10/10', 'semillas con 0 violations'],
           [evalRun ? '3/3' : '3/3', 'idénticas con presupuesto fijo']
         ];
@@ -1023,7 +1028,7 @@ streamlit run streamlit_app.py</pre>
           note.appendChild(mini);
         } else if (note) {
           note.replaceChildren();
-          note.appendChild(el('p',{class:'muted'}, '4 MOEAs comparados (NSGA-III/SMS-EMOAI/SMS-EMOA, RVEA, MOEA/D) con HV_2D ~0.5306 sobre la misma semilla factible.'));
+          note.appendChild(el('p',{class:'muted'}, '4 MOEAs compared (NSGA-III/SMS-EMOAI/SMS-EMOA, RVEA, MOEA/D) con HV_2D ~0.5306 sobre la misma semilla factible.'));
         }
       }
       const dmSeeds = document.getElementById('dmSeeds');
@@ -1157,7 +1162,7 @@ streamlit run streamlit_app.py</pre>
         else {
           detail.replaceChildren();
           detail.appendChild(el("h3", null, "Detalle de alternativa"));
-          detail.appendChild(el("p", { class: "muted" }, "Aún no hay datos del frente. Ejecuta el pipeline y build_site."));
+          detail.appendChild(el("p", { class: "muted" }, "No front data yet. Run the pipeline and build_site."));
         }
       }
       xSelect.addEventListener("change", draw);
@@ -1292,8 +1297,8 @@ streamlit run streamlit_app.py</pre>
 
       const seal = el("div", { class: "seal " + (valida === false ? "is-warn" : "is-ok") });
       seal.textContent = valida === false
-        ? "⚠️ Sin reparación válida: el resolutor reporta el diagnóstico sin inventar un horario."
-        : "✅ Sello de validez: solución reparada verificada contra las " + (Object.keys(view.hard_rules).length || 30) + " hard rules y con todas las sessions covered.";
+        ? "⚠️ No valid repair: solver reports diagnosis without inventing a schedule."
+        : "✅ Repaired solution verified against " + (Object.keys(view.hard_rules).length || 30) + " hard rules; all sessions covered.";
       parent.appendChild(seal);
 
       const incidentCard = el("div", { class: "card incident-card" });
@@ -1306,15 +1311,15 @@ streamlit run streamlit_app.py</pre>
         "Day: " + dayText,
         "Block: " + String(incidente.block !== undefined ? incidente.block : (incidente.block !== undefined ? incidente.block : "—")),
         "Goal: " + String(incidente.objetivo_id || "evento extra"),
-        "Duración: " + String(incidente.duracion !== undefined ? incidente.duracion : "—") + " block(s)"
+        "Duration: " + String(incidente.duracion !== undefined ? incidente.duracion : "—") + " block(s)"
       ].forEach((text) => chips.appendChild(el("span", { class: "chip" }, text)));
       incidentCard.appendChild(chips);
       if (incidente.descripcion) incidentCard.appendChild(el("p", { class: "muted" }, String(incidente.descripcion)));
       const stats = el("div", { class: "mini-stats" });
       [
         ["Movimientos", merged.movimientos !== undefined ? String(merged.movimientos) : String(cambios.length)],
-        ["Tiempo de reparación", merged.tiempo_s !== undefined ? fmt(merged.tiempo_s, 3) + " s" : "—"],
-        ["Sesiones cubiertas", merged.sesiones_cubiertas !== undefined ? String(merged.sesiones_cubiertas) : "—"]
+        ["Repair time", merged.tiempo_s !== undefined ? fmt(merged.tiempo_s, 3) + " s" : "—"],
+        ["Sessions cubiertas", merged.sessions_cubiertas !== undefined ? String(merged.sessions_cubiertas) : "—"]
       ].forEach(([label, value]) => {
         const box = el("div", { class: "mini-stat" });
         box.appendChild(el("span", { class: "muted" }, label));
@@ -1325,11 +1330,11 @@ streamlit run streamlit_app.py</pre>
       parent.appendChild(incidentCard);
 
       const diffCard = el("div", { class: "card table-card" });
-      diffCard.appendChild(el("h3", null, "Diff de sesiones movidas (before → after)"));
+      diffCard.appendChild(el("h3", null, "Diff de sessions movidas (before → after)"));
       const table = el("table", { class: "compact-table diff-table" });
       const head = el("thead");
       const hr = el("tr");
-      ["Sesión", "Group", "Before", "After"].forEach((h) => hr.appendChild(el("th", { scope: "col" }, h)));
+      ["Session", "Group", "Before", "After"].forEach((h) => hr.appendChild(el("th", { scope: "col" }, h)));
       head.appendChild(hr);
       table.appendChild(head);
       const tb = el("tbody");
@@ -1344,7 +1349,7 @@ streamlit run streamlit_app.py</pre>
       });
       if (!cambios.length) {
         const tr = el("tr");
-        tr.appendChild(el("td", { colspan: "4", class: "muted" }, "Sin sesiones movidas en este incidente."));
+        tr.appendChild(el("td", { colspan: "4", class: "muted" }, "Sin sessions movidas en este incidente."));
         tb.appendChild(tr);
       }
       table.appendChild(tb);
@@ -1355,9 +1360,9 @@ streamlit run streamlit_app.py</pre>
       affectedCard.appendChild(el("h3", null, "Afectados"));
       const affectedGrid = el("div", { class: "affected-grid" });
       chipList(affectedGrid, "Students", afectados.students);
-      chipList(affectedGrid, "Docentes", afectados.docentes);
+      chipList(affectedGrid, "Teachers", afectados.docentes);
       chipList(affectedGrid, "Rooms", afectados.rooms);
-      chipList(affectedGrid, "Sesiones", afectados.sesiones);
+      chipList(affectedGrid, "Sessions", afectados.sessions);
       affectedCard.appendChild(affectedGrid);
       if (merged.nota) affectedCard.appendChild(el("p", { class: "muted note" }, String(merged.nota)));
       parent.appendChild(affectedCard);
@@ -1442,7 +1447,7 @@ streamlit run streamlit_app.py</pre>
       const table = el("table", { class: "compact-table" });
       const head = el("thead");
       const hr = el("tr");
-      ["Factor", "Planteles", "Groups", "Sesiones", "Factible", "Frente", "Tiempo (s)", "Violations mejor", "Status", "Nota"].forEach((h) =>
+      ["Factor", "Planteles", "Groups", "Sessions", "Factible", "Frente", "Tiempo (s)", "Violations mejor", "Status", "Nota"].forEach((h) =>
         hr.appendChild(el("th", { scope: "col" }, h))
       );
       head.appendChild(hr);
@@ -1469,7 +1474,7 @@ streamlit run streamlit_app.py</pre>
       note.appendChild(el("strong", null, "Scope: "));
       note.appendChild(document.createTextNode(String(
         (asObj(findKey(raw, ["meta"])).metodo) ||
-        "Réplica de planteles independientes con recursos disjuntos; no simula un solo plantel gigante ni contención entre sites."
+        "Independent replicated campuses (disjoint resources); not one giant campus."
       )));
       parent.appendChild(note);
     }
@@ -1513,12 +1518,12 @@ streamlit run streamlit_app.py</pre>
       const verificados = Object.keys(cobertura).filter((k) => String(cobertura[k]).toLowerCase() === "verificado").length;
 
       parent.appendChild(el("div", { class: "note-box" },
-        "hallazgos informativos sobre datos públicos; no validación institucional; sin datos personales"));
+        "informational public-data findings; no institutional validation; no personal data"));
 
       const stats = el("div", { class: "mini-stats" });
       [
         ["Filas", String(filas)],
-        ["Filas válidas", String(filasValidas)],
+        ["Valid rows", String(filasValidas)],
         ["Hallazgos informativos", String(hallazgos.length)],
         ["Campos verificados", cobertura ? verificados + " de " + Object.keys(cobertura).length : "—"]
       ].forEach(([label, value]) => {
@@ -1531,7 +1536,7 @@ streamlit run streamlit_app.py</pre>
 
       const procFields = [
         ["URL", proc.fuente_url || proc.url],
-        ["Institución", proc.institucion],
+        ["Institution", proc.institucion],
         ["Documento", proc.documento],
         ["Fecha de consulta", proc.fecha_consulta || proc.fecha],
         ["Nota", proc.licencia_o_nota || proc.nota]
@@ -1587,7 +1592,7 @@ streamlit run streamlit_app.py</pre>
         });
         findingsCard.appendChild(makeSimpleTable(["Tipo", "Severidad", "Day", "Block", "Filas", "Detalle"], rows));
       } else {
-        findingsCard.appendChild(el("p", { class: "muted" }, "Sin hallazgos registrados en la fuente pública analizada."));
+        findingsCard.appendChild(el("p", { class: "muted" }, "No findings recorded in the analyzed public source."));
       }
       parent.appendChild(findingsCard);
 
@@ -1596,8 +1601,8 @@ streamlit run streamlit_app.py</pre>
       const scope = el("p", { class: "traceability" });
       scope.appendChild(el("strong", null, "Scope: "));
       scope.appendChild(document.createTextNode(
-        "los hallazgos describen únicamente el fragmento público consultado; no son fallos del optimizador, " +
-        "no constituyen validación institucional y estas filas no alimentan la instancia sintética del optimizador."
+        "findings describe only the consulted public fragment; not optimizer failures, " +
+        "not institutional validation; these rows do not feed the synthetic optimizer instance."
       ));
       parent.appendChild(scope);
     }
@@ -1606,7 +1611,7 @@ streamlit run streamlit_app.py</pre>
       "NSGA-III/SMS-EMOA": "sin referencias (baseline)",
       "NSGA-III/SMS-EMOAI": "21 direcciones fijas",
       "RVEA": "direcciones adaptativas",
-      "MOEA/D": "descomposición PBI"
+      "MOEA/D": "PBI decomposition"
     };
     function shortText(value, limit) {
       const text = String(value === undefined || value === null ? "" : value).replace(/\s+/g, " ").trim();
@@ -1699,7 +1704,7 @@ streamlit run streamlit_app.py</pre>
         sources.appendChild(el("h3", null, "Qué se verificó, por fuente (cada institución por separado)"));
         fuentes.forEach((f) => {
           sources.appendChild(sourceCard({
-            institucion: String(f.institucion || "Institución no declarada"),
+            institucion: String(f.institucion || "Institution no declarada"),
             documento: String(f.documento || "Documento público"),
             filas: f.filas,
             fecha_consulta: f.fecha_consulta,

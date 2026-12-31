@@ -1,7 +1,7 @@
 window.HORARIOS_DATA = {
   "summary": {
     "instance_id": "prepa-sintetica-42",
-    "instance_name": "Preparatoria Sintética de Dos Turnos · No-Clash Schedules",
+    "instance_name": "Preparatoria Sintética de Dos Shifts · No-Clash Schedules",
     "seed": 42,
     "counts": {
       "groups": 26,
@@ -18,7 +18,7 @@ window.HORARIOS_DATA = {
       "mae_model": 0.8043,
       "mae_baseline": 1.0,
       "uses_model": true,
-      "note": "El modelo supera a la baseline en el último periodo con corte temporal (MAE 0.80 frente a 1.00, mejora superior al 2 %); se pronostica con el modelo y se acota a matrículas enteras factibles.",
+      "note": "El modelo supera a la baseline en el último periodo con temporal holdout (MAE 0.80 frente a 1.00, besta superior al 2 %); se pronostica con el modelo y se acota a feasible integer enrollment.",
       "split_info": "Corte temporal: entrena con 2025-1, 2025-2, 2026-1 (105 filas) y evalúa en 2026-2 (35 filas); 16 features; modelo LightGBM.",
       "feature_importance": [
         [
@@ -78,11 +78,11 @@ window.HORARIOS_DATA = {
           0.0
         ],
         [
-          "turno_M",
+          "shift_M",
           0.0
         ],
         [
-          "turno_V",
+          "shift_V",
           0.0
         ]
       ]
@@ -161,7 +161,7 @@ window.HORARIOS_DATA = {
         "eficiencia_salas": 0.00265,
         "fragilidad": 0.00348
       },
-      "note": "Con este conjunto de horarios el MLP no supera a LightGBM (MAE 0.0049 vs 0.0046); se descarta para evaluación y se usa LightGBM/el cómputo exacto. DL sí conviene con muchas escuelas, grafos grandes y etiquetas reales de calidad, no con una sola instancia sintética."
+      "note": "Con este conjunto de schedules el MLP no supera a LightGBM (MAE 0.0049 vs 0.0046); se descarta para evaluación y se usa LightGBM/el cómputo exacto. DL sí conviene con muchas escuelas, grafos grandes y etiquetas reales de calidad, no con una sola instancia sintética."
     },
     "optimization": {
       "evaluations": 152,
@@ -192,36 +192,36 @@ window.HORARIOS_DATA = {
         "valid": false,
         "total_violations": 485,
         "counts": {
-          "H01": 0,
-          "H02": 0,
-          "H03": 42,
-          "H04": 42,
-          "H05": 5,
-          "H06": 6,
-          "H07": 12,
-          "H08": 9,
-          "H09": 1,
-          "H10": 3,
-          "H11": 0,
-          "H12": 2,
-          "H13": 1,
-          "H14": 310,
-          "H15": 0,
-          "H16": 30,
-          "H17": 12,
-          "H18": 0,
-          "H19": 0,
-          "H20": 0,
-          "H21": 0,
-          "H22": 5,
-          "H23": 0,
-          "H24": 0,
-          "H25": 0,
-          "H26": 0,
-          "H27": 5,
-          "H28": 0,
-          "H29": 0,
-          "H30": 0
+          "H01": "Each catalog session is assigned exactly once with valid day, block, duration, and references.",
+          "H02": "No room has two simultaneous sessions on the same day (including 2-block sessions).",
+          "H03": "No teacher teaches two simultaneous sessions on the same day (including 2-block sessions).",
+          "H04": "No group has two simultaneous sessions on the same day (including 2-block sessions).",
+          "H05": "Room capacity is >= expected group enrollment (forecast or group.enrollment).",
+          "H06": "Required course equipment is present in the assigned room.",
+          "H07": "A needs_lab session uses a lab room with required lab equipment and 2 contiguous blocks; non-lab courses do not use lab rooms.",
+          "H08": "No teacher session falls in unavailable blocks.",
+          "H09": "Teacher load does not exceed max_blocks_day or max_blocks_week.",
+          "H10": "No session is scheduled during an applicable SchoolEvent (all, group shift, or group_ids).",
+          "H11": "Each session uses only blocks in TURNS[group.shift] and never block 4.",
+          "H12": "Shift buffer: a room cannot chain an M session ending at block 3 with a V session starting at block 5.",
+          "H13": "A teacher does not change buildings between consecutive blocks on the same day.",
+          "H14": "No student appears in two simultaneous sessions derived from group.student_ids.",
+          "H15": "No student exceeds 6 class blocks in the same day.",
+          "H16": "If a student needs_accessible, all their sessions are in accessible rooms.",
+          "H17": "At least 1 free room cushion per building and compatible teaching block.",
+          "H18": "A 2-block session does not cross block 4 and does not change shift.",
+          "H19": "Every group in semester > 1 has its track courses (Course.prerequisites) in the catalog.",
+          "H20": "No group is taught in a shift different from its students' shift.",
+          "H21": "Expected enrollment meets min_enrollment to keep the group open.",
+          "H22": "Teacher exists in catalog and does not make 2+ building changes in a day.",
+          "H23": "Room shift is compatible with the group shift.",
+          "H24": "No group has more than 3 sessions on the same day.",
+          "H25": "3rd-semester groups have at least one day with no class.",
+          "H26": "Block 4 (meal/cleaning break) remains free of classes.",
+          "H27": "No room exceeds 6 occupied teaching blocks in the same day.",
+          "H28": "Every teacher has at least one day with no class in the week.",
+          "H29": "1st-semester students do not change buildings in consecutive blocks on the same day.",
+          "H30": "No lab room delivers more than 2 lab sessions on the same day."
         },
         "hard_checked": 30,
         "raw_objectives": {
@@ -246,36 +246,36 @@ window.HORARIOS_DATA = {
         "valid": true,
         "total_violations": 0,
         "counts": {
-          "H01": 0,
-          "H02": 0,
-          "H03": 0,
-          "H04": 0,
-          "H05": 0,
-          "H06": 0,
-          "H07": 0,
-          "H08": 0,
-          "H09": 0,
-          "H10": 0,
-          "H11": 0,
-          "H12": 0,
-          "H13": 0,
-          "H14": 0,
-          "H15": 0,
-          "H16": 0,
-          "H17": 0,
-          "H18": 0,
-          "H19": 0,
-          "H20": 0,
-          "H21": 0,
-          "H22": 0,
-          "H23": 0,
-          "H24": 0,
-          "H25": 0,
-          "H26": 0,
-          "H27": 0,
-          "H28": 0,
-          "H29": 0,
-          "H30": 0
+          "H01": "Each catalog session is assigned exactly once with valid day, block, duration, and references.",
+          "H02": "No room has two simultaneous sessions on the same day (including 2-block sessions).",
+          "H03": "No teacher teaches two simultaneous sessions on the same day (including 2-block sessions).",
+          "H04": "No group has two simultaneous sessions on the same day (including 2-block sessions).",
+          "H05": "Room capacity is >= expected group enrollment (forecast or group.enrollment).",
+          "H06": "Required course equipment is present in the assigned room.",
+          "H07": "A needs_lab session uses a lab room with required lab equipment and 2 contiguous blocks; non-lab courses do not use lab rooms.",
+          "H08": "No teacher session falls in unavailable blocks.",
+          "H09": "Teacher load does not exceed max_blocks_day or max_blocks_week.",
+          "H10": "No session is scheduled during an applicable SchoolEvent (all, group shift, or group_ids).",
+          "H11": "Each session uses only blocks in TURNS[group.shift] and never block 4.",
+          "H12": "Shift buffer: a room cannot chain an M session ending at block 3 with a V session starting at block 5.",
+          "H13": "A teacher does not change buildings between consecutive blocks on the same day.",
+          "H14": "No student appears in two simultaneous sessions derived from group.student_ids.",
+          "H15": "No student exceeds 6 class blocks in the same day.",
+          "H16": "If a student needs_accessible, all their sessions are in accessible rooms.",
+          "H17": "At least 1 free room cushion per building and compatible teaching block.",
+          "H18": "A 2-block session does not cross block 4 and does not change shift.",
+          "H19": "Every group in semester > 1 has its track courses (Course.prerequisites) in the catalog.",
+          "H20": "No group is taught in a shift different from its students' shift.",
+          "H21": "Expected enrollment meets min_enrollment to keep the group open.",
+          "H22": "Teacher exists in catalog and does not make 2+ building changes in a day.",
+          "H23": "Room shift is compatible with the group shift.",
+          "H24": "No group has more than 3 sessions on the same day.",
+          "H25": "3rd-semester groups have at least one day with no class.",
+          "H26": "Block 4 (meal/cleaning break) remains free of classes.",
+          "H27": "No room exceeds 6 occupied teaching blocks in the same day.",
+          "H28": "Every teacher has at least one day with no class in the week.",
+          "H29": "1st-semester students do not change buildings in consecutive blocks on the same day.",
+          "H30": "No lab room delivers more than 2 lab sessions on the same day."
         },
         "hard_checked": 30,
         "raw_objectives": {
@@ -309,46 +309,46 @@ window.HORARIOS_DATA = {
         "when_not_to_use": "Do not use as the final decision when data is scarce/noisy, no time validation, or it cannot beat the baseline."
       },
       {
-        "stage": "Construcción de un horario factible",
+        "stage": "Construcción de un schedule factible",
         "technique": "CP-SAT (programación por restricciones con OR-Tools)",
-        "why_use": "Resuelve de una vez las decenas de reglas duras (aulas, docentes, laboratorios, turnos y eventos) y garantiza una semilla válida.",
-        "when_not_to_use": "Si la instancia crece tanto que el solver agota el tiempo sin solución o las reglas cambian en cada corrida; ahí conviene descomponer o relajar restricciones."
+        "why_use": "Resuelve de una vez las decenas de rules duras (rooms, teachers, laboratorios, shifts y eventos) y garantiza una semilla válida.",
+        "when_not_to_use": "Si la instancia crece tanto que el solver agota el tiempo sin solution o las rules cambian en cada corrida; ahí conviene descomponer o relajar restricciones."
       },
       {
-        "stage": "Reparación y mejora local",
+        "stage": "Reparación y besta local",
         "technique": "LNS (búsqueda de vecindarios grandes)",
-        "why_use": "Desarma y reasigna grupos de sesiones manteniendo la factibilidad para mejorar objetivos sin romper ninguna regla dura.",
-        "when_not_to_use": "Si no hay todavía un horario factible que reparar o revalidar cada movimiento cuesta más que la mejora obtenida."
+        "why_use": "Desarma y reasigna groups de sessions manteniendo la factibilidad para bestar objetivos sin romper ninguna rule dura.",
+        "when_not_to_use": "Si no hay todavía un schedule factible que reparar o revalidar cada movimiento cuesta más que la besta obtenida."
       },
       {
         "stage": "Exploración de compromisos",
         "technique": "MOEA (NSGA-III/SMS-EMOA)",
-        "why_use": "Busca un frente de soluciones no dominadas para que el decisor elija entre menos huecos, menos traslados y más preferencias docentes.",
+        "why_use": "Busca un frente de soluciones no dominadas para que el decisor elija entre menos huecos, menos traslados y más preferencias teachers.",
         "when_not_to_use": "Si solo importa un único objetivo o se necesita una respuesta inmediata; un método voraz o un solo CP-SAT resuelve más barato."
       },
       {
         "stage": "Surrogate de evaluación multiobjetivo (DL medido)",
         "technique": "DL: MLP 2 capas con retropropagación y Adam (NumPy)",
-        "why_use": "Entrena sobre horarios candidatos reales del optimizador para estimar los 6 objetivos y se compite contra LightGBM y la media en un corte de validación; si gana con margen, acelera el filtrado del MOEA.",
+        "why_use": "Entrena sobre schedules candidatos reales del optimizador para estimar los 6 objetivos y se compite contra LightGBM y la media en un corte de validación; si gana con margen, acelera el filtrado del MOEA.",
         "when_not_to_use": "Cuando no supera a LightGBM en el corte de validación (medición real en data/results.json) o no hay suficientes instancias etiquetadas; entonces se usa cómputo exacto y se documenta el resultado negativo."
       },
       {
         "stage": "Política secuencial de asignación",
         "technique": "RL (aprendizaje por refuerzo)",
         "why_use": "Aprendería a decidir asignación tras asignación con retroalimentación de restricciones y objetivos en entornos dinámicos.",
-        "when_not_to_use": "Cuando las reglas son conocidas y estáticas y el espacio es discreto: requiere miles de episodios y no da garantías de factibilidad, a diferencia de CP-SAT."
+        "when_not_to_use": "Cuando las rules son conocidas y estáticas y el espacio es discreto: requiere miles de episodios y no da garantías de factibilidad, a diferencia de CP-SAT."
       },
       {
         "stage": "Explicación y apoyo al decisor",
         "technique": "LLM (lenguaje natural, solo narración)",
         "why_use": "Traduce el frente de Pareto, las violaciones y los compromisos a español llano para que el usuario entienda los resultados.",
-        "when_not_to_use": "Nunca para calcular horarios ni certificar factibilidad: puede inventar reglas o números. El código calcula, el LLM solo narra."
+        "when_not_to_use": "Nunca para calcular schedules ni certificar factibilidad: puede inventar rules o números. El código calcula, el LLM solo narra."
       }
     ]
   },
   "metadata": {
     "instance_id": "prepa-sintetica-42",
-    "instance_name": "Preparatoria Sintética de Dos Turnos · No-Clash Schedules",
+    "instance_name": "Preparatoria Sintética de Dos Shifts · No-Clash Schedules",
     "seed": 42
   },
   "data_summary": {
@@ -452,15 +452,15 @@ window.HORARIOS_DATA = {
         0.0
       ],
       [
-        "turno_M",
+        "shift_M",
         0.0
       ],
       [
-        "turno_V",
+        "shift_V",
         0.0
       ]
     ],
-    "note": "El modelo supera a la baseline en el último periodo con corte temporal (MAE 0.80 frente a 1.00, mejora superior al 2 %); se pronostica con el modelo y se acota a matrículas enteras factibles.",
+    "note": "El modelo supera a la baseline en el último periodo con temporal holdout (MAE 0.80 frente a 1.00, besta superior al 2 %); se pronostica con el modelo y se acota a feasible integer enrollment.",
     "split_info": "Corte temporal: entrena con 2025-1, 2025-2, 2026-1 (105 filas) y evalúa en 2026-2 (35 filas); 16 features; modelo LightGBM."
   },
   "ml": {
@@ -553,15 +553,15 @@ window.HORARIOS_DATA = {
         0.0
       ],
       [
-        "turno_M",
+        "shift_M",
         0.0
       ],
       [
-        "turno_V",
+        "shift_V",
         0.0
       ]
     ],
-    "note": "El modelo supera a la baseline en el último periodo con corte temporal (MAE 0.80 frente a 1.00, mejora superior al 2 %); se pronostica con el modelo y se acota a matrículas enteras factibles.",
+    "note": "El modelo supera a la baseline en el último periodo con temporal holdout (MAE 0.80 frente a 1.00, besta superior al 2 %); se pronostica con el modelo y se acota a feasible integer enrollment.",
     "split_info": "Corte temporal: entrena con 2025-1, 2025-2, 2026-1 (105 filas) y evalúa en 2026-2 (35 filas); 16 features; modelo LightGBM."
   },
   "dl": {
@@ -638,7 +638,7 @@ window.HORARIOS_DATA = {
       "eficiencia_salas": 0.00265,
       "fragilidad": 0.00348
     },
-    "note": "Con este conjunto de horarios el MLP no supera a LightGBM (MAE 0.0049 vs 0.0046); se descarta para evaluación y se usa LightGBM/el cómputo exacto. DL sí conviene con muchas escuelas, grafos grandes y etiquetas reales de calidad, no con una sola instancia sintética."
+    "note": "Con este conjunto de schedules el MLP no supera a LightGBM (MAE 0.0049 vs 0.0046); se descarta para evaluación y se usa LightGBM/el cómputo exacto. DL sí conviene con muchas escuelas, grafos grandes y etiquetas reales de calidad, no con una sola instancia sintética."
   },
   "optimization": {
     "evaluations": 152,
@@ -682,77 +682,77 @@ window.HORARIOS_DATA = {
       "when_not_to_use": "Do not use as the final decision when data is scarce/noisy, no time validation, or it cannot beat the baseline."
     },
     {
-      "stage": "Construcción de un horario factible",
+      "stage": "Construcción de un schedule factible",
       "technique": "CP-SAT (programación por restricciones con OR-Tools)",
-      "why_use": "Resuelve de una vez las decenas de reglas duras (aulas, docentes, laboratorios, turnos y eventos) y garantiza una semilla válida.",
-      "when_not_to_use": "Si la instancia crece tanto que el solver agota el tiempo sin solución o las reglas cambian en cada corrida; ahí conviene descomponer o relajar restricciones."
+      "why_use": "Resuelve de una vez las decenas de rules duras (rooms, teachers, laboratorios, shifts y eventos) y garantiza una semilla válida.",
+      "when_not_to_use": "Si la instancia crece tanto que el solver agota el tiempo sin solution o las rules cambian en cada corrida; ahí conviene descomponer o relajar restricciones."
     },
     {
-      "stage": "Reparación y mejora local",
+      "stage": "Reparación y besta local",
       "technique": "LNS (búsqueda de vecindarios grandes)",
-      "why_use": "Desarma y reasigna grupos de sesiones manteniendo la factibilidad para mejorar objetivos sin romper ninguna regla dura.",
-      "when_not_to_use": "Si no hay todavía un horario factible que reparar o revalidar cada movimiento cuesta más que la mejora obtenida."
+      "why_use": "Desarma y reasigna groups de sessions manteniendo la factibilidad para bestar objetivos sin romper ninguna rule dura.",
+      "when_not_to_use": "Si no hay todavía un schedule factible que reparar o revalidar cada movimiento cuesta más que la besta obtenida."
     },
     {
       "stage": "Exploración de compromisos",
       "technique": "MOEA (NSGA-III/SMS-EMOA)",
-      "why_use": "Busca un frente de soluciones no dominadas para que el decisor elija entre menos huecos, menos traslados y más preferencias docentes.",
+      "why_use": "Busca un frente de soluciones no dominadas para que el decisor elija entre menos huecos, menos traslados y más preferencias teachers.",
       "when_not_to_use": "Si solo importa un único objetivo o se necesita una respuesta inmediata; un método voraz o un solo CP-SAT resuelve más barato."
     },
     {
       "stage": "Surrogate de evaluación multiobjetivo (DL medido)",
       "technique": "DL: MLP 2 capas con retropropagación y Adam (NumPy)",
-      "why_use": "Entrena sobre horarios candidatos reales del optimizador para estimar los 6 objetivos y se compite contra LightGBM y la media en un corte de validación; si gana con margen, acelera el filtrado del MOEA.",
+      "why_use": "Entrena sobre schedules candidatos reales del optimizador para estimar los 6 objetivos y se compite contra LightGBM y la media en un corte de validación; si gana con margen, acelera el filtrado del MOEA.",
       "when_not_to_use": "Cuando no supera a LightGBM en el corte de validación (medición real en data/results.json) o no hay suficientes instancias etiquetadas; entonces se usa cómputo exacto y se documenta el resultado negativo."
     },
     {
       "stage": "Política secuencial de asignación",
       "technique": "RL (aprendizaje por refuerzo)",
       "why_use": "Aprendería a decidir asignación tras asignación con retroalimentación de restricciones y objetivos en entornos dinámicos.",
-      "when_not_to_use": "Cuando las reglas son conocidas y estáticas y el espacio es discreto: requiere miles de episodios y no da garantías de factibilidad, a diferencia de CP-SAT."
+      "when_not_to_use": "Cuando las rules son conocidas y estáticas y el espacio es discreto: requiere miles de episodios y no da garantías de factibilidad, a diferencia de CP-SAT."
     },
     {
       "stage": "Explicación y apoyo al decisor",
       "technique": "LLM (lenguaje natural, solo narración)",
       "why_use": "Traduce el frente de Pareto, las violaciones y los compromisos a español llano para que el usuario entienda los resultados.",
-      "when_not_to_use": "Nunca para calcular horarios ni certificar factibilidad: puede inventar reglas o números. El código calcula, el LLM solo narra."
+      "when_not_to_use": "Nunca para calcular schedules ni certificar factibilidad: puede inventar rules o números. El código calcula, el LLM solo narra."
     }
   ],
   "hard_rules": {
-    "H01": "Cada sesión del catálogo se asigna exactamente una vez con día, bloque, duración y referencias válidos.",
-    "H02": "Ninguna sala tiene dos sesiones simultáneas en un mismo día (incluye sesiones de 2 bloques).",
-    "H03": "Ningún docente imparte dos sesiones simultáneas en un mismo día (incluye sesiones de 2 bloques).",
-    "H04": "Ningún grupo tiene dos sesiones simultáneas en un mismo día (incluye sesiones de 2 bloques).",
-    "H05": "El aforo de la sala es mayor o igual que la matrícula esperada del grupo (forecast o group.enrollment).",
-    "H06": "El equipo académico requerido por el curso está presente en la sala asignada.",
-    "H07": "Una sesión needs_lab usa aula de laboratorio con su equipo y 2 bloques contiguos; ninguna sesión de curso sin laboratorio usa aula de laboratorio.",
-    "H08": "Ninguna sesión de un docente cae en sus bloques unavailable.",
-    "H09": "La carga de un docente no supera max_blocks_day ni max_blocks_week.",
-    "H10": "Ninguna sesión se programa durante un SchoolEvent aplicable (all, turno del grupo o group_ids).",
-    "H11": "Cada sesión usa únicamente bloques de TURNS[group.turno] y nunca el bloque 4.",
-    "H12": "Buffer entre turnos: una sala no encadena sesión M que termina en bloque 3 con sesión V que inicia en bloque 5.",
-    "H13": "Un docente no cambia de edificio entre sesiones en bloques consecutivos del mismo día.",
-    "H14": "Ningún alumno aparece en dos sesiones simultáneas derivadas de group.student_ids.",
-    "H15": "Ningún alumno supera 6 bloques lectivos en un mismo día.",
-    "H16": "Si un alumno needs_accessible, todas sus sesiones ocurren en aulas accessible.",
-    "H17": "Colchón de al menos 1 aula libre por edificio y bloque lectivo compatible.",
-    "H18": "Una sesión de 2 bloques no cruza el bloque 4 ni cambia de turno.",
-    "H19": "Todo grupo de semestre > 1 tiene en el catálogo los cursos de su tronco (Course.prerequisites).",
-    "H20": "Ningún grupo se imparte en un turno distinto al de sus alumnos.",
-    "H21": "La matrícula esperada alcanza min_enrollment para mantener abierto el grupo.",
-    "H22": "El docente pertenece al catálogo y no acumula 2 o más cambios de edificio en un día.",
-    "H23": "La sala tiene turno compatible con el turno del grupo.",
-    "H24": "Ningún grupo tiene más de 3 sesiones en un mismo día.",
-    "H25": "Los grupos de 3er semestre tienen al menos un día sin clase.",
-    "H26": "El bloque 4 (receso de comida y limpieza) permanece libre de clases.",
-    "H27": "Ninguna sala supera 6 bloques lectivos ocupados en un mismo día.",
-    "H28": "Todo docente tiene al menos un día sin clase en la semana.",
-    "H29": "Los alumnos de 1er semestre no cambian de edificio en bloques consecutivos del mismo día.",
-    "H30": "Ningún aula de laboratorio imparte más de 2 sesiones de laboratorio en un mismo día."
+    "H01": "Each catalog session is assigned exactly once with valid day, block, duration, and references.",
+    "H02": "No room has two simultaneous sessions on the same day (including 2-block sessions).",
+    "H03": "No teacher teaches two simultaneous sessions on the same day (including 2-block sessions).",
+    "H04": "No group has two simultaneous sessions on the same day (including 2-block sessions).",
+    "H05": "Room capacity is >= expected group enrollment (forecast or group.enrollment).",
+    "H06": "Required course equipment is present in the assigned room.",
+    "H07": "A needs_lab session uses a lab room with required lab equipment and 2 contiguous blocks; non-lab courses do not use lab rooms.",
+    "H08": "No teacher session falls in unavailable blocks.",
+    "H09": "Teacher load does not exceed max_blocks_day or max_blocks_week.",
+    "H10": "No session is scheduled during an applicable SchoolEvent (all, group shift, or group_ids).",
+    "H11": "Each session uses only blocks in TURNS[group.shift] and never block 4.",
+    "H12": "Shift buffer: a room cannot chain an M session ending at block 3 with a V session starting at block 5.",
+    "H13": "A teacher does not change buildings between consecutive blocks on the same day.",
+    "H14": "No student appears in two simultaneous sessions derived from group.student_ids.",
+    "H15": "No student exceeds 6 class blocks in the same day.",
+    "H16": "If a student needs_accessible, all their sessions are in accessible rooms.",
+    "H17": "At least 1 free room cushion per building and compatible teaching block.",
+    "H18": "A 2-block session does not cross block 4 and does not change shift.",
+    "H19": "Every group in semester > 1 has its track courses (Course.prerequisites) in the catalog.",
+    "H20": "No group is taught in a shift different from its students' shift.",
+    "H21": "Expected enrollment meets min_enrollment to keep the group open.",
+    "H22": "Teacher exists in catalog and does not make 2+ building changes in a day.",
+    "H23": "Room shift is compatible with the group shift.",
+    "H24": "No group has more than 3 sessions on the same day.",
+    "H25": "3rd-semester groups have at least one day with no class.",
+    "H26": "Block 4 (meal/cleaning break) remains free of classes.",
+    "H27": "No room exceeds 6 occupied teaching blocks in the same day.",
+    "H28": "Every teacher has at least one day with no class in the week.",
+    "H29": "1st-semester students do not change buildings in consecutive blocks on the same day.",
+    "H30": "No lab room delivers more than 2 lab sessions on the same day."
   },
   "objective_names": [
     "huecos_alumno",
-    "preferencias_docente",
+    "preferencias_teacher",
     "traslados",
     "equidad_carga",
     "eficiencia_salas",
@@ -1695,9 +1695,9 @@ window.HORARIOS_DATA = {
       "group_name": "G03",
       "turno": "M",
       "professor_id": "P09",
-      "professor_name": "Docente 09",
+      "professor_name": "Teacher 09",
       "room_id": "A-103",
-      "room_name": "Aula A-103",
+      "room_name": "Room A-103",
       "building": "A",
       "day": 0,
       "day_name": "Lun",
@@ -1720,9 +1720,9 @@ window.HORARIOS_DATA = {
       "group_name": "G10",
       "turno": "M",
       "professor_id": "P06",
-      "professor_name": "Docente 06",
+      "professor_name": "Teacher 06",
       "room_id": "B-202",
-      "room_name": "Aula B-202",
+      "room_name": "Room B-202",
       "building": "B",
       "day": 0,
       "day_name": "Lun",
@@ -1745,9 +1745,9 @@ window.HORARIOS_DATA = {
       "group_name": "G08",
       "turno": "M",
       "professor_id": "P10",
-      "professor_name": "Docente 10",
+      "professor_name": "Teacher 10",
       "room_id": "L-103",
-      "room_name": "Aula L-103",
+      "room_name": "Room L-103",
       "building": "L",
       "day": 0,
       "day_name": "Lun",
@@ -1770,9 +1770,9 @@ window.HORARIOS_DATA = {
       "group_name": "G03",
       "turno": "M",
       "professor_id": "P09",
-      "professor_name": "Docente 09",
+      "professor_name": "Teacher 09",
       "room_id": "A-103",
-      "room_name": "Aula A-103",
+      "room_name": "Room A-103",
       "building": "A",
       "day": 0,
       "day_name": "Lun",
@@ -1795,9 +1795,9 @@ window.HORARIOS_DATA = {
       "group_name": "G25",
       "turno": "M",
       "professor_id": "P01",
-      "professor_name": "Docente 01",
+      "professor_name": "Teacher 01",
       "room_id": "B-202",
-      "room_name": "Aula B-202",
+      "room_name": "Room B-202",
       "building": "B",
       "day": 0,
       "day_name": "Lun",
@@ -1820,9 +1820,9 @@ window.HORARIOS_DATA = {
       "group_name": "G10",
       "turno": "M",
       "professor_id": "P06",
-      "professor_name": "Docente 06",
+      "professor_name": "Teacher 06",
       "room_id": "B-202",
-      "room_name": "Aula B-202",
+      "room_name": "Room B-202",
       "building": "B",
       "day": 0,
       "day_name": "Lun",
@@ -1845,7 +1845,7 @@ window.HORARIOS_DATA = {
       "group_name": "G07",
       "turno": "M",
       "professor_id": "P07",
-      "professor_name": "Docente 07",
+      "professor_name": "Teacher 07",
       "room_id": "L-101",
       "room_name": "Laboratorio de Química",
       "building": "L",
@@ -1870,9 +1870,9 @@ window.HORARIOS_DATA = {
       "group_name": "G04",
       "turno": "M",
       "professor_id": "P12",
-      "professor_name": "Docente 12",
+      "professor_name": "Teacher 12",
       "room_id": "A-104",
-      "room_name": "Aula A-104",
+      "room_name": "Room A-104",
       "building": "A",
       "day": 0,
       "day_name": "Lun",
@@ -1895,9 +1895,9 @@ window.HORARIOS_DATA = {
       "group_name": "G09",
       "turno": "M",
       "professor_id": "P03",
-      "professor_name": "Docente 03",
+      "professor_name": "Teacher 03",
       "room_id": "B-202",
-      "room_name": "Aula B-202",
+      "room_name": "Room B-202",
       "building": "B",
       "day": 0,
       "day_name": "Lun",
@@ -1920,9 +1920,9 @@ window.HORARIOS_DATA = {
       "group_name": "G24",
       "turno": "V",
       "professor_id": "P12",
-      "professor_name": "Docente 12",
+      "professor_name": "Teacher 12",
       "room_id": "A-103",
-      "room_name": "Aula A-103",
+      "room_name": "Room A-103",
       "building": "A",
       "day": 0,
       "day_name": "Lun",
@@ -1945,9 +1945,9 @@ window.HORARIOS_DATA = {
       "group_name": "G12",
       "turno": "V",
       "professor_id": "P01",
-      "professor_name": "Docente 01",
+      "professor_name": "Teacher 01",
       "room_id": "A-103",
-      "room_name": "Aula A-103",
+      "room_name": "Room A-103",
       "building": "A",
       "day": 0,
       "day_name": "Lun",
@@ -1970,9 +1970,9 @@ window.HORARIOS_DATA = {
       "group_name": "G16",
       "turno": "V",
       "professor_id": "P02",
-      "professor_name": "Docente 02",
+      "professor_name": "Teacher 02",
       "room_id": "B-202",
-      "room_name": "Aula B-202",
+      "room_name": "Room B-202",
       "building": "B",
       "day": 0,
       "day_name": "Lun",
@@ -1995,9 +1995,9 @@ window.HORARIOS_DATA = {
       "group_name": "G21",
       "turno": "V",
       "professor_id": "P06",
-      "professor_name": "Docente 06",
+      "professor_name": "Teacher 06",
       "room_id": "B-204",
-      "room_name": "Aula B-204",
+      "room_name": "Room B-204",
       "building": "B",
       "day": 0,
       "day_name": "Lun",
@@ -2020,9 +2020,9 @@ window.HORARIOS_DATA = {
       "group_name": "G12",
       "turno": "V",
       "professor_id": "P01",
-      "professor_name": "Docente 01",
+      "professor_name": "Teacher 01",
       "room_id": "A-103",
-      "room_name": "Aula A-103",
+      "room_name": "Room A-103",
       "building": "A",
       "day": 0,
       "day_name": "Lun",
@@ -2045,9 +2045,9 @@ window.HORARIOS_DATA = {
       "group_name": "G17",
       "turno": "V",
       "professor_id": "P05",
-      "professor_name": "Docente 05",
+      "professor_name": "Teacher 05",
       "room_id": "B-204",
-      "room_name": "Aula B-204",
+      "room_name": "Room B-204",
       "building": "B",
       "day": 0,
       "day_name": "Lun",
@@ -2070,9 +2070,9 @@ window.HORARIOS_DATA = {
       "group_name": "G19",
       "turno": "V",
       "professor_id": "P10",
-      "professor_name": "Docente 10",
+      "professor_name": "Teacher 10",
       "room_id": "B-202",
-      "room_name": "Aula B-202",
+      "room_name": "Room B-202",
       "building": "B",
       "day": 0,
       "day_name": "Lun",
@@ -2095,9 +2095,9 @@ window.HORARIOS_DATA = {
       "group_name": "G21",
       "turno": "V",
       "professor_id": "P06",
-      "professor_name": "Docente 06",
+      "professor_name": "Teacher 06",
       "room_id": "B-204",
-      "room_name": "Aula B-204",
+      "room_name": "Room B-204",
       "building": "B",
       "day": 0,
       "day_name": "Lun",
@@ -2120,9 +2120,9 @@ window.HORARIOS_DATA = {
       "group_name": "G11",
       "turno": "M",
       "professor_id": "P11",
-      "professor_name": "Docente 11",
+      "professor_name": "Teacher 11",
       "room_id": "A-103",
-      "room_name": "Aula A-103",
+      "room_name": "Room A-103",
       "building": "A",
       "day": 1,
       "day_name": "Mar",
@@ -2145,7 +2145,7 @@ window.HORARIOS_DATA = {
       "group_name": "G02",
       "turno": "M",
       "professor_id": "P04",
-      "professor_name": "Docente 04",
+      "professor_name": "Teacher 04",
       "room_id": "L-101",
       "room_name": "Laboratorio de Química",
       "building": "L",
@@ -2170,7 +2170,7 @@ window.HORARIOS_DATA = {
       "group_name": "G23",
       "turno": "M",
       "professor_id": "P14",
-      "professor_name": "Docente 14",
+      "professor_name": "Teacher 14",
       "room_id": "L-102",
       "room_name": "Laboratorio de Cómputo",
       "building": "L",
@@ -2195,9 +2195,9 @@ window.HORARIOS_DATA = {
       "group_name": "G01",
       "turno": "M",
       "professor_id": "P01",
-      "professor_name": "Docente 01",
+      "professor_name": "Teacher 01",
       "room_id": "A-103",
-      "room_name": "Aula A-103",
+      "room_name": "Room A-103",
       "building": "A",
       "day": 1,
       "day_name": "Mar",
@@ -2220,9 +2220,9 @@ window.HORARIOS_DATA = {
       "group_name": "G26",
       "turno": "V",
       "professor_id": "P09",
-      "professor_name": "Docente 09",
+      "professor_name": "Teacher 09",
       "room_id": "B-202",
-      "room_name": "Aula B-202",
+      "room_name": "Room B-202",
       "building": "B",
       "day": 1,
       "day_name": "Mar",
@@ -2245,7 +2245,7 @@ window.HORARIOS_DATA = {
       "group_name": "G15",
       "turno": "V",
       "professor_id": "P13",
-      "professor_name": "Docente 13",
+      "professor_name": "Teacher 13",
       "room_id": "L-102",
       "room_name": "Laboratorio de Cómputo",
       "building": "L",
@@ -2270,9 +2270,9 @@ window.HORARIOS_DATA = {
       "group_name": "G20",
       "turno": "V",
       "professor_id": "P03",
-      "professor_name": "Docente 03",
+      "professor_name": "Teacher 03",
       "room_id": "A-103",
-      "room_name": "Aula A-103",
+      "room_name": "Room A-103",
       "building": "A",
       "day": 1,
       "day_name": "Mar",
@@ -2295,9 +2295,9 @@ window.HORARIOS_DATA = {
       "group_name": "G19",
       "turno": "V",
       "professor_id": "P10",
-      "professor_name": "Docente 10",
+      "professor_name": "Teacher 10",
       "room_id": "B-202",
-      "room_name": "Aula B-202",
+      "room_name": "Room B-202",
       "building": "B",
       "day": 1,
       "day_name": "Mar",
@@ -2320,9 +2320,9 @@ window.HORARIOS_DATA = {
       "group_name": "G20",
       "turno": "V",
       "professor_id": "P03",
-      "professor_name": "Docente 03",
+      "professor_name": "Teacher 03",
       "room_id": "A-103",
-      "room_name": "Aula A-103",
+      "room_name": "Room A-103",
       "building": "A",
       "day": 1,
       "day_name": "Mar",
@@ -2345,9 +2345,9 @@ window.HORARIOS_DATA = {
       "group_name": "G16",
       "turno": "V",
       "professor_id": "P02",
-      "professor_name": "Docente 02",
+      "professor_name": "Teacher 02",
       "room_id": "B-202",
-      "room_name": "Aula B-202",
+      "room_name": "Room B-202",
       "building": "B",
       "day": 1,
       "day_name": "Mar",
@@ -2370,9 +2370,9 @@ window.HORARIOS_DATA = {
       "group_name": "G14",
       "turno": "V",
       "professor_id": "P09",
-      "professor_name": "Docente 09",
+      "professor_name": "Teacher 09",
       "room_id": "A-103",
-      "room_name": "Aula A-103",
+      "room_name": "Room A-103",
       "building": "A",
       "day": 1,
       "day_name": "Mar",
@@ -2395,9 +2395,9 @@ window.HORARIOS_DATA = {
       "group_name": "G17",
       "turno": "V",
       "professor_id": "P05",
-      "professor_name": "Docente 05",
+      "professor_name": "Teacher 05",
       "room_id": "B-203",
-      "room_name": "Aula B-203",
+      "room_name": "Room B-203",
       "building": "B",
       "day": 1,
       "day_name": "Mar",
@@ -2420,9 +2420,9 @@ window.HORARIOS_DATA = {
       "group_name": "G21",
       "turno": "V",
       "professor_id": "P06",
-      "professor_name": "Docente 06",
+      "professor_name": "Teacher 06",
       "room_id": "B-204",
-      "room_name": "Aula B-204",
+      "room_name": "Room B-204",
       "building": "B",
       "day": 1,
       "day_name": "Mar",
@@ -2445,9 +2445,9 @@ window.HORARIOS_DATA = {
       "group_name": "G07",
       "turno": "M",
       "professor_id": "P07",
-      "professor_name": "Docente 07",
+      "professor_name": "Teacher 07",
       "room_id": "A-103",
-      "room_name": "Aula A-103",
+      "room_name": "Room A-103",
       "building": "A",
       "day": 2,
       "day_name": "Mié",
@@ -2470,9 +2470,9 @@ window.HORARIOS_DATA = {
       "group_name": "G09",
       "turno": "M",
       "professor_id": "P03",
-      "professor_name": "Docente 03",
+      "professor_name": "Teacher 03",
       "room_id": "B-202",
-      "room_name": "Aula B-202",
+      "room_name": "Room B-202",
       "building": "B",
       "day": 2,
       "day_name": "Mié",
@@ -2495,9 +2495,9 @@ window.HORARIOS_DATA = {
       "group_name": "G08",
       "turno": "M",
       "professor_id": "P10",
-      "professor_name": "Docente 10",
+      "professor_name": "Teacher 10",
       "room_id": "A-103",
-      "room_name": "Aula A-103",
+      "room_name": "Room A-103",
       "building": "A",
       "day": 2,
       "day_name": "Mié",
@@ -2520,9 +2520,9 @@ window.HORARIOS_DATA = {
       "group_name": "G10",
       "turno": "M",
       "professor_id": "P06",
-      "professor_name": "Docente 06",
+      "professor_name": "Teacher 06",
       "room_id": "B-202",
-      "room_name": "Aula B-202",
+      "room_name": "Room B-202",
       "building": "B",
       "day": 2,
       "day_name": "Mié",
@@ -2545,9 +2545,9 @@ window.HORARIOS_DATA = {
       "group_name": "G03",
       "turno": "M",
       "professor_id": "P09",
-      "professor_name": "Docente 09",
+      "professor_name": "Teacher 09",
       "room_id": "A-103",
-      "room_name": "Aula A-103",
+      "room_name": "Room A-103",
       "building": "A",
       "day": 2,
       "day_name": "Mié",
@@ -2570,9 +2570,9 @@ window.HORARIOS_DATA = {
       "group_name": "G25",
       "turno": "M",
       "professor_id": "P01",
-      "professor_name": "Docente 01",
+      "professor_name": "Teacher 01",
       "room_id": "B-202",
-      "room_name": "Aula B-202",
+      "room_name": "Room B-202",
       "building": "B",
       "day": 2,
       "day_name": "Mié",
@@ -2595,9 +2595,9 @@ window.HORARIOS_DATA = {
       "group_name": "G22",
       "turno": "V",
       "professor_id": "P11",
-      "professor_name": "Docente 11",
+      "professor_name": "Teacher 11",
       "room_id": "A-103",
-      "room_name": "Aula A-103",
+      "room_name": "Room A-103",
       "building": "A",
       "day": 2,
       "day_name": "Mié",
@@ -2620,7 +2620,7 @@ window.HORARIOS_DATA = {
       "group_name": "G18",
       "turno": "V",
       "professor_id": "P08",
-      "professor_name": "Docente 08",
+      "professor_name": "Teacher 08",
       "room_id": "L-101",
       "room_name": "Laboratorio de Química",
       "building": "L",
@@ -2645,7 +2645,7 @@ window.HORARIOS_DATA = {
       "group_name": "G13",
       "turno": "V",
       "professor_id": "P04",
-      "professor_name": "Docente 04",
+      "professor_name": "Teacher 04",
       "room_id": "L-101",
       "room_name": "Laboratorio de Química",
       "building": "L",
@@ -2670,7 +2670,7 @@ window.HORARIOS_DATA = {
       "group_name": "G24",
       "turno": "V",
       "professor_id": "P12",
-      "professor_name": "Docente 12",
+      "professor_name": "Teacher 12",
       "room_id": "L-102",
       "room_name": "Laboratorio de Cómputo",
       "building": "L",
@@ -2695,9 +2695,9 @@ window.HORARIOS_DATA = {
       "group_name": "G09",
       "turno": "M",
       "professor_id": "P03",
-      "professor_name": "Docente 03",
+      "professor_name": "Teacher 03",
       "room_id": "A-103",
-      "room_name": "Aula A-103",
+      "room_name": "Room A-103",
       "building": "A",
       "day": 3,
       "day_name": "Jue",
@@ -2720,9 +2720,9 @@ window.HORARIOS_DATA = {
       "group_name": "G05",
       "turno": "M",
       "professor_id": "P02",
-      "professor_name": "Docente 02",
+      "professor_name": "Teacher 02",
       "room_id": "B-202",
-      "room_name": "Aula B-202",
+      "room_name": "Room B-202",
       "building": "B",
       "day": 3,
       "day_name": "Jue",
@@ -2745,9 +2745,9 @@ window.HORARIOS_DATA = {
       "group_name": "G01",
       "turno": "M",
       "professor_id": "P01",
-      "professor_name": "Docente 01",
+      "professor_name": "Teacher 01",
       "room_id": "L-103",
-      "room_name": "Aula L-103",
+      "room_name": "Room L-103",
       "building": "L",
       "day": 3,
       "day_name": "Jue",
@@ -2770,9 +2770,9 @@ window.HORARIOS_DATA = {
       "group_name": "G11",
       "turno": "M",
       "professor_id": "P11",
-      "professor_name": "Docente 11",
+      "professor_name": "Teacher 11",
       "room_id": "A-103",
-      "room_name": "Aula A-103",
+      "room_name": "Room A-103",
       "building": "A",
       "day": 3,
       "day_name": "Jue",
@@ -2795,7 +2795,7 @@ window.HORARIOS_DATA = {
       "group_name": "G04",
       "turno": "M",
       "professor_id": "P12",
-      "professor_name": "Docente 12",
+      "professor_name": "Teacher 12",
       "room_id": "L-102",
       "room_name": "Laboratorio de Cómputo",
       "building": "L",
@@ -2820,9 +2820,9 @@ window.HORARIOS_DATA = {
       "group_name": "G05",
       "turno": "M",
       "professor_id": "P02",
-      "professor_name": "Docente 02",
+      "professor_name": "Teacher 02",
       "room_id": "B-202",
-      "room_name": "Aula B-202",
+      "room_name": "Room B-202",
       "building": "B",
       "day": 3,
       "day_name": "Jue",
@@ -2845,9 +2845,9 @@ window.HORARIOS_DATA = {
       "group_name": "G23",
       "turno": "M",
       "professor_id": "P14",
-      "professor_name": "Docente 14",
+      "professor_name": "Teacher 14",
       "room_id": "A-103",
-      "room_name": "Aula A-103",
+      "room_name": "Room A-103",
       "building": "A",
       "day": 3,
       "day_name": "Jue",
@@ -2870,9 +2870,9 @@ window.HORARIOS_DATA = {
       "group_name": "G01",
       "turno": "M",
       "professor_id": "P01",
-      "professor_name": "Docente 01",
+      "professor_name": "Teacher 01",
       "room_id": "L-103",
-      "room_name": "Aula L-103",
+      "room_name": "Room L-103",
       "building": "L",
       "day": 3,
       "day_name": "Jue",
@@ -2895,9 +2895,9 @@ window.HORARIOS_DATA = {
       "group_name": "G20",
       "turno": "V",
       "professor_id": "P03",
-      "professor_name": "Docente 03",
+      "professor_name": "Teacher 03",
       "room_id": "A-103",
-      "room_name": "Aula A-103",
+      "room_name": "Room A-103",
       "building": "A",
       "day": 3,
       "day_name": "Jue",
@@ -2920,9 +2920,9 @@ window.HORARIOS_DATA = {
       "group_name": "G15",
       "turno": "V",
       "professor_id": "P13",
-      "professor_name": "Docente 13",
+      "professor_name": "Teacher 13",
       "room_id": "B-202",
-      "room_name": "Aula B-202",
+      "room_name": "Room B-202",
       "building": "B",
       "day": 3,
       "day_name": "Jue",
@@ -2945,9 +2945,9 @@ window.HORARIOS_DATA = {
       "group_name": "G22",
       "turno": "V",
       "professor_id": "P11",
-      "professor_name": "Docente 11",
+      "professor_name": "Teacher 11",
       "room_id": "A-103",
-      "room_name": "Aula A-103",
+      "room_name": "Room A-103",
       "building": "A",
       "day": 3,
       "day_name": "Jue",
@@ -2970,9 +2970,9 @@ window.HORARIOS_DATA = {
       "group_name": "G12",
       "turno": "V",
       "professor_id": "P01",
-      "professor_name": "Docente 01",
+      "professor_name": "Teacher 01",
       "room_id": "B-202",
-      "room_name": "Aula B-202",
+      "room_name": "Room B-202",
       "building": "B",
       "day": 3,
       "day_name": "Jue",
@@ -2995,9 +2995,9 @@ window.HORARIOS_DATA = {
       "group_name": "G18",
       "turno": "V",
       "professor_id": "P08",
-      "professor_name": "Docente 08",
+      "professor_name": "Teacher 08",
       "room_id": "B-204",
-      "room_name": "Aula B-204",
+      "room_name": "Room B-204",
       "building": "B",
       "day": 3,
       "day_name": "Jue",
@@ -3020,9 +3020,9 @@ window.HORARIOS_DATA = {
       "group_name": "G19",
       "turno": "V",
       "professor_id": "P10",
-      "professor_name": "Docente 10",
+      "professor_name": "Teacher 10",
       "room_id": "B-202",
-      "room_name": "Aula B-202",
+      "room_name": "Room B-202",
       "building": "B",
       "day": 3,
       "day_name": "Jue",
@@ -3045,9 +3045,9 @@ window.HORARIOS_DATA = {
       "group_name": "G06",
       "turno": "M",
       "professor_id": "P05",
-      "professor_name": "Docente 05",
+      "professor_name": "Teacher 05",
       "room_id": "B-202",
-      "room_name": "Aula B-202",
+      "room_name": "Room B-202",
       "building": "B",
       "day": 4,
       "day_name": "Vie",
@@ -3070,9 +3070,9 @@ window.HORARIOS_DATA = {
       "group_name": "G11",
       "turno": "M",
       "professor_id": "P11",
-      "professor_name": "Docente 11",
+      "professor_name": "Teacher 11",
       "room_id": "A-103",
-      "room_name": "Aula A-103",
+      "room_name": "Room A-103",
       "building": "A",
       "day": 4,
       "day_name": "Vie",
@@ -3095,9 +3095,9 @@ window.HORARIOS_DATA = {
       "group_name": "G06",
       "turno": "M",
       "professor_id": "P05",
-      "professor_name": "Docente 05",
+      "professor_name": "Teacher 05",
       "room_id": "B-202",
-      "room_name": "Aula B-202",
+      "room_name": "Room B-202",
       "building": "B",
       "day": 4,
       "day_name": "Vie",
@@ -3120,9 +3120,9 @@ window.HORARIOS_DATA = {
       "group_name": "G02",
       "turno": "M",
       "professor_id": "P04",
-      "professor_name": "Docente 04",
+      "professor_name": "Teacher 04",
       "room_id": "B-202",
-      "room_name": "Aula B-202",
+      "room_name": "Room B-202",
       "building": "B",
       "day": 4,
       "day_name": "Vie",
@@ -3145,9 +3145,9 @@ window.HORARIOS_DATA = {
       "group_name": "G14",
       "turno": "V",
       "professor_id": "P09",
-      "professor_name": "Docente 09",
+      "professor_name": "Teacher 09",
       "room_id": "A-103",
-      "room_name": "Aula A-103",
+      "room_name": "Room A-103",
       "building": "A",
       "day": 4,
       "day_name": "Vie",
@@ -3170,9 +3170,9 @@ window.HORARIOS_DATA = {
       "group_name": "G26",
       "turno": "V",
       "professor_id": "P09",
-      "professor_name": "Docente 09",
+      "professor_name": "Teacher 09",
       "room_id": "A-103",
-      "room_name": "Aula A-103",
+      "room_name": "Room A-103",
       "building": "A",
       "day": 4,
       "day_name": "Vie",
@@ -3195,9 +3195,9 @@ window.HORARIOS_DATA = {
       "group_name": "G13",
       "turno": "V",
       "professor_id": "P04",
-      "professor_name": "Docente 04",
+      "professor_name": "Teacher 04",
       "room_id": "B-202",
-      "room_name": "Aula B-202",
+      "room_name": "Room B-202",
       "building": "B",
       "day": 4,
       "day_name": "Vie",
@@ -3215,36 +3215,36 @@ window.HORARIOS_DATA = {
     "valid": false,
     "total_violations": 485,
     "counts": {
-      "H01": 0,
-      "H02": 0,
-      "H03": 42,
-      "H04": 42,
-      "H05": 5,
-      "H06": 6,
-      "H07": 12,
-      "H08": 9,
-      "H09": 1,
-      "H10": 3,
-      "H11": 0,
-      "H12": 2,
-      "H13": 1,
-      "H14": 310,
-      "H15": 0,
-      "H16": 30,
-      "H17": 12,
-      "H18": 0,
-      "H19": 0,
-      "H20": 0,
-      "H21": 0,
-      "H22": 5,
-      "H23": 0,
-      "H24": 0,
-      "H25": 0,
-      "H26": 0,
-      "H27": 5,
-      "H28": 0,
-      "H29": 0,
-      "H30": 0
+      "H01": "Each catalog session is assigned exactly once with valid day, block, duration, and references.",
+      "H02": "No room has two simultaneous sessions on the same day (including 2-block sessions).",
+      "H03": "No teacher teaches two simultaneous sessions on the same day (including 2-block sessions).",
+      "H04": "No group has two simultaneous sessions on the same day (including 2-block sessions).",
+      "H05": "Room capacity is >= expected group enrollment (forecast or group.enrollment).",
+      "H06": "Required course equipment is present in the assigned room.",
+      "H07": "A needs_lab session uses a lab room with required lab equipment and 2 contiguous blocks; non-lab courses do not use lab rooms.",
+      "H08": "No teacher session falls in unavailable blocks.",
+      "H09": "Teacher load does not exceed max_blocks_day or max_blocks_week.",
+      "H10": "No session is scheduled during an applicable SchoolEvent (all, group shift, or group_ids).",
+      "H11": "Each session uses only blocks in TURNS[group.shift] and never block 4.",
+      "H12": "Shift buffer: a room cannot chain an M session ending at block 3 with a V session starting at block 5.",
+      "H13": "A teacher does not change buildings between consecutive blocks on the same day.",
+      "H14": "No student appears in two simultaneous sessions derived from group.student_ids.",
+      "H15": "No student exceeds 6 class blocks in the same day.",
+      "H16": "If a student needs_accessible, all their sessions are in accessible rooms.",
+      "H17": "At least 1 free room cushion per building and compatible teaching block.",
+      "H18": "A 2-block session does not cross block 4 and does not change shift.",
+      "H19": "Every group in semester > 1 has its track courses (Course.prerequisites) in the catalog.",
+      "H20": "No group is taught in a shift different from its students' shift.",
+      "H21": "Expected enrollment meets min_enrollment to keep the group open.",
+      "H22": "Teacher exists in catalog and does not make 2+ building changes in a day.",
+      "H23": "Room shift is compatible with the group shift.",
+      "H24": "No group has more than 3 sessions on the same day.",
+      "H25": "3rd-semester groups have at least one day with no class.",
+      "H26": "Block 4 (meal/cleaning break) remains free of classes.",
+      "H27": "No room exceeds 6 occupied teaching blocks in the same day.",
+      "H28": "Every teacher has at least one day with no class in the week.",
+      "H29": "1st-semester students do not change buildings in consecutive blocks on the same day.",
+      "H30": "No lab room delivers more than 2 lab sessions on the same day."
     },
     "hard_checked": 30,
     "raw_objectives": {
@@ -3269,36 +3269,36 @@ window.HORARIOS_DATA = {
     "valid": true,
     "total_violations": 0,
     "counts": {
-      "H01": 0,
-      "H02": 0,
-      "H03": 0,
-      "H04": 0,
-      "H05": 0,
-      "H06": 0,
-      "H07": 0,
-      "H08": 0,
-      "H09": 0,
-      "H10": 0,
-      "H11": 0,
-      "H12": 0,
-      "H13": 0,
-      "H14": 0,
-      "H15": 0,
-      "H16": 0,
-      "H17": 0,
-      "H18": 0,
-      "H19": 0,
-      "H20": 0,
-      "H21": 0,
-      "H22": 0,
-      "H23": 0,
-      "H24": 0,
-      "H25": 0,
-      "H26": 0,
-      "H27": 0,
-      "H28": 0,
-      "H29": 0,
-      "H30": 0
+      "H01": "Each catalog session is assigned exactly once with valid day, block, duration, and references.",
+      "H02": "No room has two simultaneous sessions on the same day (including 2-block sessions).",
+      "H03": "No teacher teaches two simultaneous sessions on the same day (including 2-block sessions).",
+      "H04": "No group has two simultaneous sessions on the same day (including 2-block sessions).",
+      "H05": "Room capacity is >= expected group enrollment (forecast or group.enrollment).",
+      "H06": "Required course equipment is present in the assigned room.",
+      "H07": "A needs_lab session uses a lab room with required lab equipment and 2 contiguous blocks; non-lab courses do not use lab rooms.",
+      "H08": "No teacher session falls in unavailable blocks.",
+      "H09": "Teacher load does not exceed max_blocks_day or max_blocks_week.",
+      "H10": "No session is scheduled during an applicable SchoolEvent (all, group shift, or group_ids).",
+      "H11": "Each session uses only blocks in TURNS[group.shift] and never block 4.",
+      "H12": "Shift buffer: a room cannot chain an M session ending at block 3 with a V session starting at block 5.",
+      "H13": "A teacher does not change buildings between consecutive blocks on the same day.",
+      "H14": "No student appears in two simultaneous sessions derived from group.student_ids.",
+      "H15": "No student exceeds 6 class blocks in the same day.",
+      "H16": "If a student needs_accessible, all their sessions are in accessible rooms.",
+      "H17": "At least 1 free room cushion per building and compatible teaching block.",
+      "H18": "A 2-block session does not cross block 4 and does not change shift.",
+      "H19": "Every group in semester > 1 has its track courses (Course.prerequisites) in the catalog.",
+      "H20": "No group is taught in a shift different from its students' shift.",
+      "H21": "Expected enrollment meets min_enrollment to keep the group open.",
+      "H22": "Teacher exists in catalog and does not make 2+ building changes in a day.",
+      "H23": "Room shift is compatible with the group shift.",
+      "H24": "No group has more than 3 sessions on the same day.",
+      "H25": "3rd-semester groups have at least one day with no class.",
+      "H26": "Block 4 (meal/cleaning break) remains free of classes.",
+      "H27": "No room exceeds 6 occupied teaching blocks in the same day.",
+      "H28": "Every teacher has at least one day with no class in the week.",
+      "H29": "1st-semester students do not change buildings in consecutive blocks on the same day.",
+      "H30": "No lab room delivers more than 2 lab sessions on the same day."
     },
     "hard_checked": 30,
     "raw_objectives": {
@@ -3323,36 +3323,36 @@ window.HORARIOS_DATA = {
     "valid": false,
     "total_violations": 485,
     "counts": {
-      "H01": 0,
-      "H02": 0,
-      "H03": 42,
-      "H04": 42,
-      "H05": 5,
-      "H06": 6,
-      "H07": 12,
-      "H08": 9,
-      "H09": 1,
-      "H10": 3,
-      "H11": 0,
-      "H12": 2,
-      "H13": 1,
-      "H14": 310,
-      "H15": 0,
-      "H16": 30,
-      "H17": 12,
-      "H18": 0,
-      "H19": 0,
-      "H20": 0,
-      "H21": 0,
-      "H22": 5,
-      "H23": 0,
-      "H24": 0,
-      "H25": 0,
-      "H26": 0,
-      "H27": 5,
-      "H28": 0,
-      "H29": 0,
-      "H30": 0
+      "H01": "Each catalog session is assigned exactly once with valid day, block, duration, and references.",
+      "H02": "No room has two simultaneous sessions on the same day (including 2-block sessions).",
+      "H03": "No teacher teaches two simultaneous sessions on the same day (including 2-block sessions).",
+      "H04": "No group has two simultaneous sessions on the same day (including 2-block sessions).",
+      "H05": "Room capacity is >= expected group enrollment (forecast or group.enrollment).",
+      "H06": "Required course equipment is present in the assigned room.",
+      "H07": "A needs_lab session uses a lab room with required lab equipment and 2 contiguous blocks; non-lab courses do not use lab rooms.",
+      "H08": "No teacher session falls in unavailable blocks.",
+      "H09": "Teacher load does not exceed max_blocks_day or max_blocks_week.",
+      "H10": "No session is scheduled during an applicable SchoolEvent (all, group shift, or group_ids).",
+      "H11": "Each session uses only blocks in TURNS[group.shift] and never block 4.",
+      "H12": "Shift buffer: a room cannot chain an M session ending at block 3 with a V session starting at block 5.",
+      "H13": "A teacher does not change buildings between consecutive blocks on the same day.",
+      "H14": "No student appears in two simultaneous sessions derived from group.student_ids.",
+      "H15": "No student exceeds 6 class blocks in the same day.",
+      "H16": "If a student needs_accessible, all their sessions are in accessible rooms.",
+      "H17": "At least 1 free room cushion per building and compatible teaching block.",
+      "H18": "A 2-block session does not cross block 4 and does not change shift.",
+      "H19": "Every group in semester > 1 has its track courses (Course.prerequisites) in the catalog.",
+      "H20": "No group is taught in a shift different from its students' shift.",
+      "H21": "Expected enrollment meets min_enrollment to keep the group open.",
+      "H22": "Teacher exists in catalog and does not make 2+ building changes in a day.",
+      "H23": "Room shift is compatible with the group shift.",
+      "H24": "No group has more than 3 sessions on the same day.",
+      "H25": "3rd-semester groups have at least one day with no class.",
+      "H26": "Block 4 (meal/cleaning break) remains free of classes.",
+      "H27": "No room exceeds 6 occupied teaching blocks in the same day.",
+      "H28": "Every teacher has at least one day with no class in the week.",
+      "H29": "1st-semester students do not change buildings in consecutive blocks on the same day.",
+      "H30": "No lab room delivers more than 2 lab sessions on the same day."
     },
     "hard_checked": 30,
     "raw_objectives": {
@@ -3375,7 +3375,7 @@ window.HORARIOS_DATA = {
     "violations": [
       {
         "rule": "H03",
-        "message": "Traslape del docente 'P01' el día 0 en bloques [0].",
+        "message": "Teacher overlap: 'P01' day 0 blocks [0].",
         "session_ids": [
           "G01-S1",
           "G01-S2"
@@ -3398,7 +3398,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H03",
-        "message": "Traslape del docente 'P01' el día 0 en bloques [0].",
+        "message": "Teacher overlap: 'P01' day 0 blocks [0].",
         "session_ids": [
           "G01-S1",
           "G01-S3"
@@ -3421,7 +3421,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H03",
-        "message": "Traslape del docente 'P01' el día 0 en bloques [0].",
+        "message": "Teacher overlap: 'P01' day 0 blocks [0].",
         "session_ids": [
           "G01-S2",
           "G01-S3"
@@ -3444,7 +3444,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H03",
-        "message": "Traslape del docente 'P01' el día 0 en bloques [5].",
+        "message": "Teacher overlap: 'P01' day 0 blocks [5].",
         "session_ids": [
           "G12-S1",
           "G12-S2"
@@ -3467,7 +3467,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H03",
-        "message": "Traslape del docente 'P01' el día 0 en bloques [5].",
+        "message": "Teacher overlap: 'P01' day 0 blocks [5].",
         "session_ids": [
           "G12-S1",
           "G12-S3"
@@ -3490,7 +3490,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H03",
-        "message": "Traslape del docente 'P01' el día 0 en bloques [5].",
+        "message": "Teacher overlap: 'P01' day 0 blocks [5].",
         "session_ids": [
           "G12-S2",
           "G12-S3"
@@ -3513,7 +3513,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H03",
-        "message": "Traslape del docente 'P01' el día 0 en bloques [3].",
+        "message": "Teacher overlap: 'P01' day 0 blocks [3].",
         "session_ids": [
           "G25-S1",
           "G25-S2"
@@ -3536,7 +3536,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H03",
-        "message": "Traslape del docente 'P04' el día 0 en bloques [0].",
+        "message": "Teacher overlap: 'P04' day 0 blocks [0].",
         "session_ids": [
           "G02-S1",
           "G02-S2"
@@ -3560,7 +3560,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H03",
-        "message": "Traslape del docente 'P04' el día 0 en bloques [5].",
+        "message": "Teacher overlap: 'P04' day 0 blocks [5].",
         "session_ids": [
           "G13-S1",
           "G13-S2"
@@ -3584,7 +3584,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H03",
-        "message": "Traslape del docente 'P09' el día 0 en bloques [0].",
+        "message": "Teacher overlap: 'P09' day 0 blocks [0].",
         "session_ids": [
           "G03-S1",
           "G03-S2"
@@ -3607,7 +3607,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H03",
-        "message": "Traslape del docente 'P09' el día 0 en bloques [0].",
+        "message": "Teacher overlap: 'P09' day 0 blocks [0].",
         "session_ids": [
           "G03-S1",
           "G03-S3"
@@ -3630,7 +3630,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H03",
-        "message": "Traslape del docente 'P09' el día 0 en bloques [0].",
+        "message": "Teacher overlap: 'P09' day 0 blocks [0].",
         "session_ids": [
           "G03-S2",
           "G03-S3"
@@ -3653,7 +3653,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H03",
-        "message": "Traslape del docente 'P09' el día 0 en bloques [5].",
+        "message": "Teacher overlap: 'P09' day 0 blocks [5].",
         "session_ids": [
           "G14-S1",
           "G14-S2"
@@ -3676,7 +3676,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H03",
-        "message": "Traslape del docente 'P09' el día 0 en bloques [8].",
+        "message": "Teacher overlap: 'P09' day 0 blocks [8].",
         "session_ids": [
           "G26-S1",
           "G26-S2"
@@ -3699,7 +3699,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H03",
-        "message": "Traslape del docente 'P12' el día 0 en bloques [0].",
+        "message": "Teacher overlap: 'P12' day 0 blocks [0].",
         "session_ids": [
           "G04-S1",
           "G04-S2"
@@ -3723,7 +3723,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H03",
-        "message": "Traslape del docente 'P12' el día 0 en bloques [8].",
+        "message": "Teacher overlap: 'P12' day 0 blocks [8].",
         "session_ids": [
           "G24-S1",
           "G24-S2"
@@ -3747,7 +3747,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H03",
-        "message": "Traslape del docente 'P02' el día 0 en bloques [1].",
+        "message": "Teacher overlap: 'P02' day 0 blocks [1].",
         "session_ids": [
           "G05-S1",
           "G05-S2"
@@ -3770,7 +3770,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H03",
-        "message": "Traslape del docente 'P05' el día 0 en bloques [1].",
+        "message": "Teacher overlap: 'P05' day 0 blocks [1].",
         "session_ids": [
           "G06-S1",
           "G06-S2"
@@ -3793,7 +3793,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H03",
-        "message": "Traslape del docente 'P05' el día 0 en bloques [6].",
+        "message": "Teacher overlap: 'P05' day 0 blocks [6].",
         "session_ids": [
           "G17-S1",
           "G17-S2"
@@ -3816,7 +3816,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H03",
-        "message": "Traslape del docente 'P07' el día 0 en bloques [1].",
+        "message": "Teacher overlap: 'P07' day 0 blocks [1].",
         "session_ids": [
           "G07-S1",
           "G07-S2"
@@ -3840,7 +3840,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H03",
-        "message": "Traslape del docente 'P10' el día 0 en bloques [1].",
+        "message": "Teacher overlap: 'P10' day 0 blocks [1].",
         "session_ids": [
           "G08-S1",
           "G08-S2"
@@ -3863,7 +3863,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H03",
-        "message": "Traslape del docente 'P10' el día 0 en bloques [6].",
+        "message": "Teacher overlap: 'P10' day 0 blocks [6].",
         "session_ids": [
           "G19-S1",
           "G19-S2"
@@ -3886,7 +3886,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H03",
-        "message": "Traslape del docente 'P10' el día 0 en bloques [6].",
+        "message": "Teacher overlap: 'P10' day 0 blocks [6].",
         "session_ids": [
           "G19-S1",
           "G19-S3"
@@ -3909,7 +3909,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H03",
-        "message": "Traslape del docente 'P10' el día 0 en bloques [6].",
+        "message": "Teacher overlap: 'P10' day 0 blocks [6].",
         "session_ids": [
           "G19-S2",
           "G19-S3"
@@ -3932,7 +3932,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H03",
-        "message": "Traslape del docente 'P03' el día 0 en bloques [2].",
+        "message": "Teacher overlap: 'P03' day 0 blocks [2].",
         "session_ids": [
           "G09-S1",
           "G09-S2"
@@ -3955,7 +3955,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H03",
-        "message": "Traslape del docente 'P03' el día 0 en bloques [2].",
+        "message": "Teacher overlap: 'P03' day 0 blocks [2].",
         "session_ids": [
           "G09-S1",
           "G09-S3"
@@ -3978,7 +3978,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H03",
-        "message": "Traslape del docente 'P03' el día 0 en bloques [2].",
+        "message": "Teacher overlap: 'P03' day 0 blocks [2].",
         "session_ids": [
           "G09-S2",
           "G09-S3"
@@ -4001,7 +4001,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H03",
-        "message": "Traslape del docente 'P03' el día 0 en bloques [7].",
+        "message": "Teacher overlap: 'P03' day 0 blocks [7].",
         "session_ids": [
           "G20-S1",
           "G20-S2"
@@ -4024,7 +4024,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H03",
-        "message": "Traslape del docente 'P03' el día 0 en bloques [7].",
+        "message": "Teacher overlap: 'P03' day 0 blocks [7].",
         "session_ids": [
           "G20-S1",
           "G20-S3"
@@ -4047,7 +4047,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H03",
-        "message": "Traslape del docente 'P03' el día 0 en bloques [7].",
+        "message": "Teacher overlap: 'P03' day 0 blocks [7].",
         "session_ids": [
           "G20-S2",
           "G20-S3"
@@ -4070,7 +4070,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H03",
-        "message": "Traslape del docente 'P06' el día 0 en bloques [2].",
+        "message": "Teacher overlap: 'P06' day 0 blocks [2].",
         "session_ids": [
           "G10-S1",
           "G10-S2"
@@ -4093,7 +4093,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H03",
-        "message": "Traslape del docente 'P06' el día 0 en bloques [2].",
+        "message": "Teacher overlap: 'P06' day 0 blocks [2].",
         "session_ids": [
           "G10-S1",
           "G10-S3"
@@ -4116,7 +4116,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H03",
-        "message": "Traslape del docente 'P06' el día 0 en bloques [2].",
+        "message": "Teacher overlap: 'P06' day 0 blocks [2].",
         "session_ids": [
           "G10-S2",
           "G10-S3"
@@ -4139,7 +4139,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H03",
-        "message": "Traslape del docente 'P06' el día 0 en bloques [7].",
+        "message": "Teacher overlap: 'P06' day 0 blocks [7].",
         "session_ids": [
           "G21-S1",
           "G21-S2"
@@ -4162,7 +4162,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H03",
-        "message": "Traslape del docente 'P06' el día 0 en bloques [7].",
+        "message": "Teacher overlap: 'P06' day 0 blocks [7].",
         "session_ids": [
           "G21-S1",
           "G21-S3"
@@ -4185,7 +4185,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H03",
-        "message": "Traslape del docente 'P06' el día 0 en bloques [7].",
+        "message": "Teacher overlap: 'P06' day 0 blocks [7].",
         "session_ids": [
           "G21-S2",
           "G21-S3"
@@ -4208,7 +4208,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H03",
-        "message": "Traslape del docente 'P11' el día 0 en bloques [2].",
+        "message": "Teacher overlap: 'P11' day 0 blocks [2].",
         "session_ids": [
           "G11-S1",
           "G11-S2"
@@ -4231,7 +4231,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H03",
-        "message": "Traslape del docente 'P11' el día 0 en bloques [2].",
+        "message": "Teacher overlap: 'P11' day 0 blocks [2].",
         "session_ids": [
           "G11-S1",
           "G11-S3"
@@ -4254,7 +4254,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H03",
-        "message": "Traslape del docente 'P11' el día 0 en bloques [2].",
+        "message": "Teacher overlap: 'P11' day 0 blocks [2].",
         "session_ids": [
           "G11-S2",
           "G11-S3"
@@ -4277,7 +4277,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H03",
-        "message": "Traslape del docente 'P11' el día 0 en bloques [7].",
+        "message": "Teacher overlap: 'P11' day 0 blocks [7].",
         "session_ids": [
           "G22-S1",
           "G22-S2"
@@ -4300,7 +4300,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H03",
-        "message": "Traslape del docente 'P13' el día 0 en bloques [5].",
+        "message": "Teacher overlap: 'P13' day 0 blocks [5].",
         "session_ids": [
           "G15-S1",
           "G15-S2"
@@ -4324,7 +4324,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H03",
-        "message": "Traslape del docente 'P08' el día 0 en bloques [6].",
+        "message": "Teacher overlap: 'P08' day 0 blocks [6].",
         "session_ids": [
           "G18-S1",
           "G18-S2"
@@ -4348,7 +4348,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H04",
-        "message": "Traslape de sesiones del grupo 'G01' el día 0 en bloques [0].",
+        "message": "Group session overlap: 'G01' day 0 blocks [0].",
         "session_ids": [
           "G01-S1",
           "G01-S2"
@@ -4371,7 +4371,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H04",
-        "message": "Traslape de sesiones del grupo 'G01' el día 0 en bloques [0].",
+        "message": "Group session overlap: 'G01' day 0 blocks [0].",
         "session_ids": [
           "G01-S1",
           "G01-S3"
@@ -4394,7 +4394,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H04",
-        "message": "Traslape de sesiones del grupo 'G01' el día 0 en bloques [0].",
+        "message": "Group session overlap: 'G01' day 0 blocks [0].",
         "session_ids": [
           "G01-S2",
           "G01-S3"
@@ -4417,7 +4417,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H04",
-        "message": "Traslape de sesiones del grupo 'G02' el día 0 en bloques [0].",
+        "message": "Group session overlap: 'G02' day 0 blocks [0].",
         "session_ids": [
           "G02-S1",
           "G02-S2"
@@ -4441,7 +4441,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H04",
-        "message": "Traslape de sesiones del grupo 'G03' el día 0 en bloques [0].",
+        "message": "Group session overlap: 'G03' day 0 blocks [0].",
         "session_ids": [
           "G03-S1",
           "G03-S2"
@@ -4464,7 +4464,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H04",
-        "message": "Traslape de sesiones del grupo 'G03' el día 0 en bloques [0].",
+        "message": "Group session overlap: 'G03' day 0 blocks [0].",
         "session_ids": [
           "G03-S1",
           "G03-S3"
@@ -4487,7 +4487,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H04",
-        "message": "Traslape de sesiones del grupo 'G03' el día 0 en bloques [0].",
+        "message": "Group session overlap: 'G03' day 0 blocks [0].",
         "session_ids": [
           "G03-S2",
           "G03-S3"
@@ -4510,7 +4510,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H04",
-        "message": "Traslape de sesiones del grupo 'G04' el día 0 en bloques [0].",
+        "message": "Group session overlap: 'G04' day 0 blocks [0].",
         "session_ids": [
           "G04-S1",
           "G04-S2"
@@ -4534,7 +4534,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H04",
-        "message": "Traslape de sesiones del grupo 'G05' el día 0 en bloques [1].",
+        "message": "Group session overlap: 'G05' day 0 blocks [1].",
         "session_ids": [
           "G05-S1",
           "G05-S2"
@@ -4557,7 +4557,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H04",
-        "message": "Traslape de sesiones del grupo 'G06' el día 0 en bloques [1].",
+        "message": "Group session overlap: 'G06' day 0 blocks [1].",
         "session_ids": [
           "G06-S1",
           "G06-S2"
@@ -4580,7 +4580,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H04",
-        "message": "Traslape de sesiones del grupo 'G07' el día 0 en bloques [1].",
+        "message": "Group session overlap: 'G07' day 0 blocks [1].",
         "session_ids": [
           "G07-S1",
           "G07-S2"
@@ -4604,7 +4604,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H04",
-        "message": "Traslape de sesiones del grupo 'G08' el día 0 en bloques [1].",
+        "message": "Group session overlap: 'G08' day 0 blocks [1].",
         "session_ids": [
           "G08-S1",
           "G08-S2"
@@ -4627,7 +4627,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H04",
-        "message": "Traslape de sesiones del grupo 'G09' el día 0 en bloques [2].",
+        "message": "Group session overlap: 'G09' day 0 blocks [2].",
         "session_ids": [
           "G09-S1",
           "G09-S2"
@@ -4650,7 +4650,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H04",
-        "message": "Traslape de sesiones del grupo 'G09' el día 0 en bloques [2].",
+        "message": "Group session overlap: 'G09' day 0 blocks [2].",
         "session_ids": [
           "G09-S1",
           "G09-S3"
@@ -4673,7 +4673,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H04",
-        "message": "Traslape de sesiones del grupo 'G09' el día 0 en bloques [2].",
+        "message": "Group session overlap: 'G09' day 0 blocks [2].",
         "session_ids": [
           "G09-S2",
           "G09-S3"
@@ -4696,7 +4696,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H04",
-        "message": "Traslape de sesiones del grupo 'G10' el día 0 en bloques [2].",
+        "message": "Group session overlap: 'G10' day 0 blocks [2].",
         "session_ids": [
           "G10-S1",
           "G10-S2"
@@ -4719,7 +4719,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H04",
-        "message": "Traslape de sesiones del grupo 'G10' el día 0 en bloques [2].",
+        "message": "Group session overlap: 'G10' day 0 blocks [2].",
         "session_ids": [
           "G10-S1",
           "G10-S3"
@@ -4742,7 +4742,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H04",
-        "message": "Traslape de sesiones del grupo 'G10' el día 0 en bloques [2].",
+        "message": "Group session overlap: 'G10' day 0 blocks [2].",
         "session_ids": [
           "G10-S2",
           "G10-S3"
@@ -4765,7 +4765,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H04",
-        "message": "Traslape de sesiones del grupo 'G11' el día 0 en bloques [2].",
+        "message": "Group session overlap: 'G11' day 0 blocks [2].",
         "session_ids": [
           "G11-S1",
           "G11-S2"
@@ -4788,7 +4788,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H04",
-        "message": "Traslape de sesiones del grupo 'G11' el día 0 en bloques [2].",
+        "message": "Group session overlap: 'G11' day 0 blocks [2].",
         "session_ids": [
           "G11-S1",
           "G11-S3"
@@ -4811,7 +4811,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H04",
-        "message": "Traslape de sesiones del grupo 'G11' el día 0 en bloques [2].",
+        "message": "Group session overlap: 'G11' day 0 blocks [2].",
         "session_ids": [
           "G11-S2",
           "G11-S3"
@@ -4834,7 +4834,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H04",
-        "message": "Traslape de sesiones del grupo 'G12' el día 0 en bloques [5].",
+        "message": "Group session overlap: 'G12' day 0 blocks [5].",
         "session_ids": [
           "G12-S1",
           "G12-S2"
@@ -4857,7 +4857,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H04",
-        "message": "Traslape de sesiones del grupo 'G12' el día 0 en bloques [5].",
+        "message": "Group session overlap: 'G12' day 0 blocks [5].",
         "session_ids": [
           "G12-S1",
           "G12-S3"
@@ -4880,7 +4880,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H04",
-        "message": "Traslape de sesiones del grupo 'G12' el día 0 en bloques [5].",
+        "message": "Group session overlap: 'G12' day 0 blocks [5].",
         "session_ids": [
           "G12-S2",
           "G12-S3"
@@ -4903,7 +4903,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H04",
-        "message": "Traslape de sesiones del grupo 'G13' el día 0 en bloques [5].",
+        "message": "Group session overlap: 'G13' day 0 blocks [5].",
         "session_ids": [
           "G13-S1",
           "G13-S2"
@@ -4927,7 +4927,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H04",
-        "message": "Traslape de sesiones del grupo 'G14' el día 0 en bloques [5].",
+        "message": "Group session overlap: 'G14' day 0 blocks [5].",
         "session_ids": [
           "G14-S1",
           "G14-S2"
@@ -4950,7 +4950,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H04",
-        "message": "Traslape de sesiones del grupo 'G15' el día 0 en bloques [5].",
+        "message": "Group session overlap: 'G15' day 0 blocks [5].",
         "session_ids": [
           "G15-S1",
           "G15-S2"
@@ -4974,7 +4974,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H04",
-        "message": "Traslape de sesiones del grupo 'G17' el día 0 en bloques [6].",
+        "message": "Group session overlap: 'G17' day 0 blocks [6].",
         "session_ids": [
           "G17-S1",
           "G17-S2"
@@ -4997,7 +4997,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H04",
-        "message": "Traslape de sesiones del grupo 'G18' el día 0 en bloques [6].",
+        "message": "Group session overlap: 'G18' day 0 blocks [6].",
         "session_ids": [
           "G18-S1",
           "G18-S2"
@@ -5021,7 +5021,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H04",
-        "message": "Traslape de sesiones del grupo 'G19' el día 0 en bloques [6].",
+        "message": "Group session overlap: 'G19' day 0 blocks [6].",
         "session_ids": [
           "G19-S1",
           "G19-S2"
@@ -5044,7 +5044,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H04",
-        "message": "Traslape de sesiones del grupo 'G19' el día 0 en bloques [6].",
+        "message": "Group session overlap: 'G19' day 0 blocks [6].",
         "session_ids": [
           "G19-S1",
           "G19-S3"
@@ -5067,7 +5067,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H04",
-        "message": "Traslape de sesiones del grupo 'G19' el día 0 en bloques [6].",
+        "message": "Group session overlap: 'G19' day 0 blocks [6].",
         "session_ids": [
           "G19-S2",
           "G19-S3"
@@ -5090,7 +5090,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H04",
-        "message": "Traslape de sesiones del grupo 'G20' el día 0 en bloques [7].",
+        "message": "Group session overlap: 'G20' day 0 blocks [7].",
         "session_ids": [
           "G20-S1",
           "G20-S2"
@@ -5113,7 +5113,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H04",
-        "message": "Traslape de sesiones del grupo 'G20' el día 0 en bloques [7].",
+        "message": "Group session overlap: 'G20' day 0 blocks [7].",
         "session_ids": [
           "G20-S1",
           "G20-S3"
@@ -5136,7 +5136,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H04",
-        "message": "Traslape de sesiones del grupo 'G20' el día 0 en bloques [7].",
+        "message": "Group session overlap: 'G20' day 0 blocks [7].",
         "session_ids": [
           "G20-S2",
           "G20-S3"
@@ -5159,7 +5159,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H04",
-        "message": "Traslape de sesiones del grupo 'G21' el día 0 en bloques [7].",
+        "message": "Group session overlap: 'G21' day 0 blocks [7].",
         "session_ids": [
           "G21-S1",
           "G21-S2"
@@ -5182,7 +5182,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H04",
-        "message": "Traslape de sesiones del grupo 'G21' el día 0 en bloques [7].",
+        "message": "Group session overlap: 'G21' day 0 blocks [7].",
         "session_ids": [
           "G21-S1",
           "G21-S3"
@@ -5205,7 +5205,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H04",
-        "message": "Traslape de sesiones del grupo 'G21' el día 0 en bloques [7].",
+        "message": "Group session overlap: 'G21' day 0 blocks [7].",
         "session_ids": [
           "G21-S2",
           "G21-S3"
@@ -5228,7 +5228,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H04",
-        "message": "Traslape de sesiones del grupo 'G22' el día 0 en bloques [7].",
+        "message": "Group session overlap: 'G22' day 0 blocks [7].",
         "session_ids": [
           "G22-S1",
           "G22-S2"
@@ -5251,7 +5251,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H04",
-        "message": "Traslape de sesiones del grupo 'G24' el día 0 en bloques [8].",
+        "message": "Group session overlap: 'G24' day 0 blocks [8].",
         "session_ids": [
           "G24-S1",
           "G24-S2"
@@ -5275,7 +5275,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H04",
-        "message": "Traslape de sesiones del grupo 'G25' el día 0 en bloques [3].",
+        "message": "Group session overlap: 'G25' day 0 blocks [3].",
         "session_ids": [
           "G25-S1",
           "G25-S2"
@@ -5298,7 +5298,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H04",
-        "message": "Traslape de sesiones del grupo 'G26' el día 0 en bloques [8].",
+        "message": "Group session overlap: 'G26' day 0 blocks [8].",
         "session_ids": [
           "G26-S1",
           "G26-S2"
@@ -5321,7 +5321,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H05",
-        "message": "Aforo insuficiente en 'L-101' (24) para matrícula esperada 26 del grupo 'G03'.",
+        "message": "Insufficient capacity in 'L-101' (24) for expected enrollment 26 group 'G03'.",
         "session_ids": [
           "G03-S3"
         ],
@@ -5335,7 +5335,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H05",
-        "message": "Aforo insuficiente en 'L-101' (24) para matrícula esperada 27 del grupo 'G06'.",
+        "message": "Insufficient capacity in 'L-101' (24) for expected enrollment 27 group 'G06'.",
         "session_ids": [
           "G06-S2"
         ],
@@ -5349,7 +5349,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H05",
-        "message": "Aforo insuficiente en 'L-101' (24) para matrícula esperada 25 del grupo 'G09'.",
+        "message": "Insufficient capacity in 'L-101' (24) for expected enrollment 25 group 'G09'.",
         "session_ids": [
           "G09-S1"
         ],
@@ -5363,7 +5363,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H05",
-        "message": "Aforo insuficiente en 'L-102' (24) para matrícula esperada 25 del grupo 'G09'.",
+        "message": "Insufficient capacity in 'L-102' (24) for expected enrollment 25 group 'G09'.",
         "session_ids": [
           "G09-S2"
         ],
@@ -5377,7 +5377,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H05",
-        "message": "Aforo insuficiente en 'L-101' (24) para matrícula esperada 25 del grupo 'G20'.",
+        "message": "Insufficient capacity in 'L-101' (24) for expected enrollment 25 group 'G20'.",
         "session_ids": [
           "G20-S1"
         ],
@@ -5391,7 +5391,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H06",
-        "message": "Falta equipo ['proyector'] en 'B-203' para el curso 'C03'.",
+        "message": "Missing equipment ['proyector'] in 'B-203' for course 'C03'.",
         "session_ids": [
           "G03-S2"
         ],
@@ -5407,7 +5407,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H06",
-        "message": "Falta equipo ['proyector'] en 'B-203' para el curso 'C11'.",
+        "message": "Missing equipment ['proyector'] in 'B-203' for course 'C11'.",
         "session_ids": [
           "G11-S3"
         ],
@@ -5423,7 +5423,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H06",
-        "message": "Falta equipo ['proyector'] en 'B-203' para el curso 'C03'.",
+        "message": "Missing equipment ['proyector'] in 'B-203' for course 'C03'.",
         "session_ids": [
           "G14-S1"
         ],
@@ -5439,7 +5439,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H06",
-        "message": "Falta equipo ['proyector'] en 'B-204' para el curso 'C03'.",
+        "message": "Missing equipment ['proyector'] in 'B-204' for course 'C03'.",
         "session_ids": [
           "G14-S2"
         ],
@@ -5455,7 +5455,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H06",
-        "message": "Falta equipo ['proyector'] en 'B-203' para el curso 'C11'.",
+        "message": "Missing equipment ['proyector'] in 'B-203' for course 'C11'.",
         "session_ids": [
           "G22-S2"
         ],
@@ -5471,7 +5471,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H06",
-        "message": "Falta equipo ['proyector'] en 'A-104' para el curso 'C13'.",
+        "message": "Missing equipment ['proyector'] in 'A-104' for course 'C13'.",
         "session_ids": [
           "G25-S2"
         ],
@@ -5487,7 +5487,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H07",
-        "message": "La sesión de laboratorio 'G02-S1' incumple: sala sin equipo de laboratorio; falta equipo de laboratorio ['lab_quimica'].",
+        "message": "Lab session 'G02-S1' violates rule: room is not a lab / missing lab equipment ['lab_quimica'].",
         "session_ids": [
           "G02-S1"
         ],
@@ -5510,7 +5510,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H07",
-        "message": "La sesión sin laboratorio 'G03-S3' usa el aula de laboratorio 'L-101'.",
+        "message": "La sesión sin laboratorio 'G03-S3' uses el room de laboratorio 'L-101'.",
         "session_ids": [
           "G03-S3"
         ],
@@ -5524,7 +5524,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H07",
-        "message": "La sesión sin laboratorio 'G06-S2' usa el aula de laboratorio 'L-101'.",
+        "message": "La sesión sin laboratorio 'G06-S2' uses el room de laboratorio 'L-101'.",
         "session_ids": [
           "G06-S2"
         ],
@@ -5538,7 +5538,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H07",
-        "message": "La sesión de laboratorio 'G07-S1' incumple: sala sin equipo de laboratorio; falta equipo de laboratorio ['lab_quimica'].",
+        "message": "Lab session 'G07-S1' violates rule: room is not a lab / missing lab equipment ['lab_quimica'].",
         "session_ids": [
           "G07-S1"
         ],
@@ -5561,7 +5561,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H07",
-        "message": "La sesión sin laboratorio 'G09-S1' usa el aula de laboratorio 'L-101'.",
+        "message": "La sesión sin laboratorio 'G09-S1' uses el room de laboratorio 'L-101'.",
         "session_ids": [
           "G09-S1"
         ],
@@ -5575,7 +5575,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H07",
-        "message": "La sesión sin laboratorio 'G09-S2' usa el aula de laboratorio 'L-102'.",
+        "message": "La sesión sin laboratorio 'G09-S2' uses el room de laboratorio 'L-102'.",
         "session_ids": [
           "G09-S2"
         ],
@@ -5589,7 +5589,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H07",
-        "message": "La sesión de laboratorio 'G13-S1' incumple: sala sin equipo de laboratorio; falta equipo de laboratorio ['lab_quimica'].",
+        "message": "Lab session 'G13-S1' violates rule: room is not a lab / missing lab equipment ['lab_quimica'].",
         "session_ids": [
           "G13-S1"
         ],
@@ -5612,7 +5612,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H07",
-        "message": "La sesión de laboratorio 'G15-S1' incumple: falta equipo de laboratorio ['lab_computo'].",
+        "message": "Lab session 'G15-S1' incumple: falta equipo de laboratorio ['lab_computo'].",
         "session_ids": [
           "G15-S1"
         ],
@@ -5634,7 +5634,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H07",
-        "message": "La sesión de laboratorio 'G18-S1' incumple: falta equipo de laboratorio ['lab_quimica'].",
+        "message": "Lab session 'G18-S1' incumple: falta equipo de laboratorio ['lab_quimica'].",
         "session_ids": [
           "G18-S1"
         ],
@@ -5656,7 +5656,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H07",
-        "message": "La sesión sin laboratorio 'G20-S1' usa el aula de laboratorio 'L-101'.",
+        "message": "La sesión sin laboratorio 'G20-S1' uses el room de laboratorio 'L-101'.",
         "session_ids": [
           "G20-S1"
         ],
@@ -5670,7 +5670,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H07",
-        "message": "La sesión de laboratorio 'G23-S1' incumple: sala sin equipo de laboratorio; falta equipo de laboratorio ['lab_computo'].",
+        "message": "Lab session 'G23-S1' violates rule: room is not a lab / missing lab equipment ['lab_computo'].",
         "session_ids": [
           "G23-S1"
         ],
@@ -5693,7 +5693,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H07",
-        "message": "La sesión de laboratorio 'G24-S1' incumple: sala sin equipo de laboratorio; falta equipo de laboratorio ['lab_computo'].",
+        "message": "Lab session 'G24-S1' violates rule: room is not a lab / missing lab equipment ['lab_computo'].",
         "session_ids": [
           "G24-S1"
         ],
@@ -5716,7 +5716,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H08",
-        "message": "El docente 'P05' tiene indisponibilidad en [(0, 6)] durante 'G17-S1'.",
+        "message": "Teacher 'P05' is unavailable at [(0, 6)] during 'G17-S1'.",
         "session_ids": [
           "G17-S1"
         ],
@@ -5736,7 +5736,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H08",
-        "message": "El docente 'P05' tiene indisponibilidad en [(0, 6)] durante 'G17-S2'.",
+        "message": "Teacher 'P05' is unavailable at [(0, 6)] during 'G17-S2'.",
         "session_ids": [
           "G17-S2"
         ],
@@ -5756,7 +5756,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H08",
-        "message": "El docente 'P14' tiene indisponibilidad en [(0, 3)] durante 'G23-S2'.",
+        "message": "Teacher 'P14' is unavailable at [(0, 3)] during 'G23-S2'.",
         "session_ids": [
           "G23-S2"
         ],
@@ -5776,7 +5776,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H08",
-        "message": "El docente 'P12' tiene indisponibilidad en [(0, 8)] durante 'G24-S1'.",
+        "message": "Teacher 'P12' is unavailable at [(0, 8)] during 'G24-S1'.",
         "session_ids": [
           "G24-S1"
         ],
@@ -5797,7 +5797,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H08",
-        "message": "El docente 'P12' tiene indisponibilidad en [(0, 8)] durante 'G24-S2'.",
+        "message": "Teacher 'P12' is unavailable at [(0, 8)] during 'G24-S2'.",
         "session_ids": [
           "G24-S2"
         ],
@@ -5817,7 +5817,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H08",
-        "message": "El docente 'P01' tiene indisponibilidad en [(0, 3)] durante 'G25-S1'.",
+        "message": "Teacher 'P01' is unavailable at [(0, 3)] during 'G25-S1'.",
         "session_ids": [
           "G25-S1"
         ],
@@ -5837,7 +5837,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H08",
-        "message": "El docente 'P01' tiene indisponibilidad en [(0, 3)] durante 'G25-S2'.",
+        "message": "Teacher 'P01' is unavailable at [(0, 3)] during 'G25-S2'.",
         "session_ids": [
           "G25-S2"
         ],
@@ -5857,7 +5857,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H08",
-        "message": "El docente 'P09' tiene indisponibilidad en [(0, 8)] durante 'G26-S1'.",
+        "message": "Teacher 'P09' is unavailable at [(0, 8)] during 'G26-S1'.",
         "session_ids": [
           "G26-S1"
         ],
@@ -5877,7 +5877,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H08",
-        "message": "El docente 'P09' tiene indisponibilidad en [(0, 8)] durante 'G26-S2'.",
+        "message": "Teacher 'P09' is unavailable at [(0, 8)] during 'G26-S2'.",
         "session_ids": [
           "G26-S2"
         ],
@@ -5897,7 +5897,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H09",
-        "message": "El docente 'P04' imparte 4 bloques el día 0 (límite 3).",
+        "message": "Teacher 'P04' teaches 4 blocks day 0 (limit 3).",
         "session_ids": [
           "G02-S1",
           "G02-S2",
@@ -5913,7 +5913,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H10",
-        "message": "La sesión 'G01-S1' cae en el evento 'Academia de matemáticas' (EV-05).",
+        "message": "Session 'G01-S1' falls during event 'Academia de matemáticas' (EV-05).",
         "session_ids": [
           "G01-S1"
         ],
@@ -5928,7 +5928,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H10",
-        "message": "La sesión 'G01-S2' cae en el evento 'Academia de matemáticas' (EV-05).",
+        "message": "Session 'G01-S2' falls during event 'Academia de matemáticas' (EV-05).",
         "session_ids": [
           "G01-S2"
         ],
@@ -5943,7 +5943,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H10",
-        "message": "La sesión 'G01-S3' cae en el evento 'Academia de matemáticas' (EV-05).",
+        "message": "Session 'G01-S3' falls during event 'Academia de matemáticas' (EV-05).",
         "session_ids": [
           "G01-S3"
         ],
@@ -5958,7 +5958,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H12",
-        "message": "Sin buffer entre turnos en 'A-101' el día 0: M termina en 3 y V inicia en 5.",
+        "message": "Sin buffer entre shifts in 'A-101' day 0: M ends at 3 and V starts at 5.",
         "session_ids": [
           "G12-S1",
           "G23-S2"
@@ -5977,7 +5977,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H12",
-        "message": "Sin buffer entre turnos en 'A-103' el día 0: M termina en 3 y V inicia en 5.",
+        "message": "Sin buffer entre shifts in 'A-103' day 0: M ends at 3 and V starts at 5.",
         "session_ids": [
           "G12-S3",
           "G25-S1"
@@ -5996,7 +5996,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H13",
-        "message": "El docente 'P02' salta de edificio (L -> B) el día 0.",
+        "message": "Teacher 'P02' changes building (L -> B) day 0.",
         "session_ids": [
           "G16-S1",
           "G16-S2"
@@ -6020,7 +6020,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S001' tiene 8 sesiones simultáneas el día 0 en el bloque 0.",
+        "message": "Student 'S001' has 8 sessions simultáneas day 0 at block 0.",
         "session_ids": [
           "G01-S1",
           "G01-S2",
@@ -6049,7 +6049,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S002' tiene 10 sesiones simultáneas el día 0 en el bloque 0.",
+        "message": "Student 'S002' has 10 sessions simultáneas day 0 at block 0.",
         "session_ids": [
           "G01-S1",
           "G01-S2",
@@ -6082,7 +6082,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S002' tiene 2 sesiones simultáneas el día 0 en el bloque 1.",
+        "message": "Student 'S002' has 2 sessions simultáneas day 0 at block 1.",
         "session_ids": [
           "G02-S1",
           "G04-S1"
@@ -6099,7 +6099,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S005' tiene 7 sesiones simultáneas el día 0 en el bloque 0.",
+        "message": "Student 'S005' has 7 sessions simultáneas day 0 at block 0.",
         "session_ids": [
           "G01-S1",
           "G01-S2",
@@ -6126,7 +6126,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S005' tiene 2 sesiones simultáneas el día 0 en el bloque 1.",
+        "message": "Student 'S005' has 2 sessions simultáneas day 0 at block 1.",
         "session_ids": [
           "G02-S1",
           "G04-S1"
@@ -6143,7 +6143,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S006' tiene 6 sesiones simultáneas el día 0 en el bloque 0.",
+        "message": "Student 'S006' has 6 sessions simultáneas day 0 at block 0.",
         "session_ids": [
           "G01-S1",
           "G01-S2",
@@ -6168,7 +6168,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S007' tiene 8 sesiones simultáneas el día 0 en el bloque 0.",
+        "message": "Student 'S007' has 8 sessions simultáneas day 0 at block 0.",
         "session_ids": [
           "G01-S1",
           "G01-S2",
@@ -6197,7 +6197,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S009' tiene 10 sesiones simultáneas el día 0 en el bloque 0.",
+        "message": "Student 'S009' has 10 sessions simultáneas day 0 at block 0.",
         "session_ids": [
           "G01-S1",
           "G01-S2",
@@ -6230,7 +6230,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S009' tiene 2 sesiones simultáneas el día 0 en el bloque 1.",
+        "message": "Student 'S009' has 2 sessions simultáneas day 0 at block 1.",
         "session_ids": [
           "G02-S1",
           "G04-S1"
@@ -6247,7 +6247,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S010' tiene 7 sesiones simultáneas el día 0 en el bloque 0.",
+        "message": "Student 'S010' has 7 sessions simultáneas day 0 at block 0.",
         "session_ids": [
           "G01-S1",
           "G01-S2",
@@ -6274,7 +6274,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S010' tiene 2 sesiones simultáneas el día 0 en el bloque 1.",
+        "message": "Student 'S010' has 2 sessions simultáneas day 0 at block 1.",
         "session_ids": [
           "G02-S1",
           "G04-S1"
@@ -6291,7 +6291,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S011' tiene 3 sesiones simultáneas el día 0 en el bloque 0.",
+        "message": "Student 'S011' has 3 sessions simultáneas day 0 at block 0.",
         "session_ids": [
           "G01-S1",
           "G01-S2",
@@ -6310,7 +6310,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S014' tiene 6 sesiones simultáneas el día 0 en el bloque 0.",
+        "message": "Student 'S014' has 6 sessions simultáneas day 0 at block 0.",
         "session_ids": [
           "G01-S1",
           "G01-S2",
@@ -6335,7 +6335,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S015' tiene 5 sesiones simultáneas el día 0 en el bloque 0.",
+        "message": "Student 'S015' has 5 sessions simultáneas day 0 at block 0.",
         "session_ids": [
           "G01-S1",
           "G01-S2",
@@ -6358,7 +6358,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S018' tiene 6 sesiones simultáneas el día 0 en el bloque 0.",
+        "message": "Student 'S018' has 6 sessions simultáneas day 0 at block 0.",
         "session_ids": [
           "G01-S1",
           "G01-S2",
@@ -6383,7 +6383,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S019' tiene 7 sesiones simultáneas el día 0 en el bloque 0.",
+        "message": "Student 'S019' has 7 sessions simultáneas day 0 at block 0.",
         "session_ids": [
           "G01-S1",
           "G01-S2",
@@ -6410,7 +6410,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S019' tiene 2 sesiones simultáneas el día 0 en el bloque 1.",
+        "message": "Student 'S019' has 2 sessions simultáneas day 0 at block 1.",
         "session_ids": [
           "G02-S1",
           "G04-S1"
@@ -6427,7 +6427,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S020' tiene 7 sesiones simultáneas el día 0 en el bloque 0.",
+        "message": "Student 'S020' has 7 sessions simultáneas day 0 at block 0.",
         "session_ids": [
           "G01-S1",
           "G01-S2",
@@ -6454,7 +6454,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S020' tiene 2 sesiones simultáneas el día 0 en el bloque 1.",
+        "message": "Student 'S020' has 2 sessions simultáneas day 0 at block 1.",
         "session_ids": [
           "G02-S1",
           "G04-S1"
@@ -6471,7 +6471,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S021' tiene 10 sesiones simultáneas el día 0 en el bloque 0.",
+        "message": "Student 'S021' has 10 sessions simultáneas day 0 at block 0.",
         "session_ids": [
           "G01-S1",
           "G01-S2",
@@ -6504,7 +6504,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S021' tiene 2 sesiones simultáneas el día 0 en el bloque 1.",
+        "message": "Student 'S021' has 2 sessions simultáneas day 0 at block 1.",
         "session_ids": [
           "G02-S1",
           "G04-S1"
@@ -6521,7 +6521,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S023' tiene 3 sesiones simultáneas el día 0 en el bloque 0.",
+        "message": "Student 'S023' has 3 sessions simultáneas day 0 at block 0.",
         "session_ids": [
           "G01-S1",
           "G01-S2",
@@ -6540,7 +6540,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S024' tiene 10 sesiones simultáneas el día 0 en el bloque 0.",
+        "message": "Student 'S024' has 10 sessions simultáneas day 0 at block 0.",
         "session_ids": [
           "G01-S1",
           "G01-S2",
@@ -6573,7 +6573,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S024' tiene 2 sesiones simultáneas el día 0 en el bloque 1.",
+        "message": "Student 'S024' has 2 sessions simultáneas day 0 at block 1.",
         "session_ids": [
           "G02-S1",
           "G04-S1"
@@ -6590,7 +6590,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S025' tiene 10 sesiones simultáneas el día 0 en el bloque 0.",
+        "message": "Student 'S025' has 10 sessions simultáneas day 0 at block 0.",
         "session_ids": [
           "G01-S1",
           "G01-S2",
@@ -6623,7 +6623,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S025' tiene 2 sesiones simultáneas el día 0 en el bloque 1.",
+        "message": "Student 'S025' has 2 sessions simultáneas day 0 at block 1.",
         "session_ids": [
           "G02-S1",
           "G04-S1"
@@ -6640,7 +6640,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S026' tiene 10 sesiones simultáneas el día 0 en el bloque 0.",
+        "message": "Student 'S026' has 10 sessions simultáneas day 0 at block 0.",
         "session_ids": [
           "G01-S1",
           "G01-S2",
@@ -6673,7 +6673,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S026' tiene 2 sesiones simultáneas el día 0 en el bloque 1.",
+        "message": "Student 'S026' has 2 sessions simultáneas day 0 at block 1.",
         "session_ids": [
           "G02-S1",
           "G04-S1"
@@ -6690,7 +6690,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S028' tiene 8 sesiones simultáneas el día 0 en el bloque 0.",
+        "message": "Student 'S028' has 8 sessions simultáneas day 0 at block 0.",
         "session_ids": [
           "G01-S1",
           "G01-S2",
@@ -6719,7 +6719,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S032' tiene 8 sesiones simultáneas el día 0 en el bloque 0.",
+        "message": "Student 'S032' has 8 sessions simultáneas day 0 at block 0.",
         "session_ids": [
           "G01-S1",
           "G01-S2",
@@ -6748,7 +6748,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S033' tiene 8 sesiones simultáneas el día 0 en el bloque 0.",
+        "message": "Student 'S033' has 8 sessions simultáneas day 0 at block 0.",
         "session_ids": [
           "G01-S1",
           "G01-S2",
@@ -6777,7 +6777,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S034' tiene 6 sesiones simultáneas el día 0 en el bloque 0.",
+        "message": "Student 'S034' has 6 sessions simultáneas day 0 at block 0.",
         "session_ids": [
           "G01-S1",
           "G01-S2",
@@ -6802,7 +6802,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S035' tiene 8 sesiones simultáneas el día 0 en el bloque 0.",
+        "message": "Student 'S035' has 8 sessions simultáneas day 0 at block 0.",
         "session_ids": [
           "G01-S1",
           "G01-S2",
@@ -6831,7 +6831,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S036' tiene 8 sesiones simultáneas el día 0 en el bloque 0.",
+        "message": "Student 'S036' has 8 sessions simultáneas day 0 at block 0.",
         "session_ids": [
           "G01-S1",
           "G01-S2",
@@ -6860,7 +6860,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S037' tiene 8 sesiones simultáneas el día 0 en el bloque 0.",
+        "message": "Student 'S037' has 8 sessions simultáneas day 0 at block 0.",
         "session_ids": [
           "G01-S1",
           "G01-S2",
@@ -6889,7 +6889,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S038' tiene 10 sesiones simultáneas el día 0 en el bloque 0.",
+        "message": "Student 'S038' has 10 sessions simultáneas day 0 at block 0.",
         "session_ids": [
           "G01-S1",
           "G01-S2",
@@ -6922,7 +6922,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S038' tiene 2 sesiones simultáneas el día 0 en el bloque 1.",
+        "message": "Student 'S038' has 2 sessions simultáneas day 0 at block 1.",
         "session_ids": [
           "G02-S1",
           "G04-S1"
@@ -6939,7 +6939,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S004' tiene 2 sesiones simultáneas el día 0 en el bloque 0.",
+        "message": "Student 'S004' has 2 sessions simultáneas day 0 at block 0.",
         "session_ids": [
           "G02-S1",
           "G02-S2"
@@ -6956,7 +6956,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S008' tiene 4 sesiones simultáneas el día 0 en el bloque 0.",
+        "message": "Student 'S008' has 4 sessions simultáneas day 0 at block 0.",
         "session_ids": [
           "G02-S1",
           "G02-S2",
@@ -6977,7 +6977,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S008' tiene 2 sesiones simultáneas el día 0 en el bloque 1.",
+        "message": "Student 'S008' has 2 sessions simultáneas day 0 at block 1.",
         "session_ids": [
           "G02-S1",
           "G04-S1"
@@ -6994,7 +6994,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S012' tiene 5 sesiones simultáneas el día 0 en el bloque 0.",
+        "message": "Student 'S012' has 5 sessions simultáneas day 0 at block 0.",
         "session_ids": [
           "G02-S1",
           "G02-S2",
@@ -7017,7 +7017,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S013' tiene 7 sesiones simultáneas el día 0 en el bloque 0.",
+        "message": "Student 'S013' has 7 sessions simultáneas day 0 at block 0.",
         "session_ids": [
           "G02-S1",
           "G02-S2",
@@ -7044,7 +7044,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S013' tiene 2 sesiones simultáneas el día 0 en el bloque 1.",
+        "message": "Student 'S013' has 2 sessions simultáneas day 0 at block 1.",
         "session_ids": [
           "G02-S1",
           "G04-S1"
@@ -7061,7 +7061,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S022' tiene 5 sesiones simultáneas el día 0 en el bloque 0.",
+        "message": "Student 'S022' has 5 sessions simultáneas day 0 at block 0.",
         "session_ids": [
           "G02-S1",
           "G02-S2",
@@ -7084,7 +7084,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S027' tiene 7 sesiones simultáneas el día 0 en el bloque 0.",
+        "message": "Student 'S027' has 7 sessions simultáneas day 0 at block 0.",
         "session_ids": [
           "G02-S1",
           "G02-S2",
@@ -7111,7 +7111,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S027' tiene 2 sesiones simultáneas el día 0 en el bloque 1.",
+        "message": "Student 'S027' has 2 sessions simultáneas day 0 at block 1.",
         "session_ids": [
           "G02-S1",
           "G04-S1"
@@ -7128,7 +7128,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S029' tiene 2 sesiones simultáneas el día 0 en el bloque 0.",
+        "message": "Student 'S029' has 2 sessions simultáneas day 0 at block 0.",
         "session_ids": [
           "G02-S1",
           "G02-S2"
@@ -7145,7 +7145,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S030' tiene 5 sesiones simultáneas el día 0 en el bloque 0.",
+        "message": "Student 'S030' has 5 sessions simultáneas day 0 at block 0.",
         "session_ids": [
           "G02-S1",
           "G02-S2",
@@ -7168,7 +7168,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S003' tiene 5 sesiones simultáneas el día 0 en el bloque 0.",
+        "message": "Student 'S003' has 5 sessions simultáneas day 0 at block 0.",
         "session_ids": [
           "G03-S1",
           "G03-S2",
@@ -7191,7 +7191,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S016' tiene 5 sesiones simultáneas el día 0 en el bloque 0.",
+        "message": "Student 'S016' has 5 sessions simultáneas day 0 at block 0.",
         "session_ids": [
           "G03-S1",
           "G03-S2",
@@ -7214,7 +7214,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S017' tiene 5 sesiones simultáneas el día 0 en el bloque 0.",
+        "message": "Student 'S017' has 5 sessions simultáneas day 0 at block 0.",
         "session_ids": [
           "G03-S1",
           "G03-S2",
@@ -7237,7 +7237,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S031' tiene 3 sesiones simultáneas el día 0 en el bloque 0.",
+        "message": "Student 'S031' has 3 sessions simultáneas day 0 at block 0.",
         "session_ids": [
           "G03-S1",
           "G03-S2",
@@ -7256,7 +7256,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S039' tiene 8 sesiones simultáneas el día 0 en el bloque 1.",
+        "message": "Student 'S039' has 8 sessions simultáneas day 0 at block 1.",
         "session_ids": [
           "G05-S1",
           "G05-S2",
@@ -7285,7 +7285,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S040' tiene 6 sesiones simultáneas el día 0 en el bloque 1.",
+        "message": "Student 'S040' has 6 sessions simultáneas day 0 at block 1.",
         "session_ids": [
           "G05-S1",
           "G05-S2",
@@ -7310,7 +7310,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S041' tiene 2 sesiones simultáneas el día 0 en el bloque 1.",
+        "message": "Student 'S041' has 2 sessions simultáneas day 0 at block 1.",
         "session_ids": [
           "G05-S1",
           "G05-S2"
@@ -7327,7 +7327,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S043' tiene 4 sesiones simultáneas el día 0 en el bloque 1.",
+        "message": "Student 'S043' has 4 sessions simultáneas day 0 at block 1.",
         "session_ids": [
           "G05-S1",
           "G05-S2",
@@ -7348,7 +7348,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S043' tiene 2 sesiones simultáneas el día 0 en el bloque 3.",
+        "message": "Student 'S043' has 2 sessions simultáneas day 0 at block 3.",
         "session_ids": [
           "G25-S1",
           "G25-S2"
@@ -7365,7 +7365,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S044' tiene 8 sesiones simultáneas el día 0 en el bloque 1.",
+        "message": "Student 'S044' has 8 sessions simultáneas day 0 at block 1.",
         "session_ids": [
           "G05-S1",
           "G05-S2",
@@ -7394,7 +7394,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S045' tiene 8 sesiones simultáneas el día 0 en el bloque 1.",
+        "message": "Student 'S045' has 8 sessions simultáneas day 0 at block 1.",
         "session_ids": [
           "G05-S1",
           "G05-S2",
@@ -7423,7 +7423,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S046' tiene 8 sesiones simultáneas el día 0 en el bloque 1.",
+        "message": "Student 'S046' has 8 sessions simultáneas day 0 at block 1.",
         "session_ids": [
           "G05-S1",
           "G05-S2",
@@ -7452,7 +7452,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S046' tiene 3 sesiones simultáneas el día 0 en el bloque 3.",
+        "message": "Student 'S046' has 3 sessions simultáneas day 0 at block 3.",
         "session_ids": [
           "G23-S2",
           "G25-S1",
@@ -7471,7 +7471,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S048' tiene 4 sesiones simultáneas el día 0 en el bloque 1.",
+        "message": "Student 'S048' has 4 sessions simultáneas day 0 at block 1.",
         "session_ids": [
           "G05-S1",
           "G05-S2",
@@ -7492,7 +7492,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S049' tiene 6 sesiones simultáneas el día 0 en el bloque 1.",
+        "message": "Student 'S049' has 6 sessions simultáneas day 0 at block 1.",
         "session_ids": [
           "G05-S1",
           "G05-S2",
@@ -7517,7 +7517,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S050' tiene 8 sesiones simultáneas el día 0 en el bloque 1.",
+        "message": "Student 'S050' has 8 sessions simultáneas day 0 at block 1.",
         "session_ids": [
           "G05-S1",
           "G05-S2",
@@ -7546,7 +7546,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S050' tiene 2 sesiones simultáneas el día 0 en el bloque 3.",
+        "message": "Student 'S050' has 2 sessions simultáneas day 0 at block 3.",
         "session_ids": [
           "G25-S1",
           "G25-S2"
@@ -7563,7 +7563,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S051' tiene 6 sesiones simultáneas el día 0 en el bloque 1.",
+        "message": "Student 'S051' has 6 sessions simultáneas day 0 at block 1.",
         "session_ids": [
           "G05-S1",
           "G05-S2",
@@ -7588,7 +7588,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S051' tiene 2 sesiones simultáneas el día 0 en el bloque 3.",
+        "message": "Student 'S051' has 2 sessions simultáneas day 0 at block 3.",
         "session_ids": [
           "G25-S1",
           "G25-S2"
@@ -7605,7 +7605,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S055' tiene 6 sesiones simultáneas el día 0 en el bloque 1.",
+        "message": "Student 'S055' has 6 sessions simultáneas day 0 at block 1.",
         "session_ids": [
           "G05-S1",
           "G05-S2",
@@ -7630,7 +7630,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S055' tiene 3 sesiones simultáneas el día 0 en el bloque 3.",
+        "message": "Student 'S055' has 3 sessions simultáneas day 0 at block 3.",
         "session_ids": [
           "G23-S2",
           "G25-S1",
@@ -7649,7 +7649,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S058' tiene 8 sesiones simultáneas el día 0 en el bloque 1.",
+        "message": "Student 'S058' has 8 sessions simultáneas day 0 at block 1.",
         "session_ids": [
           "G05-S1",
           "G05-S2",
@@ -7678,7 +7678,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S059' tiene 4 sesiones simultáneas el día 0 en el bloque 1.",
+        "message": "Student 'S059' has 4 sessions simultáneas day 0 at block 1.",
         "session_ids": [
           "G05-S1",
           "G05-S2",
@@ -7699,7 +7699,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S060' tiene 8 sesiones simultáneas el día 0 en el bloque 1.",
+        "message": "Student 'S060' has 8 sessions simultáneas day 0 at block 1.",
         "session_ids": [
           "G05-S1",
           "G05-S2",
@@ -7728,7 +7728,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S062' tiene 6 sesiones simultáneas el día 0 en el bloque 1.",
+        "message": "Student 'S062' has 6 sessions simultáneas day 0 at block 1.",
         "session_ids": [
           "G05-S1",
           "G05-S2",
@@ -7753,7 +7753,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S063' tiene 2 sesiones simultáneas el día 0 en el bloque 1.",
+        "message": "Student 'S063' has 2 sessions simultáneas day 0 at block 1.",
         "session_ids": [
           "G05-S1",
           "G05-S2"
@@ -7770,7 +7770,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S064' tiene 8 sesiones simultáneas el día 0 en el bloque 1.",
+        "message": "Student 'S064' has 8 sessions simultáneas day 0 at block 1.",
         "session_ids": [
           "G05-S1",
           "G05-S2",
@@ -7799,7 +7799,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S065' tiene 8 sesiones simultáneas el día 0 en el bloque 1.",
+        "message": "Student 'S065' has 8 sessions simultáneas day 0 at block 1.",
         "session_ids": [
           "G05-S1",
           "G05-S2",
@@ -7828,7 +7828,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S066' tiene 6 sesiones simultáneas el día 0 en el bloque 1.",
+        "message": "Student 'S066' has 6 sessions simultáneas day 0 at block 1.",
         "session_ids": [
           "G05-S1",
           "G05-S2",
@@ -7853,7 +7853,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S068' tiene 6 sesiones simultáneas el día 0 en el bloque 1.",
+        "message": "Student 'S068' has 6 sessions simultáneas day 0 at block 1.",
         "session_ids": [
           "G05-S1",
           "G05-S2",
@@ -7878,7 +7878,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S068' tiene 3 sesiones simultáneas el día 0 en el bloque 3.",
+        "message": "Student 'S068' has 3 sessions simultáneas day 0 at block 3.",
         "session_ids": [
           "G23-S2",
           "G25-S1",
@@ -7897,7 +7897,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S069' tiene 6 sesiones simultáneas el día 0 en el bloque 1.",
+        "message": "Student 'S069' has 6 sessions simultáneas day 0 at block 1.",
         "session_ids": [
           "G05-S1",
           "G05-S2",
@@ -7922,7 +7922,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S070' tiene 6 sesiones simultáneas el día 0 en el bloque 1.",
+        "message": "Student 'S070' has 6 sessions simultáneas day 0 at block 1.",
         "session_ids": [
           "G05-S1",
           "G05-S2",
@@ -7947,7 +7947,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S070' tiene 2 sesiones simultáneas el día 0 en el bloque 3.",
+        "message": "Student 'S070' has 2 sessions simultáneas day 0 at block 3.",
         "session_ids": [
           "G25-S1",
           "G25-S2"
@@ -7964,7 +7964,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S071' tiene 6 sesiones simultáneas el día 0 en el bloque 1.",
+        "message": "Student 'S071' has 6 sessions simultáneas day 0 at block 1.",
         "session_ids": [
           "G05-S1",
           "G05-S2",
@@ -7989,7 +7989,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S072' tiene 4 sesiones simultáneas el día 0 en el bloque 1.",
+        "message": "Student 'S072' has 4 sessions simultáneas day 0 at block 1.",
         "session_ids": [
           "G05-S1",
           "G05-S2",
@@ -8010,7 +8010,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S073' tiene 6 sesiones simultáneas el día 0 en el bloque 1.",
+        "message": "Student 'S073' has 6 sessions simultáneas day 0 at block 1.",
         "session_ids": [
           "G05-S1",
           "G05-S2",
@@ -8035,7 +8035,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S042' tiene 2 sesiones simultáneas el día 0 en el bloque 1.",
+        "message": "Student 'S042' has 2 sessions simultáneas day 0 at block 1.",
         "session_ids": [
           "G06-S1",
           "G06-S2"
@@ -8052,7 +8052,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S052' tiene 4 sesiones simultáneas el día 0 en el bloque 1.",
+        "message": "Student 'S052' has 4 sessions simultáneas day 0 at block 1.",
         "session_ids": [
           "G06-S1",
           "G06-S2",
@@ -8073,7 +8073,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S053' tiene 2 sesiones simultáneas el día 0 en el bloque 1.",
+        "message": "Student 'S053' has 2 sessions simultáneas day 0 at block 1.",
         "session_ids": [
           "G06-S1",
           "G06-S2"
@@ -8090,7 +8090,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S056' tiene 6 sesiones simultáneas el día 0 en el bloque 1.",
+        "message": "Student 'S056' has 6 sessions simultáneas day 0 at block 1.",
         "session_ids": [
           "G06-S1",
           "G06-S2",
@@ -8115,7 +8115,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S056' tiene 2 sesiones simultáneas el día 0 en el bloque 3.",
+        "message": "Student 'S056' has 2 sessions simultáneas day 0 at block 3.",
         "session_ids": [
           "G25-S1",
           "G25-S2"
@@ -8132,7 +8132,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S057' tiene 2 sesiones simultáneas el día 0 en el bloque 1.",
+        "message": "Student 'S057' has 2 sessions simultáneas day 0 at block 1.",
         "session_ids": [
           "G06-S1",
           "G06-S2"
@@ -8149,7 +8149,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S061' tiene 6 sesiones simultáneas el día 0 en el bloque 1.",
+        "message": "Student 'S061' has 6 sessions simultáneas day 0 at block 1.",
         "session_ids": [
           "G06-S1",
           "G06-S2",
@@ -8174,7 +8174,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S067' tiene 6 sesiones simultáneas el día 0 en el bloque 1.",
+        "message": "Student 'S067' has 6 sessions simultáneas day 0 at block 1.",
         "session_ids": [
           "G06-S1",
           "G06-S2",
@@ -8199,7 +8199,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S074' tiene 4 sesiones simultáneas el día 0 en el bloque 1.",
+        "message": "Student 'S074' has 4 sessions simultáneas day 0 at block 1.",
         "session_ids": [
           "G06-S1",
           "G06-S2",
@@ -8220,7 +8220,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S075' tiene 6 sesiones simultáneas el día 0 en el bloque 1.",
+        "message": "Student 'S075' has 6 sessions simultáneas day 0 at block 1.",
         "session_ids": [
           "G06-S1",
           "G06-S2",
@@ -8245,7 +8245,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S047' tiene 4 sesiones simultáneas el día 0 en el bloque 1.",
+        "message": "Student 'S047' has 4 sessions simultáneas day 0 at block 1.",
         "session_ids": [
           "G07-S1",
           "G07-S2",
@@ -8266,7 +8266,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S077' tiene 6 sesiones simultáneas el día 0 en el bloque 2.",
+        "message": "Student 'S077' has 6 sessions simultáneas day 0 at block 2.",
         "session_ids": [
           "G09-S1",
           "G09-S2",
@@ -8291,7 +8291,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S077' tiene 3 sesiones simultáneas el día 0 en el bloque 3.",
+        "message": "Student 'S077' has 3 sessions simultáneas day 0 at block 3.",
         "session_ids": [
           "G23-S2",
           "G25-S1",
@@ -8310,7 +8310,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S078' tiene 9 sesiones simultáneas el día 0 en el bloque 2.",
+        "message": "Student 'S078' has 9 sessions simultáneas day 0 at block 2.",
         "session_ids": [
           "G09-S1",
           "G09-S2",
@@ -8341,7 +8341,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S079' tiene 6 sesiones simultáneas el día 0 en el bloque 2.",
+        "message": "Student 'S079' has 6 sessions simultáneas day 0 at block 2.",
         "session_ids": [
           "G09-S1",
           "G09-S2",
@@ -8366,7 +8366,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S079' tiene 2 sesiones simultáneas el día 0 en el bloque 3.",
+        "message": "Student 'S079' has 2 sessions simultáneas day 0 at block 3.",
         "session_ids": [
           "G25-S1",
           "G25-S2"
@@ -8383,7 +8383,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S080' tiene 9 sesiones simultáneas el día 0 en el bloque 2.",
+        "message": "Student 'S080' has 9 sessions simultáneas day 0 at block 2.",
         "session_ids": [
           "G09-S1",
           "G09-S2",
@@ -8414,7 +8414,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S080' tiene 2 sesiones simultáneas el día 0 en el bloque 3.",
+        "message": "Student 'S080' has 2 sessions simultáneas day 0 at block 3.",
         "session_ids": [
           "G25-S1",
           "G25-S2"
@@ -8431,7 +8431,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S081' tiene 9 sesiones simultáneas el día 0 en el bloque 2.",
+        "message": "Student 'S081' has 9 sessions simultáneas day 0 at block 2.",
         "session_ids": [
           "G09-S1",
           "G09-S2",
@@ -8462,7 +8462,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S082' tiene 9 sesiones simultáneas el día 0 en el bloque 2.",
+        "message": "Student 'S082' has 9 sessions simultáneas day 0 at block 2.",
         "session_ids": [
           "G09-S1",
           "G09-S2",
@@ -8493,7 +8493,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S082' tiene 2 sesiones simultáneas el día 0 en el bloque 3.",
+        "message": "Student 'S082' has 2 sessions simultáneas day 0 at block 3.",
         "session_ids": [
           "G25-S1",
           "G25-S2"
@@ -8510,7 +8510,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S083' tiene 9 sesiones simultáneas el día 0 en el bloque 2.",
+        "message": "Student 'S083' has 9 sessions simultáneas day 0 at block 2.",
         "session_ids": [
           "G09-S1",
           "G09-S2",
@@ -8541,7 +8541,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S083' tiene 2 sesiones simultáneas el día 0 en el bloque 3.",
+        "message": "Student 'S083' has 2 sessions simultáneas day 0 at block 3.",
         "session_ids": [
           "G25-S1",
           "G25-S2"
@@ -8558,7 +8558,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S086' tiene 6 sesiones simultáneas el día 0 en el bloque 2.",
+        "message": "Student 'S086' has 6 sessions simultáneas day 0 at block 2.",
         "session_ids": [
           "G09-S1",
           "G09-S2",
@@ -8583,7 +8583,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S087' tiene 9 sesiones simultáneas el día 0 en el bloque 2.",
+        "message": "Student 'S087' has 9 sessions simultáneas day 0 at block 2.",
         "session_ids": [
           "G09-S1",
           "G09-S2",
@@ -8614,7 +8614,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S088' tiene 9 sesiones simultáneas el día 0 en el bloque 2.",
+        "message": "Student 'S088' has 9 sessions simultáneas day 0 at block 2.",
         "session_ids": [
           "G09-S1",
           "G09-S2",
@@ -8645,7 +8645,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S088' tiene 2 sesiones simultáneas el día 0 en el bloque 3.",
+        "message": "Student 'S088' has 2 sessions simultáneas day 0 at block 3.",
         "session_ids": [
           "G25-S1",
           "G25-S2"
@@ -8662,7 +8662,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S089' tiene 9 sesiones simultáneas el día 0 en el bloque 2.",
+        "message": "Student 'S089' has 9 sessions simultáneas day 0 at block 2.",
         "session_ids": [
           "G09-S1",
           "G09-S2",
@@ -8693,7 +8693,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S089' tiene 3 sesiones simultáneas el día 0 en el bloque 3.",
+        "message": "Student 'S089' has 3 sessions simultáneas day 0 at block 3.",
         "session_ids": [
           "G23-S2",
           "G25-S1",
@@ -8712,7 +8712,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S091' tiene 9 sesiones simultáneas el día 0 en el bloque 2.",
+        "message": "Student 'S091' has 9 sessions simultáneas day 0 at block 2.",
         "session_ids": [
           "G09-S1",
           "G09-S2",
@@ -8743,7 +8743,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S093' tiene 3 sesiones simultáneas el día 0 en el bloque 2.",
+        "message": "Student 'S093' has 3 sessions simultáneas day 0 at block 2.",
         "session_ids": [
           "G09-S1",
           "G09-S2",
@@ -8762,7 +8762,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S094' tiene 9 sesiones simultáneas el día 0 en el bloque 2.",
+        "message": "Student 'S094' has 9 sessions simultáneas day 0 at block 2.",
         "session_ids": [
           "G09-S1",
           "G09-S2",
@@ -8793,7 +8793,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S095' tiene 9 sesiones simultáneas el día 0 en el bloque 2.",
+        "message": "Student 'S095' has 9 sessions simultáneas day 0 at block 2.",
         "session_ids": [
           "G09-S1",
           "G09-S2",
@@ -8824,7 +8824,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S096' tiene 9 sesiones simultáneas el día 0 en el bloque 2.",
+        "message": "Student 'S096' has 9 sessions simultáneas day 0 at block 2.",
         "session_ids": [
           "G09-S1",
           "G09-S2",
@@ -8855,7 +8855,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S098' tiene 9 sesiones simultáneas el día 0 en el bloque 2.",
+        "message": "Student 'S098' has 9 sessions simultáneas day 0 at block 2.",
         "session_ids": [
           "G09-S1",
           "G09-S2",
@@ -8886,7 +8886,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S098' tiene 2 sesiones simultáneas el día 0 en el bloque 3.",
+        "message": "Student 'S098' has 2 sessions simultáneas day 0 at block 3.",
         "session_ids": [
           "G25-S1",
           "G25-S2"
@@ -8903,7 +8903,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S099' tiene 6 sesiones simultáneas el día 0 en el bloque 2.",
+        "message": "Student 'S099' has 6 sessions simultáneas day 0 at block 2.",
         "session_ids": [
           "G09-S1",
           "G09-S2",
@@ -8928,7 +8928,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S100' tiene 9 sesiones simultáneas el día 0 en el bloque 2.",
+        "message": "Student 'S100' has 9 sessions simultáneas day 0 at block 2.",
         "session_ids": [
           "G09-S1",
           "G09-S2",
@@ -8959,7 +8959,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S102' tiene 3 sesiones simultáneas el día 0 en el bloque 2.",
+        "message": "Student 'S102' has 3 sessions simultáneas day 0 at block 2.",
         "session_ids": [
           "G09-S1",
           "G09-S2",
@@ -8978,7 +8978,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S103' tiene 9 sesiones simultáneas el día 0 en el bloque 2.",
+        "message": "Student 'S103' has 9 sessions simultáneas day 0 at block 2.",
         "session_ids": [
           "G09-S1",
           "G09-S2",
@@ -9009,7 +9009,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S103' tiene 2 sesiones simultáneas el día 0 en el bloque 3.",
+        "message": "Student 'S103' has 2 sessions simultáneas day 0 at block 3.",
         "session_ids": [
           "G25-S1",
           "G25-S2"
@@ -9026,7 +9026,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S104' tiene 6 sesiones simultáneas el día 0 en el bloque 2.",
+        "message": "Student 'S104' has 6 sessions simultáneas day 0 at block 2.",
         "session_ids": [
           "G09-S1",
           "G09-S2",
@@ -9051,7 +9051,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S106' tiene 9 sesiones simultáneas el día 0 en el bloque 2.",
+        "message": "Student 'S106' has 9 sessions simultáneas day 0 at block 2.",
         "session_ids": [
           "G09-S1",
           "G09-S2",
@@ -9082,7 +9082,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S108' tiene 6 sesiones simultáneas el día 0 en el bloque 2.",
+        "message": "Student 'S108' has 6 sessions simultáneas day 0 at block 2.",
         "session_ids": [
           "G09-S1",
           "G09-S2",
@@ -9107,7 +9107,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S108' tiene 3 sesiones simultáneas el día 0 en el bloque 3.",
+        "message": "Student 'S108' has 3 sessions simultáneas day 0 at block 3.",
         "session_ids": [
           "G23-S2",
           "G25-S1",
@@ -9126,7 +9126,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S111' tiene 9 sesiones simultáneas el día 0 en el bloque 2.",
+        "message": "Student 'S111' has 9 sessions simultáneas day 0 at block 2.",
         "session_ids": [
           "G09-S1",
           "G09-S2",
@@ -9157,7 +9157,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S112' tiene 9 sesiones simultáneas el día 0 en el bloque 2.",
+        "message": "Student 'S112' has 9 sessions simultáneas day 0 at block 2.",
         "session_ids": [
           "G09-S1",
           "G09-S2",
@@ -9188,7 +9188,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S084' tiene 3 sesiones simultáneas el día 0 en el bloque 2.",
+        "message": "Student 'S084' has 3 sessions simultáneas day 0 at block 2.",
         "session_ids": [
           "G10-S1",
           "G10-S2",
@@ -9207,7 +9207,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S084' tiene 2 sesiones simultáneas el día 0 en el bloque 3.",
+        "message": "Student 'S084' has 2 sessions simultáneas day 0 at block 3.",
         "session_ids": [
           "G25-S1",
           "G25-S2"
@@ -9224,7 +9224,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S090' tiene 6 sesiones simultáneas el día 0 en el bloque 2.",
+        "message": "Student 'S090' has 6 sessions simultáneas day 0 at block 2.",
         "session_ids": [
           "G10-S1",
           "G10-S2",
@@ -9249,7 +9249,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S090' tiene 2 sesiones simultáneas el día 0 en el bloque 3.",
+        "message": "Student 'S090' has 2 sessions simultáneas day 0 at block 3.",
         "session_ids": [
           "G25-S1",
           "G25-S2"
@@ -9266,7 +9266,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S092' tiene 6 sesiones simultáneas el día 0 en el bloque 2.",
+        "message": "Student 'S092' has 6 sessions simultáneas day 0 at block 2.",
         "session_ids": [
           "G10-S1",
           "G10-S2",
@@ -9291,7 +9291,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S097' tiene 6 sesiones simultáneas el día 0 en el bloque 2.",
+        "message": "Student 'S097' has 6 sessions simultáneas day 0 at block 2.",
         "session_ids": [
           "G10-S1",
           "G10-S2",
@@ -9316,7 +9316,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S097' tiene 3 sesiones simultáneas el día 0 en el bloque 3.",
+        "message": "Student 'S097' has 3 sessions simultáneas day 0 at block 3.",
         "session_ids": [
           "G23-S2",
           "G25-S1",
@@ -9335,7 +9335,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S109' tiene 3 sesiones simultáneas el día 0 en el bloque 2.",
+        "message": "Student 'S109' has 3 sessions simultáneas day 0 at block 2.",
         "session_ids": [
           "G10-S1",
           "G10-S2",
@@ -9354,7 +9354,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S110' tiene 3 sesiones simultáneas el día 0 en el bloque 2.",
+        "message": "Student 'S110' has 3 sessions simultáneas day 0 at block 2.",
         "session_ids": [
           "G10-S1",
           "G10-S2",
@@ -9373,7 +9373,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S110' tiene 2 sesiones simultáneas el día 0 en el bloque 3.",
+        "message": "Student 'S110' has 2 sessions simultáneas day 0 at block 3.",
         "session_ids": [
           "G25-S1",
           "G25-S2"
@@ -9390,7 +9390,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S076' tiene 3 sesiones simultáneas el día 0 en el bloque 2.",
+        "message": "Student 'S076' has 3 sessions simultáneas day 0 at block 2.",
         "session_ids": [
           "G11-S1",
           "G11-S2",
@@ -9409,7 +9409,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S076' tiene 3 sesiones simultáneas el día 0 en el bloque 3.",
+        "message": "Student 'S076' has 3 sessions simultáneas day 0 at block 3.",
         "session_ids": [
           "G23-S2",
           "G25-S1",
@@ -9428,7 +9428,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S085' tiene 3 sesiones simultáneas el día 0 en el bloque 2.",
+        "message": "Student 'S085' has 3 sessions simultáneas day 0 at block 2.",
         "session_ids": [
           "G11-S1",
           "G11-S2",
@@ -9447,7 +9447,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S085' tiene 2 sesiones simultáneas el día 0 en el bloque 3.",
+        "message": "Student 'S085' has 2 sessions simultáneas day 0 at block 3.",
         "session_ids": [
           "G25-S1",
           "G25-S2"
@@ -9464,7 +9464,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S101' tiene 3 sesiones simultáneas el día 0 en el bloque 2.",
+        "message": "Student 'S101' has 3 sessions simultáneas day 0 at block 2.",
         "session_ids": [
           "G11-S1",
           "G11-S2",
@@ -9483,7 +9483,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S107' tiene 3 sesiones simultáneas el día 0 en el bloque 2.",
+        "message": "Student 'S107' has 3 sessions simultáneas day 0 at block 2.",
         "session_ids": [
           "G11-S1",
           "G11-S2",
@@ -9502,7 +9502,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S113' tiene 9 sesiones simultáneas el día 0 en el bloque 5.",
+        "message": "Student 'S113' has 9 sessions simultáneas day 0 at block 5.",
         "session_ids": [
           "G12-S1",
           "G12-S2",
@@ -9533,7 +9533,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S113' tiene 2 sesiones simultáneas el día 0 en el bloque 6.",
+        "message": "Student 'S113' has 2 sessions simultáneas day 0 at block 6.",
         "session_ids": [
           "G13-S1",
           "G15-S1"
@@ -9550,7 +9550,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S116' tiene 7 sesiones simultáneas el día 0 en el bloque 5.",
+        "message": "Student 'S116' has 7 sessions simultáneas day 0 at block 5.",
         "session_ids": [
           "G12-S1",
           "G12-S2",
@@ -9577,7 +9577,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S117' tiene 7 sesiones simultáneas el día 0 en el bloque 5.",
+        "message": "Student 'S117' has 7 sessions simultáneas day 0 at block 5.",
         "session_ids": [
           "G12-S1",
           "G12-S2",
@@ -9604,7 +9604,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S117' tiene 2 sesiones simultáneas el día 0 en el bloque 6.",
+        "message": "Student 'S117' has 2 sessions simultáneas day 0 at block 6.",
         "session_ids": [
           "G13-S1",
           "G15-S1"
@@ -9621,7 +9621,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S118' tiene 9 sesiones simultáneas el día 0 en el bloque 5.",
+        "message": "Student 'S118' has 9 sessions simultáneas day 0 at block 5.",
         "session_ids": [
           "G12-S1",
           "G12-S2",
@@ -9652,7 +9652,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S118' tiene 2 sesiones simultáneas el día 0 en el bloque 6.",
+        "message": "Student 'S118' has 2 sessions simultáneas day 0 at block 6.",
         "session_ids": [
           "G13-S1",
           "G15-S1"
@@ -9669,7 +9669,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S121' tiene 9 sesiones simultáneas el día 0 en el bloque 5.",
+        "message": "Student 'S121' has 9 sessions simultáneas day 0 at block 5.",
         "session_ids": [
           "G12-S1",
           "G12-S2",
@@ -9700,7 +9700,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S121' tiene 2 sesiones simultáneas el día 0 en el bloque 6.",
+        "message": "Student 'S121' has 2 sessions simultáneas day 0 at block 6.",
         "session_ids": [
           "G13-S1",
           "G15-S1"
@@ -9717,7 +9717,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S122' tiene 7 sesiones simultáneas el día 0 en el bloque 5.",
+        "message": "Student 'S122' has 7 sessions simultáneas day 0 at block 5.",
         "session_ids": [
           "G12-S1",
           "G12-S2",
@@ -9744,7 +9744,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S123' tiene 9 sesiones simultáneas el día 0 en el bloque 5.",
+        "message": "Student 'S123' has 9 sessions simultáneas day 0 at block 5.",
         "session_ids": [
           "G12-S1",
           "G12-S2",
@@ -9775,7 +9775,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S123' tiene 2 sesiones simultáneas el día 0 en el bloque 6.",
+        "message": "Student 'S123' has 2 sessions simultáneas day 0 at block 6.",
         "session_ids": [
           "G13-S1",
           "G15-S1"
@@ -9792,7 +9792,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S124' tiene 7 sesiones simultáneas el día 0 en el bloque 5.",
+        "message": "Student 'S124' has 7 sessions simultáneas day 0 at block 5.",
         "session_ids": [
           "G12-S1",
           "G12-S2",
@@ -9819,7 +9819,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S125' tiene 9 sesiones simultáneas el día 0 en el bloque 5.",
+        "message": "Student 'S125' has 9 sessions simultáneas day 0 at block 5.",
         "session_ids": [
           "G12-S1",
           "G12-S2",
@@ -9850,7 +9850,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S125' tiene 2 sesiones simultáneas el día 0 en el bloque 6.",
+        "message": "Student 'S125' has 2 sessions simultáneas day 0 at block 6.",
         "session_ids": [
           "G13-S1",
           "G15-S1"
@@ -9867,7 +9867,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S126' tiene 7 sesiones simultáneas el día 0 en el bloque 5.",
+        "message": "Student 'S126' has 7 sessions simultáneas day 0 at block 5.",
         "session_ids": [
           "G12-S1",
           "G12-S2",
@@ -9894,7 +9894,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S126' tiene 2 sesiones simultáneas el día 0 en el bloque 6.",
+        "message": "Student 'S126' has 2 sessions simultáneas day 0 at block 6.",
         "session_ids": [
           "G13-S1",
           "G15-S1"
@@ -9911,7 +9911,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S128' tiene 9 sesiones simultáneas el día 0 en el bloque 5.",
+        "message": "Student 'S128' has 9 sessions simultáneas day 0 at block 5.",
         "session_ids": [
           "G12-S1",
           "G12-S2",
@@ -9942,7 +9942,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S128' tiene 2 sesiones simultáneas el día 0 en el bloque 6.",
+        "message": "Student 'S128' has 2 sessions simultáneas day 0 at block 6.",
         "session_ids": [
           "G13-S1",
           "G15-S1"
@@ -9959,7 +9959,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S129' tiene 7 sesiones simultáneas el día 0 en el bloque 5.",
+        "message": "Student 'S129' has 7 sessions simultáneas day 0 at block 5.",
         "session_ids": [
           "G12-S1",
           "G12-S2",
@@ -9986,7 +9986,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S130' tiene 7 sesiones simultáneas el día 0 en el bloque 5.",
+        "message": "Student 'S130' has 7 sessions simultáneas day 0 at block 5.",
         "session_ids": [
           "G12-S1",
           "G12-S2",
@@ -10013,7 +10013,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S131' tiene 9 sesiones simultáneas el día 0 en el bloque 5.",
+        "message": "Student 'S131' has 9 sessions simultáneas day 0 at block 5.",
         "session_ids": [
           "G12-S1",
           "G12-S2",
@@ -10044,7 +10044,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S131' tiene 2 sesiones simultáneas el día 0 en el bloque 6.",
+        "message": "Student 'S131' has 2 sessions simultáneas day 0 at block 6.",
         "session_ids": [
           "G13-S1",
           "G15-S1"
@@ -10061,7 +10061,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S134' tiene 5 sesiones simultáneas el día 0 en el bloque 5.",
+        "message": "Student 'S134' has 5 sessions simultáneas day 0 at block 5.",
         "session_ids": [
           "G12-S1",
           "G12-S2",
@@ -10084,7 +10084,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S135' tiene 7 sesiones simultáneas el día 0 en el bloque 5.",
+        "message": "Student 'S135' has 7 sessions simultáneas day 0 at block 5.",
         "session_ids": [
           "G12-S1",
           "G12-S2",
@@ -10111,7 +10111,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S136' tiene 7 sesiones simultáneas el día 0 en el bloque 5.",
+        "message": "Student 'S136' has 7 sessions simultáneas day 0 at block 5.",
         "session_ids": [
           "G12-S1",
           "G12-S2",
@@ -10138,7 +10138,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S137' tiene 7 sesiones simultáneas el día 0 en el bloque 5.",
+        "message": "Student 'S137' has 7 sessions simultáneas day 0 at block 5.",
         "session_ids": [
           "G12-S1",
           "G12-S2",
@@ -10165,7 +10165,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S137' tiene 2 sesiones simultáneas el día 0 en el bloque 6.",
+        "message": "Student 'S137' has 2 sessions simultáneas day 0 at block 6.",
         "session_ids": [
           "G13-S1",
           "G15-S1"
@@ -10182,7 +10182,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S138' tiene 7 sesiones simultáneas el día 0 en el bloque 5.",
+        "message": "Student 'S138' has 7 sessions simultáneas day 0 at block 5.",
         "session_ids": [
           "G12-S1",
           "G12-S2",
@@ -10209,7 +10209,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S138' tiene 2 sesiones simultáneas el día 0 en el bloque 6.",
+        "message": "Student 'S138' has 2 sessions simultáneas day 0 at block 6.",
         "session_ids": [
           "G13-S1",
           "G15-S1"
@@ -10226,7 +10226,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S139' tiene 7 sesiones simultáneas el día 0 en el bloque 5.",
+        "message": "Student 'S139' has 7 sessions simultáneas day 0 at block 5.",
         "session_ids": [
           "G12-S1",
           "G12-S2",
@@ -10253,7 +10253,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S141' tiene 5 sesiones simultáneas el día 0 en el bloque 5.",
+        "message": "Student 'S141' has 5 sessions simultáneas day 0 at block 5.",
         "session_ids": [
           "G12-S1",
           "G12-S2",
@@ -10276,7 +10276,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S145' tiene 5 sesiones simultáneas el día 0 en el bloque 5.",
+        "message": "Student 'S145' has 5 sessions simultáneas day 0 at block 5.",
         "session_ids": [
           "G12-S1",
           "G12-S2",
@@ -10299,7 +10299,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S146' tiene 7 sesiones simultáneas el día 0 en el bloque 5.",
+        "message": "Student 'S146' has 7 sessions simultáneas day 0 at block 5.",
         "session_ids": [
           "G12-S1",
           "G12-S2",
@@ -10326,7 +10326,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S147' tiene 5 sesiones simultáneas el día 0 en el bloque 5.",
+        "message": "Student 'S147' has 5 sessions simultáneas day 0 at block 5.",
         "session_ids": [
           "G12-S1",
           "G12-S2",
@@ -10349,7 +10349,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S148' tiene 3 sesiones simultáneas el día 0 en el bloque 5.",
+        "message": "Student 'S148' has 3 sessions simultáneas day 0 at block 5.",
         "session_ids": [
           "G12-S1",
           "G12-S2",
@@ -10368,7 +10368,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S115' tiene 6 sesiones simultáneas el día 0 en el bloque 5.",
+        "message": "Student 'S115' has 6 sessions simultáneas day 0 at block 5.",
         "session_ids": [
           "G13-S1",
           "G13-S2",
@@ -10393,7 +10393,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S115' tiene 2 sesiones simultáneas el día 0 en el bloque 6.",
+        "message": "Student 'S115' has 2 sessions simultáneas day 0 at block 6.",
         "session_ids": [
           "G13-S1",
           "G15-S1"
@@ -10410,7 +10410,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S132' tiene 2 sesiones simultáneas el día 0 en el bloque 5.",
+        "message": "Student 'S132' has 2 sessions simultáneas day 0 at block 5.",
         "session_ids": [
           "G13-S1",
           "G13-S2"
@@ -10427,7 +10427,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S133' tiene 6 sesiones simultáneas el día 0 en el bloque 5.",
+        "message": "Student 'S133' has 6 sessions simultáneas day 0 at block 5.",
         "session_ids": [
           "G13-S1",
           "G13-S2",
@@ -10452,7 +10452,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S133' tiene 2 sesiones simultáneas el día 0 en el bloque 6.",
+        "message": "Student 'S133' has 2 sessions simultáneas day 0 at block 6.",
         "session_ids": [
           "G13-S1",
           "G15-S1"
@@ -10469,7 +10469,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S140' tiene 6 sesiones simultáneas el día 0 en el bloque 5.",
+        "message": "Student 'S140' has 6 sessions simultáneas day 0 at block 5.",
         "session_ids": [
           "G13-S1",
           "G13-S2",
@@ -10494,7 +10494,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S140' tiene 2 sesiones simultáneas el día 0 en el bloque 6.",
+        "message": "Student 'S140' has 2 sessions simultáneas day 0 at block 6.",
         "session_ids": [
           "G13-S1",
           "G15-S1"
@@ -10511,7 +10511,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S142' tiene 4 sesiones simultáneas el día 0 en el bloque 5.",
+        "message": "Student 'S142' has 4 sessions simultáneas day 0 at block 5.",
         "session_ids": [
           "G13-S1",
           "G13-S2",
@@ -10532,7 +10532,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S143' tiene 4 sesiones simultáneas el día 0 en el bloque 5.",
+        "message": "Student 'S143' has 4 sessions simultáneas day 0 at block 5.",
         "session_ids": [
           "G13-S1",
           "G13-S2",
@@ -10553,7 +10553,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S114' tiene 2 sesiones simultáneas el día 0 en el bloque 5.",
+        "message": "Student 'S114' has 2 sessions simultáneas day 0 at block 5.",
         "session_ids": [
           "G14-S1",
           "G14-S2"
@@ -10570,7 +10570,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S119' tiene 2 sesiones simultáneas el día 0 en el bloque 5.",
+        "message": "Student 'S119' has 2 sessions simultáneas day 0 at block 5.",
         "session_ids": [
           "G14-S1",
           "G14-S2"
@@ -10587,7 +10587,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S120' tiene 2 sesiones simultáneas el día 0 en el bloque 5.",
+        "message": "Student 'S120' has 2 sessions simultáneas day 0 at block 5.",
         "session_ids": [
           "G14-S1",
           "G14-S2"
@@ -10604,7 +10604,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S144' tiene 4 sesiones simultáneas el día 0 en el bloque 5.",
+        "message": "Student 'S144' has 4 sessions simultáneas day 0 at block 5.",
         "session_ids": [
           "G14-S1",
           "G14-S2",
@@ -10625,7 +10625,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S149' tiene 6 sesiones simultáneas el día 0 en el bloque 6.",
+        "message": "Student 'S149' has 6 sessions simultáneas day 0 at block 6.",
         "session_ids": [
           "G16-S2",
           "G17-S1",
@@ -10650,7 +10650,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S149' tiene 2 sesiones simultáneas el día 0 en el bloque 8.",
+        "message": "Student 'S149' has 2 sessions simultáneas day 0 at block 8.",
         "session_ids": [
           "G24-S1",
           "G24-S2"
@@ -10667,7 +10667,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S150' tiene 4 sesiones simultáneas el día 0 en el bloque 6.",
+        "message": "Student 'S150' has 4 sessions simultáneas day 0 at block 6.",
         "session_ids": [
           "G16-S2",
           "G19-S1",
@@ -10688,7 +10688,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S150' tiene 2 sesiones simultáneas el día 0 en el bloque 8.",
+        "message": "Student 'S150' has 2 sessions simultáneas day 0 at block 8.",
         "session_ids": [
           "G24-S1",
           "G24-S2"
@@ -10705,7 +10705,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S151' tiene 8 sesiones simultáneas el día 0 en el bloque 6.",
+        "message": "Student 'S151' has 8 sessions simultáneas day 0 at block 6.",
         "session_ids": [
           "G16-S2",
           "G17-S1",
@@ -10734,7 +10734,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S153' tiene 6 sesiones simultáneas el día 0 en el bloque 6.",
+        "message": "Student 'S153' has 6 sessions simultáneas day 0 at block 6.",
         "session_ids": [
           "G16-S2",
           "G17-S1",
@@ -10759,7 +10759,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S154' tiene 2 sesiones simultáneas el día 0 en el bloque 8.",
+        "message": "Student 'S154' has 2 sessions simultáneas day 0 at block 8.",
         "session_ids": [
           "G24-S1",
           "G24-S2"
@@ -10776,7 +10776,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S155' tiene 6 sesiones simultáneas el día 0 en el bloque 6.",
+        "message": "Student 'S155' has 6 sessions simultáneas day 0 at block 6.",
         "session_ids": [
           "G16-S2",
           "G18-S1",
@@ -10801,7 +10801,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S156' tiene 8 sesiones simultáneas el día 0 en el bloque 6.",
+        "message": "Student 'S156' has 8 sessions simultáneas day 0 at block 6.",
         "session_ids": [
           "G16-S2",
           "G17-S1",
@@ -10830,7 +10830,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S156' tiene 2 sesiones simultáneas el día 0 en el bloque 8.",
+        "message": "Student 'S156' has 2 sessions simultáneas day 0 at block 8.",
         "session_ids": [
           "G26-S1",
           "G26-S2"
@@ -10847,7 +10847,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S157' tiene 4 sesiones simultáneas el día 0 en el bloque 6.",
+        "message": "Student 'S157' has 4 sessions simultáneas day 0 at block 6.",
         "session_ids": [
           "G16-S2",
           "G19-S1",
@@ -10868,7 +10868,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S158' tiene 6 sesiones simultáneas el día 0 en el bloque 6.",
+        "message": "Student 'S158' has 6 sessions simultáneas day 0 at block 6.",
         "session_ids": [
           "G16-S2",
           "G17-S1",
@@ -10893,7 +10893,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S158' tiene 2 sesiones simultáneas el día 0 en el bloque 8.",
+        "message": "Student 'S158' has 2 sessions simultáneas day 0 at block 8.",
         "session_ids": [
           "G26-S1",
           "G26-S2"
@@ -10910,7 +10910,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S159' tiene 3 sesiones simultáneas el día 0 en el bloque 6.",
+        "message": "Student 'S159' has 3 sessions simultáneas day 0 at block 6.",
         "session_ids": [
           "G16-S2",
           "G17-S1",
@@ -10929,7 +10929,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S160' tiene 6 sesiones simultáneas el día 0 en el bloque 6.",
+        "message": "Student 'S160' has 6 sessions simultáneas day 0 at block 6.",
         "session_ids": [
           "G16-S2",
           "G17-S1",
@@ -10954,7 +10954,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S161' tiene 8 sesiones simultáneas el día 0 en el bloque 6.",
+        "message": "Student 'S161' has 8 sessions simultáneas day 0 at block 6.",
         "session_ids": [
           "G16-S2",
           "G17-S1",
@@ -10983,7 +10983,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S161' tiene 2 sesiones simultáneas el día 0 en el bloque 8.",
+        "message": "Student 'S161' has 2 sessions simultáneas day 0 at block 8.",
         "session_ids": [
           "G26-S1",
           "G26-S2"
@@ -11000,7 +11000,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S162' tiene 5 sesiones simultáneas el día 0 en el bloque 6.",
+        "message": "Student 'S162' has 5 sessions simultáneas day 0 at block 6.",
         "session_ids": [
           "G16-S2",
           "G17-S1",
@@ -11023,7 +11023,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S162' tiene 2 sesiones simultáneas el día 0 en el bloque 7.",
+        "message": "Student 'S162' has 2 sessions simultáneas day 0 at block 7.",
         "session_ids": [
           "G18-S1",
           "G24-S1"
@@ -11040,7 +11040,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S162' tiene 4 sesiones simultáneas el día 0 en el bloque 8.",
+        "message": "Student 'S162' has 4 sessions simultáneas day 0 at block 8.",
         "session_ids": [
           "G24-S1",
           "G24-S2",
@@ -11061,7 +11061,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S163' tiene 8 sesiones simultáneas el día 0 en el bloque 6.",
+        "message": "Student 'S163' has 8 sessions simultáneas day 0 at block 6.",
         "session_ids": [
           "G16-S2",
           "G17-S1",
@@ -11090,7 +11090,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S164' tiene 5 sesiones simultáneas el día 0 en el bloque 6.",
+        "message": "Student 'S164' has 5 sessions simultáneas day 0 at block 6.",
         "session_ids": [
           "G16-S2",
           "G17-S1",
@@ -11113,7 +11113,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S165' tiene 8 sesiones simultáneas el día 0 en el bloque 6.",
+        "message": "Student 'S165' has 8 sessions simultáneas day 0 at block 6.",
         "session_ids": [
           "G16-S2",
           "G17-S1",
@@ -11142,7 +11142,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S165' tiene 2 sesiones simultáneas el día 0 en el bloque 7.",
+        "message": "Student 'S165' has 2 sessions simultáneas day 0 at block 7.",
         "session_ids": [
           "G18-S1",
           "G24-S1"
@@ -11159,7 +11159,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S165' tiene 2 sesiones simultáneas el día 0 en el bloque 8.",
+        "message": "Student 'S165' has 2 sessions simultáneas day 0 at block 8.",
         "session_ids": [
           "G24-S1",
           "G24-S2"
@@ -11176,7 +11176,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S166' tiene 4 sesiones simultáneas el día 0 en el bloque 8.",
+        "message": "Student 'S166' has 4 sessions simultáneas day 0 at block 8.",
         "session_ids": [
           "G24-S1",
           "G24-S2",
@@ -11197,7 +11197,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S168' tiene 8 sesiones simultáneas el día 0 en el bloque 6.",
+        "message": "Student 'S168' has 8 sessions simultáneas day 0 at block 6.",
         "session_ids": [
           "G16-S2",
           "G17-S1",
@@ -11226,7 +11226,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S168' tiene 2 sesiones simultáneas el día 0 en el bloque 8.",
+        "message": "Student 'S168' has 2 sessions simultáneas day 0 at block 8.",
         "session_ids": [
           "G26-S1",
           "G26-S2"
@@ -11243,7 +11243,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S170' tiene 5 sesiones simultáneas el día 0 en el bloque 6.",
+        "message": "Student 'S170' has 5 sessions simultáneas day 0 at block 6.",
         "session_ids": [
           "G16-S2",
           "G17-S1",
@@ -11266,7 +11266,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S172' tiene 6 sesiones simultáneas el día 0 en el bloque 6.",
+        "message": "Student 'S172' has 6 sessions simultáneas day 0 at block 6.",
         "session_ids": [
           "G16-S2",
           "G18-S1",
@@ -11291,7 +11291,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S177' tiene 5 sesiones simultáneas el día 0 en el bloque 6.",
+        "message": "Student 'S177' has 5 sessions simultáneas day 0 at block 6.",
         "session_ids": [
           "G16-S2",
           "G17-S1",
@@ -11314,7 +11314,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S177' tiene 2 sesiones simultáneas el día 0 en el bloque 8.",
+        "message": "Student 'S177' has 2 sessions simultáneas day 0 at block 8.",
         "session_ids": [
           "G26-S1",
           "G26-S2"
@@ -11331,7 +11331,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S180' tiene 6 sesiones simultáneas el día 0 en el bloque 6.",
+        "message": "Student 'S180' has 6 sessions simultáneas day 0 at block 6.",
         "session_ids": [
           "G16-S2",
           "G17-S1",
@@ -11356,7 +11356,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S180' tiene 2 sesiones simultáneas el día 0 en el bloque 8.",
+        "message": "Student 'S180' has 2 sessions simultáneas day 0 at block 8.",
         "session_ids": [
           "G26-S1",
           "G26-S2"
@@ -11373,7 +11373,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S181' tiene 8 sesiones simultáneas el día 0 en el bloque 6.",
+        "message": "Student 'S181' has 8 sessions simultáneas day 0 at block 6.",
         "session_ids": [
           "G16-S2",
           "G17-S1",
@@ -11402,7 +11402,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S183' tiene 4 sesiones simultáneas el día 0 en el bloque 6.",
+        "message": "Student 'S183' has 4 sessions simultáneas day 0 at block 6.",
         "session_ids": [
           "G16-S2",
           "G19-S1",
@@ -11423,7 +11423,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S184' tiene 8 sesiones simultáneas el día 0 en el bloque 6.",
+        "message": "Student 'S184' has 8 sessions simultáneas day 0 at block 6.",
         "session_ids": [
           "G16-S2",
           "G17-S1",
@@ -11452,7 +11452,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S184' tiene 2 sesiones simultáneas el día 0 en el bloque 7.",
+        "message": "Student 'S184' has 2 sessions simultáneas day 0 at block 7.",
         "session_ids": [
           "G18-S1",
           "G24-S1"
@@ -11469,7 +11469,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S184' tiene 2 sesiones simultáneas el día 0 en el bloque 8.",
+        "message": "Student 'S184' has 2 sessions simultáneas day 0 at block 8.",
         "session_ids": [
           "G24-S1",
           "G24-S2"
@@ -11486,7 +11486,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S152' tiene 4 sesiones simultáneas el día 0 en el bloque 6.",
+        "message": "Student 'S152' has 4 sessions simultáneas day 0 at block 6.",
         "session_ids": [
           "G17-S1",
           "G17-S2",
@@ -11507,7 +11507,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S152' tiene 2 sesiones simultáneas el día 0 en el bloque 7.",
+        "message": "Student 'S152' has 2 sessions simultáneas day 0 at block 7.",
         "session_ids": [
           "G18-S1",
           "G24-S1"
@@ -11524,7 +11524,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S152' tiene 4 sesiones simultáneas el día 0 en el bloque 8.",
+        "message": "Student 'S152' has 4 sessions simultáneas day 0 at block 8.",
         "session_ids": [
           "G24-S1",
           "G24-S2",
@@ -11545,7 +11545,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S169' tiene 7 sesiones simultáneas el día 0 en el bloque 6.",
+        "message": "Student 'S169' has 7 sessions simultáneas day 0 at block 6.",
         "session_ids": [
           "G17-S1",
           "G17-S2",
@@ -11572,7 +11572,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S169' tiene 2 sesiones simultáneas el día 0 en el bloque 7.",
+        "message": "Student 'S169' has 2 sessions simultáneas day 0 at block 7.",
         "session_ids": [
           "G18-S1",
           "G24-S1"
@@ -11589,7 +11589,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S169' tiene 2 sesiones simultáneas el día 0 en el bloque 8.",
+        "message": "Student 'S169' has 2 sessions simultáneas day 0 at block 8.",
         "session_ids": [
           "G24-S1",
           "G24-S2"
@@ -11606,7 +11606,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S171' tiene 5 sesiones simultáneas el día 0 en el bloque 6.",
+        "message": "Student 'S171' has 5 sessions simultáneas day 0 at block 6.",
         "session_ids": [
           "G17-S1",
           "G17-S2",
@@ -11629,7 +11629,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S171' tiene 2 sesiones simultáneas el día 0 en el bloque 8.",
+        "message": "Student 'S171' has 2 sessions simultáneas day 0 at block 8.",
         "session_ids": [
           "G24-S1",
           "G24-S2"
@@ -11646,7 +11646,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S173' tiene 5 sesiones simultáneas el día 0 en el bloque 6.",
+        "message": "Student 'S173' has 5 sessions simultáneas day 0 at block 6.",
         "session_ids": [
           "G17-S1",
           "G17-S2",
@@ -11669,7 +11669,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S174' tiene 7 sesiones simultáneas el día 0 en el bloque 6.",
+        "message": "Student 'S174' has 7 sessions simultáneas day 0 at block 6.",
         "session_ids": [
           "G17-S1",
           "G17-S2",
@@ -11696,7 +11696,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S175' tiene 7 sesiones simultáneas el día 0 en el bloque 6.",
+        "message": "Student 'S175' has 7 sessions simultáneas day 0 at block 6.",
         "session_ids": [
           "G17-S1",
           "G17-S2",
@@ -11723,7 +11723,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S175' tiene 2 sesiones simultáneas el día 0 en el bloque 8.",
+        "message": "Student 'S175' has 2 sessions simultáneas day 0 at block 8.",
         "session_ids": [
           "G26-S1",
           "G26-S2"
@@ -11740,7 +11740,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S178' tiene 7 sesiones simultáneas el día 0 en el bloque 6.",
+        "message": "Student 'S178' has 7 sessions simultáneas day 0 at block 6.",
         "session_ids": [
           "G17-S1",
           "G17-S2",
@@ -11767,7 +11767,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S178' tiene 2 sesiones simultáneas el día 0 en el bloque 7.",
+        "message": "Student 'S178' has 2 sessions simultáneas day 0 at block 7.",
         "session_ids": [
           "G18-S1",
           "G24-S1"
@@ -11784,7 +11784,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S178' tiene 2 sesiones simultáneas el día 0 en el bloque 8.",
+        "message": "Student 'S178' has 2 sessions simultáneas day 0 at block 8.",
         "session_ids": [
           "G24-S1",
           "G24-S2"
@@ -11801,7 +11801,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S182' tiene 7 sesiones simultáneas el día 0 en el bloque 6.",
+        "message": "Student 'S182' has 7 sessions simultáneas day 0 at block 6.",
         "session_ids": [
           "G17-S1",
           "G17-S2",
@@ -11828,7 +11828,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S179' tiene 5 sesiones simultáneas el día 0 en el bloque 6.",
+        "message": "Student 'S179' has 5 sessions simultáneas day 0 at block 6.",
         "session_ids": [
           "G18-S1",
           "G18-S2",
@@ -11851,7 +11851,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S167' tiene 3 sesiones simultáneas el día 0 en el bloque 6.",
+        "message": "Student 'S167' has 3 sessions simultáneas day 0 at block 6.",
         "session_ids": [
           "G19-S1",
           "G19-S2",
@@ -11870,7 +11870,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S176' tiene 3 sesiones simultáneas el día 0 en el bloque 6.",
+        "message": "Student 'S176' has 3 sessions simultáneas day 0 at block 6.",
         "session_ids": [
           "G19-S1",
           "G19-S2",
@@ -11889,7 +11889,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S176' tiene 2 sesiones simultáneas el día 0 en el bloque 8.",
+        "message": "Student 'S176' has 2 sessions simultáneas day 0 at block 8.",
         "session_ids": [
           "G26-S1",
           "G26-S2"
@@ -11906,7 +11906,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S186' tiene 9 sesiones simultáneas el día 0 en el bloque 7.",
+        "message": "Student 'S186' has 9 sessions simultáneas day 0 at block 7.",
         "session_ids": [
           "G20-S1",
           "G20-S2",
@@ -11937,7 +11937,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S186' tiene 2 sesiones simultáneas el día 0 en el bloque 8.",
+        "message": "Student 'S186' has 2 sessions simultáneas day 0 at block 8.",
         "session_ids": [
           "G24-S1",
           "G24-S2"
@@ -11954,7 +11954,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S187' tiene 5 sesiones simultáneas el día 0 en el bloque 7.",
+        "message": "Student 'S187' has 5 sessions simultáneas day 0 at block 7.",
         "session_ids": [
           "G20-S1",
           "G20-S2",
@@ -11977,7 +11977,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S188' tiene 8 sesiones simultáneas el día 0 en el bloque 7.",
+        "message": "Student 'S188' has 8 sessions simultáneas day 0 at block 7.",
         "session_ids": [
           "G20-S1",
           "G20-S2",
@@ -12006,7 +12006,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S188' tiene 2 sesiones simultáneas el día 0 en el bloque 8.",
+        "message": "Student 'S188' has 2 sessions simultáneas day 0 at block 8.",
         "session_ids": [
           "G26-S1",
           "G26-S2"
@@ -12023,7 +12023,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S189' tiene 6 sesiones simultáneas el día 0 en el bloque 7.",
+        "message": "Student 'S189' has 6 sessions simultáneas day 0 at block 7.",
         "session_ids": [
           "G20-S1",
           "G20-S2",
@@ -12048,7 +12048,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S190' tiene 5 sesiones simultáneas el día 0 en el bloque 7.",
+        "message": "Student 'S190' has 5 sessions simultáneas day 0 at block 7.",
         "session_ids": [
           "G20-S1",
           "G20-S2",
@@ -12071,7 +12071,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S191' tiene 5 sesiones simultáneas el día 0 en el bloque 7.",
+        "message": "Student 'S191' has 5 sessions simultáneas day 0 at block 7.",
         "session_ids": [
           "G20-S1",
           "G20-S2",
@@ -12094,7 +12094,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S194' tiene 9 sesiones simultáneas el día 0 en el bloque 7.",
+        "message": "Student 'S194' has 9 sessions simultáneas day 0 at block 7.",
         "session_ids": [
           "G20-S1",
           "G20-S2",
@@ -12125,7 +12125,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S194' tiene 2 sesiones simultáneas el día 0 en el bloque 8.",
+        "message": "Student 'S194' has 2 sessions simultáneas day 0 at block 8.",
         "session_ids": [
           "G24-S1",
           "G24-S2"
@@ -12142,7 +12142,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S195' tiene 8 sesiones simultáneas el día 0 en el bloque 7.",
+        "message": "Student 'S195' has 8 sessions simultáneas day 0 at block 7.",
         "session_ids": [
           "G20-S1",
           "G20-S2",
@@ -12171,7 +12171,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S195' tiene 2 sesiones simultáneas el día 0 en el bloque 8.",
+        "message": "Student 'S195' has 2 sessions simultáneas day 0 at block 8.",
         "session_ids": [
           "G26-S1",
           "G26-S2"
@@ -12188,7 +12188,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S198' tiene 5 sesiones simultáneas el día 0 en el bloque 7.",
+        "message": "Student 'S198' has 5 sessions simultáneas day 0 at block 7.",
         "session_ids": [
           "G20-S1",
           "G20-S2",
@@ -12211,7 +12211,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S199' tiene 8 sesiones simultáneas el día 0 en el bloque 7.",
+        "message": "Student 'S199' has 8 sessions simultáneas day 0 at block 7.",
         "session_ids": [
           "G20-S1",
           "G20-S2",
@@ -12240,7 +12240,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S200' tiene 5 sesiones simultáneas el día 0 en el bloque 7.",
+        "message": "Student 'S200' has 5 sessions simultáneas day 0 at block 7.",
         "session_ids": [
           "G20-S1",
           "G20-S2",
@@ -12263,7 +12263,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S203' tiene 3 sesiones simultáneas el día 0 en el bloque 7.",
+        "message": "Student 'S203' has 3 sessions simultáneas day 0 at block 7.",
         "session_ids": [
           "G20-S1",
           "G20-S2",
@@ -12282,7 +12282,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S204' tiene 9 sesiones simultáneas el día 0 en el bloque 7.",
+        "message": "Student 'S204' has 9 sessions simultáneas day 0 at block 7.",
         "session_ids": [
           "G20-S1",
           "G20-S2",
@@ -12313,7 +12313,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S204' tiene 4 sesiones simultáneas el día 0 en el bloque 8.",
+        "message": "Student 'S204' has 4 sessions simultáneas day 0 at block 8.",
         "session_ids": [
           "G24-S1",
           "G24-S2",
@@ -12334,7 +12334,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S205' tiene 8 sesiones simultáneas el día 0 en el bloque 7.",
+        "message": "Student 'S205' has 8 sessions simultáneas day 0 at block 7.",
         "session_ids": [
           "G20-S1",
           "G20-S2",
@@ -12363,7 +12363,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S206' tiene 6 sesiones simultáneas el día 0 en el bloque 7.",
+        "message": "Student 'S206' has 6 sessions simultáneas day 0 at block 7.",
         "session_ids": [
           "G20-S1",
           "G20-S2",
@@ -12388,7 +12388,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S208' tiene 6 sesiones simultáneas el día 0 en el bloque 7.",
+        "message": "Student 'S208' has 6 sessions simultáneas day 0 at block 7.",
         "session_ids": [
           "G20-S1",
           "G20-S2",
@@ -12413,7 +12413,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S208' tiene 4 sesiones simultáneas el día 0 en el bloque 8.",
+        "message": "Student 'S208' has 4 sessions simultáneas day 0 at block 8.",
         "session_ids": [
           "G24-S1",
           "G24-S2",
@@ -12434,7 +12434,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S209' tiene 8 sesiones simultáneas el día 0 en el bloque 7.",
+        "message": "Student 'S209' has 8 sessions simultáneas day 0 at block 7.",
         "session_ids": [
           "G20-S1",
           "G20-S2",
@@ -12463,7 +12463,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S210' tiene 8 sesiones simultáneas el día 0 en el bloque 7.",
+        "message": "Student 'S210' has 8 sessions simultáneas day 0 at block 7.",
         "session_ids": [
           "G20-S1",
           "G20-S2",
@@ -12492,7 +12492,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S211' tiene 9 sesiones simultáneas el día 0 en el bloque 7.",
+        "message": "Student 'S211' has 9 sessions simultáneas day 0 at block 7.",
         "session_ids": [
           "G20-S1",
           "G20-S2",
@@ -12523,7 +12523,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S211' tiene 2 sesiones simultáneas el día 0 en el bloque 8.",
+        "message": "Student 'S211' has 2 sessions simultáneas day 0 at block 8.",
         "session_ids": [
           "G24-S1",
           "G24-S2"
@@ -12540,7 +12540,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S213' tiene 7 sesiones simultáneas el día 0 en el bloque 7.",
+        "message": "Student 'S213' has 7 sessions simultáneas day 0 at block 7.",
         "session_ids": [
           "G20-S1",
           "G20-S2",
@@ -12567,7 +12567,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S213' tiene 2 sesiones simultáneas el día 0 en el bloque 8.",
+        "message": "Student 'S213' has 2 sessions simultáneas day 0 at block 8.",
         "session_ids": [
           "G24-S1",
           "G24-S2"
@@ -12584,7 +12584,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S215' tiene 8 sesiones simultáneas el día 0 en el bloque 7.",
+        "message": "Student 'S215' has 8 sessions simultáneas day 0 at block 7.",
         "session_ids": [
           "G20-S1",
           "G20-S2",
@@ -12613,7 +12613,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S217' tiene 6 sesiones simultáneas el día 0 en el bloque 7.",
+        "message": "Student 'S217' has 6 sessions simultáneas day 0 at block 7.",
         "session_ids": [
           "G20-S1",
           "G20-S2",
@@ -12638,7 +12638,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S217' tiene 2 sesiones simultáneas el día 0 en el bloque 8.",
+        "message": "Student 'S217' has 2 sessions simultáneas day 0 at block 8.",
         "session_ids": [
           "G26-S1",
           "G26-S2"
@@ -12655,7 +12655,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S218' tiene 6 sesiones simultáneas el día 0 en el bloque 7.",
+        "message": "Student 'S218' has 6 sessions simultáneas day 0 at block 7.",
         "session_ids": [
           "G20-S1",
           "G20-S2",
@@ -12680,7 +12680,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S219' tiene 8 sesiones simultáneas el día 0 en el bloque 7.",
+        "message": "Student 'S219' has 8 sessions simultáneas day 0 at block 7.",
         "session_ids": [
           "G20-S1",
           "G20-S2",
@@ -12709,7 +12709,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S220' tiene 9 sesiones simultáneas el día 0 en el bloque 7.",
+        "message": "Student 'S220' has 9 sessions simultáneas day 0 at block 7.",
         "session_ids": [
           "G20-S1",
           "G20-S2",
@@ -12740,7 +12740,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S220' tiene 4 sesiones simultáneas el día 0 en el bloque 8.",
+        "message": "Student 'S220' has 4 sessions simultáneas day 0 at block 8.",
         "session_ids": [
           "G24-S1",
           "G24-S2",
@@ -12761,7 +12761,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S185' tiene 6 sesiones simultáneas el día 0 en el bloque 7.",
+        "message": "Student 'S185' has 6 sessions simultáneas day 0 at block 7.",
         "session_ids": [
           "G21-S1",
           "G21-S2",
@@ -12786,7 +12786,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S185' tiene 4 sesiones simultáneas el día 0 en el bloque 8.",
+        "message": "Student 'S185' has 4 sessions simultáneas day 0 at block 8.",
         "session_ids": [
           "G24-S1",
           "G24-S2",
@@ -12807,7 +12807,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S192' tiene 5 sesiones simultáneas el día 0 en el bloque 7.",
+        "message": "Student 'S192' has 5 sessions simultáneas day 0 at block 7.",
         "session_ids": [
           "G21-S1",
           "G21-S2",
@@ -12830,7 +12830,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S193' tiene 6 sesiones simultáneas el día 0 en el bloque 7.",
+        "message": "Student 'S193' has 6 sessions simultáneas day 0 at block 7.",
         "session_ids": [
           "G21-S1",
           "G21-S2",
@@ -12855,7 +12855,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S193' tiene 2 sesiones simultáneas el día 0 en el bloque 8.",
+        "message": "Student 'S193' has 2 sessions simultáneas day 0 at block 8.",
         "session_ids": [
           "G24-S1",
           "G24-S2"
@@ -12872,7 +12872,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S196' tiene 3 sesiones simultáneas el día 0 en el bloque 7.",
+        "message": "Student 'S196' has 3 sessions simultáneas day 0 at block 7.",
         "session_ids": [
           "G21-S1",
           "G21-S2",
@@ -12891,7 +12891,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S196' tiene 2 sesiones simultáneas el día 0 en el bloque 8.",
+        "message": "Student 'S196' has 2 sessions simultáneas day 0 at block 8.",
         "session_ids": [
           "G26-S1",
           "G26-S2"
@@ -12908,7 +12908,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S202' tiene 6 sesiones simultáneas el día 0 en el bloque 7.",
+        "message": "Student 'S202' has 6 sessions simultáneas day 0 at block 7.",
         "session_ids": [
           "G21-S1",
           "G21-S2",
@@ -12933,7 +12933,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S202' tiene 2 sesiones simultáneas el día 0 en el bloque 8.",
+        "message": "Student 'S202' has 2 sessions simultáneas day 0 at block 8.",
         "session_ids": [
           "G24-S1",
           "G24-S2"
@@ -12950,7 +12950,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S207' tiene 5 sesiones simultáneas el día 0 en el bloque 7.",
+        "message": "Student 'S207' has 5 sessions simultáneas day 0 at block 7.",
         "session_ids": [
           "G21-S1",
           "G21-S2",
@@ -12973,7 +12973,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S214' tiene 3 sesiones simultáneas el día 0 en el bloque 7.",
+        "message": "Student 'S214' has 3 sessions simultáneas day 0 at block 7.",
         "session_ids": [
           "G21-S1",
           "G21-S2",
@@ -12992,7 +12992,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S216' tiene 3 sesiones simultáneas el día 0 en el bloque 7.",
+        "message": "Student 'S216' has 3 sessions simultáneas day 0 at block 7.",
         "session_ids": [
           "G21-S1",
           "G21-S2",
@@ -13011,7 +13011,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S216' tiene 2 sesiones simultáneas el día 0 en el bloque 8.",
+        "message": "Student 'S216' has 2 sessions simultáneas day 0 at block 8.",
         "session_ids": [
           "G26-S1",
           "G26-S2"
@@ -13028,7 +13028,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S197' tiene 3 sesiones simultáneas el día 0 en el bloque 7.",
+        "message": "Student 'S197' has 3 sessions simultáneas day 0 at block 7.",
         "session_ids": [
           "G22-S1",
           "G22-S2",
@@ -13047,7 +13047,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S197' tiene 4 sesiones simultáneas el día 0 en el bloque 8.",
+        "message": "Student 'S197' has 4 sessions simultáneas day 0 at block 8.",
         "session_ids": [
           "G24-S1",
           "G24-S2",
@@ -13068,7 +13068,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S201' tiene 3 sesiones simultáneas el día 0 en el bloque 7.",
+        "message": "Student 'S201' has 3 sessions simultáneas day 0 at block 7.",
         "session_ids": [
           "G22-S1",
           "G22-S2",
@@ -13087,7 +13087,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S201' tiene 2 sesiones simultáneas el día 0 en el bloque 8.",
+        "message": "Student 'S201' has 2 sessions simultáneas day 0 at block 8.",
         "session_ids": [
           "G24-S1",
           "G24-S2"
@@ -13104,7 +13104,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S212' tiene 2 sesiones simultáneas el día 0 en el bloque 7.",
+        "message": "Student 'S212' has 2 sessions simultáneas day 0 at block 7.",
         "session_ids": [
           "G22-S1",
           "G22-S2"
@@ -13121,7 +13121,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H14",
-        "message": "El alumno 'S212' tiene 2 sesiones simultáneas el día 0 en el bloque 8.",
+        "message": "Student 'S212' has 2 sessions simultáneas day 0 at block 8.",
         "session_ids": [
           "G26-S1",
           "G26-S2"
@@ -13138,7 +13138,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H16",
-        "message": "El alumno 'S029' requiere aula accesible pero 'G02-S1' usa 'A-104'.",
+        "message": "Student 'S029' needs an accessible room but 'G02-S1' uses 'A-104'.",
         "session_ids": [
           "G02-S1"
         ],
@@ -13150,7 +13150,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H16",
-        "message": "El alumno 'S029' requiere aula accesible pero 'G02-S2' usa 'B-201'.",
+        "message": "Student 'S029' needs an accessible room but 'G02-S2' uses 'B-201'.",
         "session_ids": [
           "G02-S2"
         ],
@@ -13162,7 +13162,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H16",
-        "message": "El alumno 'S057' requiere aula accesible pero 'G06-S1' usa 'B-203'.",
+        "message": "Student 'S057' needs an accessible room but 'G06-S1' uses 'B-203'.",
         "session_ids": [
           "G06-S1"
         ],
@@ -13174,7 +13174,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H16",
-        "message": "El alumno 'S074' requiere aula accesible pero 'G06-S1' usa 'B-203'.",
+        "message": "Student 'S074' needs an accessible room but 'G06-S1' uses 'B-203'.",
         "session_ids": [
           "G06-S1"
         ],
@@ -13186,7 +13186,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H16",
-        "message": "El alumno 'S074' requiere aula accesible pero 'G07-S1' usa 'L-103'.",
+        "message": "Student 'S074' needs an accessible room but 'G07-S1' uses 'L-103'.",
         "session_ids": [
           "G07-S1"
         ],
@@ -13198,7 +13198,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H16",
-        "message": "El alumno 'S074' requiere aula accesible pero 'G07-S2' usa 'A-101'.",
+        "message": "Student 'S074' needs an accessible room but 'G07-S2' uses 'A-101'.",
         "session_ids": [
           "G07-S2"
         ],
@@ -13210,7 +13210,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H16",
-        "message": "El alumno 'S109' requiere aula accesible pero 'G10-S1' usa 'A-102'.",
+        "message": "Student 'S109' needs an accessible room but 'G10-S1' uses 'A-102'.",
         "session_ids": [
           "G10-S1"
         ],
@@ -13222,7 +13222,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H16",
-        "message": "El alumno 'S109' requiere aula accesible pero 'G10-S3' usa 'A-104'.",
+        "message": "Student 'S109' needs an accessible room but 'G10-S3' uses 'A-104'.",
         "session_ids": [
           "G10-S3"
         ],
@@ -13234,7 +13234,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H16",
-        "message": "El alumno 'S109' requiere aula accesible pero 'G23-S1' usa 'A-101'.",
+        "message": "Student 'S109' needs an accessible room but 'G23-S1' uses 'A-101'.",
         "session_ids": [
           "G23-S1"
         ],
@@ -13246,7 +13246,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H16",
-        "message": "El alumno 'S109' requiere aula accesible pero 'G23-S2' usa 'A-101'.",
+        "message": "Student 'S109' needs an accessible room but 'G23-S2' uses 'A-101'.",
         "session_ids": [
           "G23-S2"
         ],
@@ -13258,7 +13258,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H16",
-        "message": "El alumno 'S124' requiere aula accesible pero 'G12-S1' usa 'A-101'.",
+        "message": "Student 'S124' needs an accessible room but 'G12-S1' uses 'A-101'.",
         "session_ids": [
           "G12-S1"
         ],
@@ -13270,7 +13270,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H16",
-        "message": "El alumno 'S124' requiere aula accesible pero 'G12-S2' usa 'A-102'.",
+        "message": "Student 'S124' needs an accessible room but 'G12-S2' uses 'A-102'.",
         "session_ids": [
           "G12-S2"
         ],
@@ -13282,7 +13282,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H16",
-        "message": "El alumno 'S124' requiere aula accesible pero 'G14-S1' usa 'B-203'.",
+        "message": "Student 'S124' needs an accessible room but 'G14-S1' uses 'B-203'.",
         "session_ids": [
           "G14-S1"
         ],
@@ -13294,7 +13294,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H16",
-        "message": "El alumno 'S124' requiere aula accesible pero 'G14-S2' usa 'B-204'.",
+        "message": "Student 'S124' needs an accessible room but 'G14-S2' uses 'B-204'.",
         "session_ids": [
           "G14-S2"
         ],
@@ -13306,7 +13306,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H16",
-        "message": "El alumno 'S125' requiere aula accesible pero 'G12-S1' usa 'A-101'.",
+        "message": "Student 'S125' needs an accessible room but 'G12-S1' uses 'A-101'.",
         "session_ids": [
           "G12-S1"
         ],
@@ -13318,7 +13318,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H16",
-        "message": "El alumno 'S125' requiere aula accesible pero 'G12-S2' usa 'A-102'.",
+        "message": "Student 'S125' needs an accessible room but 'G12-S2' uses 'A-102'.",
         "session_ids": [
           "G12-S2"
         ],
@@ -13330,7 +13330,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H16",
-        "message": "El alumno 'S125' requiere aula accesible pero 'G13-S1' usa 'B-201'.",
+        "message": "Student 'S125' needs an accessible room but 'G13-S1' uses 'B-201'.",
         "session_ids": [
           "G13-S1"
         ],
@@ -13342,7 +13342,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H16",
-        "message": "El alumno 'S125' requiere aula accesible pero 'G14-S1' usa 'B-203'.",
+        "message": "Student 'S125' needs an accessible room but 'G14-S1' uses 'B-203'.",
         "session_ids": [
           "G14-S1"
         ],
@@ -13354,7 +13354,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H16",
-        "message": "El alumno 'S125' requiere aula accesible pero 'G14-S2' usa 'B-204'.",
+        "message": "Student 'S125' needs an accessible room but 'G14-S2' uses 'B-204'.",
         "session_ids": [
           "G14-S2"
         ],
@@ -13366,7 +13366,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H16",
-        "message": "El alumno 'S134' requiere aula accesible pero 'G12-S1' usa 'A-101'.",
+        "message": "Student 'S134' needs an accessible room but 'G12-S1' uses 'A-101'.",
         "session_ids": [
           "G12-S1"
         ],
@@ -13378,7 +13378,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H16",
-        "message": "El alumno 'S134' requiere aula accesible pero 'G12-S2' usa 'A-102'.",
+        "message": "Student 'S134' needs an accessible room but 'G12-S2' uses 'A-102'.",
         "session_ids": [
           "G12-S2"
         ],
@@ -13390,7 +13390,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H16",
-        "message": "El alumno 'S134' requiere aula accesible pero 'G13-S1' usa 'B-201'.",
+        "message": "Student 'S134' needs an accessible room but 'G13-S1' uses 'B-201'.",
         "session_ids": [
           "G13-S1"
         ],
@@ -13402,7 +13402,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H16",
-        "message": "El alumno 'S142' requiere aula accesible pero 'G13-S1' usa 'B-201'.",
+        "message": "Student 'S142' needs an accessible room but 'G13-S1' uses 'B-201'.",
         "session_ids": [
           "G13-S1"
         ],
@@ -13414,7 +13414,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H16",
-        "message": "El alumno 'S142' requiere aula accesible pero 'G14-S1' usa 'B-203'.",
+        "message": "Student 'S142' needs an accessible room but 'G14-S1' uses 'B-203'.",
         "session_ids": [
           "G14-S1"
         ],
@@ -13426,7 +13426,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H16",
-        "message": "El alumno 'S142' requiere aula accesible pero 'G14-S2' usa 'B-204'.",
+        "message": "Student 'S142' needs an accessible room but 'G14-S2' uses 'B-204'.",
         "session_ids": [
           "G14-S2"
         ],
@@ -13438,7 +13438,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H16",
-        "message": "El alumno 'S150' requiere aula accesible pero 'G16-S1' usa 'L-103'.",
+        "message": "Student 'S150' needs an accessible room but 'G16-S1' uses 'L-103'.",
         "session_ids": [
           "G16-S1"
         ],
@@ -13450,7 +13450,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H16",
-        "message": "El alumno 'S150' requiere aula accesible pero 'G19-S1' usa 'A-101'.",
+        "message": "Student 'S150' needs an accessible room but 'G19-S1' uses 'A-101'.",
         "session_ids": [
           "G19-S1"
         ],
@@ -13462,7 +13462,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H16",
-        "message": "El alumno 'S150' requiere aula accesible pero 'G19-S2' usa 'A-102'.",
+        "message": "Student 'S150' needs an accessible room but 'G19-S2' uses 'A-102'.",
         "session_ids": [
           "G19-S2"
         ],
@@ -13474,7 +13474,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H16",
-        "message": "El alumno 'S150' requiere aula accesible pero 'G24-S1' usa 'B-204'.",
+        "message": "Student 'S150' needs an accessible room but 'G24-S1' uses 'B-204'.",
         "session_ids": [
           "G24-S1"
         ],
@@ -13486,7 +13486,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H16",
-        "message": "El alumno 'S150' requiere aula accesible pero 'G24-S2' usa 'A-102'.",
+        "message": "Student 'S150' needs an accessible room but 'G24-S2' uses 'A-102'.",
         "session_ids": [
           "G24-S2"
         ],
@@ -13498,7 +13498,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H17",
-        "message": "Sin colchón en el edificio 'A' durante el bloque 0 (turno M).",
+        "message": "No free-room cushion in building 'A' during el block 0 (shift M).",
         "session_ids": [
           "G01-S2",
           "G01-S3",
@@ -13526,7 +13526,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H17",
-        "message": "Sin colchón en el edificio 'L' durante el bloque 0 (turno M).",
+        "message": "No free-room cushion in building 'L' during el block 0 (shift M).",
         "session_ids": [
           "G03-S3",
           "G04-S1",
@@ -13551,7 +13551,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H17",
-        "message": "Sin colchón en el edificio 'A' durante el bloque 1 (turno M).",
+        "message": "No free-room cushion in building 'A' during el block 1 (shift M).",
         "session_ids": [
           "G02-S1",
           "G08-S1",
@@ -13579,7 +13579,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H17",
-        "message": "Sin colchón en el edificio 'L' durante el bloque 1 (turno M).",
+        "message": "No free-room cushion in building 'L' during el block 1 (shift M).",
         "session_ids": [
           "G04-S1",
           "G06-S2",
@@ -13604,7 +13604,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H17",
-        "message": "Sin colchón en el edificio 'A' durante el bloque 2 (turno M).",
+        "message": "No free-room cushion in building 'A' during el block 2 (shift M).",
         "session_ids": [
           "G09-S3",
           "G10-S1",
@@ -13632,7 +13632,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H17",
-        "message": "Sin colchón en el edificio 'L' durante el bloque 2 (turno M).",
+        "message": "No free-room cushion in building 'L' during el block 2 (shift M).",
         "session_ids": [
           "G07-S1",
           "G09-S1",
@@ -13657,7 +13657,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H17",
-        "message": "Sin colchón en el edificio 'B' durante el bloque 5 (turno V).",
+        "message": "No free-room cushion in building 'B' during el block 5 (shift V).",
         "session_ids": [
           "G13-S1",
           "G13-S2",
@@ -13685,7 +13685,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H17",
-        "message": "Sin colchón en el edificio 'L' durante el bloque 5 (turno V).",
+        "message": "No free-room cushion in building 'L' during el block 5 (shift V).",
         "session_ids": [
           "G15-S1",
           "G15-S2",
@@ -13710,7 +13710,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H17",
-        "message": "Sin colchón en el edificio 'B' durante el bloque 6 (turno V).",
+        "message": "No free-room cushion in building 'B' during el block 6 (shift V).",
         "session_ids": [
           "G13-S1",
           "G16-S2",
@@ -13738,7 +13738,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H17",
-        "message": "Sin colchón en el edificio 'L' durante el bloque 6 (turno V).",
+        "message": "No free-room cushion in building 'L' during el block 6 (shift V).",
         "session_ids": [
           "G15-S1",
           "G18-S1",
@@ -13763,7 +13763,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H17",
-        "message": "Sin colchón en el edificio 'B' durante el bloque 7 (turno V).",
+        "message": "No free-room cushion in building 'B' during el block 7 (shift V).",
         "session_ids": [
           "G21-S3",
           "G22-S1",
@@ -13791,7 +13791,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H17",
-        "message": "Sin colchón en el edificio 'L' durante el bloque 7 (turno V).",
+        "message": "No free-room cushion in building 'L' during el block 7 (shift V).",
         "session_ids": [
           "G18-S1",
           "G20-S1",
@@ -13816,7 +13816,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H22",
-        "message": "El docente 'P09' acumula 2 cambios de edificio el día 0 (límite 1).",
+        "message": "Teacher 'P09' has 2 cambios de edificio day 0 (limit 1).",
         "session_ids": [
           "G03-S1",
           "G03-S2",
@@ -13844,7 +13844,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H22",
-        "message": "El docente 'P12' acumula 2 cambios de edificio el día 0 (límite 1).",
+        "message": "Teacher 'P12' has 2 cambios de edificio day 0 (limit 1).",
         "session_ids": [
           "G04-S1",
           "G04-S2",
@@ -13866,7 +13866,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H22",
-        "message": "El docente 'P02' acumula 2 cambios de edificio el día 0 (límite 1).",
+        "message": "Teacher 'P02' has 2 cambios de edificio day 0 (limit 1).",
         "session_ids": [
           "G05-S1",
           "G05-S2",
@@ -13888,7 +13888,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H22",
-        "message": "El docente 'P05' acumula 2 cambios de edificio el día 0 (límite 1).",
+        "message": "Teacher 'P05' has 2 cambios de edificio day 0 (limit 1).",
         "session_ids": [
           "G06-S1",
           "G06-S2",
@@ -13910,7 +13910,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H22",
-        "message": "El docente 'P03' acumula 3 cambios de edificio el día 0 (límite 1).",
+        "message": "Teacher 'P03' has 3 cambios de edificio day 0 (limit 1).",
         "session_ids": [
           "G09-S1",
           "G09-S2",
@@ -13936,7 +13936,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H27",
-        "message": "La sala 'A-101' ocupa 7 bloques el día 0 (límite 6).",
+        "message": "Room 'A-101' uses 7 blocks day 0 (limit 6).",
         "session_ids": [
           "G01-S1",
           "G07-S2",
@@ -13963,7 +13963,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H27",
-        "message": "La sala 'A-102' ocupa 7 bloques el día 0 (límite 6).",
+        "message": "Room 'A-102' uses 7 blocks day 0 (limit 6).",
         "session_ids": [
           "G01-S2",
           "G08-S1",
@@ -13990,7 +13990,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H27",
-        "message": "La sala 'A-103' ocupa 7 bloques el día 0 (límite 6).",
+        "message": "Room 'A-103' uses 7 blocks day 0 (limit 6).",
         "session_ids": [
           "G01-S3",
           "G08-S2",
@@ -14017,7 +14017,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H27",
-        "message": "La sala 'B-201' ocupa 7 bloques el día 0 (límite 6).",
+        "message": "Room 'B-201' uses 7 blocks day 0 (limit 6).",
         "session_ids": [
           "G02-S2",
           "G05-S1",
@@ -14043,7 +14043,7 @@ window.HORARIOS_DATA = {
       },
       {
         "rule": "H27",
-        "message": "La sala 'B-202' ocupa 7 bloques el día 0 (límite 6).",
+        "message": "Room 'B-202' uses 7 blocks day 0 (limit 6).",
         "session_ids": [
           "G03-S1",
           "G05-S2",
@@ -14074,36 +14074,36 @@ window.HORARIOS_DATA = {
     "valid": true,
     "total_violations": 0,
     "counts": {
-      "H01": 0,
-      "H02": 0,
-      "H03": 0,
-      "H04": 0,
-      "H05": 0,
-      "H06": 0,
-      "H07": 0,
-      "H08": 0,
-      "H09": 0,
-      "H10": 0,
-      "H11": 0,
-      "H12": 0,
-      "H13": 0,
-      "H14": 0,
-      "H15": 0,
-      "H16": 0,
-      "H17": 0,
-      "H18": 0,
-      "H19": 0,
-      "H20": 0,
-      "H21": 0,
-      "H22": 0,
-      "H23": 0,
-      "H24": 0,
-      "H25": 0,
-      "H26": 0,
-      "H27": 0,
-      "H28": 0,
-      "H29": 0,
-      "H30": 0
+      "H01": "Each catalog session is assigned exactly once with valid day, block, duration, and references.",
+      "H02": "No room has two simultaneous sessions on the same day (including 2-block sessions).",
+      "H03": "No teacher teaches two simultaneous sessions on the same day (including 2-block sessions).",
+      "H04": "No group has two simultaneous sessions on the same day (including 2-block sessions).",
+      "H05": "Room capacity is >= expected group enrollment (forecast or group.enrollment).",
+      "H06": "Required course equipment is present in the assigned room.",
+      "H07": "A needs_lab session uses a lab room with required lab equipment and 2 contiguous blocks; non-lab courses do not use lab rooms.",
+      "H08": "No teacher session falls in unavailable blocks.",
+      "H09": "Teacher load does not exceed max_blocks_day or max_blocks_week.",
+      "H10": "No session is scheduled during an applicable SchoolEvent (all, group shift, or group_ids).",
+      "H11": "Each session uses only blocks in TURNS[group.shift] and never block 4.",
+      "H12": "Shift buffer: a room cannot chain an M session ending at block 3 with a V session starting at block 5.",
+      "H13": "A teacher does not change buildings between consecutive blocks on the same day.",
+      "H14": "No student appears in two simultaneous sessions derived from group.student_ids.",
+      "H15": "No student exceeds 6 class blocks in the same day.",
+      "H16": "If a student needs_accessible, all their sessions are in accessible rooms.",
+      "H17": "At least 1 free room cushion per building and compatible teaching block.",
+      "H18": "A 2-block session does not cross block 4 and does not change shift.",
+      "H19": "Every group in semester > 1 has its track courses (Course.prerequisites) in the catalog.",
+      "H20": "No group is taught in a shift different from its students' shift.",
+      "H21": "Expected enrollment meets min_enrollment to keep the group open.",
+      "H22": "Teacher exists in catalog and does not make 2+ building changes in a day.",
+      "H23": "Room shift is compatible with the group shift.",
+      "H24": "No group has more than 3 sessions on the same day.",
+      "H25": "3rd-semester groups have at least one day with no class.",
+      "H26": "Block 4 (meal/cleaning break) remains free of classes.",
+      "H27": "No room exceeds 6 occupied teaching blocks in the same day.",
+      "H28": "Every teacher has at least one day with no class in the week.",
+      "H29": "1st-semester students do not change buildings in consecutive blocks on the same day.",
+      "H30": "No lab room delivers more than 2 lab sessions on the same day."
     },
     "hard_checked": 30,
     "raw_objectives": {
@@ -14132,36 +14132,36 @@ window.HORARIOS_DATA = {
       "valid": false,
       "total_violations": 485,
       "counts": {
-        "H01": 0,
-        "H02": 0,
-        "H03": 42,
-        "H04": 42,
-        "H05": 5,
-        "H06": 6,
-        "H07": 12,
-        "H08": 9,
-        "H09": 1,
-        "H10": 3,
-        "H11": 0,
-        "H12": 2,
-        "H13": 1,
-        "H14": 310,
-        "H15": 0,
-        "H16": 30,
-        "H17": 12,
-        "H18": 0,
-        "H19": 0,
-        "H20": 0,
-        "H21": 0,
-        "H22": 5,
-        "H23": 0,
-        "H24": 0,
-        "H25": 0,
-        "H26": 0,
-        "H27": 5,
-        "H28": 0,
-        "H29": 0,
-        "H30": 0
+        "H01": "Each catalog session is assigned exactly once with valid day, block, duration, and references.",
+        "H02": "No room has two simultaneous sessions on the same day (including 2-block sessions).",
+        "H03": "No teacher teaches two simultaneous sessions on the same day (including 2-block sessions).",
+        "H04": "No group has two simultaneous sessions on the same day (including 2-block sessions).",
+        "H05": "Room capacity is >= expected group enrollment (forecast or group.enrollment).",
+        "H06": "Required course equipment is present in the assigned room.",
+        "H07": "A needs_lab session uses a lab room with required lab equipment and 2 contiguous blocks; non-lab courses do not use lab rooms.",
+        "H08": "No teacher session falls in unavailable blocks.",
+        "H09": "Teacher load does not exceed max_blocks_day or max_blocks_week.",
+        "H10": "No session is scheduled during an applicable SchoolEvent (all, group shift, or group_ids).",
+        "H11": "Each session uses only blocks in TURNS[group.shift] and never block 4.",
+        "H12": "Shift buffer: a room cannot chain an M session ending at block 3 with a V session starting at block 5.",
+        "H13": "A teacher does not change buildings between consecutive blocks on the same day.",
+        "H14": "No student appears in two simultaneous sessions derived from group.student_ids.",
+        "H15": "No student exceeds 6 class blocks in the same day.",
+        "H16": "If a student needs_accessible, all their sessions are in accessible rooms.",
+        "H17": "At least 1 free room cushion per building and compatible teaching block.",
+        "H18": "A 2-block session does not cross block 4 and does not change shift.",
+        "H19": "Every group in semester > 1 has its track courses (Course.prerequisites) in the catalog.",
+        "H20": "No group is taught in a shift different from its students' shift.",
+        "H21": "Expected enrollment meets min_enrollment to keep the group open.",
+        "H22": "Teacher exists in catalog and does not make 2+ building changes in a day.",
+        "H23": "Room shift is compatible with the group shift.",
+        "H24": "No group has more than 3 sessions on the same day.",
+        "H25": "3rd-semester groups have at least one day with no class.",
+        "H26": "Block 4 (meal/cleaning break) remains free of classes.",
+        "H27": "No room exceeds 6 occupied teaching blocks in the same day.",
+        "H28": "Every teacher has at least one day with no class in the week.",
+        "H29": "1st-semester students do not change buildings in consecutive blocks on the same day.",
+        "H30": "No lab room delivers more than 2 lab sessions on the same day."
       },
       "hard_checked": 30,
       "raw_objectives": {
@@ -14186,36 +14186,36 @@ window.HORARIOS_DATA = {
       "valid": true,
       "total_violations": 0,
       "counts": {
-        "H01": 0,
-        "H02": 0,
-        "H03": 0,
-        "H04": 0,
-        "H05": 0,
-        "H06": 0,
-        "H07": 0,
-        "H08": 0,
-        "H09": 0,
-        "H10": 0,
-        "H11": 0,
-        "H12": 0,
-        "H13": 0,
-        "H14": 0,
-        "H15": 0,
-        "H16": 0,
-        "H17": 0,
-        "H18": 0,
-        "H19": 0,
-        "H20": 0,
-        "H21": 0,
-        "H22": 0,
-        "H23": 0,
-        "H24": 0,
-        "H25": 0,
-        "H26": 0,
-        "H27": 0,
-        "H28": 0,
-        "H29": 0,
-        "H30": 0
+        "H01": "Each catalog session is assigned exactly once with valid day, block, duration, and references.",
+        "H02": "No room has two simultaneous sessions on the same day (including 2-block sessions).",
+        "H03": "No teacher teaches two simultaneous sessions on the same day (including 2-block sessions).",
+        "H04": "No group has two simultaneous sessions on the same day (including 2-block sessions).",
+        "H05": "Room capacity is >= expected group enrollment (forecast or group.enrollment).",
+        "H06": "Required course equipment is present in the assigned room.",
+        "H07": "A needs_lab session uses a lab room with required lab equipment and 2 contiguous blocks; non-lab courses do not use lab rooms.",
+        "H08": "No teacher session falls in unavailable blocks.",
+        "H09": "Teacher load does not exceed max_blocks_day or max_blocks_week.",
+        "H10": "No session is scheduled during an applicable SchoolEvent (all, group shift, or group_ids).",
+        "H11": "Each session uses only blocks in TURNS[group.shift] and never block 4.",
+        "H12": "Shift buffer: a room cannot chain an M session ending at block 3 with a V session starting at block 5.",
+        "H13": "A teacher does not change buildings between consecutive blocks on the same day.",
+        "H14": "No student appears in two simultaneous sessions derived from group.student_ids.",
+        "H15": "No student exceeds 6 class blocks in the same day.",
+        "H16": "If a student needs_accessible, all their sessions are in accessible rooms.",
+        "H17": "At least 1 free room cushion per building and compatible teaching block.",
+        "H18": "A 2-block session does not cross block 4 and does not change shift.",
+        "H19": "Every group in semester > 1 has its track courses (Course.prerequisites) in the catalog.",
+        "H20": "No group is taught in a shift different from its students' shift.",
+        "H21": "Expected enrollment meets min_enrollment to keep the group open.",
+        "H22": "Teacher exists in catalog and does not make 2+ building changes in a day.",
+        "H23": "Room shift is compatible with the group shift.",
+        "H24": "No group has more than 3 sessions on the same day.",
+        "H25": "3rd-semester groups have at least one day with no class.",
+        "H26": "Block 4 (meal/cleaning break) remains free of classes.",
+        "H27": "No room exceeds 6 occupied teaching blocks in the same day.",
+        "H28": "Every teacher has at least one day with no class in the week.",
+        "H29": "1st-semester students do not change buildings in consecutive blocks on the same day.",
+        "H30": "No lab room delivers more than 2 lab sessions on the same day."
       },
       "hard_checked": 30,
       "raw_objectives": {
@@ -14248,36 +14248,36 @@ window.HORARIOS_DATA = {
       "valid": false,
       "total_violations": 485,
       "counts": {
-        "H01": 0,
-        "H02": 0,
-        "H03": 42,
-        "H04": 42,
-        "H05": 5,
-        "H06": 6,
-        "H07": 12,
-        "H08": 9,
-        "H09": 1,
-        "H10": 3,
-        "H11": 0,
-        "H12": 2,
-        "H13": 1,
-        "H14": 310,
-        "H15": 0,
-        "H16": 30,
-        "H17": 12,
-        "H18": 0,
-        "H19": 0,
-        "H20": 0,
-        "H21": 0,
-        "H22": 5,
-        "H23": 0,
-        "H24": 0,
-        "H25": 0,
-        "H26": 0,
-        "H27": 5,
-        "H28": 0,
-        "H29": 0,
-        "H30": 0
+        "H01": "Each catalog session is assigned exactly once with valid day, block, duration, and references.",
+        "H02": "No room has two simultaneous sessions on the same day (including 2-block sessions).",
+        "H03": "No teacher teaches two simultaneous sessions on the same day (including 2-block sessions).",
+        "H04": "No group has two simultaneous sessions on the same day (including 2-block sessions).",
+        "H05": "Room capacity is >= expected group enrollment (forecast or group.enrollment).",
+        "H06": "Required course equipment is present in the assigned room.",
+        "H07": "A needs_lab session uses a lab room with required lab equipment and 2 contiguous blocks; non-lab courses do not use lab rooms.",
+        "H08": "No teacher session falls in unavailable blocks.",
+        "H09": "Teacher load does not exceed max_blocks_day or max_blocks_week.",
+        "H10": "No session is scheduled during an applicable SchoolEvent (all, group shift, or group_ids).",
+        "H11": "Each session uses only blocks in TURNS[group.shift] and never block 4.",
+        "H12": "Shift buffer: a room cannot chain an M session ending at block 3 with a V session starting at block 5.",
+        "H13": "A teacher does not change buildings between consecutive blocks on the same day.",
+        "H14": "No student appears in two simultaneous sessions derived from group.student_ids.",
+        "H15": "No student exceeds 6 class blocks in the same day.",
+        "H16": "If a student needs_accessible, all their sessions are in accessible rooms.",
+        "H17": "At least 1 free room cushion per building and compatible teaching block.",
+        "H18": "A 2-block session does not cross block 4 and does not change shift.",
+        "H19": "Every group in semester > 1 has its track courses (Course.prerequisites) in the catalog.",
+        "H20": "No group is taught in a shift different from its students' shift.",
+        "H21": "Expected enrollment meets min_enrollment to keep the group open.",
+        "H22": "Teacher exists in catalog and does not make 2+ building changes in a day.",
+        "H23": "Room shift is compatible with the group shift.",
+        "H24": "No group has more than 3 sessions on the same day.",
+        "H25": "3rd-semester groups have at least one day with no class.",
+        "H26": "Block 4 (meal/cleaning break) remains free of classes.",
+        "H27": "No room exceeds 6 occupied teaching blocks in the same day.",
+        "H28": "Every teacher has at least one day with no class in the week.",
+        "H29": "1st-semester students do not change buildings in consecutive blocks on the same day.",
+        "H30": "No lab room delivers more than 2 lab sessions on the same day."
       },
       "hard_checked": 30,
       "raw_objectives": {
@@ -14302,36 +14302,36 @@ window.HORARIOS_DATA = {
       "valid": true,
       "total_violations": 0,
       "counts": {
-        "H01": 0,
-        "H02": 0,
-        "H03": 0,
-        "H04": 0,
-        "H05": 0,
-        "H06": 0,
-        "H07": 0,
-        "H08": 0,
-        "H09": 0,
-        "H10": 0,
-        "H11": 0,
-        "H12": 0,
-        "H13": 0,
-        "H14": 0,
-        "H15": 0,
-        "H16": 0,
-        "H17": 0,
-        "H18": 0,
-        "H19": 0,
-        "H20": 0,
-        "H21": 0,
-        "H22": 0,
-        "H23": 0,
-        "H24": 0,
-        "H25": 0,
-        "H26": 0,
-        "H27": 0,
-        "H28": 0,
-        "H29": 0,
-        "H30": 0
+        "H01": "Each catalog session is assigned exactly once with valid day, block, duration, and references.",
+        "H02": "No room has two simultaneous sessions on the same day (including 2-block sessions).",
+        "H03": "No teacher teaches two simultaneous sessions on the same day (including 2-block sessions).",
+        "H04": "No group has two simultaneous sessions on the same day (including 2-block sessions).",
+        "H05": "Room capacity is >= expected group enrollment (forecast or group.enrollment).",
+        "H06": "Required course equipment is present in the assigned room.",
+        "H07": "A needs_lab session uses a lab room with required lab equipment and 2 contiguous blocks; non-lab courses do not use lab rooms.",
+        "H08": "No teacher session falls in unavailable blocks.",
+        "H09": "Teacher load does not exceed max_blocks_day or max_blocks_week.",
+        "H10": "No session is scheduled during an applicable SchoolEvent (all, group shift, or group_ids).",
+        "H11": "Each session uses only blocks in TURNS[group.shift] and never block 4.",
+        "H12": "Shift buffer: a room cannot chain an M session ending at block 3 with a V session starting at block 5.",
+        "H13": "A teacher does not change buildings between consecutive blocks on the same day.",
+        "H14": "No student appears in two simultaneous sessions derived from group.student_ids.",
+        "H15": "No student exceeds 6 class blocks in the same day.",
+        "H16": "If a student needs_accessible, all their sessions are in accessible rooms.",
+        "H17": "At least 1 free room cushion per building and compatible teaching block.",
+        "H18": "A 2-block session does not cross block 4 and does not change shift.",
+        "H19": "Every group in semester > 1 has its track courses (Course.prerequisites) in the catalog.",
+        "H20": "No group is taught in a shift different from its students' shift.",
+        "H21": "Expected enrollment meets min_enrollment to keep the group open.",
+        "H22": "Teacher exists in catalog and does not make 2+ building changes in a day.",
+        "H23": "Room shift is compatible with the group shift.",
+        "H24": "No group has more than 3 sessions on the same day.",
+        "H25": "3rd-semester groups have at least one day with no class.",
+        "H26": "Block 4 (meal/cleaning break) remains free of classes.",
+        "H27": "No room exceeds 6 occupied teaching blocks in the same day.",
+        "H28": "Every teacher has at least one day with no class in the week.",
+        "H29": "1st-semester students do not change buildings in consecutive blocks on the same day.",
+        "H30": "No lab room delivers more than 2 lab sessions on the same day."
       },
       "hard_checked": 30,
       "raw_objectives": {
@@ -14360,7 +14360,7 @@ window.HORARIOS_DATA = {
   "baseline_violations": [
     {
       "rule": "H03",
-      "message": "Traslape del docente 'P01' el día 0 en bloques [0].",
+      "message": "Teacher overlap: 'P01' day 0 blocks [0].",
       "session_ids": [
         "G01-S1",
         "G01-S2"
@@ -14383,7 +14383,7 @@ window.HORARIOS_DATA = {
     },
     {
       "rule": "H03",
-      "message": "Traslape del docente 'P01' el día 0 en bloques [0].",
+      "message": "Teacher overlap: 'P01' day 0 blocks [0].",
       "session_ids": [
         "G01-S1",
         "G01-S3"
@@ -14406,7 +14406,7 @@ window.HORARIOS_DATA = {
     },
     {
       "rule": "H03",
-      "message": "Traslape del docente 'P01' el día 0 en bloques [0].",
+      "message": "Teacher overlap: 'P01' day 0 blocks [0].",
       "session_ids": [
         "G01-S2",
         "G01-S3"
@@ -14429,7 +14429,7 @@ window.HORARIOS_DATA = {
     },
     {
       "rule": "H03",
-      "message": "Traslape del docente 'P01' el día 0 en bloques [5].",
+      "message": "Teacher overlap: 'P01' day 0 blocks [5].",
       "session_ids": [
         "G12-S1",
         "G12-S2"
@@ -14452,7 +14452,7 @@ window.HORARIOS_DATA = {
     },
     {
       "rule": "H03",
-      "message": "Traslape del docente 'P01' el día 0 en bloques [5].",
+      "message": "Teacher overlap: 'P01' day 0 blocks [5].",
       "session_ids": [
         "G12-S1",
         "G12-S3"
@@ -14475,7 +14475,7 @@ window.HORARIOS_DATA = {
     },
     {
       "rule": "H03",
-      "message": "Traslape del docente 'P01' el día 0 en bloques [5].",
+      "message": "Teacher overlap: 'P01' day 0 blocks [5].",
       "session_ids": [
         "G12-S2",
         "G12-S3"
@@ -14498,7 +14498,7 @@ window.HORARIOS_DATA = {
     },
     {
       "rule": "H03",
-      "message": "Traslape del docente 'P01' el día 0 en bloques [3].",
+      "message": "Teacher overlap: 'P01' day 0 blocks [3].",
       "session_ids": [
         "G25-S1",
         "G25-S2"
@@ -14521,7 +14521,7 @@ window.HORARIOS_DATA = {
     },
     {
       "rule": "H03",
-      "message": "Traslape del docente 'P04' el día 0 en bloques [0].",
+      "message": "Teacher overlap: 'P04' day 0 blocks [0].",
       "session_ids": [
         "G02-S1",
         "G02-S2"
@@ -14545,7 +14545,7 @@ window.HORARIOS_DATA = {
     },
     {
       "rule": "H03",
-      "message": "Traslape del docente 'P04' el día 0 en bloques [5].",
+      "message": "Teacher overlap: 'P04' day 0 blocks [5].",
       "session_ids": [
         "G13-S1",
         "G13-S2"
@@ -14569,7 +14569,7 @@ window.HORARIOS_DATA = {
     },
     {
       "rule": "H03",
-      "message": "Traslape del docente 'P09' el día 0 en bloques [0].",
+      "message": "Teacher overlap: 'P09' day 0 blocks [0].",
       "session_ids": [
         "G03-S1",
         "G03-S2"
@@ -14592,7 +14592,7 @@ window.HORARIOS_DATA = {
     },
     {
       "rule": "H03",
-      "message": "Traslape del docente 'P09' el día 0 en bloques [0].",
+      "message": "Teacher overlap: 'P09' day 0 blocks [0].",
       "session_ids": [
         "G03-S1",
         "G03-S3"
@@ -14615,7 +14615,7 @@ window.HORARIOS_DATA = {
     },
     {
       "rule": "H03",
-      "message": "Traslape del docente 'P09' el día 0 en bloques [0].",
+      "message": "Teacher overlap: 'P09' day 0 blocks [0].",
       "session_ids": [
         "G03-S2",
         "G03-S3"
@@ -14638,7 +14638,7 @@ window.HORARIOS_DATA = {
     },
     {
       "rule": "H03",
-      "message": "Traslape del docente 'P09' el día 0 en bloques [5].",
+      "message": "Teacher overlap: 'P09' day 0 blocks [5].",
       "session_ids": [
         "G14-S1",
         "G14-S2"
@@ -14661,7 +14661,7 @@ window.HORARIOS_DATA = {
     },
     {
       "rule": "H03",
-      "message": "Traslape del docente 'P09' el día 0 en bloques [8].",
+      "message": "Teacher overlap: 'P09' day 0 blocks [8].",
       "session_ids": [
         "G26-S1",
         "G26-S2"
@@ -14684,7 +14684,7 @@ window.HORARIOS_DATA = {
     },
     {
       "rule": "H03",
-      "message": "Traslape del docente 'P12' el día 0 en bloques [0].",
+      "message": "Teacher overlap: 'P12' day 0 blocks [0].",
       "session_ids": [
         "G04-S1",
         "G04-S2"
@@ -14708,7 +14708,7 @@ window.HORARIOS_DATA = {
     },
     {
       "rule": "H03",
-      "message": "Traslape del docente 'P12' el día 0 en bloques [8].",
+      "message": "Teacher overlap: 'P12' day 0 blocks [8].",
       "session_ids": [
         "G24-S1",
         "G24-S2"
@@ -14732,7 +14732,7 @@ window.HORARIOS_DATA = {
     },
     {
       "rule": "H03",
-      "message": "Traslape del docente 'P02' el día 0 en bloques [1].",
+      "message": "Teacher overlap: 'P02' day 0 blocks [1].",
       "session_ids": [
         "G05-S1",
         "G05-S2"
@@ -14755,7 +14755,7 @@ window.HORARIOS_DATA = {
     },
     {
       "rule": "H03",
-      "message": "Traslape del docente 'P05' el día 0 en bloques [1].",
+      "message": "Teacher overlap: 'P05' day 0 blocks [1].",
       "session_ids": [
         "G06-S1",
         "G06-S2"
@@ -14778,7 +14778,7 @@ window.HORARIOS_DATA = {
     },
     {
       "rule": "H03",
-      "message": "Traslape del docente 'P05' el día 0 en bloques [6].",
+      "message": "Teacher overlap: 'P05' day 0 blocks [6].",
       "session_ids": [
         "G17-S1",
         "G17-S2"
@@ -14801,7 +14801,7 @@ window.HORARIOS_DATA = {
     },
     {
       "rule": "H03",
-      "message": "Traslape del docente 'P07' el día 0 en bloques [1].",
+      "message": "Teacher overlap: 'P07' day 0 blocks [1].",
       "session_ids": [
         "G07-S1",
         "G07-S2"
@@ -14825,7 +14825,7 @@ window.HORARIOS_DATA = {
     },
     {
       "rule": "H03",
-      "message": "Traslape del docente 'P10' el día 0 en bloques [1].",
+      "message": "Teacher overlap: 'P10' day 0 blocks [1].",
       "session_ids": [
         "G08-S1",
         "G08-S2"
@@ -14848,7 +14848,7 @@ window.HORARIOS_DATA = {
     },
     {
       "rule": "H03",
-      "message": "Traslape del docente 'P10' el día 0 en bloques [6].",
+      "message": "Teacher overlap: 'P10' day 0 blocks [6].",
       "session_ids": [
         "G19-S1",
         "G19-S2"
@@ -14871,7 +14871,7 @@ window.HORARIOS_DATA = {
     },
     {
       "rule": "H03",
-      "message": "Traslape del docente 'P10' el día 0 en bloques [6].",
+      "message": "Teacher overlap: 'P10' day 0 blocks [6].",
       "session_ids": [
         "G19-S1",
         "G19-S3"
@@ -14894,7 +14894,7 @@ window.HORARIOS_DATA = {
     },
     {
       "rule": "H03",
-      "message": "Traslape del docente 'P10' el día 0 en bloques [6].",
+      "message": "Teacher overlap: 'P10' day 0 blocks [6].",
       "session_ids": [
         "G19-S2",
         "G19-S3"
@@ -14917,7 +14917,7 @@ window.HORARIOS_DATA = {
     },
     {
       "rule": "H03",
-      "message": "Traslape del docente 'P03' el día 0 en bloques [2].",
+      "message": "Teacher overlap: 'P03' day 0 blocks [2].",
       "session_ids": [
         "G09-S1",
         "G09-S2"
@@ -14940,7 +14940,7 @@ window.HORARIOS_DATA = {
     },
     {
       "rule": "H03",
-      "message": "Traslape del docente 'P03' el día 0 en bloques [2].",
+      "message": "Teacher overlap: 'P03' day 0 blocks [2].",
       "session_ids": [
         "G09-S1",
         "G09-S3"
@@ -14963,7 +14963,7 @@ window.HORARIOS_DATA = {
     },
     {
       "rule": "H03",
-      "message": "Traslape del docente 'P03' el día 0 en bloques [2].",
+      "message": "Teacher overlap: 'P03' day 0 blocks [2].",
       "session_ids": [
         "G09-S2",
         "G09-S3"
@@ -14986,7 +14986,7 @@ window.HORARIOS_DATA = {
     },
     {
       "rule": "H03",
-      "message": "Traslape del docente 'P03' el día 0 en bloques [7].",
+      "message": "Teacher overlap: 'P03' day 0 blocks [7].",
       "session_ids": [
         "G20-S1",
         "G20-S2"
@@ -15009,7 +15009,7 @@ window.HORARIOS_DATA = {
     },
     {
       "rule": "H03",
-      "message": "Traslape del docente 'P03' el día 0 en bloques [7].",
+      "message": "Teacher overlap: 'P03' day 0 blocks [7].",
       "session_ids": [
         "G20-S1",
         "G20-S3"
@@ -15032,7 +15032,7 @@ window.HORARIOS_DATA = {
     },
     {
       "rule": "H03",
-      "message": "Traslape del docente 'P03' el día 0 en bloques [7].",
+      "message": "Teacher overlap: 'P03' day 0 blocks [7].",
       "session_ids": [
         "G20-S2",
         "G20-S3"
@@ -15055,7 +15055,7 @@ window.HORARIOS_DATA = {
     },
     {
       "rule": "H03",
-      "message": "Traslape del docente 'P06' el día 0 en bloques [2].",
+      "message": "Teacher overlap: 'P06' day 0 blocks [2].",
       "session_ids": [
         "G10-S1",
         "G10-S2"
@@ -15078,7 +15078,7 @@ window.HORARIOS_DATA = {
     },
     {
       "rule": "H03",
-      "message": "Traslape del docente 'P06' el día 0 en bloques [2].",
+      "message": "Teacher overlap: 'P06' day 0 blocks [2].",
       "session_ids": [
         "G10-S1",
         "G10-S3"
@@ -15101,7 +15101,7 @@ window.HORARIOS_DATA = {
     },
     {
       "rule": "H03",
-      "message": "Traslape del docente 'P06' el día 0 en bloques [2].",
+      "message": "Teacher overlap: 'P06' day 0 blocks [2].",
       "session_ids": [
         "G10-S2",
         "G10-S3"
@@ -15124,7 +15124,7 @@ window.HORARIOS_DATA = {
     },
     {
       "rule": "H03",
-      "message": "Traslape del docente 'P06' el día 0 en bloques [7].",
+      "message": "Teacher overlap: 'P06' day 0 blocks [7].",
       "session_ids": [
         "G21-S1",
         "G21-S2"
@@ -15147,7 +15147,7 @@ window.HORARIOS_DATA = {
     },
     {
       "rule": "H03",
-      "message": "Traslape del docente 'P06' el día 0 en bloques [7].",
+      "message": "Teacher overlap: 'P06' day 0 blocks [7].",
       "session_ids": [
         "G21-S1",
         "G21-S3"
@@ -15170,7 +15170,7 @@ window.HORARIOS_DATA = {
     },
     {
       "rule": "H03",
-      "message": "Traslape del docente 'P06' el día 0 en bloques [7].",
+      "message": "Teacher overlap: 'P06' day 0 blocks [7].",
       "session_ids": [
         "G21-S2",
         "G21-S3"
@@ -15193,7 +15193,7 @@ window.HORARIOS_DATA = {
     },
     {
       "rule": "H03",
-      "message": "Traslape del docente 'P11' el día 0 en bloques [2].",
+      "message": "Teacher overlap: 'P11' day 0 blocks [2].",
       "session_ids": [
         "G11-S1",
         "G11-S2"
@@ -15216,7 +15216,7 @@ window.HORARIOS_DATA = {
     },
     {
       "rule": "H03",
-      "message": "Traslape del docente 'P11' el día 0 en bloques [2].",
+      "message": "Teacher overlap: 'P11' day 0 blocks [2].",
       "session_ids": [
         "G11-S1",
         "G11-S3"
@@ -15239,7 +15239,7 @@ window.HORARIOS_DATA = {
     },
     {
       "rule": "H03",
-      "message": "Traslape del docente 'P11' el día 0 en bloques [2].",
+      "message": "Teacher overlap: 'P11' day 0 blocks [2].",
       "session_ids": [
         "G11-S2",
         "G11-S3"
@@ -15262,7 +15262,7 @@ window.HORARIOS_DATA = {
     },
     {
       "rule": "H03",
-      "message": "Traslape del docente 'P11' el día 0 en bloques [7].",
+      "message": "Teacher overlap: 'P11' day 0 blocks [7].",
       "session_ids": [
         "G22-S1",
         "G22-S2"
