@@ -1,61 +1,61 @@
-# Tutorial: cómo usarlo en una escuela (o en otro horario real)
+# Tutorial: how to use it in a school (or another real schedule)
 
-> Short practical guide. No necesitas saber optimización para probar el flujo; sí necesitas los datos mínimos de tu plantel.
+> Short practical guide. You do not need to know optimization to try the flow; you do need your site's minimum data.
 
-## La idea en una frase
+## The idea in one sentence
 
-Traes el horario y las reglas de tu escuela en un archivo sencillo, el sistema busca horarios que **no rompan reglas duras** y te muestra un **menú de opciones** (frente de Pareto) para que la coordinación elija el compromiso.
+You provide your school's schedule and rules in a simple file, the system finds schedules that **do not break hard rules**, and it shows a **menu of options** (Pareto front) so coordination can choose the trade-off.
 
-## ¿Qué datos necesito?
+## What data do I need?
 
-Piensa en cuatro listas. Puedes empezar en Excel y exportar a CSV/JSON.
+Think in four lists. You can start in Excel and export to CSV/JSON.
 
-| Lista | Ejemplo | Campos mínimos |
+| List | Example | Minimum fields |
 |---|---|---|
-| Recursos | aulas, laboratorios, quirófanos | nombre, capacidad, sede/edificio, equipamiento |
-| Personas que imparten | docentes, médicos | nombre, disponibilidad, tope de horas |
-| Grupos/participantes | 2°A matutino, equipo de guardia | nombre, turno, tamaño |
-| Tareas/sesiones | Matemáticas 5 h/semana, guardia nocturna | qué, quién, para quién, cuántas horas, qué recurso necesita |
+| Resources | classrooms, labs, operating rooms | name, capacity, site/building, equipment |
+| People who teach/serve | teachers, doctors | name, availability, hour limit |
+| Groups/participants | 2nd A morning, on-call team | name, shift, size |
+| Tasks/sessions | Math 5 h/week, night shift | what, who, for whom, how many hours, what resource is needed |
 
-Formato de ejemplo (JSON, kit reutilizable): `noclash/kit/examples/hospital_shifts.json` y `exam_rooms.json`.
+Example format (JSON, reusable kit): `noclash/kit/examples/hospital_shifts.json` and `exam_rooms.json`.
 
-### Formato mínimo (esquema)
+### Minimum format (schema)
 
 ```json
 {
-  "name": "Mi plantel",
+  "name": "My site",
   "domain": "prepa",
   "days": ["Lun","Mar","Mie","Jue","Vie"],
   "turnos": {"M": {"label":"Matutino","blocks":[0,1,2,3,5,6,7,8]}},
   "block_times": [["07:00","07:50"], ["07:50","08:40"]],
-  "resources": [{"id":"A1","name":"Aula 1","capacity":35,"site":"A","turno":"M"}],
-  "actors": [{"id":"D1","name":"Docente 1","max_blocks_day":5,"max_blocks_week":20,"home_site":"A"}],
+  "resources": [{"id":"A1","name":"Room 1","capacity":35,"site":"A","turno":"M"}],
+  "actors": [{"id":"D1","name":"Teacher 1","max_blocks_day":5,"max_blocks_week":20,"home_site":"A"}],
   "participants": [{"id":"G1","turno":"M"}],
-  "tasks": [{"id":"MAT1","label":"Matemáticas","actor_id":"D1","participant_ids":["G1"],"turno":"M","enrollment":30,"sessions":[{"id":"S1","duration":1}]}]
+  "tasks": [{"id":"MAT1","label":"Math","actor_id":"D1","participant_ids":["G1"],"turno":"M","enrollment":30,"sessions":[{"id":"S1","duration":1}]}]
 }
 ```
 
-Regla de oro: **no inventes datos**. Si no tienes aforo real, disponibilidad o equipamiento, decláralo como faltante; el sistema lo marca en la brecha (ver `docs/PUENTE-REAL-MEXICO.md`).
+Golden rule: **do not invent data**. If you do not have real capacity, availability, or equipment, declare it as missing; the system marks it in the gap (see `docs/PUENTE-REAL-MEXICO.md`).
 
-## Paso a paso (modo sombra, recomendado)
+## Step by step (shadow mode, recommended)
 
-1. **Exporta tu horario actual** (aunque sea en Excel) y la lista de aulas/docentes/grupos.
-2. **Mapea columnas** con el importer: `python3 -m noclash.importer data/real/unam_fi_2027_1.csv` (ejemplo real).
-3. **Ejecuta el kit** con un ejemplo parecido al tuyo:
+1. **Export your current schedule** (even if it is in Excel) and the list of rooms/teachers/groups.
+2. **Map columns** with the importer: `python3 -m noclash.importer data/real/unam_fi_2027_1.csv` (real example).
+3. **Run the kit** with an example close to yours:
    ```bash
    python3 -m noclash.kit noclash/kit/examples/hospital_shifts.json --out /tmp/resultado.json
    ```
-4. **Revisa el reporte**: `horario_por_recurso.csv` (para la coordinadora), `carga_por_actor.csv` (carga docente), `horario.ics` (calendario), `reporte.html` (resumen).
-5. **Modo sombra 1 semana**: compara el horario actual vs la propuesta sin publicarla. Mira el diff de movimientos y la bitácora.
+4. **Review the report**: `horario_por_recurso.csv` (for coordination), `carga_por_actor.csv` (teacher/actor load), `horario.ics` (calendar), `reporte.html` (summary).
+5. **Run shadow mode for 1 week**: compare the current schedule vs. the proposal without publishing it. Review the movement diff and the log.
 
-## Cómo leer los resultados
+## How to read results
 
-- **0 violaciones H01–H30** = el horario respeta todas las reglas duras (no hay choques, no se rebasa aforo, etc.). Si no es 0, no se publica.
-- **Frente de Pareto** = varias opciones válidas. Ejemplo: la opción A reduce huecos de alumnos; la opción B reduce traslados. La coordinación elige.
-- **HV / spacing** = métricas técnicas para comparar algoritmos (no para decidir el horario de una escuela).
+- **0 H01–H30 violations** = the schedule respects all hard rules (no clashes, no capacity overflow, etc.). If it is not 0, do not publish.
+- **Pareto front** = several valid options. Example: option A reduces student gaps; option B reduces transfers. Coordination chooses.
+- **HV / spacing** = technical metrics for comparing algorithms (not for deciding a school's schedule).
 
 ## Limits
 
-- Este demo usa una instancia sintética; para un plantel real faltan matrícula, aforo por aula, disponibilidad docente y equipo en una misma fuente.
-- No sustituye a sistemas escolares en producción (inscripciones, suplencias, publicación oficial).
-- El modo recomendado es **paralelo/sombra**: nunca reemplazar el horario oficial sin revisión humana.
+- This demo uses a synthetic instance; for a real site, enrollment, room capacity, teacher availability, and equipment are still missing in a single source.
+- It does not replace production school systems (enrollment, substitutions, official publication).
+- The recommended mode is **parallel/shadow**: never replace the official schedule without human review.

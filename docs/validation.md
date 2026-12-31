@@ -1,159 +1,79 @@
-# Validación multi-semilla del pipeline
+# Multi-Seed Pipeline Validation
 
-## Método
+## Method
 
-- Comando reproducible: `python3 -m noclash.seed_benchmark` (escribe
-  `data/seed_benchmark.json` en UTF-8 con `ensure_ascii=False`). Sin red.
-- Para cada semilla de `(1, 2, 3, 4, 5, 6, 7, 42, 99, 2026)` se invoca una vez
-  `pipeline.run_pipeline(seed=s, time_limit=30.0)`: genera la instancia sintética
-  con `generate_instance(s)`, pronostica matrícula con `demand_ml.train_demand_model`
-  (corte temporal, LightGBM frente a «último valor conocido», acotado por la mayor
-  sala realmente compatible con cada grupo), construye el frente con
-  `optimizer.optimize` (CP-SAT → LNS → NSGA-III/SMS-EMOA, `num_workers=1`, presupuesto de
-  **reloj de pared**), entrena y compite el surrogate DL contra LightGBM, y audita
-  la línea base y la mejor solución con `validator.validate` sobre las **30 reglas
-  duras H01–H30**.
-- `runtime_s` es `optimization.runtime_s` (tiempo de la fase de optimización,
-  acotado por `time_limit`); la `nota` de cada fila incluye además el tiempo total
-  de `run_pipeline` (que suma ML, optimización y DL).
-- `hv_2d` es el hipervolumen 2D sobre el **par fijo de objetivos**
-  `('eficiencia_salas', 'fragilidad')`, registrado en `metrics["hv_objectives"]`,
-  con punto de referencia `(1.1, 1.1)`. Al ser fijo e independiente del frente
-  realizado, las diez corridas son comparables entre sí en ese par.
-- `valido=True` exige simultáneamente frente no vacío, `best_report.valid == True`,
-  `violations_mejor == 0` y `optimization.validated == True`. Si `run_pipeline`
-  lanza una excepción o no hay frente, la semilla **no se omite**: se registra con
-  `valido=False`, la razón exacta en `nota` y `-1` / `-1.0` como centinela de
-  «no medido» (nunca se inventan cifras).
-- Entorno real (leído de `meta` en `data/seed_benchmark.json`): fecha UTC
-  `2026-12-29T05:31:08+00:00`, Python 3.12.2, OR-Tools 9.15.6755, pymoo 0.6.1.6,
-  LightGBM 4.6.0, Linux x86_64, semillas `(1, 2, 3, 4, 5, 6, 7, 42, 99, 2026)`,
-  `time_limit=30.0 s` por semilla.
+- Reproducible command: `python3 -m noclash.seed_benchmark` (writes `data/seed_benchmark.json` in UTF-8 with `ensure_ascii=False`). No network.
+- For each seed in `(1, 2, 3, 4, 5, 6, 7, 42, 99, 2026)`, run `pipeline.run_pipeline(seed=s, time_limit=30.0)` once: generate the synthetic instance with `generate_instance(s)`, forecast enrollment with `demand_ml.train_demand_model` (temporal split, LightGBM vs "last known value", clamped by the largest room actually compatible with each group), build the front with `optimizer.optimize` (CP-SAT → LNS → NSGA-III/SMS-EMOA, `num_workers=1`, **wall-clock** budget), train and compare DL surrogate against LightGBM, and audit baseline and best solution with `validator.validate` over **30 hard rules H01–H30**.
+- `runtime_s` is `optimization.runtime_s` (optimization phase time, bounded by `time_limit`); each row `note` also includes total `run_pipeline` time (adds ML, optimization, and DL).
+- `hv_2d` is 2D hypervolume over the **fixed objective pair** `('eficiencia_salas', 'fragilidad')`, recorded in `metrics["hv_objectives"]`, with reference point `(1.1, 1.1)`. Because it is fixed and independent of the attained front, all ten runs are comparable on that pair.
+- `valid=True` requires simultaneously non-empty front, `best_report.valid == True`, `violations_best == 0`, and `optimization.validated == True`. If `run_pipeline` throws an exception or there is no front, the seed is **not omitted**: it is recorded with `valid=False`, exact reason in `note`, and `-1` / `-1.0` as "not measured" sentinel (no invented figures).
+- Actual environment (read from `meta` in `data/seed_benchmark.json`): UTC date `2026-12-29T05:31:08+00:00`, Python 3.12.2, OR-Tools 9.15.6755, pymoo 0.6.1.6, LightGBM 4.6.0, Linux x86_64, seeds `(1, 2, 3, 4, 5, 6, 7, 42, 99, 2026)`, `time_limit=30.0 s` per seed.
 
-## Tabla real de las 10 semillas
+## Real table for the 10 seeds
 
-Todas las cifras provienen de `corridas` en `data/seed_benchmark.json` (sin
-redondeo adicional respecto al JSON).
+All figures come from `runs` in `data/seed_benchmark.json` (no extra rounding beyond JSON).
 
-| Semilla | `valido` | `violations_base` | `violations_mejor` | `front_size` | `mae_ml` | `mae_ml_baseline` | `uses_model` | `mae_dl` | `mae_lgbm` | `uses_dl` | `runtime_s` | `hv_2d` |
+| Seed | `valid` | `baseline_violations` | `best_violations` | `front_size` | `mae_ml` | `mae_ml_baseline` | `uses_model` | `mae_dl` | `mae_lgbm` | `uses_dl` | `runtime_s` | `hv_2d` |
 |---:|:---:|---:|---:|---:|---:|---:|:---:|---:|---:|:---:|---:|---:|
-| 1 | sí | 483 | 0 | 46 | 0.7583 | 1.0857 | sí | 0.00535 | 0.00458 | no | 29.966 | 0.540708 |
-| 2 | sí | 500 | 0 | 92 | 0.8681 | 1.0571 | sí | 0.00547 | 0.00516 | no | 30.069 | 0.546025 |
-| 3 | sí | 490 | 0 | 31 | 1.0604 | 1.3143 | sí | 0.00462 | 0.00432 | no | 29.831 | 0.537865 |
-| 4 | sí | 491 | 0 | 46 | 0.9987 | 1.2857 | sí | 0.00559 | 0.00546 | no | 29.976 | 0.524916 |
-| 5 | sí | 492 | 0 | 52 | 0.8682 | 1.1429 | sí | 0.00485 | 0.00457 | no | 30.025 | 0.528855 |
-| 6 | sí | 496 | 0 | 22 | 0.8906 | 1.2571 | sí | 0.00510 | 0.00505 | no | 29.860 | 0.522256 |
-| 7 | sí | 498 | 0 | 70 | 0.9300 | 1.2571 | sí | 0.00463 | 0.00447 | no | 30.178 | 0.533709 |
-| 42 | sí | 485 | 0 | 67 | 0.8043 | 1.0000 | sí | 0.00483 | 0.00461 | no | 29.869 | 0.527701 |
-| 99 | sí | 485 | 0 | 61 | 0.8881 | 1.1143 | sí | 0.00529 | 0.00493 | no | 29.983 | 0.544535 |
-| 2026 | sí | 484 | 0 | 25 | 0.9349 | 1.2000 | sí | 0.00484 | 0.00447 | no | 29.602 | 0.542864 |
+| 1 | yes | 483 | 0 | 46 | 0.7583 | 1.0857 | yes | 0.00535 | 0.00458 | no | 29.966 | 0.540708 |
+| 2 | yes | 500 | 0 | 92 | 0.8681 | 1.0571 | yes | 0.00547 | 0.00516 | no | 30.069 | 0.546025 |
+| 3 | yes | 490 | 0 | 31 | 1.0604 | 1.3143 | yes | 0.00462 | 0.00432 | no | 29.831 | 0.537865 |
+| 4 | yes | 491 | 0 | 46 | 0.9987 | 1.2857 | yes | 0.00559 | 0.00546 | no | 29.976 | 0.524916 |
+| 5 | yes | 492 | 0 | 52 | 0.8682 | 1.1429 | yes | 0.00485 | 0.00457 | no | 30.025 | 0.528855 |
+| 6 | yes | 496 | 0 | 22 | 0.8906 | 1.2571 | yes | 0.00510 | 0.00505 | no | 29.860 | 0.522256 |
+| 7 | yes | 498 | 0 | 70 | 0.9300 | 1.2571 | yes | 0.00463 | 0.00447 | no | 30.178 | 0.533709 |
+| 42 | yes | 485 | 0 | 67 | 0.8043 | 1.0000 | yes | 0.00483 | 0.00461 | no | 29.869 | 0.527701 |
+| 99 | yes | 485 | 0 | 61 | 0.8881 | 1.1143 | yes | 0.00529 | 0.00493 | no | 29.983 | 0.544535 |
+| 2026 | yes | 484 | 0 | 25 | 0.9349 | 1.2000 | yes | 0.00484 | 0.00447 | no | 29.602 | 0.542864 |
 
-Detalle verificable de cada `nota` (estado real del solver y contadores):
+Verifiable per-note details (actual solver status and counters):
 
-| Semilla | `CP-SAT` | LNS | NSGA-III/SMS-EMOA | Evaluaciones | Tiempo `run_pipeline` (s) | Decisión DL |
+| Seed | `CP-SAT` | LNS | NSGA-III/SMS-EMOA | Evaluations | `run_pipeline` time (s) | DL decision |
 |---:|:---|---:|---:|---:|---:|:---|
-| 1 | `FEASIBLE` | 153 | 11 | 305 | 34.030 | descartado |
-| 2 | `FEASIBLE` | 166 | 11 | 365 | 33.795 | descartado |
-| 3 | `FEASIBLE` | 19 | 9 | 106 | 50.650 | descartado |
-| 4 | `FEASIBLE` | 182 | 10 | 232 | 34.310 | descartado |
-| 5 | `FEASIBLE` | 127 | 9 | 296 | 34.499 | descartado |
-| 6 | `FEASIBLE` | 14 | 10 | 78 | 56.375 | descartado |
-| 7 | `FEASIBLE` | 170 | 9 | 264 | 34.348 | descartado |
-| 42 | `FEASIBLE` | 138 | 6 | 222 | 34.592 | descartado |
-| 99 | `FEASIBLE` | 174 | 13 | 315 | 34.915 | descartado |
-| 2026 | `FEASIBLE` | 44 | 13 | 113 | 42.459 | descartado |
+| 1 | `FEASIBLE` | 153 | 11 | 305 | 34.030 | discarded |
+| 2 | `FEASIBLE` | 166 | 11 | 365 | 33.795 | discarded |
+| 3 | `FEASIBLE` | 19 | 9 | 106 | 50.650 | discarded |
+| 4 | `FEASIBLE` | 182 | 10 | 232 | 34.310 | discarded |
+| 5 | `FEASIBLE` | 127 | 9 | 296 | 34.499 | discarded |
+| 6 | `FEASIBLE` | 14 | 10 | 78 | 56.375 | discarded |
+| 7 | `FEASIBLE` | 170 | 9 | 264 | 34.348 | discarded |
+| 42 | `FEASIBLE` | 138 | 6 | 222 | 34.592 | discarded |
+| 99 | `FEASIBLE` | 174 | 13 | 315 | 34.915 | discarded |
+| 2026 | `FEASIBLE` | 44 | 13 | 113 | 42.459 | discarded |
 
-La semilla 42 de este benchmark (frente 67, `hv_2d` 0.527701, 222 evaluaciones)
-difiere de la corrida base congelada en `data/results.json` (frente 42,
-`time_limit=25.0`): mismo generador y semilla, pero distinto presupuesto y distinta
-carga de reloj de pared. Esa variación se documenta, no se disfraza.
+Seed 42 in this benchmark (front 67, `hv_2d` 0.527701, 222 evaluations) differs from the frozen base run in `data/results.json` (front 42, `time_limit=25.0`): same generator and seed, but different budget and different wall-clock load. This variation is documented, not hidden.
 
-## Hallazgo corregido: causa raíz de la semilla 2026
+## Fixed finding: root cause for seed 2026
 
-En una validación anterior, `run_pipeline(seed=2026, time_limit=30.0)` fallaba tras
-~1 s con `RuntimeError: El optimizador no devolvió ninguna solución en el frente de
-Pareto`. El diagnóstico mostró que **no era agotamiento del reloj**: el modelo CP-SAT
-con el forecast era `INFEASIBLE` en ~0.2 s, mientras que sin forecast era `OPTIMAL`.
-La causa raíz estaba en `demand_ml._capacity_bound`: acotaba la matrícula
-pronosticada al aforo máximo *global* del turno (45), ignorando que los grupos con
-sesión de laboratorio y alumnos `needs_accessible` solo tienen laboratorios
-accesibles de aforo **24**. El modelo pronosticó 25 alumnos en `G02` y `G24`,
-dejando dominios vacíos en CP-SAT.
+In a previous validation, `run_pipeline(seed=2026, time_limit=30.0)` failed after ~1 s with `RuntimeError` ("optimizer returned no solution in the Pareto front"; message text is in Spanish in code). Diagnosis showed this was **not clock exhaustion**: the CP-SAT model with forecast was `INFEASIBLE` in ~0.2 s, while without forecast it was `OPTIMAL`. The root cause was in `demand_ml._capacity_bound`: it capped forecast enrollment by *global* shift max capacity (45), ignoring that groups with lab sessions and `needs_accessible` students only have accessible labs with capacity **24**. The model forecast 25 students in `G02` and `G24`, leaving empty CP-SAT domains.
 
-**Corrección:** acotar el forecast a la mayor capacidad de una sala *realmente
-compatible* con cada grupo (turno H23, equipo H06, laboratorio H07 y accesibilidad
-H16), documentando cada recorte en `DemandResult.note` (p. ej. `G02 25→24`,
-`G24 25→24`). Con esta corrección, **las 10 semillas validan** con 0 violaciones, y
-el par de `hv_2d` se fija a `('eficiencia_salas', 'fragilidad')` para hacerlo
-comparable entre corridas.
+**Fix:** cap forecast to the largest capacity of a room *actually compatible* with each group (shift H23, equipment H06, lab H07, accessibility H16), documenting each clip in `DemandResult.note` (e.g., `G02 25→24`, `G24 25→24`). With this fix, **all 10 seeds validate** with 0 violations, and the `hv_2d` pair is fixed to `('eficiencia_salas', 'fragilidad')` to make runs comparable.
 
-## Análisis de dispersión: qué varía y por qué
+## Dispersion analysis: what varies and why
 
-1. **La instancia sintética cambia con la semilla.** `generate_instance(s)` produce
-   matrículas, disponibilidades, eventos, histórico y línea base distintos: por eso
-   `violations_base` va de **483 a 500** y el MAE de la baseline de **1.0000 a 1.3143**.
-   El forecast elegido por el modelo (`uses_model=True` en las 10 corridas) también
-   cambia la matrícula esperada por grupo y, con ella, las restricciones de aforo
-   H05/H21.
-2. **El presupuesto de reloj de pared gobierna la profundidad de exploración.**
-   `optimize()` fija una ventana de tiempo (`min(0.7 * time_limit, 20.0)` para la
-   semilla CP-SAT) y reparte el resto entre LNS y NSGA-III/SMS-EMOA hasta agotar el límite.
-   Con 30 s, las corridas de optimización terminan entre **29.602 y 30.178 s** pero
-   realizan entre **78 y 365 evaluaciones**, **14 a 182 mejorías LNS** y **6 a 13
-   mejorías NSGA-III/SMS-EMOA**. De ahí la dispersión del frente (**22 a 92 soluciones**) y de
-   `hv_2d` (**0.522256 a 0.546025**). Esa variabilidad es de exploración, no de
-   corrección; el tiempo total de `run_pipeline` (33.795–56.375 s) incluye además ML y DL.
-3. **Lo que NO cambia: 0 violaciones en las 10 corridas.** Todas pasan `validate()`
-   con **0 violaciones de H01–H30** frente a 483–500 de la línea base artesanal
-   simulada (reducción del 100 %), porque ninguna solución se publica sin pasar por
-   el validador determinism.
-4. **Adopción de ML y DL por regla, no por moda.** El ML tabular supera a su
-   baseline en las 10 corridas (`uses_model=True`; p. ej. 0.7583 vs 1.0857 en
-   semilla 1). El surrogate MLP **no supera a LightGBM en ninguna de las 10** y se
-   descarta en todas con su MAE registrado, en línea con `docs/DECISIONES.md`
-   (ADR-3): no hay ventaja estable del DL sobre datos de esta scale_benchmark.
+1. **The synthetic instance changes with seed.** `generate_instance(s)` produces different enrollments, availability, events, history, and baseline: that is why `baseline_violations` ranges from **483 to 500** and baseline MAE from **1.0000 to 1.3143**. The model-chosen forecast (`uses_model=True` in all 10 runs) also changes expected enrollment per group and, with it, H05/H21 capacity constraints.
+2. **Wall-clock budget governs exploration depth.** `optimize()` sets a time window (`min(0.7 * time_limit, 20.0)` for CP-SAT seed) and splits the rest between LNS and NSGA-III/SMS-EMOA until the limit. With 30 s, optimization runs finish between **29.602 and 30.178 s** but perform between **78 and 365 evaluations**, **14 to 182 LNS improvements**, and **6 to 13 NSGA-III/SMS-EMOA improvements**. Hence front dispersion (**22 to 92 solutions**) and `hv_2d` (**0.522256 to 0.546025**). This variability is exploration-related, not correctness-related; total `run_pipeline` time (33.795–56.375 s) also includes ML and DL.
+3. **What does NOT change: 0 violations in all 10 runs.** All pass `validate()` with **0 H01–H30 violations** against 483–500 from the simulated manual baseline (100% reduction), because no solution is published without passing the deterministic validator.
+4. **ML and DL adoption by rule, not trend.** Tabular ML beats its baseline in all 10 runs (`uses_model=True`; e.g., 0.7583 vs 1.0857 in seed 1). The MLP surrogate **does not beat LightGBM in any of the 10** and is discarded in all with its MAE recorded, in line with `docs/DECISIONES.md` (ADR-3): no stable DL advantage on this scale.
 
-## Criterios de aceptación verificados
+## Verified acceptance criteria
 
-| Criterio | Verificación sobre `data/seed_benchmark.json` | Resultado |
+| Criterion | Verification over `data/seed_benchmark.json` | Result |
 |---|---|---|
-| Las 10 semillas quedan registradas, sin ocultar fallos | `resumen.total_corridas == 10`, `resumen.semillas_no_validas == []` | ✅ |
-| Cero violaciones en la mejor solución de cada semilla | `violations_mejor == 0` y `valido == True` en las 10 | ✅ (10/10) |
-| Auditoría de las 30 reglas duras y mejora frente a la línea base | `violations_base` 483–500 → `violations_mejor` 0 | ✅ |
-| Frente no dominado, hipervolumen comparable y tiempo acotado | `front_size` 22–92, `hv_2d` 0.522256–0.546025 (par fijo), `runtime_s` 29.602–30.178 | ✅ |
-| ML con corte temporal frente a baseline explícita | `uses_model == True` y `mae_ml < mae_ml_baseline` en las 10 | ✅ |
-| DL medido y descartado clearly | `uses_dl == False` en las 10, con `mae_dl` y `mae_lgbm` registrados | ✅ |
-| Sin red, sin datos personales, metadatos reales | `meta` con python/ortools/pymoo/lightgbm/semillas/presupuesto/fecha; tests bloquean `socket.create_connection` | ✅ |
-| Coherencia con `docs/scalability.md` | Misma sensibilidad a CP-SAT y presupuesto de reloj; se reportan límites y negativos sin interpolarlos | ✅ |
+| All 10 seeds recorded, no hidden failures | `summary.total_runs == 10`, `summary.invalid_seeds == []` | ✅ |
+| Zero violations in best solution of each seed | `best_violations == 0` and `valid == True` in all 10 | ✅ (10/10) |
+| Audit of 30 hard rules and improvement vs baseline | `baseline_violations` 483–500 → `best_violations` 0 | ✅ |
+| Non-dominated front, comparable hypervolume, bounded time | `front_size` 22–92, `hv_2d` 0.522256–0.546025 (fixed pair), `runtime_s` 29.602–30.178 | ✅ |
+| ML with temporal split vs explicit baseline | `uses_model == True` and `mae_ml < mae_ml_baseline` in all 10 | ✅ |
+| DL measured and clearly discarded | `uses_dl == False` in all 10, with `mae_dl` and `mae_lgbm` recorded | ✅ |
+| No network, no personal data, real metadata | `meta` with python/ortools/pymoo/lightgbm/seeds/budget/date; tests block `socket.create_connection` | ✅ |
+| Consistency with `docs/scalability.md` | Same sensitivity to CP-SAT and wall-clock budget; limits and negatives reported without interpolation | ✅ |
 
-## Qué NO se puede afirmar
+## What CANNOT be claimed
 
-- **Datos sintéticos en la optimización.** Ninguna cifra de esta tabla describe un
-  horario institucional real: la instancia la genera `generate_instance`, la «línea
-  base» es un horario artesanal simulado con greedy first-fit sin validar, y no hay
-  datos personales de alumnos. `data/real/` contiene 57 filas públicas reales de la
-  UNAM FI solo como demostración de ingesta y auditoría informativa, no como entrada
-  de este benchmark.
-- **Una sola familia de instancias.** Siempre es una preparatoria sintética de dos
-  turnos (26 grupos, 61 sesiones, 11 aulas, 14 docentes, 220 alumnos, 30 reglas).
-  No se puede extrapolar a otras escuelas, reglas distintas, planteles únicos
-  grandes ni traslados entre sedes; véanse los límites de
-  [`docs/scalability.md`](scalability.md).
-- **Sin validación institucional.** No hay convenio, autorización ni comparación
-  contra el horario vigente de una escuela real; por tanto no se afirma que el
-  modelo «resuelva» un caso institucional ni que sea aplicable en producción.
-- **Sin garantía universal de factibilidad.** Diez semillas de una familia no
-  demuestran que toda instancia ni todo presupuesto sea suficiente; el techo de
-  forecast por sala compatible corrige la causa encontrada, pero otras reglas o
-  datos reales podrían hacer infactible una instancia. El pipeline nunca relaja
-  una regla dura en silencio.
-- **Sin inferencia estadística ni asintótica.** Diez corridas puntuales en una sola
-  máquina y un solo `time_limit` no estiman media, varianza ni complejidad
-  asintótica; los tiempos y tamaños de frente variarán al repetir el comando por
-  la dependencia del reloj de pared y la carga del equipo. Para reproducir la
-  tabla, ejecuta `python3 -m noclash.seed_benchmark` y lee el JSON
-  generado, sin comparar cifras de ejecuciones distintas como si fueran idénticas.
-- **Sin ventaja probada del DL ni del frente frente a un único objetivo.** El DL
-  se descartó en las 10 semillas; no se afirma que el MLP acelere ni mejore el
-  optimizador de forma estable, y el frente solo es útil si el decisor valora los
-  6 objetivos en conflicto.
+- **Synthetic data in optimization.** No figure in this table describes a real institutional schedule: the instance is generated with `generate_instance`, the "baseline" is a simulated manual greedy-first-fit schedule without validation, and there is no personal student data. `data/real/` contains 57 real public UNAM FI rows only as ingestion and informative-audit demo, not as benchmark input.
+- **One instance family only.** Always a synthetic two-shift high school (26 groups, 61 sessions, 11 rooms, 14 teachers, 220 students, 30 rules). Do not extrapolate to other schools, different rules, single large campuses, or cross-site transfers; see limits in [`docs/scalability.md`](scalability.md).
+- **No institutional validation.** No agreement, authorization, or comparison against a real school's current schedule; therefore no claim is made that the model "solves" an institutional case or is production-ready.
+- **No universal feasibility guarantee.** Ten seeds from one family do not prove every instance or budget is sufficient; the compatible-room forecast ceiling fixes the found cause, but other rules or real data could make an instance infeasible. The pipeline never silently relaxes a hard rule.
+- **No statistical or asymptotic inference.** Ten point runs on one machine and one `time_limit` do not estimate mean, variance, or asymptotic complexity; times and front sizes will vary when rerunning due to wall-clock dependence and machine load. To reproduce the table, run `python3 -m noclash.seed_benchmark` and read the generated JSON, without comparing figures from different executions as if identical.
+- **No proven advantage of DL or of the front over single-objective.** DL was discarded in all 10 seeds; no claim is made that MLP stably speeds up or improves the optimizer, and the front is useful only if the decision maker values the 6 conflicting objectives.

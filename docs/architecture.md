@@ -1,83 +1,76 @@
-# Arquitectura de No-Clash Schedules
+# No-Clash Schedules Architecture
 
-> Documentación de capas, contratos y puntos de extensión. Los contratos
-> ejecutables están congelados en [`CONTRATO.md`](../README.md) y
-> [`CONTRATO-NIVEL2.md`](../README.md): **`noclash/domain.py` no
-> se modifica**. Para el planteamiento formal, ver
-> [`docs/formulation.md`](formulation.md); para el caso de estudio legible,
+> Layer, contract, and extension-point documentation. Executable contracts are
+> frozen in [`CONTRATO.md`](../README.md) and [`CONTRATO-NIVEL2.md`](../README.md):
+> **`noclash/domain.py` is not modified**. For the formal formulation, see
+> [`docs/formulation.md`](formulation.md); for the readable case study,
 > [`docs/problem.md`](problem.md).
 
 ---
 
-## 1. Principio rector
+## 1. Guiding principle
 
-**El código calcula y audita; el modelo solo pronostica matrículas; el LLM solo
-narra lo ya validado.**
+**Code computes and audits; the model only forecasts enrollment; the LLM only narrates what was already validated.**
 
-La arquitectura separa dos tipos de requisitos que no se pueden mezclar:
+The architecture separates two requirement types that must not be mixed:
 
-- **Reglas duras (H01–H30):** condiciones binarias, no negociables, verificadas
-  por `validator.validate()` y modeladas como restricciones en CP-SAT. Una sola
-  violación invalida el horario, sin importar lo bueno que sea en los objetivos.
-- **Objetivos blandos (O1–O6):** preferencias y calidad que se minimizan y
-  compiten entre sí; se exploran con búsqueda local y un algoritmo genético
-  multiobjetivo **solamente sobre horarios ya factibles**.
+- **Hard rules (H01–H30):** binary, non-negotiable conditions verified by `validator.validate()` and modeled as CP-SAT constraints. A single violation invalidates a schedule, regardless of objective quality.
+- **Soft objectives (O1–O6):** preferences and quality measures to minimize; they compete with each other and are explored with local search and a multi-objective genetic algorithm **only over already feasible schedules**.
 
-Esa separación es la que permite decir «resuelto» con evidencia: `valid == True`
-es una puerta de entrada y de salida, no un promedio ni una ponderación.
+This separation makes “solved” evidence-based: `valid == True` is an entry and exit gate, not an average or a weight.
 
 ---
 
-## 2. Flujo de datos (pipeline)
+## 2. Data flow (pipeline)
 
 ```mermaid
 flowchart TD
-    subgraph DATOS["Capa de datos"]
+    subgraph DATA["Data layer"]
         GEN["generator.py · generate_instance(seed=42)"]
         IO["io.py · load_instance / save_instance / schedule_to_rows"]
-        FILE["data/school_instance.json y .csv"]
-        BASE["instance.baseline · greedy first-fit sin validar"]
+        FILE["data/school_instance.json and .csv"]
+        BASE["instance.baseline · greedy first-fit without validation"]
     end
 
-    subgraph PRONOSTICO["Capa de pronostico"]
-        ML["demand_ml.py · LightGBM con corte temporal"]
-        FC["forecast · group_id a matricula esperada"]
-        FB["fallback · uses_model=False usa ultimo valor conocido"]
+    subgraph FORECAST["Forecast layer"]
+        ML["demand_ml.py · LightGBM with temporal split"]
+        FC["forecast · group_id to expected enrollment"]
+        FB["fallback · uses_model=False uses last known value"]
     end
 
-    subgraph OPT["Capa de optimizacion"]
-        CP["optimizer.build_cpsat_feasible · semilla factible H01-H30"]
-        LNS["LNS · reparacion y mejora local"]
-        MOEA["NSGA-III/SMS-EMOA / pymoo · frente no dominado"]
+    subgraph OPT["Optimization layer"]
+        CP["optimizer.build_cpsat_feasible · feasible seed H01-H30"]
+        LNS["LNS · repair and local improvement"]
+        MOEA["NSGA-III/SMS-EMOA / pymoo · non-dominated front"]
     end
 
-    subgraph AUD["Capa de auditoria y objetivos"]
-        VAL["validator.validate · 30 reglas, counts y evidence"]
+    subgraph AUDIT["Audit and objectives layer"]
+        VAL["validator.validate · 30 rules, counts and evidence"]
         OBJ["objectives.evaluate / normalize / objective_vector"]
     end
 
-    subgraph ORQ["Orquestacion y salida"]
+    subgraph ORCH["Orchestration and output"]
         PIPE["pipeline.run_pipeline / export_results"]
         RES["data/results.json"]
-        APP["app.py · Streamlit, 7 pestañas"]
-        SITE["build_site.py · site/data.js y site/index.html"]
+        APP["app.py · Streamlit, 7 tabs"]
+        SITE["build_site.py · site/data.js and site/index.html"]
     end
 
-    subgraph EXT["Extensiones Nivel 2 · leen resultados validados"]
-        DL["dl_surrogate.py · MLP medido y descartado"]
-        CONT["contingency.py · repara incidentes"]
-        EXPL["explainer.py · narracion verificada"]
-        ESC["scale_benchmark.py · benchmark por planteles"]
+    subgraph EXT["Level 2 extensions · read validated results"]
+        DL["dl_surrogate.py · MLP measured and discarded"]
+        CONT["contingency.py · repairs incidents"]
+        EXPL["explainer.py · verified narration"]
+        ESC["scale_benchmark.py · benchmark by campuses"]
     end
 
     GEN --> IO --> FILE
     GEN --> BASE
     IO --> ML
-    ML -->|"supera baseline en MAE"| FC
-    ML -->|"no supera"| FB
+    ML -->|"beats baseline on MAE"| FC
+    ML -->|"does not beat"| FB
     FC --> CP
     FB --> CP
-    CP -->|"semilla factible o None"| LNS --> MOEA
+    CP -->|"feasible seed or None"| LNS --> MOEA
     CP --> VAL
     LNS --> VAL
     MOEA --> VAL
@@ -92,53 +85,48 @@ flowchart TD
     GEN -.-> ESC
 ```
 
-**Lectura en flechas:**
+**Arrow reading:**
 
 ```
-generator.py (seed=42, datos sintéticos)
-  → io.py (instancia serializable)
-  → demand_ml.py (matrícula esperada ŉ_g, o fallback)
-  → optimizer.py: CP-SAT (semilla H01–H30) → LNS → NSGA-III/SMS-EMOA (solo factibles)
-  → validator.py + objectives.py (0 violaciones + vector de 6 objetivos)
+generator.py (seed=42, synthetic data)
+  → io.py (serializable instance)
+  → demand_ml.py (expected enrollment n_hat_g, or fallback)
+  → optimizer.py: CP-SAT (H01–H30 seed) → LNS → NSGA-III/SMS-EMOA (feasible only)
+  → validator.py + objectives.py (0 violations + 6-objective vector)
   → pipeline.py → data/results.json
   → app.py (Streamlit)  |  build_site.py → site/ (GitHub Pages)
 ```
 
-**Notas sobre el flujo:**
+**Flow notes:**
 
-- `validate()` se ejecuta sobre la línea base y sobre la mejor solución, y cada
-  solución que entra o sale de `optimizer.optimize()` pasa por validación.
-- `dl_surrogate.py` entrena un MLP sobre horarios candidatos y lo compite contra
-  LightGBM y la media; solo se adoptaría si gana por al menos 2 % en validación.
-  En la corrida base `uses_dl = false` y no intercepta el pipeline.
-- Si CP-SAT devuelve `None` y no hay semilla reparable, el pipeline **falla sin
-  inventar un horario**: `run_pipeline()` lanza `RuntimeError`. Ver
-  `docs/problem.md`, sección 8.
+- `validate()` runs on the baseline and on the best solution, and every solution entering or leaving `optimizer.optimize()` is validated.
+- `dl_surrogate.py` trains an MLP on candidate schedules and compares it against LightGBM and the mean; it would be adopted only if it wins by at least 2% on validation. In the base run `uses_dl = false` and it does not intercept the pipeline.
+- If CP-SAT returns `None` and there is no repairable seed, the pipeline **fails without inventing a schedule**: `run_pipeline()` raises `RuntimeError`. See `docs/problem.md`, section 8.
 
 ---
 
-## 3. Modelo de entidades
+## 3. Entity model
 
 ```mermaid
 erDiagram
-    SCHOOL_INSTANCE ||--o{ ROOM : contiene
-    SCHOOL_INSTANCE ||--o{ PROFESSOR : contrata
-    SCHOOL_INSTANCE ||--o{ COURSE : ofrece
-    SCHOOL_INSTANCE ||--o{ GROUP : agrupa
-    SCHOOL_INSTANCE ||--o{ STUDENT : inscribe
-    SCHOOL_INSTANCE ||--o{ SCHOOL_EVENT : reserva
-    SCHOOL_INSTANCE ||--o{ HISTORICAL_RECORD : registra
+    SCHOOL_INSTANCE ||--o{ ROOM : contains
+    SCHOOL_INSTANCE ||--o{ PROFESSOR : employs
+    SCHOOL_INSTANCE ||--o{ COURSE : offers
+    SCHOOL_INSTANCE ||--o{ GROUP : groups
+    SCHOOL_INSTANCE ||--o{ STUDENT : enrolls
+    SCHOOL_INSTANCE ||--o{ SCHOOL_EVENT : reserves
+    SCHOOL_INSTANCE ||--o{ HISTORICAL_RECORD : records
     SCHOOL_INSTANCE ||--o{ MEETING : baseline
-    GROUP ||--o{ SESSION_SPEC : define
-    GROUP }o--o{ STUDENT : matricula
-    GROUP }o--|| COURSE : cursa
-    GROUP }o--|| PROFESSOR : imparte
-    SCHEDULE ||--o{ MEETING : contiene
-    MEETING }o--|| SESSION_SPEC : instancia
-    MEETING }o--|| GROUP : pertenece
-    MEETING }o--|| PROFESSOR : dicta
-    MEETING }o--|| ROOM : ocupa
-    VALIDATION_REPORT ||--o{ VIOLATION : reporta
+    GROUP ||--o{ SESSION_SPEC : defines
+    GROUP }o--o{ STUDENT : enrolls
+    GROUP }o--|| COURSE : takes
+    GROUP }o--|| PROFESSOR : taught_by
+    SCHEDULE ||--o{ MEETING : contains
+    MEETING }o--|| SESSION_SPEC : instance_of
+    MEETING }o--|| GROUP : belongs_to
+    MEETING }o--|| PROFESSOR : taught_by
+    MEETING }o--|| ROOM : occupies
+    VALIDATION_REPORT ||--o{ VIOLATION : reports
     SCHOOL_INSTANCE {
         string id PK
         string name
@@ -247,83 +235,54 @@ erDiagram
     }
 ```
 
-**Invariantes que todo módulo respeta**:
+**Invariants respected by every module**:
 
 - `Schedule.instance_id == instance.id`.
-- `Meeting.session_id` coincide con `SessionSpec.id`; `Meeting.group_id` con
-  `Group.id`; `Meeting.professor_id` con `Group.professor_id`; `Meeting.room_id`
-  con `Room.id`.
-- `Meeting.duration == SessionSpec.duration`; `Meeting.block` es el bloque de
-  inicio y `Meeting.blocks = (block, ..., block + duration - 1)`.
-- Todos los bloques están dentro de `TURNS[group.turno]` (`M` = 0..3,
-  `V` = 5..8); el bloque 4 nunca lleva clase.
+- `Meeting.session_id` matches `SessionSpec.id`; `Meeting.group_id` matches `Group.id`; `Meeting.professor_id` matches `Group.professor_id`; `Meeting.room_id` matches `Room.id`.
+- `Meeting.duration == SessionSpec.duration`; `Meeting.block` is the start block and `Meeting.blocks = (block, ..., block + duration - 1)`.
+- All blocks are inside `TURNS[group.turno]` (`M` = 0..3, `V` = 5..8); block 4 never has class.
 
 ---
 
-## 4. Capas y contratos
+## 4. Layers and contracts
 
-| Capa | Módulos | Responsabilidad | Contrato principal |
+| Layer | Modules | Responsibility | Main contract |
 |---|---|---|---|
-| **1. Dominio** | `domain.py` (congelado) | Entidades inmutables, constantes de turno y contenedores de resultados | `SchoolInstance`, `Schedule`, `Meeting`, `Violation`, `ValidationReport`, `DAYS`, `TURNS`, `BLOCK_TIMES` |
-| **2. Datos** | `generator.py`, `io.py` | Instancia sintética determinism (`seed=42`) y serialización JSON/CSV | `generate_instance(seed=42)`, `save_instance`, `load_instance`, `save_schedule`, `load_schedule`, `schedule_to_rows`, `io.main()` |
-| **3. Pronóstico** | `demand_ml.py` | Matrícula esperada $\hat n_g$ por grupo con corte temporal y fallback | `train_demand_model(instance) -> DemandResult(mae_model, mae_baseline, uses_model, forecast, feature_importance, note, split_info)` |
-| **4. Optimización** | `optimizer.py` | Semilla factible CP-SAT, LNS y NSGA-III/SMS-EMOA sobre factibles | `build_cpsat_feasible(instance, forecast=None, seed=42, time_limit=30.0) -> Schedule \| None`, `optimize(...) -> OptimizationResult(front, baselines, metrics, runtime_s, validated)`, `dominates`, `pareto_front`, `hypervolume_2d` |
-| **5. Auditoría y evaluación** | `validator.py`, `objectives.py` | Única fuente de verdad de H01–H30 y de los 6 objetivos | `HARD_RULES`, `validate(instance, schedule, forecast=None) -> ValidationReport`, `OBJECTIVE_NAMES`, `evaluate`, `normalize`, `objective_vector`, `weighted_score` |
-| **6. Orquestación** | `pipeline.py` | Ejecuta todas las etapas y exporta un JSON autocontenido | `run_pipeline(seed=42, time_limit=25.0, dl_samples=320) -> PipelineResult`, `export_results`, `main()` |
-| **7. Presentación** | `app.py`, `build_site.py`, `site/` | Demo interactiva y página estática para GitHub Pages | Streamlit con 7 pestañas; `build_data_js()` escribe `window.HORARIOS_DATA` desde `data/results.json` |
-| **8. Extensión (Nivel 2)** | `dl_surrogate.py`, `contingency.py`, `explainer.py`, `scale_benchmark.py` | Experimento de DL medido, reparación de incidentes, explicación con grounding, scale_benchmark por planteles | Consumen `SchoolInstance`/`Schedule` o `data/results.json` |
+| **1. Domain** | `domain.py` (frozen) | Immutable entities, shift constants, result containers | `SchoolInstance`, `Schedule`, `Meeting`, `Violation`, `ValidationReport`, `DAYS`, `TURNS`, `BLOCK_TIMES` |
+| **2. Data** | `generator.py`, `io.py` | Deterministic synthetic instance (`seed=42`) and JSON/CSV serialization | `generate_instance(seed=42)`, `save_instance`, `load_instance`, `save_schedule`, `load_schedule`, `schedule_to_rows`, `io.main()` |
+| **3. Forecast** | `demand_ml.py` | Expected enrollment $\hat n_g$ per group with temporal split and fallback | `train_demand_model(instance) -> DemandResult(mae_model, mae_baseline, uses_model, forecast, feature_importance, note, split_info)` |
+| **4. Optimization** | `optimizer.py` | CP-SAT feasible seed, LNS, and NSGA-III/SMS-EMOA over feasible solutions | `build_cpsat_feasible(instance, forecast=None, seed=42, time_limit=30.0) -> Schedule \| None`, `optimize(...) -> OptimizationResult(front, baselines, metrics, runtime_s, validated)`, `dominates`, `pareto_front`, `hypervolume_2d` |
+| **5. Audit and evaluation** | `validator.py`, `objectives.py` | Single source of truth for H01–H30 and the 6 objectives | `HARD_RULES`, `validate(instance, schedule, forecast=None) -> ValidationReport`, `OBJECTIVE_NAMES`, `evaluate`, `normalize`, `objective_vector`, `weighted_score` |
+| **6. Orchestration** | `pipeline.py` | Runs all stages and exports a self-contained JSON | `run_pipeline(seed=42, time_limit=25.0, dl_samples=320) -> PipelineResult`, `export_results`, `main()` |
+| **7. Presentation** | `app.py`, `build_site.py`, `site/` | Interactive demo and static page for GitHub Pages | Streamlit with 7 tabs; `build_data_js()` writes `window.HORARIOS_DATA` from `data/results.json` |
+| **8. Extension (Level 2)** | `dl_surrogate.py`, `contingency.py`, `explainer.py`, `scale_benchmark.py` | Measured DL experiment, incident repair, grounded explanation, campus benchmark | Consume `SchoolInstance`/`Schedule` or `data/results.json` |
 
-**Reglas de oro de la hibridación** (detalle en `docs/formulation.md`, §4.1):
+**Hybridization rules** (details in `docs/formulation.md`, §4.1):
 
-1. **Duras al solver y al validador; blandas al metaheurístico.** Nunca se
-   relaja un aforo, un traslape o una accesibilidad para ganar un objetivo.
-2. **Semilla factible antes del MOEA.** CP-SAT → LNS → NSGA-III/SMS-EMOA → `validate() ==
-   0`. El MOEA no aprende a cumplir la ley: nace y muere dentro de $\mathcal{F}$.
-3. **ML solo da parámetros.** Entrega $\hat n_g$; si no baja el MAE frente al
-   baseline en el corte temporal, `uses_model=False` y se usa el baseline. Jamás
-   decide $(d,b,r)$ ni modifica reglas.
+1. **Hard rules in solver and validator; soft objectives in metaheuristic.** Never relax capacity, overlap, or accessibility to gain an objective.
+2. **Feasible seed before MOEA.** CP-SAT → LNS → NSGA-III/SMS-EMOA → `validate() == 0`. The MOEA does not learn to satisfy rules: it is born and stays inside $\mathcal{F}$.
+3. **ML only provides parameters.** It outputs $\hat n_g$; if MAE does not beat the baseline on the temporal split by at least 2%, `uses_model=False` and the baseline is used. It never decides $(d,b,r)$ or modifies rules.
 
 ---
 
-## 5. Por qué separar reglas duras y objetivos
+## 5. Why separate hard rules and objectives
 
-Es una decisión de **correctitud**, no de estilo:
+This is a **correctness** decision, not style:
 
-- **No se pueden compensar.** Un horario con dos clases simultáneas para el mismo
-  alumno no se vuelve aceptable porque tenga menos huecos. Si H01–H30 entraran
-  como penas en una función de peso, el optimizador podría «comprar» una
-  violación barata. Con CP-SAT + `validate()`, `total_violations == 0` es una
-  condición binaria y auditable de principio a fin.
-- **Algunas reglas son compromisos legales o de seguridad.** H05 (aforo,
-  protección civil), H16 (accesibilidad), H14 (traslapes de alumnos) y H26
-  (bloque de comida/limpieza) no admiten intercambio por preferencias docentes.
-- **CP-SAT da garantías que un metaheurístico no da.** Si no existe horario
-  factible, el solver puede devolver `None`; un algoritmo evolutivo por sí solo
-  solo devolvería «el menos malo», que no es publicable.
-- **Los objetivos sí pelean entre sí y necesitan exploración.** O5 (eficiencia)
-  vs. O6 (fragilidad), o O1 (huecos) vs. O2 (preferencias), no tienen un único
-  ganador: separarlos permite construir un frente de Pareto y dejar la elección
-  a la coordinación académica con pesos explícitos.
-- **La separación hace auditable el resultado.** `ValidationReport` informa
-  `counts` y `violations` por código; `Schedule.meta` guarda
-  `objective_vector`, `raw_objectives`, `weighted_score`, `strategy` y
-  `evaluations`. Cualquier decisión puede reconstruirse desde `results.json`.
+- **They cannot be traded off.** A schedule with two simultaneous classes for the same student is not acceptable because it has fewer gaps. If H01–H30 were penalty terms in a weighted function, the optimizer could “buy” a cheap violation. With CP-SAT + `validate()`, `total_violations == 0` is a binary, auditable condition end to end.
+- **Some rules are legal or safety commitments.** H05 (capacity, civil protection), H16 (accessibility), H14 (student overlaps), and H26 (lunch/cleaning block) do not admit trade-offs with teaching preferences.
+- **CP-SAT provides guarantees a metaheuristic does not.** If no feasible schedule exists, the solver can return `None`; an evolutionary algorithm alone would only return “the least bad”, which is not publishable.
+- **Objectives do compete and need exploration.** O5 (efficiency) vs. O6 (fragility), or O1 (gaps) vs. O2 (preferences), have no single winner: separating them enables a Pareto front and lets academic coordination choose with explicit weights.
+- **The separation makes results auditable.** `ValidationReport` reports `counts` and `violations` by code; `Schedule.meta` stores `objective_vector`, `raw_objectives`, `weighted_score`, `strategy`, and `evaluations`. Any decision can be reconstructed from `results.json`.
 
 ---
 
-## 6. Puntos de extensión para importar datos reales
+## 6. Extension points for real data import
 
-El sistema está preparado para sustituir la instancia sintética sin tocar
-`domain.py`, `validator.py` ni `optimizer.py`. El flujo recomendado:
+The system can replace the synthetic instance without touching `domain.py`, `validator.py`, or `optimizer.py`. Recommended flow:
 
-1. **Anonimizar antes de tocar el código.** Sustituir nombres de personas por
-   identificadores opacos (`P001`, `A0001`), conservar solo atributos necesarios
-   (turno, `needs_accessible`, disponibilidades, capacidades). **No versionar
-   datos personales en el repositorio.**
-2. **Construir un `SchoolInstance` con el contrato de `domain.py`.** Los campos
-   obligatorios son `rooms`, `professors`, `courses`, `groups`, `students`,
-   `events` y opcionalmente `historical` y `baseline`; o cargar un JSON con el
-   mismo esquema:
+1. **Anonymize before touching code.** Replace personal names with opaque IDs (`P001`, `A0001`), keep only required attributes (shift, `needs_accessible`, availability, capacities). **Do not version personal data in the repository.**
+2. **Build a `SchoolInstance` with the `domain.py` contract.** Required fields are `rooms`, `professors`, `courses`, `groups`, `students`, `events`, and optionally `historical` and `baseline`; or load a JSON with the same schema:
 
    ```python
    from noclash import io
@@ -331,38 +290,19 @@ El sistema está preparado para sustituir la instancia sintética sin tocar
    from noclash.optimizer import optimize
    from noclash.demand_ml import train_demand_model
 
-   instance = io.load_instance("ruta/anonimizada.json")
-   demand = train_demand_model(instance)   # corte temporal + fallback
+   instance = io.load_instance("path/anonymized.json")
+   demand = train_demand_model(instance)   # temporal split + fallback
    result = optimize(instance, forecast=demand.forecast, seed=42, time_limit=25.0)
    report = validate(instance, result.front[0], forecast=demand.forecast)
    assert report.valid and report.hard_checked == 30
-   io.save_schedule(result.front[0], "ruta/horario_validado.json")
-   filas = io.schedule_to_rows(instance, result.front[0])  # exportación CSV/tabular
+   io.save_schedule(result.front[0], "path/validated_schedule.json")
+   rows = io.schedule_to_rows(instance, result.front[0])  # CSV/tabular export
    ```
 
-   Nota: `io.save_schedule` espera un objeto `Schedule` con `instance_id` y
-   `meetings`; si trabajas desde `data/results.json`, el punto de entrada es
-   `contingency.schedule_from_resultados()` (Nivel 2).
-3. **Ajustar la política de demanda al contexto real.** Si hay menos de 2
-   periodos o menos de 8 registros, `demand_ml` usa directamente la matrícula
-   declarada (`uses_model=False`). Con histórico suficiente, exige al menos 2 %
-   de mejora sobre «último valor conocido» en el último periodo antes de activar
-   el modelo; si no, reporta el resultado negativo.
-4. **Auditar antes de publicar.** Exigir `validate(...).valid == True` con el
-   mismo `forecast` usado en la optimización; revisar `counts` y `violations`
-   con la autoridad académica; comparar los seis objetivos contra el horario
-   vigente antes de reemplazarlo.
-5. **Extender sin romper contratos.** Los módulos de Nivel 2 se apoyan en el
-   mismo contrato: `contingency.py` modifica una copia de `SchoolInstance` con
-   `dataclasses.replace` y revalida; `explainer.py` solo narra cifras presentes
-   en `results.json` (`valida_grounding`); `scale_benchmark.py` replica instancias con
-   prefijos `P1-`, `P2-`, … sin acoplamiento entre planteles.
-6. **Regenerar artefactos de presentación.** `python3 -m noclash.pipeline`
-   actualiza `data/results.json`; `python3 -m noclash.build_site`
-   regenera `site/data.js` (y añade las claves opcionales de contingency,
-   explicación y scale_benchmark si esos JSON existen).
+   Note: `io.save_schedule` expects a `Schedule` object with `instance_id` and `meetings`; if working from `data/results.json`, the entry point is `contingency.schedule_from_resultados()` (Level 2).
+3. **Adjust demand policy to the real context.** If there are fewer than 2 periods or fewer than 8 records, `demand_ml` uses declared enrollment directly (`uses_model=False`). With sufficient history, it requires at least 2% improvement over “last known value” on the last period before activating the model; otherwise it reports the negative result.
+4. **Audit before publishing.** Require `validate(...).valid == True` with the same `forecast` used in optimization; review `counts` and `violations` with academic authority; compare the six objectives against the current schedule before replacing it.
+5. **Extend without breaking contracts.** Level 2 modules rely on the same contract: `contingency.py` modifies a `SchoolInstance` copy with `dataclasses.replace` and revalidates; `explainer.py` only narrates figures present in `results.json` (`valida_grounding`); `scale_benchmark.py` replicates instances with `P1-`, `P2-`, … prefixes without cross-campus coupling.
+6. **Regenerate presentation artifacts.** `python3 -m noclash.pipeline` updates `data/results.json`; `python3 -m noclash.build_site` regenerates `site/data.js` (and adds optional contingency, explanation, and scale_benchmark keys if those JSON files exist).
 
-**Límite de scale_benchmark clear:** el benchmark por planteles disjuntos mide el
-crecimiento del modelo CP-SAT y del híbrido, **no** simula una sola preparatoria
-gigante ni interacción entre sedes. Ver [`docs/scalability.md`](scalability.md) y
-[`docs/decisions.md`](decisions.md) (ADR-7).
+**Clear scalability limit:** the campus benchmark measures CP-SAT and hybrid model growth over disjoint campuses, **not** a single giant school or cross-campus interaction. See [`docs/scalability.md`](scalability.md) and [`docs/decisions.md`](decisions.md) (ADR-7).

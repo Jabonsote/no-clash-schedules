@@ -1,108 +1,111 @@
-# Exportación útil: del solver a las manos de quienes operan
+# Useful export: from the solver to the people who operate it
 
-> **Un solver no termina en un JSON: termina en el CSV que abre la coordinadora, el
-> calendario que importa al celular y el reporte que firma la dirección.**
+> **A solver does not end in a JSON: it ends in the CSV the coordinator opens,
+> the calendar imported on a phone, and the report signed by management.**
 
-Un horario factible con 0 violaciones H01–H30 es un resultado matemático; todavía no
-es una entrega. La coordinadora necesita filtros y columnas legibles, el personal necesita
-ver sus bloques en el teléfono, y quien autoriza el cambio necesita un documento que
-explique qué se generó, cuánto carga cada actor y qué se movió respecto al horario anterior.
-`noclash/export.py` convierte un `Schedule` ya resuelto en esos cuatro
-artefactos, sin red, sin dependencias nuevas y sin inventar datos.
+A feasible schedule with 0 H01–H30 violations is a mathematical result; it is
+not yet a deliverable. Coordinators need filters and readable columns, staff
+need to see their blocks on a phone, and approvers need a document explaining
+what was generated, how much load each actor carries, and what changed relative
+to the previous schedule. `noclash/export.py` converts an already solved
+`Schedule` into those four artifacts, with no network, no new dependencies, and
+no invented data.
 
-## Uso exacto desde el kit
+## Exact usage from the kit
 
-El kit declarativo resuelve cualquier dominio (preparatoria, guardias hospitalarias,
-exámenes) y, con `--exportar-dir`, entrega los cuatro archivos en una sola corrida:
+The declarative kit solves any domain (high school, hospital shifts, exams) and,
+with `--exportar-dir`, delivers the four files in one run:
 
 ```bash
-# Guardias hospitalarias (plantilla sintética de dos sedes)
+# Hospital shifts (synthetic two-site template)
 python3 -m noclash.kit noclash/kit/examples/hospital_shifts.json \
   --exportar-dir data/export-hospital --time-limit 6 --seed 42
 
-# Exámenes por aula
+# Exam room assignment
 python3 -m noclash.kit noclash/kit/examples/exam_rooms.json \
   --exportar-dir data/export-examenes --time-limit 6 --seed 42
 ```
 
-Además del JSON de siempre (`<config>-horario.json`, o la ruta de `--out`), se crea la
-carpeta indicada si no existe y se escriben `horario_por_recurso.csv`,
-`carga_por_actor.csv`, `horario.ics` y `reporte.html`. Sin `--exportar-dir` el
-comportamiento y la API `ejecutar()` no cambian.
+In addition to the usual JSON (`<config>-horario.json`, or the `--out` path),
+the target folder is created if needed and `horario_por_recurso.csv`,
+`carga_por_actor.csv`, `horario.ics`, and `reporte.html` are written. Without
+`--exportar-dir`, behavior and the `ejecutar()` API remain unchanged.
 
-Desde Python, con la instancia y el horario ya resueltos:
+From Python, with an already solved instance and schedule:
 
 ```python
 from noclash.export import exportar_salidas
 
 archivos = exportar_salidas(
     schedule, instance, "data/export-hospital",
-    titulo="Guardias hospitalarias · Dos sedes",
-    perfil="hospital",          # etiqueta del perfil aplicado; "" = reglas base
-    diff=resultado_shadow_mode.diff,  # opcional, lista de dicts
+    titulo="Hospital shifts · Two sites",
+    perfil="hospital",          # applied profile label; "" = base rules
+    diff=resultado_shadow_mode.diff,  # optional, list of dicts
 )
 # {"horario_por_recurso.csv": "...", "carga_por_actor.csv": "...",
 #  "horario.ics": "...", "reporte.html": "..."}
 ```
 
-## Los cuatro archivos
+## The four files
 
-| Archivo | Para quién | Qué contiene |
+| File | For whom | Contents |
 |---|---|---|
-| `horario_por_recurso.csv` | Coordinación y operación diaria | Una fila por sesión, ordenada por **recurso → día → bloque**, con columnas `Recurso, Sede, Día, Bloque, Hora, Tarea/Asignatura, Grupo, Actor, Participantes, Turno`. `Bloque` usa `B0`…`B8` y `Hora` combina el inicio del bloque con el fin del último bloque de la sesión (las sesiones de laboratorio duran 2 bloques). `Participantes` es la matrícula/participantes declarados del grupo, no una estimación. |
-| `carga_por_actor.csv` | Revisión de sobrecarga y traslados | Una fila por actor con `Actor, Departamento/Área, Lun, Mar, Mié, Jue, Vie, Total semanal, Sedes, Cambios de sede, Detalle de sedes`. Los bloques cuentan la duración real de cada sesión. `Sedes` es el número de sedes distintas; `Cambios de sede` cuenta los cambios de edificio entre bloques **contiguos** ocupados por el mismo actor en un mismo día (regla H13). |
-| `horario.ics` | Calendario del celular o cliente de correo | iCalendar RFC 5545: `BEGIN:VCALENDAR`, `VERSION:2.0`, `PRODID`, `CALSCALE:GREGORIAN`, un `VEVENT` por sesión con `UID`, `DTSTAMP`, `DTSTART`/`DTEND`, `SUMMARY`, `LOCATION` y `DESCRIPTION` (actor, grupo, participantes, turno, bloque, perfil e instancia). Saltos de línea CRLF, plegado a 75 octetos y escapado de `,`, `;`, `\` y saltos de línea. |
-| `reporte.html` | Dirección y revisión firmada | Página única autocontenida y responsive, sin CDN, `fetch` ni `<script>`. Sigue el hilo **gancho → qué se generó → KPIs → asignaciones → diff (si se pasa) → nota clear**. Los KPIs (sesiones, recursos, actores, violaciones H01–H30 y perfil) se calculan sobre la solución entregada; todo texto dinámico pasa por `html.escape`. |
+| `horario_por_recurso.csv` | Coordination and daily operations | One row per session, sorted by **resource → day → block**, with columns `Recurso, Sede, Día, Bloque, Hora, Tarea/Asignatura, Grupo, Actor, Participantes, Turno`. `Bloque` uses `B0`…`B8` and `Hora` combines the block start with the end of the session's last block (lab sessions last 2 blocks). `Participantes` is the declared group enrollment/participants, not an estimate. |
+| `carga_por_actor.csv` | Overload and transfer review | One row per actor with `Actor, Departamento/Área, Lun, Mar, Mié, Jue, Vie, Total semanal, Sedes, Cambios de sede, Detalle de sedes`. Blocks count the real duration of each session. `Sedes` is the number of distinct sites; `Cambios de sede` counts building changes between **contiguous** occupied blocks for the same actor on the same day (H13 rule). |
+| `horario.ics` | Phone or mail calendar client | RFC 5545 iCalendar: `BEGIN:VCALENDAR`, `VERSION:2.0`, `PRODID`, `CALSCALE:GREGORIAN`, one `VEVENT` per session with `UID`, `DTSTAMP`, `DTSTART`/`DTEND`, `SUMMARY`, `LOCATION`, and `DESCRIPTION` (actor, group, participants, shift, block, profile, and instance). CRLF line breaks, 75-octet folding, and escaping for `,`, `;`, `\`, and line breaks. |
+| `reporte.html` | Management and signed review | Single self-contained responsive page, no CDN, `fetch`, or `<script>`. It follows the flow **hook → what was generated → KPIs → assignments → diff (if provided) → clear note**. KPIs (sessions, resources, actors, H01–H30 violations, and profile) are computed from the delivered solution; all dynamic text goes through `html.escape`. |
 
-### Seguridad de los CSV
+### CSV safety
 
-Las celdas que empiezan por `=`, `+`, `-` o `@` se prefijan con una comilla simple
-(`'`) para evitar **inyección de fórmulas** al abrir el archivo en Excel o Sheets.
-Los números negativos legítimos (`-5`, `-2.5`) se conservan sin el prefijo. El CSV se
-escribe en UTF-8 sin BOM y con salto de línea `\n`, de modo que es directamente
-parseable por `csv.DictReader` y por herramientas de análisis.
+Cells starting with `=`, `+`, `-`, or `@` are prefixed with a single quote
+(`'`) to prevent **formula injection** when opening the file in Excel or Sheets.
+Legitimate negative numbers (`-5`, `-2.5`) are kept without the prefix. CSV is
+written as UTF-8 without BOM and with `\n` line endings, so it is directly
+parseable by `csv.DictReader` and analysis tools.
 
-### La tabla de `diff`
+### The `diff` table
 
-`diff` es opcional. Acepta las entradas producidas por `noclash/shadow_mode.py`
-(`session_id`, `antes`, `despues`, con `dia`, `bloque`, `hora`, `aula`, `docente`) y
-también diccionarios genéricos de cambios. Si hay `antes`/`despues`, se muestra una
-tabla de movimientos; si no, una tabla de claves y valores. El kit **no inventa un
-horario anterior**: cuando no se pasa `diff`, la sección sencillamente no aparece.
+`diff` is optional. It accepts entries produced by `noclash/shadow_mode.py`
+(`session_id`, `antes`, `despues`, with `dia`, `bloque`, `hora`, `aula`,
+`docente`) and also generic change dictionaries. If `antes`/`despues` are
+present, a movement table is shown; otherwise, a key/value table is shown. The
+kit **does not invent a previous schedule**: when `diff` is not provided, the
+section simply does not appear.
 
-## Storytelling del reporte
+## Report storytelling
 
-1. **Gancho:** «un solver no termina en un JSON…»: el horario solo existe cuando alguien
-   puede usarlo.
-2. **Qué se generó:** nombre e id de la instancia, estrategia y perfil declarado, y la
-   relación entre los cuatro archivos y sus destinatarios.
-3. **KPIs:** sesiones, recursos utilizados, actores con carga, violaciones reales del
-   validador H01–H30 y perfil. Sin cifras inventadas: si la solución no fuera válida,
-   el reporte mostraría las violaciones reales.
-4. **Asignaciones:** tabla completa de sesiones, con desplazamiento horizontal en pantallas
-   estrechas.
-5. **Cambios:** tabla de `diff` únicamente si se proporcionó, para revisar movimientos
-   antes de publicar.
-6. **Note:** datos sintéticos, sin PII, semana de referencia del `.ics`.
+1. **Hook:** "a solver does not end in a JSON..." — the schedule only exists when
+   someone can use it.
+2. **What was generated:** instance name and id, strategy and declared profile,
+   and the relationship between the four files and their audiences.
+3. **KPIs:** sessions, used resources, actors with load, real H01–H30 validator
+   violations, and profile. No invented figures: if the solution were invalid,
+   the report would show the real violations.
+4. **Assignments:** full session table, with horizontal scrolling on small
+   screens.
+5. **Changes:** `diff` table only when provided, to review movements before
+   publishing.
+6. **Note:** synthetic data, no PII, `.ics` reference week.
 
 ## Limits
 
-- **Datos sintéticos:** las plantillas del kit y los datos de demostración son
-  reproducibles (`seed=42`), sin nombres reales de personas ni instituciones.
-- **Semana genérica en `.ics`:** `DTSTART`/`DTEND` se anclan al lunes **2026-01-05**
-  y a los `block_times` de la instancia. Es una referencia para importar y revisar la
-  estructura semanal, **no** un calendario de fechas reales de clases, exámenes o
-  guardias; tampoco incluye `RRULE` de repetición ni zonas horarias (hora local flotante).
-- **Perfil:** `perfil` es una etiqueta declarada por quien llama a `exportar_salidas`.
-  La invocación actual del kit no selecciona un perfil en el optimizador, por lo que el
-  reporte indica «reglas base H01–H30 (sin perfil declarado)» salvo que se pase el
-  argumento explícitamente.
-- **CSV y Excel:** el archivo está en UTF-8 sin BOM; al abrirlo en versiones de Excel
-  que no detectan la codificación, impórtelo especificando UTF-8 para conservar acentos.
-- **Sin red:** el HTML no carga fuentes, estilos ni scripts externos y puede abrirse
-  desconectado; ninguno de los archivos realiza peticiones.
+- **Synthetic data:** kit templates and demo data are reproducible (`seed=42`),
+  with no real person or institution names.
+- **Generic week in `.ics`:** `DTSTART`/`DTEND` are anchored to Monday
+  **2026-01-05** and the instance `block_times`. It is a reference for importing
+  and reviewing weekly structure, **not** a calendar of real class, exam, or
+  shift dates; it also includes no `RRULE` recurrence and no time zones (floating
+  local time).
+- **Profile:** `perfil` is a label declared by the caller of `exportar_salidas`.
+  The current kit invocation does not select an optimizer profile, so the report
+  states "base rules H01–H30 (no profile declared)" unless the argument is
+  passed explicitly.
+- **CSV and Excel:** the file is UTF-8 without BOM; when opening it in Excel
+  versions that do not detect encoding, import it as UTF-8 to preserve accents.
+- **No network:** the HTML loads no external fonts, styles, or scripts and can be
+  opened offline; none of the files makes requests.
 
-## Verificación
+## Verification
 
 ```bash
 python3 -m pytest tests/test_export.py tests/test_kit.py -q

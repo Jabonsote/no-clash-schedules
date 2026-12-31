@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -8,7 +8,7 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+  <a class="skip-link" href="#contenido">Skip to content</a>
   <header class="topbar">
     <div class="wrap topbar-inner">
       <a class="brand" href="#inicio"><span class="brand-mark">NC</span> No-Clash Schedules</a>
@@ -19,10 +19,9 @@
         <a href="#pareto">Pareto</a>
         <a href="#mexico" data-nav="mexico" hidden>Real Mexico</a>
         <a href="#impacto">Impact</a>
-        <a href="#evidencia" data-nav="evidencia" hidden>Evidencia</a>
+        <a href="#evidencia" data-nav="evidencia" hidden>Evidence</a>
         <a href="#reglas">Audit</a>
         <a href="#metodo">Method</a>
-        <a href="#limites">Limits</a>
       </nav>
     </div>
   </header>
@@ -30,10 +29,10 @@
   <main id="contenido">
     <section id="inicio" class="hero wrap">
       <div class="hero-copy">
-        <p class="eyebrow">Real scheduling cases in Mexico · UNAM / IPN / CECyT / public documents</p>
-        <h1>Build a valid school schedule. Pick the best trade-off.</h1>
+        <p class="eyebrow">Mexico public-case context (UNAM/IPN/CECyT) + synthetic optimization demo</p>
+        <h1>Build a valid schedule. Pick a trade-off.</h1>
         <p class="lead">
-          Hard rules (no clashes, capacity, availability, shifts) plus conflicting goals (gaps, preferences, room use, workload, backup room). The demo shows a synthetic 2-shift school and a Pareto front to choose from.
+          Hard rules (no clashes/capacity/availability/shifts) + conflicting goals (gaps/preferences/rooms/load/backup).
         </p>
         <div class="badges" id="stackBadges">
           <span class="badge">Python 3.12</span>
@@ -41,18 +40,18 @@
           <span class="badge">pymoo · 4 MOEAs</span>
           <span class="badge">LightGBM</span>
           <span class="badge">Streamlit · Plotly</span>
-          <span class="badge">SVG · JS sin dependencias</span>
+          <span class="badge">SVG · JS</span>
         </div>
         <div class="hero-actions">
-          <a class="btn btn-primary" href="#impacto">Ver impacto real</a>
-          <a class="btn btn-ghost" href="#week">Ver rejilla weekl</a>
-          <a class="btn btn-ghost" href="#pareto">Explorar Pareto</a>
+          <a class="btn btn-primary" href="#impacto">See impact</a>
+          <a class="btn btn-ghost" href="#week">View schedule</a>
+          <a class="btn btn-ghost" href="#pareto">Explore Pareto</a>
         </div>
         <div class="hero-strip" aria-label="Resumen de impacto">
           <div class="hero-strip-item"><strong class="good">0</strong><span>rule violations (best)</span></div>
-          <div class="hero-strip-item"><strong>485→0</strong><span>errores corregidos</span></div>
-          <div class="hero-strip-item"><strong>4</strong><span>MOEAs comparados</span></div>
-          <div class="hero-strip-item"><strong>3</strong><span>dominios replicables</span></div>
+          <div class="hero-strip-item"><strong>485→0</strong><span>rule violations fixed</span></div>
+          <div class="hero-strip-item"><strong>4</strong><span>MOEAs compared</span></div>
+          <div class="hero-strip-item"><strong>3</strong><span>example domains</span></div>
         </div>
       </div>
       <div class="hero-panel" aria-label="Summary">
@@ -68,10 +67,9 @@
     <section class="wrap section" id="problema">
       <div class="section-head">
         <p class="eyebrow">01 · Problem</p>
-        <h2>What is decided, for whom, and with which limits</h2>
+        <h2>What is decided</h2>
         <p class="muted">
-          Self-contained case study: a synthetic two-shift school, five weekdays
-          y ocho blocks diarios, con el block 4 reservado a comida y limpieza.
+          Synthetic 2-shift school, 5 days, 8 blocks (block 4 reserved).
         </p>
       </div>
 
@@ -91,22 +89,18 @@
           <p class="card-kicker">Decision</p>
           <h3>What is chosen for each session</h3>
           <p>
-            The catalog defines 61 <em>sessions</em> grouped into 26 groups, each lasting 1 or 2 blocks
-            and may require a lab. For each session <span class="mono">s</span> one tuple is chosen
-            <strong>(day, start block, room)</strong> within the group shift.
+            61 sessions (26 groups). For each session choose <strong>(day, start block, room)</strong> in its shift.
           </p>
           <div class="decision-formula mono">x[s, day, block, room] ∈ {0, 1}</div>
           <p class="muted">
-            A schedule is <strong>valid</strong> only if it passes the 30 hard rules checked by
-            <span class="mono">validator.validate()</span>. Among valid schedules there is no single best one across
-            absoluto: se busca un <strong>frente de Pareto</strong> de compromisos entre seis objetivos.
+            Valid = passes all 30 hard rules (<span class="mono">validator.validate()</span>). The result is a <strong>Pareto front</strong> of trade-offs.
           </p>
         </article>
       </div>
 
       <div class="two-col scope-grid">
         <article class="card scope-in">
-          <h3>Scope incluido</h3>
+          <h3>In scope</h3>
           <ul class="bullets">
             <li>Day, block, and room assignment for each session in both shifts.</li>
             <li>Deterministic check of <strong id="ruleCount">30</strong> hard rules (<span class="mono">H01–H30</span>).</li>
@@ -116,7 +110,7 @@
           </ul>
         </article>
         <article class="card scope-out">
-          <h3>Scope excluido</h3>
+          <h3>Out of scope</h3>
           <ul class="bullets">
             <li><strong>Real institutional data</strong>: no real names, IDs, or school schedules; synthetic and reproducible (seed 42).</li>
             <li>Online enrollment, payments, payroll, or admin-system integration.</li>
@@ -137,12 +131,12 @@
         <div class="family-grid">
           <div class="family"><span class="family-code mono">H01</span><strong>Complete sessions</strong><p>Each catalog session is assigned exactly once, with valid day, block, duration, and references.</p></div>
           <div class="family"><span class="family-code mono">H02–H04</span><strong>No overlaps</strong><p>No room, teacher, or group has two sessions at the same time (including 2-block sessions).</p></div>
-          <div class="family"><span class="family-code mono">H05–H07</span><strong>Aula y equipo</strong><p>Aforo suficiente para la matrícula esperada, equipo del curso presente y laboratorio solo en aula de lab con dos blocks contiguos.</p></div>
+          <div class="family"><span class="family-code mono">H05–H07</span><strong>Room & equipment</strong><p>Capacity fits enrollment, required equipment present, labs in lab rooms (contiguous blocks).</p></div>
           <div class="family"><span class="family-code mono">H08–H09</span><strong>Availability and load</strong><p>Unavailable blocks and daily/weekly load limits are respected.</p></div>
-          <div class="family"><span class="family-code mono">H10–H11</span><strong>Eventos y turno</strong><p>Ninguna sesión cae en un evento institucional aplicable; cada group usa solo los blocks de su turno y nunca el block 4.</p></div>
-          <div class="family"><span class="family-code mono">H12–H13</span><strong>Circulación y edificios</strong><p>Buffer entre turnos en la misma sala y sin cambio de edificio para un docente en blocks consecutivos.</p></div>
+          <div class="family"><span class="family-code mono">H10–H11</span><strong>Events & shift</strong><p>No sessions on blocked events; each group uses only its own shift (never block 4).</p></div>
+          <div class="family"><span class="family-code mono">H12–H13</span><strong>Movement</strong><p>Shift buffer in same room; no building change for a teacher in consecutive blocks.</p></div>
           <div class="family"><span class="family-code mono">H14–H16</span><strong>Student experience</strong><p>No student overlaps, max 6 class blocks/day, accessible rooms when required.</p></div>
-          <div class="family"><span class="family-code mono">H17–H30</span><strong>Holgura y operación</strong><p>Colchón de rooms libres por edificio y block, limpieza, turnos de aula, carga máxima de sala y laboratorio, days sin clase y continuidad de primer año.</p></div>
+          <div class="family"><span class="family-code mono">H17–H30</span><strong>Operations</strong><p>Free-room buffer, cleaning, room shifts, room/lab load limits, rest days, first-year continuity.</p></div>
         </div>
       </article>
 
@@ -160,11 +154,9 @@
     <section class="wrap section" id="resuelve">
       <div class="section-head">
         <p class="eyebrow">02 · How it works</p>
-        <h2>Seis etapas, cada una verificable</h2>
+        <h2>How it works</h2>
         <p class="muted">
-          La idea clave es separar lo innegociable de lo negociable: CP-SAT garantiza que las 30 hard rules
-          se cumplan antes de optimizar, el MOEA propone compromisos entre los seis objetivos y el validador
-          re-checks every solution before showing it.
+          CP-SAT makes it feasible. MOEAs explore trade-offs. Validator checks every solution.
         </p>
       </div>
       <div class="card diagram-card">
@@ -176,15 +168,15 @@
     <section class="wrap section" id="week">
       <div class="section-head">
         <p class="eyebrow">03 · Verified solution</p>
-        <h2>Rejilla weekl interactiva</h2>
-        <p class="muted">Best solution del frente · celdas coloreadas por materia · pasa el cursor o enfoca una celda para ver el detalle completo.</p>
+        <h2>Weekly schedule</h2>
+        <p class="muted">Best solution. Hover a cell for details. <span class="mono" style="font-size:.8rem">pref ✓/✕</span> marks teacher preference match.</p>
       </div>
       <div class="controls">
         <label for="turnoFilter">Turno
-          <select id="turnoFilter" aria-label="Filtrar por turno"></select>
+          <select id="turnoFilter" aria-label="Filter by shift"></select>
         </label>
         <label for="docenteFilter">Docente
-          <select id="docenteFilter" aria-label="Filtrar por docente"></select>
+          <select id="docenteFilter" aria-label="Filter by teacher"></select>
         </label>
         <span class="controls-note" id="scheduleCount"></span>
       </div>
@@ -198,15 +190,15 @@
     <section class="wrap section" id="pareto">
       <div class="section-head">
         <p class="eyebrow">04 · Multiobjetivo</p>
-        <h2>Frente de Pareto</h2>
-        <p class="muted">Todas las alternativas cumplen las hard rules y son no dominadas en los seis objetivos normalizados (menor es mejor).</p>
+        <h2>Pareto front</h2>
+        <p class="muted">All options pass hard rules. Lower is better.</p>
       </div>
       <div class="controls">
-        <label for="xAxisSelect">Eje X
-          <select id="xAxisSelect" aria-label="Goal del eje X"></select>
+        <label for="xAxisSelect">X axis
+          <select id="xAxisSelect" aria-label="X-axis objective"></select>
         </label>
-        <label for="yAxisSelect">Eje Y
-          <select id="yAxisSelect" aria-label="Goal del eje Y"></select>
+        <label for="yAxisSelect">Y axis
+          <select id="yAxisSelect" aria-label="Y-axis objective"></select>
         </label>
         <span class="controls-note" id="frontCount"></span>
       </div>
@@ -216,8 +208,8 @@
           <div class="legend" id="paretoLegend"></div>
         </div>
         <aside class="card detail-card" id="frontDetail">
-          <h3>Detalle de alternativa</h3>
-          <p class="muted">Click a point to see all its objectives.</p>
+          <h3>Selected option</h3>
+          <p class="muted">Click a point to see objectives.</p>
         </aside>
       </div>
     </section>
@@ -225,16 +217,13 @@
     <section class="wrap section optional-section" id="mexico" hidden>
       <div class="section-head">
         <p class="eyebrow">05 · Real public data (Mexico)</p>
-        <h2>Real public data (Mexico): what was verified and what is missing</h2>
+        <h2>Real public data (Mexico)</h2>
         <p class="muted">
-          This portfolio keeps the boundary clear: the optimizer runs on synthetic data,
-          so we reviewed Mexican public documents one by one to see which fields can be
-          verified and what is still missing before using real campus data in the model.
+          Public documents reviewed by institution. Missing fields not inferred.
         </p>
       </div>
       <div class="note-box">
-        Each card is <strong>one institution and one document</strong>: rows from different campuses are never mixed,
-        and missing fields are not inferred. No personal data, no institutional validation.
+        One institution/document per card. No PII. No mixing.
       </div>
       <div class="source-coverage" id="mexicoSources"></div>
       <div id="mexicoGap"></div>
@@ -244,18 +233,16 @@
     <section class="wrap section optional-section" id="evidencia" hidden>
       <div class="section-head">
         <p class="eyebrow">06 · Technical evidence</p>
-        <h2>Cuatro MOEAs, repetibilidad y diez semillas</h2>
+        <h2>MOEA comparison</h2>
         <p class="muted">
-          No elegimos un algoritmo a ciegas ni nos conformamos con una sola corrida: comparamos los cuatro
-          MOEAs de <span class="mono">pymoo</span> sobre la misma semilla factible, contrastamos cortar por
-          evaluaciones contra cortar por reloj y repetimos el pipeline completo en diez semillas.
+          4 MOEAs, same seed pool and budget. 31 runs per algorithm.
         </p>
       </div>
       <div id="evidenciaBody"></div>
       <div id="moea31Body" class="card" style="margin-top:1rem" hidden>
         <p class="card-kicker">Statistical test (31 runs per algorithm)</p>
-        <h3>Robustez: mediana, IQR y frente consolidado</h3>
-        <p class="muted">31 corridas independientes por algoritmo (misma instancia, mismo pool factible, presupuesto 120; cambia la semilla MOEA). Se une el frente de todas las corridas y se filtran soluciones dominadas.</p>
+        <h3>31-run summary</h3>
+        <p class="muted">Independent runs, same budget/seed pool. Consolidated by non-dominance.</p>
         <div id="moea31Table"></div>
         <div id="moea31Front" class="muted" style="margin-top:.8rem"></div>
         <div class="moea31-viz">
@@ -264,11 +251,11 @@
             <div id="moea31Scatter" class="scatter-wrap"></div>
           </div>
           <div>
-            <p class="card-kicker" style="margin-top:1rem">How to read / use it</p>
+            <p class="card-kicker" style="margin-top:1rem">How to read</p>
             <ul class="bullets" id="moea31How">
               <li><strong>Cada punto</strong> es un horario valid schedule (passes hard rules) not dominated on the shown objectives en los dos objetivos mostrados.</li>
               <li><strong>The consolidated front</strong> merges 31×4 runs and removes dominated solutions: more reliable than one run.</li>
-              <li><strong>En una escuela:</strong> elige el punto según prioridad (menos huecos, menos traslados, más equidad) y exporta CSV/ICS/HTML.</li>
+              <li><strong>Use:</strong> pick by priority and export.</li>
             </ul>
           </div>
         </div>
@@ -278,30 +265,30 @@
     <section class="wrap section" id="impacto">
       <div class="section-head">
         <p class="eyebrow">04b · Impacto en un vistazo</p>
-        <h2>Del caos a un horario auditable</h2>
-        <p class="muted">Lo mismo que vende el proyecto en 30 segundos: menos errores, opciones reales para decidir y un motor que se puede llevar a otros dominios.</p>
+        <h2>Before / after</h2>
+        <p class="muted">Rule violations fixed; trade-offs shown.</p>
       </div>
       <div class="impact-hero">
         <div class="impact-bars card">
-          <p class="card-kicker">Antes vs después</p>
-          <h3>Violations de hard rules</h3>
+          <p class="card-kicker">Before / after</p>
+          <h3>Hard-rule violations</h3>
           <div class="bar-row">
             <div class="bar-meta"><span>Manual baseline</span><strong class="bad" id="impactBefore">485</strong></div>
             <div class="bar-track"><div class="bar-fill bar-bad" id="impactBarBefore" style="width:100%"></div></div>
           </div>
           <div class="bar-row">
-            <div class="bar-meta"><span>Horario optimizado</span><strong class="good" id="impactAfter">0</strong></div>
+            <div class="bar-meta"><span>Generated schedule</span><strong class="good" id="impactAfter">0</strong></div>
             <div class="bar-track"><div class="bar-fill bar-good" id="impactBarAfter" style="width:2%"></div></div>
           </div>
           <div class="impact-stats" id="impactStats"></div>
-          <p class="muted impact-note">Each solution is checked against the 30 H01–H30 rules.</p>
+          <p class="muted impact-note">Checked against H01–H30.</p>
           <div id="impactDelta" class="impact-delta"></div>
         </div>
         <div class="impact-radar card">
-          <p class="card-kicker">Menú de compromisos</p>
-          <h3>El frente de Pareto (no hay un “mejor” único)</h3>
+          <p class="card-kicker">Trade-offs</p>
+          <h3>Pareto front (no single best)</h3>
           <div id="impactParetoMini"></div>
-          <p class="muted impact-note">Cada punto es un horario válido. Moverse hacia un objetivo puede empeorar otro: por eso se entrega un menú, no una sola respuesta.</p>
+          <p class="muted impact-note">Each point is valid. Improving one objective can worsen another.</p>
         </div>
       </div>
 
@@ -312,7 +299,7 @@
           <h3>Dos turnos, 30 reglas, 6 objetivos</h3>
           <p class="muted">61 sesiones, 26 groups, 220 students, 11 rooms. CP-SAT garantiza legalidad; LNS/NSGA-III/SMS-EMOA buscan compromisos.</p>
           <div class="domain-metrics">
-            <span class="dm"><strong id="dmSeeds">10/10</strong><small>semillas válidas</small></span>
+            <span class="dm"><strong id="dmSeeds">10/10</strong><small>valid seeds</small></span>
             <span class="dm"><strong id="dmFront">42</strong><small>soluciones Pareto</small></span>
             <span class="dm"><strong>0</strong><small>rule violations</small></span>
           </div>
@@ -321,7 +308,7 @@
           <div class="domain-icon">H</div>
           <p class="card-kicker">Dominio 2 · Guardias hospitalarias</p>
           <h3>Mismo motor, otras reglas</h3>
-          <p class="muted">8 tareas, 14 sesiones, 2 sedes, quirófanos y equipos. El perfil hospital gobierna el solver y el validador.</p>
+          <p class="muted">8 tasks, 14 sessions, 2 sites. Same engine, hospital profile.</p>
           <div class="domain-metrics">
             <span class="dm"><strong>46</strong><small>soluciones Pareto</small></span>
             <span class="dm"><strong>0</strong><small>rule violations</small></span>
@@ -330,9 +317,9 @@
         </article>
         <article class="card domain-card domain-exam">
           <div class="domain-icon">E</div>
-          <p class="card-kicker">Dominio 3 · Exámenes en rooms</p>
-          <h3>Un JSON, un comando, un horario</h3>
-          <p class="muted">10 tareas, 10 sesiones, 9 rooms y ventanas de examen. Cualquier coordinadora puede adaptar el esquema.</p>
+          <p class="card-kicker">Domain 3 · Exams</p>
+          <h3>One JSON, one command</h3>
+          <p class="muted">10 tasks, 10 sessions, 9 rooms. Adapt the schema.</p>
           <div class="domain-metrics">
             <span class="dm"><strong>43</strong><small>soluciones Pareto</small></span>
             <span class="dm"><strong>0</strong><small>rule violations</small></span>
@@ -345,85 +332,52 @@
     <section class="wrap section" id="reglas">
       <div class="section-head">
         <p class="eyebrow">07 · Audit</p>
-        <h2>Hard rules y trazabilidad</h2>
+        <h2>Rule audit</h2>
       </div>
       <div class="audit-banner" id="auditBanner"></div>
       <div class="card table-card">
         <div class="table-scroll">
           <table id="rulesTable">
-            <caption class="sr-only">Hard-rule catalog con semáforo de línea base y best solution</caption>
-            <thead><tr><th scope="col">Código</th><th scope="col">Regla dura</th><th scope="col">Baseline</th><th scope="col">Best solution</th></tr></thead>
+            <caption class="sr-only">Hard-rule audit</caption>
+            <thead><tr><th scope="col">Code</th><th scope="col">Rule</th><th scope="col">Baseline</th><th scope="col">Selected</th></tr></thead>
             <tbody></tbody>
           </table>
         </div>
       </div>
       <div class="card" id="auditViolations"></div>
-      <p class="traceability"><strong>Trazabilidad:</strong> el código calcula y valida; el LLM solo narra.</p>
+      <p class="traceability">Code calculates and validates.</p>
     </section>
 
     <section class="wrap section" id="metodo">
       <div class="section-head">
-        <p class="eyebrow">08 · Método</p>
-        <h2>Mapa de decisiones técnicas</h2>
-        <p class="muted">Cada técnica tiene un rol y un momento en que conviene descartarla; la tabla resume por qué se usó o se descartó en este dominio.</p>
+        <p class="eyebrow">Method</p>
+        <h2>Method</h2>
+        <p class="muted">Why each technique is used.</p>
       </div>
       <div class="card table-card">
         <div class="table-scroll">
           <table id="techniqueTable">
-            <caption class="sr-only">Cuándo usar y cuándo no usar cada técnica</caption>
-            <thead><tr><th scope="col">Técnica</th><th scope="col">Rol / etapa</th><th scope="col">Cuándo usar / por qué</th><th scope="col">Cuándo NO usar</th></tr></thead>
+            <caption class="sr-only">Technique map</caption>
+            <thead><tr><th scope="col">Technique</th><th scope="col">Role</th><th scope="col">Use when</th><th scope="col">Avoid when</th></tr></thead>
             <tbody></tbody>
           </table>
         </div>
       </div>
       <div class="card">
-        <h3>Etapas del pipeline</h3>
+        <h3>Pipeline steps</h3>
         <div class="flow" id="stageFlow"></div>
       </div>
     </section>
 
-    <section class="wrap section" id="limites">
-      <div class="section-head">
-        <p class="eyebrow">09 · Limits</p>
-        <h2>Lo que este proyecto todavía NO resuelve</h2>
-      </div>
-      <div class="card limit-card">
-        <ul class="bullets">
-          <li><strong>La instancia optimizada es 100 % sintética</strong> (semilla 42: 26 groups, 61 sesiones, 220 students, 14 docentes, 11 rooms) y la «línea base» de 485 violations es un greedy inválido creado para exponer fallos, no el horario vigente de un plantel.</li>
-          <li><strong>Los datos mexicanos existen, pero fragmentados:</strong> 11 fuentes y 117 filas tabulares analizadas por separado, sin mezclar instituciones. Matrícula real por group, aforo por aula de docencia, disponibilidad docente y equipamiento no son públicos para un mismo plantel; cupo no es matrícula ni aforo. No se construye una <span class="mono">SchoolInstance</span> falsa y los hallazgos no son validación institucional.</li>
-          <li><strong>Sin convenio institucional y sin sustitución en producción:</strong> no reemplaza a UNTIS, aSc, FET, UniTime ni a Timefold (sin inscripciones, suplencias diarias, publicación a familias, soporte ni control escolar). La prueba de valor propuesta es de <strong>una week en modo sombra</strong>, sin migrar ni publicar; hoy no está desplegada.</li>
-          <li><strong>El pipeline principal aún corta por reloj:</strong> 1/3 repeticiones idénticas. El 3/3 bit a bit corresponde al módulo paralelo <span class="mono">determinism</span> (presupuesto de evaluaciones); la migración está documentada, no aplicada.</li>
-          <li><strong>DL, RL y LLM no están listos para decidir:</strong> el MLP no superó a LightGBM y se descartó en 10/10 semillas; RL carece de simulador calibrado y de garantía de 0 violations; el LLM solo narra cifras ya validadas con sello de <span class="mono">grounding</span>.</li>
-          <li><strong>Cuatro MOEAs sin ganador demostrado:</strong> a 120 evaluaciones empatan en hipervolumen 2D y <span class="mono">hv_6d=None</span>; una sola instancia sintética no permite afirmar convergencia ni ventaja de un algoritmo. El pronóstico de demanda solo se activa si baja el MAE al menos 2 % frente al baseline.</li>
-          <li><strong>El kit es un patrón, no una validación externa:</strong> guardias hospitalarias y exámenes en rooms son dos plantillas sintéticas resueltas con 0 violations, pero no hay datos evaluados en hospitales; ninguna cifra de esta prepa se transfiere sin medir de nuevo. La scale_benchmark replica planteles disjuntos, no un plantel gigante.</li>
-          <li>Esta página es estática y autocontenida: lee <span class="mono">data.js</span> sin servidor, sin librerías externas y sin peticiones de red.</li>
-        </ul>
-      </div>
-    </section>
 
-    <section class="wrap section optional-section" id="contingency" hidden>
-      <div class="section-head">
-        <p class="eyebrow">Anexo verificable</p>
-        <h2>Contingencia simulada: caso de demostración sobre la solución sintética</h2>
-        <p class="muted">Incidente simulado sobre la best solution sintética exportada · diff antes→después y afectados derivados reunión por reunión.</p>
-      </div>
-      <div id="contingencyBody"></div>
-    </section>
 
-    <section class="wrap section optional-section" id="explicacion" hidden>
-      <div class="section-head">
-        <p class="eyebrow">Anexo verificable</p>
-        <h2>Explanation fundada en results.json</h2>
-        <p class="muted">Párrafos, los seis trade-offs y advertencias generados únicamente con cifras autorizadas; sin API keys ni red.</p>
-      </div>
-      <div id="explicacionBody"></div>
-    </section>
+
 
     <section class="wrap section optional-section" id="scale_benchmark" hidden>
       <div class="section-head">
-        <p class="eyebrow">Anexo verificable</p>
+        <p class="eyebrow">Appendix</p>
         <h2>Escalabilidad medida</h2>
-        <p class="muted">Crecimiento del modelo y del híbrido al replicar planteles independientes con recursos disjuntos.</p>
+        <p class="muted">Model/solver growth when replicating independent campuses.</p>
       </div>
       <div id="scale_benchmarkBody"></div>
     </section>
@@ -496,7 +450,7 @@ streamlit run streamlit_app.py</pre>
     const TECHNIQUE_DEFAULT = [
       { name: "CP-SAT (OR-Tools)", role: "Seed factible", when_use: "Constraints duras, lógica combinatoria y garantía de factibilidad", when_not: "Goals difusos o ventanas de tiempo muy cortas" },
       { name: "LNS / vecindarios", role: "Mejora local", when_use: "Partir de un horario ya válido y renovar submuestras", when_not: "Como único método sin semilla factible o si se exige optimalidad" },
-      { name: "NSGA-III/SMS-EMOA / NSGA-III/SMS-EMOAI", role: "Frente de Pareto", when_use: "Seis objetivos en conflicto sin una única solución óptima", when_not: "Un solo objetivo o si no se puede validar cada individuo" },
+      { name: "NSGA-III/SMS-EMOA / NSGA-III/SMS-EMOAI", role: "Pareto front", when_use: "Seis objetivos en conflicto sin una única solución óptima", when_not: "Un solo objetivo o si no se puede validar cada individuo" },
       { name: "LightGBM (ML tabular)", role: "Pronóstico de matrícula", when_use: "Historial con señal predictiva y corte temporal validado", when_not: "Si no baja el MAE frente al baseline: se usa el fallback" },
       { name: "Deep Learning (DL)", role: "DL: MLP medido y descartado frente a LightGBM (MAE reales en results.json)", when_use: "Solo si supera a LightGBM por ≥ 2 % en el corte de validación", when_not: "Con 320 horarios candisynthetic data sobreajusta: MAE 0.00512 frente a 0.00487 de LightGBM" },
       { name: "Aprendizaje por refuerzo (RL)", role: "No aplicado", when_use: "Entornos interactivos y simulador barato de episodios", when_not: "Constraints duras innegociables y factibilidad demostrable" },
@@ -680,14 +634,16 @@ streamlit run streamlit_app.py</pre>
       const duration = Math.max(1, num(m.duration, 1));
       const times = BLOCK_TIMES[block] || ["", ""];
       const endTimes = BLOCK_TIMES[block + duration - 1] || ["", ""];
-      const subject = m.course_name || m.subject || m.course_id || m.group_id || "Sesión";
+      const subject = m.course_name || m.subject || m.course_id || m.group_id || "Session";
       return {
         session_id: String(m.session_id || ""), group_name: String(m.group_name || m.group_id || ""),
         subject: String(subject), professor_name: String(m.professor_name || m.professor_id || ""),
         room_name: String(m.room_name || m.room_id || ""), building: String(m.building || ""),
         day, day_name: String(m.day_name || DAYS[day] || day), block, duration,
         start: String(m.start || times[0]), end: String(m.end || endTimes[1]),
-        turno: String(m.turno || (block <= 3 ? "M" : "V"))
+        turno: String(m.turno || (block <= 3 ? "M" : "V")),
+        preference_ok: (m.preference_ok === true ? true : (m.preference_ok === false ? false : null)),
+        group_label: String(m.group_label || m.group_name || m.group_id || "")
       };
     }
     function subjectColor(subject) {
@@ -734,8 +690,8 @@ streamlit run streamlit_app.py</pre>
       const runtime = num(view.metrics.runtime_s !== undefined ? view.metrics.runtime_s : view.metrics.tiempo_s);
       addKpi(parent, "Hard rules verificadas", checked ? String(checked) : "—", afterV === 0 && checked ? "0 rule violations in selected solution" : "deterministic check");
       addKpi(parent, "Violations before → after", hasResults ? beforeV + " → " + afterV : "—", "manual baseline vs. selected solution");
-      addKpi(parent, "Frente de Pareto", view.front.length ? view.front.length + " alternativas" : "—", "no dominadas · 6 objetivos");
-      addKpi(parent, "Tiempo de cómputo", runtime ? fmt(runtime, 1) + " s" : "—", "ejecución reproducible · semilla 42");
+      addKpi(parent, "Pareto front", view.front.length ? view.front.length + " alternativas" : "—", "non-dominated (6 objectives)");
+      addKpi(parent, "Tiempo de cómputo", runtime ? fmt(runtime, 1) + " s" : "—", "reproducible run (seed 42)");
       const nRules = Object.keys(view.hard_rules).length || 30;
       ["ruleCount", "ruleCountFamilies"].forEach((id) => {
         const node = document.getElementById(id);
@@ -818,8 +774,7 @@ streamlit run streamlit_app.py</pre>
 
       const m = view.metrics;
       const chips = [
-        ["Evaluaciones", m.evaluations !== undefined ? String(m.evaluations) : "—"],
-        ["Tamaño del frente", view.front.length ? String(view.front.length) : "—"],
+        ["Front size", view.front.length ? String(view.front.length) : "—"],
         ["Tasa de factibilidad", m.feasible_rate !== undefined ? fmt(num(m.feasible_rate) * 100, 1) + " %" : "—"],
         ["Tiempo de optimización", m.runtime_s !== undefined ? fmt(m.runtime_s, 2) + " s" : "—"],
         ["Seeds válidas", (view.semillas && view.semillas.resumen && view.semillas.resumen.validas) ? (view.semillas.resumen.validas + "/" + (view.semillas.resumen.total||10)) : "10/10"],
@@ -846,7 +801,7 @@ streamlit run streamlit_app.py</pre>
       const table = el("table", { class: "compact-table" });
       const thead = el("thead");
       const hr = el("tr");
-      ["Goal (minimizar)", "Baseline", "Best solution", "Cambio", "Violations base → mejor"].forEach((h) => {
+      ["Goal (minimizar)", "Baseline", "Selected solution", "Cambio", "Violations base → mejor"].forEach((h) => {
         hr.appendChild(el("th", { scope: "col", class: h === "Cambio" ? "num" : "" }, h));
       });
       thead.appendChild(hr);
@@ -909,9 +864,9 @@ streamlit run streamlit_app.py</pre>
         const opt = el("option", { value }, label);
         select.appendChild(opt);
       }
-      addOption(turnoSelect, "All", "Todos los turnos");
-      turns.forEach((t) => addOption(turnoSelect, t, t === "M" ? "Matutino (M)" : (t === "V" ? "Vespertino (V)" : t)));
-      addOption(docenteSelect, "All", "Todos los docentes");
+      addOption(turnoSelect, "All", "All shifts");
+      turns.forEach((t) => addOption(turnoSelect, t, t === "M" ? "Morning (M)" : (t === "V" ? "Afternoon (V)" : t)));
+      addOption(docenteSelect, "All", "All teachers");
       professors.forEach((p) => addOption(docenteSelect, p, p));
 
       const cellMap = {};
@@ -921,7 +876,7 @@ streamlit run streamlit_app.py</pre>
         const filtered = meetings.filter((m) =>
           (turn === "All" || m.turno === turn) && (prof === "All" || m.professor_name === prof)
         );
-        count.textContent = filtered.length + " de " + meetings.length + " sesiones visibles";
+        count.textContent = filtered.length + " / " + meetings.length + " sessions";
         Object.keys(cellMap).forEach((k) => delete cellMap[k]);
         filtered.forEach((m) => {
           for (let b = m.block; b < m.block + m.duration; b++) {
@@ -934,7 +889,7 @@ streamlit run streamlit_app.py</pre>
         const table = el("table", { class: "schedule-table" });
         const thead = el("thead");
         const hrow = el("tr");
-        hrow.appendChild(el("th", { scope: "col", class: "block-col" }, "Block · horario"));
+        hrow.appendChild(el("th", { scope: "col", class: "block-col" }, "Block · time"));
         DAYS.forEach((d) => hrow.appendChild(el("th", { scope: "col" }, d)));
         thead.appendChild(hrow);
         table.appendChild(thead);
@@ -948,25 +903,26 @@ streamlit run streamlit_app.py</pre>
             const items = cellMap[d + "|" + b] || [];
             let cell;
             if (b === 4) {
-              cell = el("td", { class: "cell lunch", colspan: "5", role: "cell" }, "BLOQUE 4 · COMIDA Y LIMPIEZA (SIN CLASES)");
+              cell = el("td", { class: "cell lunch", colspan: "5", role: "cell" }, "Block 4 · break / cleaning (no classes)");
             } else if (items.length) {
               const first = items[0];
               const color = subjectColor(first.subject);
               cell = el("td", { class: "cell has-class", role: "cell", tabindex: "0" });
               cell.style.backgroundColor = hexAlpha(color, 0.28);
               cell.style.borderLeft = "3px solid " + color;
-              cell.appendChild(el("span", { class: "cell-title" }, items.length > 1 ? items.length + " sesiones" : first.subject));
+              const prefBadge = (m)=> m.preference_ok===true ? " · pref ✓" : (m.preference_ok===false ? " · pref ✕" : "");
+              cell.appendChild(el("span", { class: "cell-title" }, items.length > 1 ? items.length + " sessions" : first.subject + prefBadge(first)));
               cell.appendChild(el("span", { class: "cell-meta" }, items.length > 1
                 ? items.map((m) => m.group_name).join(", ")
-                : first.group_name + " · " + first.room_name));
+                : first.group_name + " · " + first.room_name + prefBadge(first)));
               const show = (evt) => {
                 tooltip.replaceChildren();
                 tooltip.appendChild(el("strong", null, first.day_name + " · B" + b + " · " + first.start + "–" + first.end));
                 items.forEach((m) => {
                   const box = el("span", { class: "tooltip-row" });
                   box.appendChild(el("span", { class: "tooltip-row" }, m.subject + " (" + m.group_name + ")"));
-                  box.appendChild(el("span", { class: "tooltip-row muted" }, "Docente: " + m.professor_name));
-                  box.appendChild(el("span", { class: "tooltip-row muted" }, "Aula: " + m.room_name + (m.building ? " · " + m.building : "")));
+                  box.appendChild(el("span", { class: "tooltip-row muted" }, "Teacher: " + m.professor_name + (m.preference_ok===true?" (preferred slot)":m.preference_ok===false?" (not preferred)":"")));
+                  box.appendChild(el("span", { class: "tooltip-row muted" }, "Room: " + m.room_name + (m.building ? " · " + m.building : "")));
                   tooltip.appendChild(box);
                 });
                 tooltip.hidden = false;
@@ -996,9 +952,10 @@ streamlit run streamlit_app.py</pre>
 
       const subjects = Array.from(new Set(meetings.map((m) => m.subject))).sort();
       legend.replaceChildren();
-      legend.appendChild(el("span", { class: "legend-item" }, "Turno matutino: blocks 0–3"));
-      legend.appendChild(el("span", { class: "legend-item" }, "Comida/limpieza: block 4"));
-      legend.appendChild(el("span", { class: "legend-item" }, "Turno vespertino: blocks 5–8"));
+      legend.appendChild(el("span", { class: "legend-item" }, "Morning: blocks 0–3"));
+      legend.appendChild(el("span", { class: "legend-item" }, "Break/cleaning: block 4"));
+      legend.appendChild(el("span", { class: "legend-item" }, "Afternoon: blocks 5–8"));
+      legend.appendChild(el("span", { class: "legend-item" }, "pref ✓/✕ = teacher preference"));
       subjects.slice(0, 10).forEach((s) => {
         const item = el("span", { class: "legend-item" });
         const sw = el("span", { class: "swatch" });
@@ -1104,7 +1061,7 @@ streamlit run streamlit_app.py</pre>
       });
       xSelect.value = "huecos_alumno";
       ySelect.value = "preferencias_docente";
-      count.textContent = view.front.length + " alternativas no dominadas";
+      count.textContent = view.front.length + " non-dominated options";
 
       function strategyColor(strategy) {
         const strategies = Array.from(new Set(view.front.map((e) => String(e.strategy || "frente")))).sort();
@@ -1126,7 +1083,7 @@ streamlit run streamlit_app.py</pre>
         list.appendChild(scoreLi);
         detail.appendChild(list);
         if (entry.evaluations !== undefined) {
-          detail.appendChild(el("p", { class: "muted" }, "Evaluaciones: " + String(entry.evaluations)));
+          detail.appendChild(el("p", { class: "muted" }, "Budget/evals: " + String(entry.evaluations)));
         }
       }
       function draw() {
@@ -1231,13 +1188,13 @@ streamlit run streamlit_app.py</pre>
       });
       if (!codes.length) {
         const tr = el("tr");
-        tr.appendChild(el("td", { colspan: "4", class: "muted" }, "Ejecuta python -m noclash.pipeline y python -m noclash.build_site para cargar la tabla de reglas."));
+        tr.appendChild(el("td", { colspan: "4", class: "muted" }, "Run `python -m noclash.pipeline` then `python -m noclash.build_site` to load rules."));
         tbody.appendChild(tr);
       }
 
       const violationsCard = document.getElementById("auditViolations");
       violationsCard.replaceChildren();
-      violationsCard.appendChild(el("h3", null, "Violations de the baseline simulada, agrupadas por código"));
+      violationsCard.appendChild(el("h3", null, "Baseline violations (by rule)"));
       const violations = Array.isArray(baseVal.violations) ? baseVal.violations : [];
       const groups = {};
       violations.forEach((v) => {
@@ -1250,7 +1207,7 @@ streamlit run streamlit_app.py</pre>
       if (groupCodes.length) {
         const table = el("table", { class: "compact-table" });
         const hr = el("tr");
-        ["Código", "Regla dura", "Violations", "Ejemplo"].forEach((h) => hr.appendChild(el("th", { scope: "col" }, h)));
+        ["Code","Rule","Count","Example"].forEach((h) => hr.appendChild(el("th", { scope: "col" }, h)));
         const head = el("thead");
         head.appendChild(hr);
         table.appendChild(head);
@@ -1267,8 +1224,8 @@ streamlit run streamlit_app.py</pre>
         violationsCard.appendChild(table);
       } else {
         violationsCard.appendChild(el("p", { class: "muted" }, beforeV
-          ? "Total declarado de violations: " + beforeV + " (sin detalle por código en el archivo exportado)."
-          : "Sin violations registradas en the baseline de este archivo."));
+          ? "Total violations: " + beforeV
+          : "No baseline violations recorded."));
       }
     }
 
@@ -1416,8 +1373,8 @@ streamlit run streamlit_app.py</pre>
         "div",
         { class: "seal " + (groundingOk ? "is-ok" : "is-warn") },
         groundingOk
-          ? "✅ Verificado contra results.json · todo número y nombre procede del archivo validado"
-          : "⚠️ Grounding no comprobado: no se muestra sello de verificación; narración de respaldo"
+          ? "Verified against results.json"
+          : "Grounding not verified"
       );
       parent.appendChild(seal);
       const narrative = el("div", { class: "card narrative-card" });
@@ -1427,11 +1384,11 @@ streamlit run streamlit_app.py</pre>
 
       if (tradeOffs.length) {
         const card = el("div", { class: "card table-card" });
-        card.appendChild(el("h3", null, "Los 6 trade-offs entre objetivos"));
+        card.appendChild(el("h3", null, "Objective trade-offs"));
         const table = el("table", { class: "compact-table" });
         const head = el("thead");
         const hr = el("tr");
-        ["Goal", "Etiqueta", "Before", "After", "Delta"].forEach((h) => hr.appendChild(el("th", { scope: "col" }, h)));
+        ["Objective","Label","Before","After","Delta"].forEach((h) => hr.appendChild(el("th", { scope: "col" }, h)));
         head.appendChild(hr);
         table.appendChild(head);
         const tb = el("tbody");
@@ -1452,7 +1409,7 @@ streamlit run streamlit_app.py</pre>
 
       if (advertencias.length) {
         const warnCard = el("div", { class: "card warnings-card" });
-        warnCard.appendChild(el("h3", null, "Advertencias"));
+        warnCard.appendChild(el("h3", null, "Warnings"));
         const ul = el("ul", { class: "bullets" });
         advertencias.forEach((w) => ul.appendChild(el("li", null, String(w))));
         warnCard.appendChild(ul);
@@ -1462,9 +1419,9 @@ streamlit run streamlit_app.py</pre>
       const meta = el("p", { class: "traceability" });
       meta.appendChild(el("strong", null, "Grounding: "));
       meta.appendChild(document.createTextNode(
-        (source.provider ? "proveedor " + String(source.provider) + " · " : "") +
-        (facts.length ? facts.length + " cifras e identificadores autorizados" : "cifras tomadas de results.json") +
-        " · sin API keys ni red."
+        (source.provider ? "provider " + String(source.provider) + " · " : "") +
+        (facts.length ? facts.length + " grounded values" : "values from results.json") +
+        ""
       ));
       parent.appendChild(meta);
     }
@@ -1785,7 +1742,7 @@ streamlit run streamlit_app.py</pre>
           .filter((k) => String(audit.cobertura[k]).trim().toLowerCase() !== "verificado");
       }
       const gapCard = el("div", { class: "card gap-card" });
-      gapCard.appendChild(el("h3", null, "Qué falta para correr el optimizador con datos reales"));
+      gapCard.appendChild(el("h3", null, "Data gap"));
       if (brechas.length) {
         const ul = el("ul", { class: "bullets" });
         brechas.forEach((b) => ul.appendChild(el("li", null, b)));
@@ -1942,7 +1899,7 @@ streamlit run streamlit_app.py</pre>
           box.appendChild(el("span", { class: "det-label" }, title));
           box.appendChild(el("strong", null, score));
           box.appendChild(el("div", { class: "muted det-detail" },
-            "Evaluaciones: " + subset.map((r) => (r.evaluaciones !== undefined ? String(r.evaluaciones) : "—")).join(" · ") +
+            "Runs: " + subset.map((r) => (r.evaluaciones !== undefined ? String(r.evaluaciones) : "—")).join(" · ") +
             " · Frente: " + subset.map((r) => (r.front_size !== undefined ? String(r.front_size) : "—")).join(" · ")));
           return box;
         }

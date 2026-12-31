@@ -1,110 +1,104 @@
-# Tres instituciones, un solo muro · Perfiles de reglas (Nivel 7, P1)
+# Three institutions, one wall · Rule profiles (Level 7, P1)
 
-> **Gancho.** Una prepa, un hospital y un centro de exámenes no comparten
-> reglas, pero sí comparten el muro: **las duras no se negocian, solo se
-> parametrizan**. Como decía el backlog de adaptaciones
-> ([`docs/references.md`](references.md), P0·1),
-> una escuela, un hospital y un centro de exámenes no tienen las mismas reglas,
-> pero sí el mismo motor.
+> **Hook.** A school, a hospital, and an exam center do not share rules, but they do
+> share the wall: **hard rules are not negotiated, only parameterized**. As the
+> adaptation backlog stated ([`docs/references.md`](references.md), P0·1), a school,
+> a hospital, and an exam center do not have the same rules, but they do share the same
+> engine.
 >
-> **Conflicto.** Hasta Nivel 6 el validador tenía 30 reglas duras escritas para
-> una preparatoria sintética de dos turnos: 4 bloques diarios por docente, 6
-> bloques lectivos por alumno, un aula libre por edificio y un día sin clase.
-> Un cirujano no trabaja igual que un maestro; un grupo de examen no rinde tres
-> pruebas en un día; ninguno de los dos tiene «primer semestre». Copiar el motor
-> para cada institución habría roto la auditabilidad: tres motores distintos,
-> tres versiones del catálogo H01–H30 y ninguna manera de comparar evidencias.
+> **Conflict.** Through Level 6 the validator had 30 hard rules written for a synthetic
+> two-shift school: 4 daily blocks per teacher, 6 teaching blocks per student, one free
+> room per building, and one no-class day. A surgeon does not work like a teacher; an
+> exam group does not take three tests in one day; neither has a “first semester”.
+> Copying the engine per institution would break auditability: three different engines,
+> three H01–H30 catalog versions, and no way to compare evidence.
 >
-> **Qué se hizo.** `noclash/profiles.py` declara un `PerfilReglas`
-> serializable (`nombre`, `descripcion`, `parametros`, `reglas_despachadas`) y
-> `validator.validate(..., perfil=None)` aplica ese perfil sobre **diez límites
-> reales** del validador. Sin perfil, el comportamiento es idéntico al contrato
-> congelado: mismas 30 reglas, mismos `counts`, mismo `hard_checked=30` y sin
-> clave `"perfil"` en `to_dict()`. Con perfil, el reporte añade `"perfil"` y
-> `"reglas_despachadas"`, y `hard_checked` cuenta solo las reglas activas.
+> **What was done.** `noclash/profiles.py` declares a serializable `PerfilReglas`
+> (`nombre`, `descripcion`, `parametros`, `reglas_despachadas`) and
+> `validator.validate(..., perfil=None)` applies that profile over **ten real limits**
+> in the validator. Without a profile, behavior is identical to the frozen contract:
+> same 30 rules, same `counts`, same `hard_checked=30`, and no `"perfil"` key in
+> `to_dict()`. With a profile, the report adds `"perfil"` and `"reglas_despachadas"`,
+> and `hard_checked` counts only active rules.
 >
-> **Evidencia.** `prepa_mx` reproduce exactamente la auditoría base de la
-> instancia sintética `seed=42` (485 violaciones de la línea base artesanal,
-> mismas lista, conteos y evidencia que `perfil=None`). Los profiles `hospital`
-> y `examenes`, aplicados a las plantillas de `noclash/kit/examples/`,
-> validan **0 violaciones** sobre un horario CP-SAT factible (`seed=42`,
-> `time_limit=20.0`), con `hard_checked=28` porque despachan explícitamente
-> H25 y H29. Las 32 pruebas de `tests/test_profiles.py` verifican cada uno de
-> los 10 parámetros con una mutación mínima que activa exactamente su regla.
+> **Evidence.** `prepa_mx` exactly reproduces the base audit of the synthetic
+> `seed=42` instance (485 violations of the hand-crafted baseline, same list, counts,
+> and evidence as `perfil=None`). The `hospital` and `examenes` profiles, applied to
+> templates in `noclash/kit/examples/`, validate **0 violations** on a feasible
+> CP-SAT schedule (`seed=42`, `time_limit=20.0`), with `hard_checked=28` because they
+> explicitly dispatch H25 and H29. The 32 tests in `tests/test_profiles.py` verify each
+> of the 10 parameters with a minimal mutation that triggers exactly its rule.
 >
-> **Conclusion.** El perfil gobierna *el validador*, todavía no el
-> modelo CP-SAT (`build_cpsat_feasible` y `optimize` no aceptan `perfil`). Si un
-> perfil aprieta un límite que el solver no conocía, `validate()` lo detecta y
-> lo reporta; no lo esconde. Tampoco se relaja nada en silencio: H01–H05 están
-> fuera del alcance de cualquier perfil.
+> **Conclusion.** The profile governs *the validator*, not yet the CP-SAT model
+> (`build_cpsat_feasible` and `optimize` do not accept `perfil`). If a profile tightens
+> a limit unknown to the solver, `validate()` detects and reports it; it does not hide
+> it. Nothing is silently relaxed: H01–H05 are outside any profile's reach.
 
 ---
 
-## 1. El muro: qué nunca cambia
+## 1. The wall: what never changes
 
-| Regla | Enunciado corto | Por qué es infranqueable |
+| Rule | Short statement | Why it is non-negotiable |
 |---|---|---|
-| **H01** | Cada sesión asignada una sola vez, con referencias válidas | Sin esto no existe un horario comparable ni auditable |
-| **H02** | Sin traslape de sala | Dos sesiones no caben en el mismo espacio |
-| **H03** | Sin traslape de docente | Una persona no imparte dos sesiones a la vez |
-| **H04** | Sin traslape de grupo | Un grupo no asiste a dos sesiones a la vez |
-| **H05** | `capacity >= expected_enrollment` | Un aula no puede alojar más alumnos que su aforo |
+| **H01** | Each session assigned once, with valid references | Without this there is no comparable or auditable schedule |
+| **H02** | No room overlap | Two sessions cannot occupy the same space |
+| **H03** | No teacher overlap | One person cannot teach two sessions at once |
+| **H04** | No group overlap | One group cannot attend two sessions at once |
+| **H05** | `capacity >= expected_enrollment` | A room cannot hold more students than its capacity |
 
-`validar_perfil` devuelve un error y `validate(..., perfil=...)` lanza
-`ValueError` ante cualquier intento de incluir H01–H05 en
-`reglas_despachadas`. El muro no es una convención documental: está enforceado
-en código antes de que se evalúe una sola sesión.
+`validar_perfil` returns an error and `validate(..., perfil=...)` raises `ValueError`
+for any attempt to include H01–H05 in `reglas_despachadas`. The wall is not a
+documentation convention: it is enforced in code before any session is evaluated.
 
 ---
 
-## 2. Palancas reales (perfil × parámetro × por qué)
+## 2. Real levers (profile × parameter × why)
 
-Los diez parámetros del catálogo `PARAMETROS_PERMITIDOS` se conectan a
-constantes o umbrales concretos de `noclash/validator.py`. Un valor
-ausente en `parametros` conserva el límite vigente.
+The ten parameters in the `PARAMETROS_PERMITIDOS` catalog connect to concrete constants
+or thresholds in `noclash/validator.py`. A value absent from `parametros` keeps the
+current limit.
 
-| Parámetro | Regla | Límite real en `validator.py` (base) | Rango | `prepa_mx` | `hospital` | `examenes` | Por qué cambia |
+| Parameter | Rule | Real limit in `validator.py` (base) | Range | `prepa_mx` | `hospital` | `examenes` | Why it changes |
 |---|---|---|---|---:|---:|---:|---|
-| `max_blocks_day` | H09 | `Professor.max_blocks_day` (4 en el generador) | 1–9 | — | **5** | — | Un cirujano puede encadenar una guardia más larga que un docente de prepa |
-| `max_blocks_week` | H09 | `Professor.max_blocks_week` (12 en el generador) | 1–45 | — | **14** | **10** | Carga semanal distinta: más cobertura clínica, supervisión de exámenes acotada |
-| `min_free_days_professor` | H28 | `len(days_with_class) >= days_count` (≥ 1 libre) | 1–3 | — | **2** | — | Descanso clínico reforzado: al menos dos días sin guardia |
-| `buffer_turnos` | H12 | `_BUFFER_TURNOS = 2` bloques libres entre M y V | 2–4 | — | **3** | — | Esterilización de quirófanos entre turnos exige un bloque más de despeje |
-| `min_free_rooms` | H17 | `_MIN_FREE_ROOMS = 1` aula libre por edificio y bloque | 0–5 | — | **1** | — | Un quirófano libre por sede ante una urgencia |
-| `max_daily_student_blocks` | H15 | `_MAX_DAILY_STUDENT_BLOCKS = 6` | 1–9 | — | — | **4** | Un participante no debe rendir jornadas largas de examen |
-| `max_daily_group_sessions` | H24 | `_MAX_DAILY_GROUP_SESSIONS = 3` | 1–4 | — | — | **1** | Un grupo rinde a lo sumo un examen al día |
-| `max_daily_room_blocks` | H27 | `_MAX_DAILY_ROOM_BLOCKS = 6` | 1–8 | — | — | **4** | Menos desgaste y más tiempo de revisión de aulas de examen |
-| `max_daily_lab_sessions` | H30 | `_MAX_DAILY_LAB_SESSIONS = 2` | 0–4 | — | — | — | Sin cambio: la plantilla de guardias usa 2 quirófanos por sede |
-| `max_daily_professor_building_changes` | H22 | `_MAX_DAILY_PROFESSOR_BUILDING_CHANGES = 1` | 0–4 | — | — | — | Sin cambio: una sola mudanza entre sedes Central/Norte |
+| `max_blocks_day` | H09 | `Professor.max_blocks_day` (4 in generator) | 1–9 | — | **5** | — | A surgeon may chain a longer shift than a school teacher |
+| `max_blocks_week` | H09 | `Professor.max_blocks_week` (12 in generator) | 1–45 | — | **14** | **10** | Different weekly load: more clinical coverage, bounded exam supervision |
+| `min_free_days_professor` | H28 | `len(days_with_class) >= days_count` (≥ 1 free) | 1–3 | — | **2** | — | Stronger clinical rest: at least two days without shifts |
+| `buffer_turnos` | H12 | `_BUFFER_TURNOS = 2` free blocks between M and V | 2–4 | — | **3** | — | Operating-room sterilization between shifts needs one more clear block |
+| `min_free_rooms` | H17 | `_MIN_FREE_ROOMS = 1` free room per building and block | 0–5 | — | **1** | — | One free operating room per site for emergencies |
+| `max_daily_student_blocks` | H15 | `_MAX_DAILY_STUDENT_BLOCKS = 6` | 1–9 | — | — | **4** | A participant should not sit long exam days |
+| `max_daily_group_sessions` | H24 | `_MAX_DAILY_GROUP_SESSIONS = 3` | 1–4 | — | — | **1** | A group takes at most one exam per day |
+| `max_daily_room_blocks` | H27 | `_MAX_DAILY_ROOM_BLOCKS = 6` | 1–8 | — | — | **4** | Less wear and more exam-room review time |
+| `max_daily_lab_sessions` | H30 | `_MAX_DAILY_LAB_SESSIONS = 2` | 0–4 | — | — | — | No change: shift template uses 2 operating rooms per site |
+| `max_daily_professor_building_changes` | H22 | `_MAX_DAILY_PROFESSOR_BUILDING_CHANGES = 1` | 0–4 | — | — | — | No change: one move between Central/Norte sites |
 
-«—» significa **no hay override**: se conserva el valor vigente del validador o
-el declarado en la entidad de la instancia. `prepa_mx` tiene `parametros={}` a
-propósito: así reproduce el comportamiento base incluso sobre instancias con
-`Professor.max_blocks_day` distinto de 4. Los valores base completos están
-publicados en `VALORES_BASE` (`noclash/profiles.py`).
+“—” means **no override**: the current validator value or the value declared in the
+instance entity is preserved. `prepa_mx` has `parametros={}` on purpose: it reproduces
+base behavior even on instances with different `Professor.max_blocks_day`. Full base
+values are published in `VALORES_BASE` (`noclash/profiles.py`).
 
-### Reglas despachadas explícitamente
+### Explicitly dispatched rules
 
-| Perfil | `reglas_despachadas` | Justificación declarada |
+| Profile | `reglas_despachadas` | Declared justification |
 |---|---|---|
-| `prepa_mx` | `()` | Aplica el catálogo completo H01–H30 |
-| `hospital` | `("H25", "H29")` | H25 (3er semestre con día libre) y H29 (alumnos de 1er semestre sin cambio de edificio) presuponen semestres escolares; en un hospital no existen |
-| `examenes` | `("H25", "H29")` | Un centro de exámenes no tiene semestres ni alumnos de primer año |
+| `prepa_mx` | `()` | Applies full H01–H30 catalog |
+| `hospital` | `("H25", "H29")` | H25 (3rd-semester day off) and H29 (1st-semester students without building change) assume school semesters; they do not exist in a hospital |
+| `examenes` | `("H25", "H29")` | An exam center has no semesters and no first-year students |
 
-El despacho no es un atajo: `ValidationReport.hard_checked` baja de 30 a 28,
-`counts` contiene solo las 28 reglas activas y `to_dict()` expone
-`"reglas_despachadas": ["H25", "H29"]` junto con `"perfil"`. Cualquier lector
-del reporte sabe exactamente qué se verificó y qué se omitió.
+Dispatch is not a shortcut: `ValidationReport.hard_checked` drops from 30 to 28,
+`counts` contains only the 28 active rules, and `to_dict()` exposes
+`"reglas_despachadas": ["H25", "H29"]` together with `"perfil"`. Any report reader
+knows exactly what was checked and what was omitted.
 
 ---
 
-## 3. Cómo usar un perfil y cómo registrarlo en la bitácora
+## 3. How to use a profile and record it in the log
 
 ```python
 from noclash import validator
 from noclash.profiles import cargar_perfil, perfil_por_defecto, validar_perfil
 
-perfil = perfil_por_defecto("hospital")          # o cargar_perfil("mi_plantel.json")
-assert validar_perfil(perfil) == []               # [] = catálogo, rangos y muro OK
+perfil = perfil_por_defecto("hospital")          # or cargar_perfil("my_campus.json")
+assert validar_perfil(perfil) == []               # [] = catalog, ranges, and wall OK
 reporte = validator.validate(instancia, horario, perfil=perfil.to_dict())
 
 firma = reporte.to_dict()
@@ -113,63 +107,55 @@ firma = reporte.to_dict()
 # firma["hard_checked"] == 28
 ```
 
-Un perfil externo es un JSON con la misma forma que `to_dict()`:
+An external profile is a JSON with the same shape as `to_dict()`:
 
 ```json
 {
   "nombre": "plantel_x",
-  "descripcion": "Turno extendido con colchón reforzado",
+  "descripcion": "Extended shift with reinforced buffer",
   "parametros": {"max_blocks_day": 5, "min_free_rooms": 2},
   "reglas_despachadas": ["H30"]
 }
 ```
 
-**Bitácora (P3 · `shadow_mode.py`).** `BitacoraEntry` lleva el campo `perfil`;
-para que la bitácora sea auditable sin inventar metadatos:
+**Log (P3 · `shadow_mode.py`).** `BitacoraEntry` carries the `perfil` field; for an
+auditable log without invented metadata:
 
-1. Poblar `entry.perfil` con `reporte.to_dict().get("perfil", "base")` tanto
-   para `validacion_actual` como para `validacion_propuesta`.
-2. Incluir en `entry.resumen` el `hard_checked` y `reglas_despachadas` del
-   reporte, además de `counts` y los conteos de violaciones antes/después.
-3. Si un perfil distinto se usa en la corrida del optimizador, registrar también
-   `perfil.to_dict()` en el resumen: la bitácora append-only JSONL conserva así
-   la declaración completa que produjo el cambio, con fecha, semilla y
-   procedencia.
+1. Set `entry.perfil` to `reporte.to_dict().get("perfil", "base")` for both
+   `validacion_actual` and `validacion_propuesta`.
+2. Include in `entry.resumen` the report's `hard_checked` and `reglas_despachadas`,
+   plus `counts` and violation counts before/after.
+3. If a different profile is used in the optimizer run, also record `perfil.to_dict()`
+   in the summary: the append-only JSONL log then preserves the full declaration that
+   produced the change, with date, seed, and provenance.
 
-Ningún perfil se aplica por defecto dentro de `validate()` (el valor por
-defecto sigue siendo `perfil=None`), de modo que una corrida antigua no cambia
-de resultado ni de esquema al actualizar el repositorio.
+No profile is applied by default inside `validate()` (default remains `perfil=None`),
+so an old run does not change result or schema when the repository is updated.
 
 ---
 
 ## 4. Limits
 
-1. **El perfil no entra al solver.** `build_cpsat_feasible` y `optimize` siguen
-   modelando los límites base; `validate(..., perfil=...)` es la puerta de
-   auditoría. Si un perfil aprieta un parámetro (por ejemplo
-   `min_free_rooms=2` sobre un centro con solo 3 aulas por planta), el horario
-   factible para CP-SAT puede activar H17 bajo el perfil. Integrar el perfil en
-   el modelo CP-SAT es trabajo posterior y debe pasar por el mismo validador.
-2. **H06–H30 solo se despachan con declaración explícita.** El catálogo
-   `HARD_RULES` siempre conserva las 30 reglas; los códigos activos se calculan
-   en el reporte. Despachar H06 (equipo), H07 (laboratorio), H08
-   (indisponibilidad), H10 (eventos), H11 (turno), H13 (edificios), H16
-   (accesibilidad) o H26 (receso) es posible declarándolo, pero contradice los
-   supuestos del dominio base y rompe la garantía de factibilidad del motor;
-   debe justificarse en `descripcion` y quedar en la bitácora.
-3. **Lo congelado en `domain.py` no se parametriza.** 5 días, 9 bloques,
-   `M = 0..3`, `V = 5..8`, bloque 4 libre (`H11`, `H18`, `H26`), 2 bloques
-   contiguos para `needs_lab` (`H07`), un actor fijo por tarea y un solo turno
-   por alumno (`H20`). Un perfil no puede crear turnos nocturnos ni minutos
-   continuos.
-4. **Sin profiles calibrados con datos institucionales reales.** Los tres
-   profiles incluidos son declaraciones explícitas inspiradas en las plantillas
-   sintéticas de `noclash/kit/examples/`; no representan normativa de
-   un hospital ni de un centro de exámenes reales, y los rangos de
-   `PARAMETROS_PERMITIDOS` son límites de seguridad del motor, no estándares
-   legales.
-5. **Un perfil inválido nunca se aplica a medias.** Clave desconocida, valor
-   fuera de rango, booleano donde se espera entero, código inexistente,
-   duplicado o intento de desactivar H01–H05 producen `ValueError` en
-   `validate()`; `validar_perfil()` devuelve la lista completa de errores en
-   español para corregir el JSON antes de correr nada.
+1. **Profile does not enter the solver.** `build_cpsat_feasible` and `optimize` still
+   model base limits; `validate(..., perfil=...)` is the audit gate. If a profile
+   tightens a parameter (for example `min_free_rooms=2` on a site with only 3 rooms per
+   floor), a CP-SAT-feasible schedule may trigger H17 under that profile. Integrating the
+   profile into the CP-SAT model is future work and must go through the same validator.
+2. **H06–H30 are dispatched only with explicit declaration.** The `HARD_RULES` catalog
+   always keeps all 30 rules; active codes are computed in the report. Dispatching H06
+   (equipment), H07 (lab), H08 (unavailability), H10 (events), H11 (shift), H13
+   (buildings), H16 (accessibility), or H26 (recess) is possible by declaration, but
+   contradicts base domain assumptions and breaks the engine's feasibility guarantee; it
+   must be justified in `descripcion` and recorded in the log.
+3. **Frozen `domain.py` is not parameterized.** 5 days, 9 blocks, `M = 0..3`,
+   `V = 5..8`, free block 4 (`H11`, `H18`, `H26`), 2 contiguous blocks for `needs_lab`
+   (`H07`), one fixed actor per task, and one shift per student (`H20`). A profile cannot
+   create night shifts or continuous minutes.
+4. **No profiles calibrated with real institutional data.** The three included profiles
+   are explicit declarations inspired by synthetic templates in `noclash/kit/examples/`;
+   they do not represent real hospital or exam-center regulations, and
+   `PARAMETROS_PERMITIDOS` ranges are engine safety limits, not legal standards.
+5. **An invalid profile is never partially applied.** Unknown key, out-of-range value,
+   boolean where integer is expected, unknown/duplicate code, or attempt to disable
+   H01–H05 produces `ValueError` in `validate()`; `validar_perfil()` returns the full
+   Spanish error list to fix the JSON before running anything.

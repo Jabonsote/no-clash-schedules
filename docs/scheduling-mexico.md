@@ -1,314 +1,314 @@
-# Cómo se hacen realmente los horarios en México: Excel, convocatorias y cambios de último minuto
+# How timetables are actually built in Mexico: Excel, calls, and last-minute changes
 
-> **K3 · Procesos reales MX** · Investigación web verificada con `web_search` / `web_fetch` (consulta: 29–30 de diciembre de 2026).
-> **35 documentos únicos verificados con HTTP 200 y contenido leído** (22 leídos en esta investigación + 13 ya verificados en [`docs/real-cases.md`](real-cases.md) y [`data/real/fuentes_capacidad.md`](../data/real/fuentes_capacidad.md)); **19 URL intentadas sin verificación**, con códigos HTTP en la sección final.
-> **Note:** este documento describe **procesos y artefactos públicos**, no copia datos de alumnos, docentes ni instituciones al repositorio. Los nombres de personas que aparecen en los PDFs consultados se omiten deliberadamente (PII). La instancia ejecutable de este proyecto sigue siendo 100 % sintética (`seed=42`). Donde no hay evidencia pública se dice **«no documentado públicamente»**, no se supone.
-
----
-
-## Gancho: la semana en que se arma un semestre
-
-Imagina tres escenas reales, con fechas y horas tomadas de documentos públicos:
-
-**1 de julio, 12:00 h.** La Facultad de Ingeniería de la UNAM publica *grupos y horarios programados* para el semestre 2027-1. No los arma Servicios Escolares: los programa cada **División Académica**, «pudiendo realizar cambios en cualquier momento». Del 15 al 19 de junio los alumnos contestaron una *Encuesta de Asignaturas a Inscribir* que la Facultad usa «para adecuar la oferta de grupos»; el 28, 29 y 30 de julio se inscriben por internet según un turno calculado por aprovechamiento; hasta el **15 de agosto** no se publican los **salones asignados**; las clases empiezan el 17 de agosto y los cambios de grupo siguen el 21 y 24. Si un grupo se queda sin vacantes, la Facultad abre una consulta y entrega la información a las Divisiones «para que analicen y, en la medida de lo posible, realicen una ampliación de cupos o la apertura de nuevos grupos». Y si el día anterior a tu inscripción la División movió un grupo, la propia página lo avisa sin anestesia: **«Para los cambios de último momento, no se validan los posibles traslapes de horario»** ([V1], [V3]).
-
-**Ese mismo mes, en el IPN.** La convocatoria de ESIQIE para 2026-2 pide: «Prepara y ten a la mano varias **propuestas de horario**, una vez iniciada la hora de tu cita cuentas con **60 minutos** para realizar tu reinscripción». Avisa además que «el Departamento de Gestión Escolar **no tiene injerencia en la ocupabilidad** que ofrece cada departamento académico», que teoría y laboratorio compartirán grupo sí o sí en SAES y LABSYS, y que «no hay cambios ni sobrecupos» ([V7]).
-
-**Ya en clases, en CONALEP Coyoacán.** El horario publicado del grupo 101 de primer semestre, turno matutino, lista frente a una materia la palabra **`VACANTE 17`**; el grupo 102 muestra **`VACANTE 16`**, el 103 **`VACANTE 19`**. El PDF lleva las firmas de la *Jefatura de Proyecto de Formación Técnica*, la *Dirección* y la *Coordinación Académica* ([V17]). No es un error de maquetación: es un horario publicado con horas lectivas aún sin docente asignado.
-
-Y en la Escuela Preparatoria Oficial No. 87 del Estado de México, dos claves de centro de trabajo distintas atienden turno matutino (7:00–14:00) y vespertino (14:00–20:10): **el reloj de salida de uno es el de entrada del otro**, sin holgura explícita en la tabla publicada ([V15]).
-
-Ése es el verdadero oficio de armar un horario en México: **no es rellenar una cuadrícula**, es coordinar oleadas de publicación, cupos, turnos, laboratorios, plazas docentes y cambios que llegan tarde. Este documento recorre ese proceso en tres actos —universidad, preparatoria, secundaria—, muestra qué se rompe, qué puede hacer nuestro modelo y **qué no puede sustituir todavía**.
+> **K3 · Real MX processes** · Web research verified with `web_search` / `web_fetch` (query window: 2026-12-29 to 2026-12-30).
+> **35 unique documents verified with HTTP 200 and read content** (22 read in this investigation + 13 already verified in [`docs/real-cases.md`](real-cases.md) and [`data/real/fuentes_capacidad.md`](../data/real/fuentes_capacidad.md)); **19 URLs attempted without verification**, with HTTP codes listed in the final section.
+> **Note:** this document describes **public processes and artifacts**; it does not copy student, teacher, or institutional personal data into the repository. Person names found in consulted PDFs are intentionally omitted (PII). The executable instance in this project remains 100% synthetic (`seed=42`). Where no public evidence exists, the text states **"not publicly documented"** instead of guessing.
 
 ---
 
-## Acto I · Universidad: la oferta se programa por división y se publica por oleadas
+## Opening: the week a semester is built
 
-### I.1 UNAM Ingeniería: la cronología es parte del diseño
+Three real scenes, with dates and times taken from public documents:
 
-La Fuente rectora es la *Guía Escolar 2027-1* de la Secretaría de Servicios Académicos (SSA), actualizada el 4 de septiembre de 2026 por acuerdo del Consejo Técnico ([V3]). La secuencia documentada:
+**July 1, 12:00.** UNAM Facultad de Ingeniería publishes *scheduled groups and timetables* for semester 2027-1. They are not built by Student Services: each **Academic Division** programs them and "may make changes at any time." From June 15–19, students completed a *Course Enrollment Survey* used by the faculty "to adjust the group offering"; on July 28, 29, and 30 they enroll online according to a turn calculated from academic performance; **assigned classrooms are published only on August 15**; classes start on August 17 and group changes continue on August 21 and 24. If a group runs out of seats, the faculty opens a query and sends the information to Divisions "so they can analyze and, where possible, expand quotas or open new groups." And if the Division changed a group the day before your enrollment, the page states it plainly: **"For last-minute changes, possible schedule overlaps are not validated"** ([V1], [V3]).
 
-| Momento | Qué ocurre | Quién decide / interviene |
+**The same month, at IPN.** The ESIQIE 2026-2 call asks: "Prepare and keep several **schedule proposals** ready; once your appointment time starts, you have **60 minutes** to complete your re-enrollment." It also warns that "the School Management Department **has no influence over the occupancy** offered by each academic department," that theory and lab will share the same group in SAES and LABSYS, and that "there are no changes or over-quota enrollments" ([V7]).
+
+**Already in class, at CONALEP Coyoacán.** The published schedule for group 101, first semester, morning shift, lists the word **`VACANTE 17`** next to one subject; group 102 shows **`VACANTE 16`**, group 103 shows **`VACANTE 19`**. The PDF carries signatures from *Technical Training Project Head*, *Director*, and *Academic Coordination* ([V17]). This is not a formatting error: it is a published timetable with teaching hours still unassigned to a teacher.
+
+At Escuela Preparatoria Oficial No. 87 in Estado de México, two different workplace codes serve morning (7:00–14:00) and afternoon (14:00–20:10) shifts: **one shift's end time is the other's start time**, with no explicit buffer in the published table ([V15]).
+
+That is the real job of building a timetable in Mexico: **not filling a grid**, but coordinating publication waves, quotas, shifts, labs, teaching positions, and late changes. This document follows that process in three acts—university, high school, middle school—shows what breaks, what our model can do, and **what it cannot replace yet**.
+
+---
+
+## Act I · University: the offer is programmed by division and published in waves
+
+### I.1 UNAM Engineering: chronology is part of the design
+
+The governing source is the *Guía Escolar 2027-1* from Secretaría de Servicios Académicos (SSA), updated on 2026-09-04 by Technical Council agreement ([V3]). The documented sequence:
+
+| Time | What happens | Who decides / participates |
 |---|---|---|
-| 15–19 jun 2026 | **Encuesta obligatoria de asignaturas a inscribir** (solo teoría); «la información recabada es de mucha utilidad para adecuar la oferta de grupos» | Alumnado → SSA / Divisiones |
-| 22–26 jun 2026 | Cuestionario de opinión, actualización de datos y optativas DIMEI (con autorización por sistema de la Coordinación de Carrera) | Coordinación de Carrera |
-| **1 jul 2026, 12:00** | **Publicación de grupos y horarios programados** (sin salón definitivo) | Divisiones Académicas |
-| Julio (10:00–18:00) | **Consulta de asignaturas sin vacantes**: lo recabado va a las Divisiones para «ampliar cupos o abrir nuevos grupos» | Divisiones Académicas |
-| 27 jul 2026 | Número de inscripción y **turno de inscripción**, calculado por aprovechamiento escolar | Sistema de Inscripción |
-| 28–30 jul 2026 (09:00–20:00) | Inscripción por internet; el botón «Cambio» reserva el lugar de origen mientras verifica el nuevo | Alumnado / Sistema |
-| **15 ago 2026** | **Horarios de clase con salones asignados**; aclaraciones por salón «SIN», «LAB», «CUB», grupo cancelado, horario modificado o «profesor por asignar» → Secretaría Académica de la División | Divisiones / SSA |
-| 17 ago 2026 | Inicio de clases | — |
-| 21 y 24 ago 2026 | Cambios de grupo, altas y bajas (teoría y laboratorio) | Alumnado / Divisiones |
-| 31 ago 2026 | Bajas extemporáneas (sin cambios de grupo ni altas) | Sistema |
+| 2026-06-15 to 2026-06-19 | **Mandatory course-enrollment survey** (theory only); "the collected information is very useful to adjust the group offering" | Students → SSA / Divisions |
+| 2026-06-22 to 2026-06-26 | Opinion questionnaire, data update, and DIMEI electives (with Career Coordination authorization in system) | Career Coordination |
+| **2026-07-01, 12:00** | **Publication of scheduled groups and timetables** (no final room yet) | Academic Divisions |
+| July (10:00–18:00) | **Query for courses with no seats**: collected information goes to Divisions to "expand quotas or open new groups" | Academic Divisions |
+| 2026-07-27 | Enrollment number and **enrollment turn**, calculated from academic performance | Enrollment System |
+| 2026-07-28 to 2026-07-30 (09:00–20:00) | Online enrollment; the "Change" button reserves the original seat while verifying the new one | Students / System |
+| **2026-08-15** | **Class schedules with assigned rooms**; room clarifications for `SIN`, `LAB`, `CUB`, canceled group, modified schedule, or "teacher to be assigned" → Academic Secretary of the Division | Divisions / SSA |
+| 2026-08-17 | Classes start | — |
+| 2026-08-21 and 2026-08-24 | Group changes, adds, and drops (theory and lab) | Students / Divisions |
+| 2026-08-31 | Late drops (no group changes or adds) | System |
 
-Dos detalles hacen especial este proceso: (a) la **demanda se mide antes de programar** con una encuesta obligatoria, y (b) la **asignación de aula y docente llega después de la inscripción a grupo**, lo que obliga a reconciliar dos publicaciones. La página de *Horarios de Asignaturas* ([V1]) y la de CTP intersemestral ([V2]) repiten la misma autoridad: *«Las Divisiones Académicas de la Facultad son las responsables de la programación de grupos»*. Para CTP, la Coordinación de Administración Escolar documenta «cupo máximo autorizado por las divisiones» y «cupo mínimo de 10 alumnos(as) registrados(as)» ([V35]).
+Two details make this process special: (a) **demand is measured before scheduling** with a mandatory survey, and (b) **room and teacher assignment arrives after group enrollment**, forcing reconciliation of two publications. The *Course Schedules* page ([V1]) and the CTP intersemester page ([V2]) repeat the same authority: *"The Academic Divisions of the Faculty are responsible for group scheduling"*. For CTP, School Administration Coordination documents "maximum quota authorized by the divisions" and "minimum quota of 10 registered students" ([V35]).
 
-**Cambios de último momento:** [V1] es explícito —*«pudiendo realizar cambios en cualquier momento»* y *«Para los cambios de último momento, no se validan los posibles traslapes de horario derivados de dichos cambios, por lo que queda bajo responsabilidad del alumno verificar su horario. El traslape no es motivo de baja automática ni justificación de cambio a un grupo sin vacantes»*. La Guía [V3] añade que las Divisiones «podrían haber realizado ajustes de último momento» y recomienda verificar horarios el día anterior a la inscripción. **La validación de traslapes no existe como puerta automática: se delega en el alumno.**
+**Last-minute changes:** [V1] is explicit —*"may make changes at any time"* and *"For last-minute changes, possible schedule overlaps resulting from those changes are not validated, so it is the student's responsibility to verify their schedule. Overlap is not grounds for automatic drop or justification for changing to a group with no seats"*. The Guide [V3] adds that Divisions "may have made last-minute adjustments" and recommends checking schedules the day before enrollment. **Overlap validation is not an automatic gate: it is delegated to the student.**
 
-### I.2 IPN: convocatorias de propuestas de horario, cupo y teoría–laboratorio
+### I.2 IPN: schedule-proposal calls, quotas, and theory–lab linkage
 
-En ESIQIE, la convocatoria 2026-2 ([V7]) y la de 2026-1 ya verificada ([V23]) muestran quién manda en cada pieza:
+At ESIQIE, the 2026-2 call ([V7]) and the already verified 2026-1 call ([V23]) show who controls each piece:
 
-- **Departamentos académicos** fijan la «ocupabilidad» de sus grupos; **Gestión Escolar** genera citas (por avance, promedio y situación académica), resuelve cargas menor a la mínima / mayor a la máxima (32–56 créditos para regulares) y puede **modificar la sección de laboratorio** «por necesidades del Departamento de Gestión Escolar», siempre dentro del mismo grupo de teoría.
-- **SAES** gestiona teoría; **LABSYS** gestiona laboratorios compartidos al día hábil siguiente a la cita. Regla sin excepción: «El laboratorio debe de quedar inscrito en el mismo grupo en el que realizaste la inscripción de teoría en SAES»; «Los traslapes no se encuentran permitidos, sin excepción alguna»; «no se permite traslape ni sobrecupo».
-- El alumno debe traer **varias propuestas de horario** porque tiene **60 minutos** y la elección está sujeta a cupo en tiempo real. Se recomienda «inscribirte a grupo completo y un mismo turno».
+- **Academic departments** set "occupancy" for their learning units and labs; **School Management** generates appointments (by progress, GPA, and academic status), resolves loads below minimum / above maximum (32–56 credits for regular students), and may **modify the lab section** "due to School Management Department needs," always within the same theory group.
+- **SAES** manages theory; **LABSYS** manages shared labs on the next business day after the appointment. No-exception rule: "The lab must be enrolled in the same group in which you enrolled theory in SAES"; "Overlaps are not allowed, without exception"; "overlap and over-quota are not allowed."
+- Students must bring **several schedule proposals** because they have **60 minutes** and selection is subject to real-time seat availability. Recommendation: "enroll in a complete group and the same shift."
 
-Los horarios grupales publicados por CECyT 7 ([V24], turno matutino `1IM…` 07:00–14:00 y vespertino `1IV…` 14:00–22:00, con salón, unidad de aprendizaje, docente y bloques, incluyendo titulares y auxiliares de laboratorio) y CECyT 6 ([V28], PDF de 93 páginas, grupos `2IV…`, salones `01`–`40`, `SA`, `SB`, `L-1 BIO`, `L-4 ING`, `D-1`, `AH`) son el **producto final** de ese proceso. En los CECyT, como en la FI, los nombres de docentes son PII y no se transcriben a este repositorio.
+The published group schedules from CECyT 7 ([V24], morning `1IM…` 07:00–14:00 and afternoon `1IV…` 14:00–22:00, with room, learning unit, teacher, and blocks, including theory and lab assistants) and CECyT 6 ([V28], 93-page PDF, groups `2IV…`, rooms `01`–`40`, `SA`, `SB`, `L-1 BIO`, `L-4 ING`, `D-1`, `AH`) are the **final product** of that process. In CECyT, as in FI, teacher names are PII and are not transcribed into this repository.
 
-### I.3 Otras dependencias: sistemas, PDFs y una herramienta sí documentada
+### I.3 Other institutions: systems, PDFs, and one documented tool
 
-| Dependencia | Qué se verificó | Herramienta documentada |
+| Institution | What was verified | Documented tool |
 |---|---|---|
-| **UNAM Facultad de Medicina** | «RELACIÓN DE GRUPOS» (2017): `BLOQUE HORARIO`, `GRUPO`, `CLAVE`, `ASIGNATURA`, **`CUPO = 40`** en las 60 filas extraídas; sin día, salón ni docente ([V26], fragmento en `data/real/unam_fm_cupo_grupos_2017.csv`) | **PDF** de salida; autoría **no documentada públicamente** |
-| **UNAM FI · Posgrado** | «Horarios del programa de Posgrado» (Plan 4108, sello 9/1/26): `¿Cupo? Si hay cupo` (indicador booleano por color azul/rojo), `Horario` (día+rango), `Salón`, `Profesor`; muchos salones «COMÚN ACUERDO» o vacíos ([V27]) | **PDF**; autoría interna **no documentada públicamente** |
-| **UDG · SIIAU** | Portal con catálogo de materias, carreras y oferta académica ([V25]); pantalla *Horario del profesor* por código y ciclo escolar ([V22]) | **SIIAU / SIIAU Escolar** (consulta pública). **Quién arma la rejilla y con qué herramienta: no documentado públicamente** |
-| **UABC · FIAD (Ensenada)** | Página de *Horarios 2027-1* por programa educativo, más un enlace explícito **«Horarios de salones»** ([V9]) que abre una instancia alojada en **`fiad.edupage.org/timetable/`**, con pie *«Powered by aSc EduPage»* y enlace a *aSc Timetables* ([V10]) | **aSc EduPage / aSc TimeTables** (único caso de software de horarios con evidencia institucional pública en esta investigación). *Salvedad clear:* la instancia conserva datos de contacto de plantilla («La dirección de su escuela va aquí»), así que se verifica el despliegue público de aSc, **no** el alcance completo de su uso administrativo |
-| **UAEMEX · UAEM Temascaltepec** | *Horario de clases 2024-A* de Contaduría: una página por **aula** (`AULA: 11`, `10`, `09`, `12`), rejilla lunes–viernes con bloques de 2 h y, al pie, tabla **`NOMBRE DEL PROFESOR / MATERIA / HORAS / TOTAL`** (28, 30, 32, 24 h) ([V8]) | **PDF**; el propio artefacto revela la lógica: primero se llena el aula y luego se cuadra la carga docente. Autoría **no documentada públicamente** |
-| **BUAP** | Se verificó la página *Programación Académica* de la Dirección de Educación Superior ([V4]) y el selector de periodos del *Horario Dinámico* en el índice de búsqueda, pero el PDF de programación y el autoservicio **no pudieron abrirse** (504, ver sección final) | **No documentado públicamente** con contenido leído |
+| **UNAM Facultad de Medicina** | "RELACIÓN DE GRUPOS" (2017): `BLOQUE HORARIO`, `GRUPO`, `CLAVE`, `ASIGNATURA`, **`CUPO = 40`** in the 60 extracted rows; no day, room, or teacher ([V26], fragment in `data/real/unam_fm_cupo_grupos_2017.csv`) | **PDF** output; authorship **not publicly documented** |
+| **UNAM FI · Posgrado** | "Horarios del programa de Posgrado" (Plan 4108, stamp 9/1/26): `¿Cupo? Si hay cupo` (boolean indicator by blue/red color), `Horario` (day+range), `Salón`, `Profesor`; many rooms are `COMÚN ACUERDO` or empty ([V27]) | **PDF**; internal authorship **not publicly documented** |
+| **UDG · SIIAU** | Portal with course, program, and academic-offer catalog ([V25]); *Teacher schedule* screen by code and school cycle ([V22]) | **SIIAU / SIIAU Escolar** (public query). **Who builds the grid and with what tool: not publicly documented** |
+| **UABC · FIAD (Ensenada)** | *Horarios 2027-1* page by program, plus an explicit **"Horarios de salones"** link ([V9]) that opens an instance hosted at **`fiad.edupage.org/timetable/`**, with footer *"Powered by aSc EduPage"* and a link to *aSc Timetables* ([V10]) | **aSc EduPage / aSc TimeTables** (the only case of timetable software with public institutional evidence in this investigation). *Caveat:* the instance keeps default template contact data ("La dirección de su escuela va aquí"), so the public aSc deployment is verified, **not** the full scope of administrative use |
+| **UAEMEX · UAEM Temascaltepec** | *Horario de clases 2024-A* for Accounting: one page per **room** (`AULA: 11`, `10`, `09`, `12`), Monday–Friday grid with 2-hour blocks and, at the bottom, table **`NOMBRE DEL PROFESOR / MATERIA / HORAS / TOTAL`** (28, 30, 32, 24 h) ([V8]) | **PDF**; the artifact itself reveals the logic: room is filled first, then teacher load is balanced. Authorship **not publicly documented** |
+| **BUAP** | The *Programación Académica* page of the Higher Education Directorate was verified ([V4]) and the *Horario Dinámico* period selector was found in the search index, but the programming PDF and self-service page **could not be opened** (504, see final section) | **Not publicly documented** with read content |
 
-> **Nota sobre Excel:** el distribuidor mexicano de aSc ([V12]) vende precisamente contra esa práctica —*«Deja de hacer horarios en Excel y crea horarios escolares sin errores»*, *«Siempre hay errores o empalmes de maestros»*, *«Un cambio arruina todo el trabajo»*—, y el distribuidor regional ([V13]) ofrece exportar a Microsoft Excel. Es evidencia de que el **Excel es el punto de partida habitual del mercado**, pero **ninguna institución pública consultada declara «armamos el horario en Excel»**: la herramienta de autoría institucional es **no documentada públicamente** salvo el caso UABC/aSc.
+> **Note on Excel:** the Mexican aSc distributor ([V12]) sells precisely against that practice —*"Stop making timetables in Excel and create school timetables without errors"*, *"There are always errors or teacher overlaps"*, *"One change ruins all the work"*— and the regional distributor ([V13]) offers export to Microsoft Excel. This is evidence that **Excel is the common market starting point**, but **no consulted public institution states "we build the timetable in Excel"**: the institutional authoring tool is **not publicly documented** except for the UABC/aSc case.
 
 ---
 
-## Acto II · Preparatoria: dos turnos, bloques y el cupo que se acaba
+## Act II · High school: two shifts, blocks, and quotas that run out
 
-### II.1 ENP y CCH (UNAM): reinscripción escalonada, seriación y equilibrio
+### II.1 ENP and CCH (UNAM): staggered re-enrollment, prerequisites, and balance
 
-La ENP 9 «Pedro de Alba» ([V5]) documenta el mecanismo con precisión quirúrgica:
+ENP 9 "Pedro de Alba" ([V5]) documents the mechanism precisely:
 
-- El acceso a la pre-inscripción se escalona: «El sistema de pre-inscripción te permitirá hacer tu registro **únicamente en el horario y día indicado en tu diagnóstico**»; se pide «**planear tus opciones de grupo**» en una hoja porque la selección «está sujeta al cupo disponible (art. 34 RGI)».
-- «**La asignación de grupos se realiza de manera computarizada** y bajo demanda de solicitud»; el sistema busca «un número equilibrado de estudiantes en todos los grupos» y equilibrio de aprovechamiento «con el fin de poder atender las medidas indicadas por **protección civil**». **No se reciben solicitudes de cambio de grupo.**
-- **Seriación:** si no se acreditó la antecedente (p. ej. Matemáticas IV), «el sistema no te asignará inscripción a la materia consecuente» (Matemáticas V).
-- **Optativas e idioma:** 1 o 2 optativas según el área de interés (Áreas 1–2: una; Áreas 3–4: dos); cambiar de idioma o inscribirlo en otro grupo solo es posible «**siempre y cuando los horarios sean compatibles**».
+- Pre-enrollment access is staggered: "The pre-enrollment system will allow you to register **only at the day and time indicated in your diagnostic**"; students are asked to "**plan your group options**" on a sheet because selection "is subject to available quota (art. 34 RGI)".
+- "**Group assignment is done by computer** and based on request demand"; the system seeks "a balanced number of students in all groups" and academic-performance balance "in order to support measures indicated by **civil protection**." **Group-change requests are not accepted.**
+- **Prerequisites:** if the previous course was not passed (e.g., Mathematics IV), "the system will not assign enrollment to the next course" (Mathematics V).
+- **Electives and language:** 1 or 2 electives depending on interest area (Areas 1–2: one; Areas 3–4: two); changing language or enrolling it in another group is possible only "**as long as schedules are compatible**".
 
-En el CCH, el *Calendario del ciclo escolar 2026-2027* fue **aprobado por el Consejo Técnico el 28 de abril de 2026** ([V6]), y CCH Naucalpan publica *Horarios y salones para Estudios Técnicos Especializados* 2027-1 con `ESTUDIO TÉCNICO`, `GRUPO`, `LUNES`–`VIERNES` y `SALÓN` (`ACC "Z"`, `S24b "H"`, `Edif "I" Lab. de Opc. Técnicas`, `Bcc"Z" Centro de Computo`) ([V29]). **Quién arma internamente esas rejillas del CCH: no documentado públicamente**; lo verificable es la aprobación del calendario por el Consejo Técnico y la publicación de horarios por plantel.
+At CCH, the *2026-2027 school cycle calendar* was **approved by the Technical Council on 2026-04-28** ([V6]), and CCH Naucalpan publishes *Schedules and rooms for Specialized Technical Studies* 2027-1 with `ESTUDIO TÉCNICO`, `GRUPO`, `LUNES`–`VIERNES`, and `SALÓN` (`ACC "Z"`, `S24b "H"`, `Edif "I" Lab. de Opc. Técnicas`, `Bcc"Z" Centro de Computo`) ([V29]). **Who internally builds those CCH grids: not publicly documented**; what is verifiable is calendar approval by the Technical Council and schedule publication by campus.
 
-### II.2 CECyTE, CONALEP y preparatorias oficiales estatales
+### II.2 CECyTE, CONALEP, and state public high schools
 
-| Institución | Hallazgo verificado | Implicación para el horario |
+| Institution | Verified finding | Timetable implication |
 |---|---|---|
-| **CECyTE Guanajuato** | Sitio oficial *HORARIO DE CLASES*: «DESCARGA EL HORARIO DEL GRUPO AL QUE PERTENECES» + **«CROQUIS DEL PLANTEL»** ([V19]) | La oferta se publica **por grupo** y se acompaña de mapa de edificios: mover a un alumno de aula implica poder caminar entre bloques |
-| **CECyTEM (Edomex)** | Se confirmó la existencia del *Sistema de Control Escolar WEB (DEO Rev. 587)* y la página de *Reinscripción* solo por fragmento indexado; ambas URL dieron **521 / 504** al abrirlas (sección final) | **No se transcribe contenido no leído**; herramienta de control escolar **no verificada** |
-| **CONALEP · Coyoacán** | Horarios 2026-2027 por **semestre y turno** (matutino/vespertino, PDFs de primer, tercer y quinto semestres) ([V16]); el PDF de 1.er semestre matutino ([V17]) incluye `CCT`, `TURNO`, `GRUPO`, `MATERIA`, `SIGLEMA`, `HRS`, columnas `LUN`–`VIE` con horas, `PROFESOR`, y cabecera con *Jefe de Proyecto de Formación Técnica*, *Director* y *Coordinador Académico* | Un solo documento mezcla **grupo, asignatura, docente y jornada**; las etiquetas **`VACANTE 6 / 10 / 16 / 17 / 19`** muestran huecos de personal publicados |
-| **CONALEP · Magdalena Contreras** | *Calendario de trámites especiales 125-26* ([V18]): «**TODAS LAS READMISIONES Y CAMBIO DE PLANTEL SE INSCRIBEN EN EL TURNO VESPERTINO (SIN EXCEPCIÓN)**»; «LOS CAMBIOS DE TURNO ESTÁN SUJETOS A DISPONIBILIDAD DE ESPACIO»; firmas de *J. P. de Servicios Escolares*, *J. P. de Formación Técnica* y *Director* | El **turno es una variable de capacidad** decidida por la escuela, no solo una preferencia del alumno; la aprobación es una cadena de tres firmas |
-| **EPO 87 (Edomex)** | Dos CCT distintos para matutino y vespertino; entradas/salidas **7:00–14:00** y **14:00–20:10** (martes marca 13:10) ([V15]) | Transición turno a turno **sin margen visible** en la tabla publicada; any reposición o limpieza tiene que negociarse fuera de ese reloj |
-| **EPO 34 y EPO anexa a la Normal de Cuautitlán Izcalli** | Ya registradas en `real-cases.md` (F6, F7): claves por turno y equipos directivos/docentes «en ambos turnos»; **sitio respondió 521**, solo fragmento indexado | Dos turnos con equipos separados; **no se infiere nada adicional** |
+| **CECyTE Guanajuato** | Official *HORARIO DE CLASES* site: "DOWNLOAD THE SCHEDULE OF THE GROUP YOU BELONG TO" + **"CAMPUS MAP"** ([V19]) | The offer is published **by group** and accompanied by a building map: moving a student to another room requires being able to walk between blocks |
+| **CECyTEM (Edomex)** | Existence of *Sistema de Control Escolar WEB (DEO Rev. 587)* and *Reinscripción* page was confirmed only by indexed snippet; both URLs returned **521 / 504** when opened (final section) | **Unread content is not transcribed**; school-control tool **not verified** |
+| **CONALEP · Coyoacán** | 2026-2027 schedules by **semester and shift** (morning/afternoon PDFs for first, third, and fifth semesters) ([V16]); the 1st-semester morning PDF ([V17]) includes `CCT`, `TURNO`, `GRUPO`, `MATERIA`, `SIGLEMA`, `HRS`, `LUN`–`VIE` hour columns, `PROFESOR`, and a header with *Technical Training Project Head*, *Director*, and *Academic Coordinator* | One document mixes **group, subject, teacher, and workday**; labels **`VACANTE 6 / 10 / 16 / 17 / 19`** show published staffing gaps |
+| **CONALEP · Magdalena Contreras** | *Special procedures calendar 125-26* ([V18]): "**ALL READMISSIONS AND CAMPUS CHANGES ARE ENROLLED IN THE AFTERNOON SHIFT (NO EXCEPTION)**"; "SHIFT CHANGES ARE SUBJECT TO SPACE AVAILABILITY"; signatures of *School Services Project Head*, *Technical Training Project Head*, and *Director* | **Shift is a capacity variable** decided by the school, not only a student preference; approval is a three-signature chain |
+| **EPO 87 (Edomex)** | Two different CCT codes for morning and afternoon; entry/exit times **7:00–14:00** and **14:00–20:10** (Tuesday marks 13:10) ([V15]) | Shift-to-shift transition **with no visible margin** in the published table; any replacement or cleaning must be negotiated outside that clock |
+| **EPO 34 and EPO anexa a la Normal de Cuautitlán Izcalli** | Already recorded in `real-cases.md` (F6, F7): shift-specific codes and management/teaching teams "in both shifts"; **site returned 521**, only indexed snippet | Two shifts with separate teams; **nothing additional is inferred** |
 
-### II.3 Consejo técnico, tutorías, carga docente y sindicato: lo que sí y lo que no
+### II.3 Technical council, tutoring, teacher load, and union: what is and is not documented
 
-- **Consejo Técnico:** está documentado como autoridad que **aprueba el calendario escolar** en el CCH ([V6]) y, en secundarias, como órgano consultivo presidido por el director (Acuerdo 98, [V20]). Para **CECyTE/CONALEP/EPO estatales no se encontró documento público que describa si el Consejo Técnico participa en el armado semanal de horarios**: **no documentado públicamente**.
-- **Tutorías:** la ENP 9 remite la revisión de idioma con la *secretaría de grupo* y el CCH cuenta con un *Tutorial de estrategias de aprendizaje* ([V6, enlace]), pero **la asignación de horas de tutoría dentro de la rejilla no está documentada públicamente** en las fuentes consultadas. Tampoco se verificó una ficha de disponibilidad docente: las URL de CONALEP intentadas devolvieron **403 / 404** ([data/real/fuentes_capacidad.md]).
-- **Carga docente y sindicato:** los PDFs publicados permiten *ver el resultado* de la carga (tabla `HORAS / TOTAL` de UAEMEX [V8]; `HRS` y `VACANTE` de CONALEP [V17]; `TIT`/`AUX` en CECyT 7 [V24]). En el marco laboral de la SEP, el *Reglamento de las Condiciones Generales de Trabajo del Personal de la SEP* ([V21], texto de 1946 reimpreso por un instituto tecnológico) establece que la Secretaría trata con el **Sindicato de Trabajadores de la Educación** los asuntos colectivos (art. 2), que las jornadas de cada dependencia se precisan **«oyendo el parecer del Sindicato»** (art. 33) y, en su reglamento interior para docentes de institutos tecnológicos, que el docente tiene derecho a «conservar el horario de labores que le sea asignado» y no debe «modificar los horarios de clase, salvo autorización de las autoridades». **Es un marco laboral histórico, no un manual de armado de horarios de preparatoria**: cómo negocia hoy una seccional sindical la carga o los cambios de turno en un plantel dado es **no documentado públicamente** en esta investigación.
+- **Technical council:** documented as the authority that **approves the school calendar** at CCH ([V6]) and, in middle schools, as a consultative body chaired by the principal (Agreement 98, [V20]). For **CECyTE/CONALEP/state EPOs, no public document was found describing whether the Technical Council participates in weekly timetable construction**: **not publicly documented**.
+- **Tutoring:** ENP 9 refers language review to the *group secretary* and CCH has a *Learning strategies tutorial* ([V6, link]), but **assignment of tutoring hours inside the grid is not publicly documented** in consulted sources. No teacher-availability form was verified either: CONALEP URLs attempted returned **403 / 404** ([data/real/fuentes_capacidad.md]).
+- **Teacher load and union:** published PDFs let us *see the result* of load (UAEMEX `HORAS / TOTAL` table [V8]; CONALEP `HRS` and `VACANTE` [V17]; `TIT`/`AUX` in CECyT 7 [V24]). In SEP labor framework, the *Reglamento de las Condiciones Generales de Trabajo del Personal de la SEP* ([V21], 1946 text reprinted by a technological institute) states that the Secretariat handles collective matters with the **Sindicato de Trabajadores de la Educación** (art. 2), that each unit's workday is specified **"after hearing the Union's opinion"** (art. 33), and, in its internal regulation for technological-institute teachers, that teachers have the right to "keep the work schedule assigned to them" and must not "modify class schedules, except with authorization from authorities." **This is a historical labor framework, not a high-school timetabling manual**: how a local union section negotiates load or shift changes at a specific campus today is **not publicly documented** in this investigation.
 
 ---
 
-## Acto III · Secundaria: el subdirector formula el horario
+## Act III · Middle school: the vice principal formulates the timetable
 
-### III.1 El actor que nadie nombra en las noticias: el subdirector
+### III.1 The actor nobody names in the headlines: the vice principal
 
-El **Acuerdo número 98** de la SEP, *por el que se establece la organización y el funcionamiento de las escuelas de educación secundaria* (DOF 07/12/1982; texto completo leído en [V20]), responde con una claridad sorprendente a la pregunta «¿quién arma el horario?»:
+SEP **Agreement 98**, *establishing the organization and operation of secondary schools* (DOF 1982-12-07; full text read in [V20]), answers "who builds the timetable?" with surprising clarity:
 
-> **Artículo 21, fracción XII** — Corresponde al **subdirector**: *«Formular horarios para el desarrollo de todas las actividades escolares, de acuerdo a las disposiciones que al respecto dicten las autoridades educativas»*.
+> **Article 21, section XII** — It corresponds to the **vice principal**: *"To formulate schedules for the development of all school activities, in accordance with the provisions issued by educational authorities."*
 
-Y lo rodea de una estructura deroles precisa:
+It is surrounded by a precise role structure:
 
-| Artículo | Qué establece | Conexión con el horario |
+| Article | What it establishes | Timetable connection |
 |---|---|---|
-| Art. 4 | Escuelas diurnas o para adolescentes **en turnos matutinos y vespertinos**; también para trabajadores y particulares incorporadas | Dos turnos como unidad de planeación |
-| Arts. 12 y 17 | **Un director y un subdirector por cada turno** (salvo disposición superior) | Cada turno tiene su propio responsable de formulación |
-| Art. 19 | El director «planear, organizar, dirigir y evaluar» y **presidir el Consejo Técnico Escolar** | Autoridad final y convocatoria |
-| Art. 21 V, XII | Subdirector: vigilar documentación de control escolar y **formular horarios de todas las actividades** | Quien arma la rejilla |
-| Art. 15 y 19 XVIII | SEP designa y adscribe personal conforme al Reglamento de Condiciones Generales de Trabajo y al **Reglamento de Escalafón**; el director propone nombramientos/remociones | El docente **no es una variable libre** del optimizador: llega por adscripción y scale_benchmarkfón |
-| Arts. 31–38 | **Consejo Técnico Escolar**: director (presidente), secretario electo, subdirectores, **un jefe local de clase por cada área o asignatura**, orientador y representantes de alumnos, cooperativa y padres; sesiones ordinarias al final de cada periodo de evaluación; **«por ningún motivo darán lugar a la suspensión de clases»** | El CTE es un **evento que bloquea franjas sin liberar aulas**; los jefes locales son el vínculo por asignatura |
-| Arts. 39–43 | **Academias locales** por especialidad o área, presididas por el jefe local, para asuntos técnico-pedagógicos | Coordinación vertical por asignatura |
-| Arts. 24 y 66 | Maestros con horas de servicio escolar siguen normas de la Dirección General de Educación Secundaria; el plantel maneja **plantillas y nóminas** | Carga docente como expediente administrativo |
+| Art. 4 | Day schools for adolescents operate in **morning and afternoon shifts**; also worker and private incorporated schools | Two shifts as planning unit |
+| Arts. 12 and 17 | **One principal and one vice principal per shift** (unless otherwise ordered) | Each shift has its own formulation lead |
+| Art. 19 | Principal "plans, organizes, directs, and evaluates" and **chairs the School Technical Council** | Final authority and convener |
+| Art. 21 V, XII | Vice principal: oversees school-control documentation and **formulates schedules for all activities** | The person who builds the grid |
+| Art. 15 and 19 XVIII | SEP appoints and assigns staff according to General Labor Conditions Regulation and **Escalafón Regulation**; principal proposes appointments/removals | The teacher is **not a free optimizer variable**: they arrive by assignment and seniority rules |
+| Arts. 31–38 | **School Technical Council**: principal (chair), elected secretary, vice principals, **one local class head per area or subject**, counselor, and student/cooperative/parent representatives; ordinary sessions at the end of each evaluation period; **"under no circumstances shall they cause suspension of classes"** | CTE is an **event that blocks time slots without freeing rooms**; local heads are the subject-level link |
+| Arts. 39–43 | **Local academies** by specialty or area, chaired by local head, for technical-pedagogical matters | Vertical subject coordination |
+| Arts. 24 and 66 | Teachers with school-service hours follow Dirección General de Educación Secundaria rules; campus manages **staffing and payroll records** | Teacher load as administrative record |
 
-*Salvedad de vigencia:* [V20] es un acuerdo de **1982** que sigue alojado por autoridades estatales y es la norma que describe con más detalle la organización interna; la operación cotidiana actual convive con acuerdos curriculares posteriores (Plan de Estudio 2022, USICAMM) que **no pudieron leerse completos** (501/504/521 en la sección final). Por eso no se citan cifras de horas semanales por asignatura: **no verificamos una tabla oficial vigente de distribución horaria con contenido leído**.
+*Validity caveat:* [V20] is a **1982** agreement still hosted by state authorities and is the rule that most clearly describes internal organization; current daily operation coexists with later curriculum agreements (2022 Study Plan, USICAMM) that **could not be fully read** (501/504/521 in final section). Therefore no weekly-hour figures by subject are cited: **no currently valid official weekly-distribution table with read content was verified**.
 
-### III.2 Sustituciones y software: la frontera de lo público
+### III.2 Substitutions and software: the public-evidence boundary
 
-- **Sustituciones:** no se encontró un procedimiento público vigente de la SEP que detalle cómo se cubre una ausencia docente diaria en secundaria y cómo se revalida que la reposición no genere traslape. El Reglamento de Condiciones Generales de Trabajo ([V21]) regula licencias, ausencias y jornadas del personal, **no la reasignación horaria del día**. El único flujo de sustituciones verificado con contenido leído es el **comercial** de aSc ([V13], [V11]): «aSc Suplencia asesorará al mejor maestro de cobertura, pero usted es libre de elegir su propio candidato» y refleja cambios en registros y calendarios. **No es evidencia de uso en secundarias públicas mexicanas.**
-- **Software usado por secundarias de la SEP: no documentado públicamente.** No aparece en las fuentes oficiales consultadas ninguna mención a UNTIS, aSc, FET ni a otro generador automático. Las búsquedas sobre UNTIS devolvieron distribuidores de Chile/Latinoamérica, y sobre FET el proyecto de software libre en SourceForge — **ninguno con cliente mexicano verificable**. Lo único verificable en México es: (i) UABC FIAD usa **aSc EduPage** en nivel superior ([V10]), (ii) hay **reventa y capacitación de aSc en español con teléfono mexicano** ([V12], [V13]), y (iii) el mercado describe la práctica habitual como «hacer horarios en Excel» ([V12], afirmación comercial). **No se afirma que la SEP o las secundarias usen aSc, UNTIS o FET.**
+- **Substitutions:** no current public SEP procedure was found detailing how a daily teacher absence is covered in middle school and how reassignment is revalidated to avoid overlap. The General Labor Conditions Regulation ([V21]) governs leaves, absences, and staff workdays, **not same-day timetable reassignment**. The only substitution flow verified with read content is the **commercial** aSc flow ([V13], [V11]): "aSc Substitution will advise the best cover teacher, but you are free to choose your own candidate" and reflects changes in records and calendars. **This is not evidence of use in Mexican public middle schools.**
+- **Software used by SEP middle schools: not publicly documented.** No mention of UNTIS, aSc, FET, or another automatic generator appears in consulted official sources. Searches about UNTIS returned Chile/Latin America distributors, and FET returned the free-software project on SourceForge — **none with a verifiable Mexican client**. The only verifiable evidence in Mexico is: (i) UABC FIAD uses **aSc EduPage** at higher-education level ([V10]), (ii) there is **aSc resale and training in Spanish with a Mexican phone number** ([V12], [V13]), and (iii) the market describes the usual practice as "making timetables in Excel" ([V12], commercial claim). **No claim is made that SEP or public middle schools use aSc, UNTIS, or FET.**
 
 ---
 
-## Conflicto: qué se rompe en la vida real
+## Conflict: what breaks in real life
 
-Cuando juntas los tres actos, el conflicto deja de ser abstracto. Esto es lo que se rompe, con evidencia:
+Putting the three acts together makes the conflict concrete. This is what breaks, with evidence:
 
-| # | Qué se rompe | Evidencia pública verificada | Costo real |
+| # | What breaks | Verified public evidence | Real cost |
 |---|---|---|---|
-| 1 | **Validación de traslapes en cambios tardíos** | UNAM FI: «no se validan los posibles traslapes… responsabilidad del alumno» ([V1]); Guía 2027-1 recomienda revisar el día anterior ([V3]) | El alumno descubre el choque ya inscrito, sin baja automática ni cambio a grupo lleno |
-| 2 | **Oferta vs. demanda real** | UNAM FI encuesta «para adecuar la oferta» + consulta de «asignaturas sin vacantes» → ampliar cupos o abrir grupos ([V3]); ESIQIE «60 minutos» y «ocupabilidad» por departamento ([V7]); ENP «balancear número de estudiantes y aprovechamiento» por protección civil ([V5]) | Un grupo mal dimensionado se llena en minutos o queda subutilizado; reacomodar implica abrir/cerrar grupos, no solo mover celdas |
-| 3 | **Teoría–laboratorio y consistencia entre sistemas** | ESIQIE SAES + LABSYS, mismo grupo sin excepción ([V7]); UNAM FI laboratorios `L` (mismo grupo) y `L+` (clave = teoría + 5000) ([V3]); CECyT 7 TIT/AUX ([V24]); (en el repo, `unam_fi_2027_1.csv` muestra `codigo,asignatura,grupo,dia,bloque,aula,docente` sin cupo ni disponibilidad) | El horario no es una tabla: es una **familia de vistas** que deben coincidir |
-| 4 | **Transición entre turnos y limpieza** | EPO 87: matutino sale 14:00 y vespertino entra 14:00 ([V15]); CECyT 7: 07:00–14:00 y 14:00–22:00 ([V24]); CECyT 6 usa salas `L-*`, `SA/SB`, `D-1`, `AH` en un mismo día ([V28]) | Sin buffer, no hay tiempo de limpieza ni margen para una reposición |
-| 5 | **Docentes y plazas sin cubrir** | CONALEP Coyoacán publica `VACANTE 6/10/16/17/19` ([V17]); UNAM FI contempla «profesor por asignar» y salones «SIN/LAB/CUB» ([V3]); UAEMEX cuadra `HORAS / TOTAL` por profesor ([V8]) | Un horario «válido» en papel puede ser **inejecutable** si no hay quien imparta la clase o si el salón no es identificable |
-| 6 | **Coherencia entre vistas publicadas** | SIIAU oferta + *Horario del profesor* por código y ciclo ([V22], [V25]); UABC horarios por programa + *Horarios de salones* ([V9], [V10]); UAEMEX horario por aula + carga por docente ([V8]) | Un parche en una vista desactualiza las demás |
-| 7 | **Eventos del calendario que no liberan el plantel** | CCH: Consejo Técnico aprueba el calendario 2026-2027 ([V6]); Acuerdo 98 art. 36: sesiones del CTE **«por ningún motivo darán lugar a la suspensión de clases»** ([V20]) | Los eventos no son «días libres»: son **franjas bloqueadas** con alumnos presentes |
+| 1 | **Overlap validation in late changes** | UNAM FI: "possible overlaps are not validated... student responsibility" ([V1]); Guide 2027-1 recommends checking the day before ([V3]) | Student discovers clash after enrollment, with no automatic drop and no move to a full group |
+| 2 | **Offer vs. real demand** | UNAM FI survey "to adjust the offering" + "courses with no seats" query → expand quotas or open groups ([V3]); ESIQIE "60 minutes" and department-controlled "occupancy" ([V7]); ENP "balance student number and performance" for civil protection ([V5]) | A badly sized group fills in minutes or stays underused; fixing it means opening/closing groups, not just moving cells |
+| 3 | **Theory–lab and cross-system consistency** | ESIQIE SAES + LABSYS, same group with no exception ([V7]); UNAM FI labs `L` (same group) and `L+` (code = theory + 5000) ([V3]); CECyT 7 TIT/AUX ([V24]); (in repo, `unam_fi_2027_1.csv` shows `codigo,asignatura,grupo,dia,bloque,aula,docente` with no quota or availability) | A timetable is not one table: it is a **family of views** that must match |
+| 4 | **Shift transition and cleaning** | EPO 87: morning ends 14:00 and afternoon starts 14:00 ([V15]); CECyT 7: 07:00–14:00 and 14:00–22:00 ([V24]); CECyT 6 uses rooms `L-*`, `SA/SB`, `D-1`, `AH` on the same day ([V28]) | With no buffer, there is no time for cleaning or replacement margin |
+| 5 | **Unfilled teacher positions** | CONALEP Coyoacán publishes `VACANTE 6/10/16/17/19` ([V17]); UNAM FI includes "teacher to be assigned" and `SIN/LAB/CUB` rooms ([V3]); UAEMEX balances `HORAS / TOTAL` per teacher ([V8]) | A "valid" timetable on paper can be **unexecutable** if no one teaches the class or the room is not identifiable |
+| 6 | **Coherence across published views** | SIIAU offer + *Teacher schedule* by code and cycle ([V22], [V25]); UABC schedules by program + *Room schedules* ([V9], [V10]); UAEMEX room schedule + teacher load ([V8]) | A patch in one view makes others stale |
+| 7 | **Calendar events that do not free the campus** | CCH: Technical Council approves 2026-2027 calendar ([V6]); Agreement 98 art. 36: CTE sessions **"shall under no circumstances cause suspension of classes"** ([V20]) | Events are not "free days": they are **blocked slots** with students present |
 
 ---
 
-## Qué aporta No-Clash Schedules
+## What No-Clash Schedules contributes
 
-Nuestro modelo no intenta reemplazar ninguna de esas instituciones; ataca **la capa que todas comparten y ninguna valida en conjunto**: decidir `(día, bloque, aula)` para cada sesión garantizando 30 reglas duras y explorando compromisos medibles. En la corrida base (`data/results.json`, semilla 42, instancia sintética de 26 grupos, 61 sesiones, 14 docentes, 11 aulas, 220 alumnos, 5 eventos): **485 violaciones** en la línea base artesanal → **0 violaciones** en la mejor solución, con **42 soluciones no dominadas**.
+Our model does not try to replace any of these institutions; it targets **the layer they all share and none validate together**: deciding `(day, block, room)` for each session while guaranteeing 30 hard rules and exploring measurable trade-offs. In the base run (`data/results.json`, seed 42, synthetic instance with 26 groups, 61 sessions, 14 teachers, 11 rooms, 220 students, 5 events): **485 violations** in the handcrafted baseline → **0 violations** in the best solution, with **42 non-dominated solutions**.
 
-### Mapeo a las reglas duras H01–H30
+### Mapping to hard rules H01–H30
 
-| Familia (`docs/problem.md`) | Reglas | Dolor real que cubre (fuente) |
+| Family (`docs/problem.md`) | Rules | Real pain covered (source) |
 |---|---|---|
-| **A · Integridad del catálogo** | **H01, H19, H20, H21, H22** | Seriación ENP y requisitos de inscripción FI ([V5], [V3]); «grupo completo y un mismo turno» ESIQIE ([V7]); cupo máximo autorizado por división y mínimo de 10 en CTP FI ([V35]) |
-| **B · Sin traslapes** | **H02 (sala), H03 (docente), H04 (grupo), H14 (alumno)** | El traslape no validado de UNAM FI ([V1]); «no se permite traslape ni sobrecupo» de ESIQIE ([V7]); horarios compatibles para idioma/optativas en ENP ([V5]) |
-| **C · Salón, aforo y equipo** | **H05, H06, H07, H16, H23, H27, H30** | `CUPO = 40` de FM ([V26]) vs. aforo de aula **ausente**; laboratorios `L`/`L+` FI ([V3]) y `L-*` CECyT 6 ([V28]); `Lab. de Opc. Técnicas` y `Centro de Computo` CCH Naucalpan ([V29]); protección civil ENP ([V5]); esquema oficial `Número de aula | Capacidad | m²` en RVOE DGB ([V33]) |
-| **D · Tiempo y jornadas** | **H11, H15, H18, H24, H25, H26, H28** | Bloques de 2 h en UAEMEX ([V8]); turnos matutino/vespertino Acuerdo 98 ([V20]); comida/receso y jornada CONALEP ([V17]); `: TURNS` y bloque 4 del modelo |
-| **E · Docentes** | **H08, H09, H13, H22** | `HORAS / TOTAL` por docente en UAEMEX ([V8]); `VACANTE` y `TIT`/`AUX` en CONALEP/CECyT 7 ([V17], [V24]); disponibilidad docente **no pública** (403/404 en fichas CONALEP) |
-| **F · Calendario, transición y colchón** | **H10, H12, H17, H29** | 14:00 → 14:00 en EPO 87 ([V15]); calendarios aprobados por Consejo Técnico y CTE sin suspensión de clases ([V6], [V20]); croquis de plantel CECyTEG ([V19]) y `Croquis_FI.pdf` ([V34]) para distancias entre edificios |
+| **A · Catalog integrity** | **H01, H19, H20, H21, H22** | ENP prerequisites and FI enrollment requirements ([V5], [V3]); "complete group and same shift" ESIQIE ([V7]); max quota authorized by division and minimum 10 in FI CTP ([V35]) |
+| **B · No overlaps** | **H02 (room), H03 (teacher), H04 (group), H14 (student)** | UNAM FI unvalidated overlap ([V1]); ESIQIE "no overlap and no over-quota" ([V7]); compatible schedules for language/electives in ENP ([V5]) |
+| **C · Room, capacity, and equipment** | **H05, H06, H07, H16, H23, H27, H30** | FM `CUPO = 40` ([V26]) vs. missing room capacity; FI `L`/`L+` labs ([V3]) and CECyT 6 `L-*` ([V28]); CCH Naucalpan `Lab. de Opc. Técnicas` and `Centro de Computo` ([V29]); ENP civil protection ([V5]); official DGB RVOE schema `Room number | Capacity | m²` ([V33]) |
+| **D · Time and workdays** | **H11, H15, H18, H24, H25, H26, H28** | UAEMEX 2-hour blocks ([V8]); Agreement 98 morning/afternoon shifts ([V20]); CONALEP lunch/break and workday ([V17]); `: TURNS` and block 4 in the model |
+| **E · Teachers** | **H08, H09, H13, H22** | UAEMEX `HORAS / TOTAL` per teacher ([V8]); CONALEP/CECyT 7 `VACANTE` and `TIT`/`AUX` ([V17], [V24]); teacher availability **not public** (403/404 on CONALEP forms) |
+| **F · Calendar, transition, and buffer** | **H10, H12, H17, H29** | EPO 87 14:00 → 14:00 ([V15]); calendars approved by Technical Council and CTE with no class suspension ([V6], [V20]); CECyTEG campus map ([V19]) and `Croquis_FI.pdf` ([V34]) for building distances |
 
-Los **6 objetivos en conflicto (O1–O6)** traducen los compromisos que los actores ya negocian a mano: `huecos_alumno` (O1) ↔ `preferencias_docente` (O2); `traslados` (O3) ↔ `eficiencia_salas` (O5); y sobre todo `eficiencia_salas` ↔ `fragilidad` (O6), que es exactamente la tensión entre «llenar todos los salones» y «dejar un aula de respaldo para el cambio de último momento» de la UNAM FI.
+The **6 conflicting objectives (O1–O6)** translate trade-offs that actors already negotiate manually: `huecos_alumno` (O1) ↔ `preferencias_docente` (O2); `traslados` (O3) ↔ `eficiencia_salas` (O5); and especially `eficiencia_salas` ↔ `fragilidad` (O6), which matches the tension between "fill every room" and "leave a backup room for last-minute changes" at UNAM FI.
 
-### Mapeo al kit reutilizable
+### Mapping to the reusable kit
 
-**Nota de implementación:** el mapeo se hace contra los módulos reales del repositorio (`noclash/kit/`, `validator.py`, `domain.py`) y contra los datos que una escuela tendría que exportar.
+**Implementation note:** this mapping uses the real repository modules (`noclash/kit/`, `validator.py`, `domain.py`) and the data a school would need to export.
 
-| Pieza reutilizable (módulo actual) | Qué toma de los procesos reales | Para qué institución / nivel |
+| Reusable piece (current module) | What it takes from real processes | For which institution / level |
 |---|---|---|
-| `domain.py` (`SchoolInstance`, `SchoolEvent`, `TURNS`, `Meeting`) | Dos turnos y horas de entrada/salida ([V15], [V20], [V24]); eventos aprobados por Consejo Técnico ([V6], [V20]) | Prepa y secundaria de dos turnos; universidad con bloques |
-| `real_ingest.py` + `real_audit.py` | PDFs con `grupo, día, bloque, salón, docente, cupo` ([V1], [V3], [V8], [V17], [V26], [V27], [V28], [V29]) — **nunca mezclando instituciones** | Puente de datos públicos, con anonimización `DOC-###` |
-| `validator.py` (`HARD_RULES`, `validate()`) | Traslapes UNAM FI, cupo ENP/ESIQIE, laboratorio SAES/LABSYS, buffer entre turnos EPO 87 | Los tres niveles |
-| `demand_ml.py` (LightGBM con corte temporal + fallback) | Encuesta previa de asignaturas FI ([V3]) y cupo/ocupabilidad DINÁMICA ESIQIE ([V7]) como señales de demanda **si un plantel las compartiera** | Universidades y preparatorias con historial |
-| `optimizer.py` (CP-SAT → LNS → NSGA-III/SMS-EMOA) | Generación de alternativas (`varias propuestas de horario` de ESIQIE [V7]) con puerta dura de factibilidad | Los tres niveles |
-| `objectives.py` (O1–O6) | Huecos, caminatas entre edificios (croquis [V19], [V34]), carga docente ([V8]) y respaldo ante imprevistos ([V1]) | Los tres niveles |
-| `contingency.py` | Cambios de último momento ([V1], [V3]), modificación de sección de laboratorio por Gestión Escolar ([V7]), apertura de grupos por sin vacantes ([V3]) | Universidades y preparatorias |
-| `explainer.py`, `pipeline.py`, `app.py`, `build_site.py` | Trazabilidad de decisiones y evidencia auditable frente a convocatorias y PDFs | Portafolio / demo |
+| `domain.py` (`SchoolInstance`, `SchoolEvent`, `TURNS`, `Meeting`) | Two shifts and entry/exit times ([V15], [V20], [V24]); events approved by Technical Council ([V6], [V20]) | Two-shift high/middle schools; universities with blocks |
+| `real_ingest.py` + `real_audit.py` | PDFs with `group, day, block, room, teacher, quota` ([V1], [V3], [V8], [V17], [V26], [V27], [V28], [V29]) — **never mixing institutions** | Public-data bridge, with `DOC-###` anonymization |
+| `validator.py` (`HARD_RULES`, `validate()`) | UNAM FI overlaps, ENP/ESIQIE quota, SAES/LABSYS lab linkage, EPO 87 shift buffer | All three levels |
+| `demand_ml.py` (LightGBM with temporal split + fallback) | FI pre-course survey ([V3]) and ESIQIE dynamic quota/occupancy ([V7]) as demand signals **if a campus shared them** | Universities and high schools with history |
+| `optimizer.py` (CP-SAT → LNS → NSGA-III/SMS-EMOA) | Alternative generation (`several schedule proposals` from ESIQIE [V7]) with hard feasibility gate | All three levels |
+| `objectives.py` (O1–O6) | Gaps, building walks (maps [V19], [V34]), teacher load ([V8]), and backup for disruptions ([V1]) | All three levels |
+| `contingency.py` | Last-minute changes ([V1], [V3]), lab-section change by School Management ([V7]), opening groups when no seats ([V3]) | Universities and high schools |
+| `explainer.py`, `pipeline.py`, `app.py`, `build_site.py` | Decision traceability and auditable evidence against calls and PDFs | Portfolio / demo |
 
 ---
 
-## Qué NO puede sustituir todavía
+## What it cannot replace yet
 
-La clarity es el diferenciador. Con la evidencia verificada, **No-Clash Schedules no puede reemplazar**:
+Clarity is the differentiator. Based on verified evidence, **No-Clash Schedules cannot replace**:
 
-1. **La autoridad académica y colegiada.** Las Divisiones de la FI ([V1], [V3]), los departamentos académicos del IPN ([V7]), la Jefatura de Proyecto de Formación Técnica y la Dirección de CONALEP ([V17], [V18]), el director y el Consejo Técnico de la secundaria ([V20]) toman decisiones normativas, dictámenes y aprobaciones. Nuestro modelo **propone y audita**; no firma.
-2. **La decisión de oferta, cupos y contratación.** Ampliar cupos, abrir un grupo, cerrarlo por baja matrícula o cubrir un `VACANTE 17` ([V3], [V17]) son decisiones presupuestarias y laborales (scale_benchmarkfón, adscripción, Sindicato: [V20], [V21]) fuera de `SchoolInstance`.
-3. **La inscripción, las citas y los sistemas transversales.** No sustituye SIAE, SAES, LABSYS, DEO, SIIAU ni el cobro/validación de documentos ([V3], [V7], [V22], [V25]); no asigna alumnos a grupos ni determina seriación oficial ([V5]).
-4. **Sustituciones diarias y avisos en tiempo real.** Los cambios de último momento y las suplencias necesitan un canal de notificación, un registro de asistencia y un responsable de turno; eso hoy lo hace el personal escolar (y, donde se compró, aSc *Suplencia* [V13], [V11]).
-5. **Correr con datos reales de un plantel hoy.** Como demuestra [`data/real/fuentes_capacidad.md`](../data/real/fuentes_capacidad.md), **no existe una fuente pública** que reúna para un mismo plantel: matrícula real por grupo, aforo de **aulas de docencia**, disponibilidad docente y equipamiento. Los aforos verificados son de auditorios/salas de renta ([V30]–[V32]) y la ficha RVOE ([V33]) es una **plantilla vacía**. Sin esos datos no se construye una `SchoolInstance` real sin inventar campos.
-6. **Publicación multicanal y experiencia de usuario.** aSc EduPage ([V10], [V13]) ofrece publicación web, móvil, libro de clase y reserva de salas; nuestro sitio estático es una demo de portafolio, no un servicio escolar.
-7. **Calendario anual, exámenes, pagos, transporte ni nómina** (alcance explícito de `docs/problem.md`, sección 3).
+1. **Academic and collegiate authority.** FI Divisions ([V1], [V3]), IPN academic departments ([V7]), CONALEP Technical Training Project Head and Director ([V17], [V18]), and the middle-school principal and Technical Council ([V20]) make normative decisions, rulings, and approvals. Our model **proposes and audits**; it does not sign.
+2. **Offer, quota, and hiring decisions.** Expanding quotas, opening a group, closing it due to low enrollment, or filling a `VACANTE 17` ([V3], [V17]) are budget/labor decisions (seniority/assignment, Union: [V20], [V21]) outside `SchoolInstance`.
+3. **Enrollment, appointments, and cross-cutting systems.** It does not replace SIAE, SAES, LABSYS, DEO, SIIAU, or payment/document validation ([V3], [V7], [V22], [V25]); it does not assign students to groups or determine official prerequisites ([V5]).
+4. **Daily substitutions and real-time notices.** Last-minute changes and cover assignments need a notification channel, attendance record, and shift responsible; today school staff handles that (and, where purchased, aSc *Substitution* [V13], [V11]).
+5. **Running with real campus data today.** As [`data/real/fuentes_capacidad.md`](../data/real/fuentes_capacidad.md) shows, **there is no public source** that provides, for the same campus: real enrollment per group, **teaching-classroom** capacity, teacher availability, and equipment. Verified capacities are for auditoriums/rental spaces ([V30]–[V32]) and the RVOE form ([V33]) is an **empty template**. Without those data, a real `SchoolInstance` cannot be built without inventing fields.
+6. **Multi-channel publication and user experience.** aSc EduPage ([V10], [V13]) offers web/mobile publishing, class book, and room booking; our static site is a portfolio demo, not a school service.
+7. **Annual calendar, exams, payments, transport, or payroll** (explicit scope in `docs/problem.md`, section 3).
 
-### Tres hallazgos accionables para el proyecto
+### Three actionable findings for the project
 
-1. **Modelar el calendario de oleadas, no solo el bloque semanal.** UNAM FI publica grupos el 1 de julio, salones el 15 de agosto y permite cambios el 21/24 ([V3]); ESIQIE abre una «consulta de asignaturas sin vacantes» que deriva en ampliación de cupos o nuevos grupos ([V3], [V7]). Incorporar `SchoolEvent` de **corte de publicación** y una acción de contingency «abrir grupo / ampliar cupo» con evidencia de quién la autoriza cerraría la brecha entre «horario válido» y «horario inscribible».
-2. **Tratar «profesor no asignado» como contingency de primera clase.** `VACANTE 6/10/16/17/19` en CONALEP ([V17]) y «profesor por asignar» en FI ([V3]) significan que H03/H09/H22 se verifican sobre un docente que quizá aún no existe. Un estado explícito de vacante docente y una métrica de fragilidad docente en O6 harían el modelo clear ante el dolor más visible de los PDFs reales.
-3. **Exportar las vistas que la coordinación ya usa y hacer configurable el buffer entre turnos.** UAEMEX publica *horario por aula* + *carga por docente* ([V8]); SIIAU *horario del profesor* + *oferta* ([V22], [V25]); UABC *programa* + *salones* ([V9], [V10]). Un exportador de «horario por salón» y «carga horaria por docente», junto con un `H12` parametrizable (porque EPO 87 publica 14:00→14:00 [V15]), permitiría cotejar nuestro resultado contra la documentación real **sin pedirle a la escuela que cambie su formato**.
+1. **Model the publication-wave calendar, not only the weekly block grid.** UNAM FI publishes groups on July 1, rooms on August 15, and allows changes on Aug 21/24 ([V3]); ESIQIE opens a "courses with no seats" query that leads to quota expansion or new groups ([V3], [V7]). Adding a **publication-cutoff** `SchoolEvent` and a contingency action "open group / expand quota" with evidence of who authorizes it would close the gap between "valid timetable" and "enrollable timetable."
+2. **Treat "teacher not assigned" as a first-class contingency.** `VACANTE 6/10/16/17/19` at CONALEP ([V17]) and "teacher to be assigned" at FI ([V3]) mean H03/H09/H22 are checked against a teacher that may not exist yet. An explicit teacher-vacancy state and a teacher-fragility metric in O6 would make the model honest about the most visible pain in real PDFs.
+3. **Export the views coordination already uses and make the shift buffer configurable.** UAEMEX publishes *room schedule* + *teacher load* ([V8]); SIIAU *teacher schedule* + *offer* ([V22], [V25]); UABC *program* + *rooms* ([V9], [V10]). A "schedule by room" and "teacher load" exporter, together with a parameterized `H12` (because EPO 87 publishes 14:00→14:00 [V15]), would allow comparing our result against real documentation **without asking the school to change its format**.
 
 ---
 
-## Tabla actor × decisión × herramienta × fuente verificada
+## Actor × decision × tool × verified source
 
-| Actor | Decisión que toma | Herramienta (evidencia) | Fuente verificada |
+| Actor | Decision made | Tool (evidence) | Verified source |
 |---|---|---|---|
-| **Alumnado UNAM FI** | Contesta encuesta de asignaturas (para dimensionar la oferta); elige grupos en su turno de inscripción | Sistema de Inscripción vía `ssa.ingenieria.unam.mx` / SIAE | [V3] (200), [V1] (200) |
-| **Divisiones Académicas · UNAM FI** | Programan grupos, ajustan horarios «en cualquier momento», analizan sin vacantes para ampliar cupos o abrir grupos, atienden aclaraciones de salón/profesor | `ssa.ingenieria.unam.mx` (consulta), directorio de asesores; **herramienta de autoría: no documentada públicamente** | [V1] (200), [V2] (200), [V3] (200) |
-| **Secretaría de Servicios Académicos / CAE · UNAM FI** | Publica grupos/horarios, salones asignados, calendario y lineamientos; calcula número y turno de inscripción | Portal SSA, Guía Escolar PDF; **autoría de la rejilla: no documentada públicamente** | [V3] (200), [V35] (200) |
-| **Secretaría de Servicios Escolares · UNAM FM** | Publica relación de grupos con `CUPO` numérico por bloque horario | PDF (`GrupoAsignHoraFecha.pdf`, 2017); **autoría: no documentada públicamente** | [V26] (200) |
-| **Coordinación / Sistemas · UNAM FI Posgrado** | Publica horarios con indicador booleano de cupo, salón y docente | PDF (`Horarios.pdf`, 2026II); **autoría: no documentada públicamente** | [V27] (200) |
-| **Departamentos académicos · IPN ESIQIE** | Definen la «ocupabilidad» de sus unidades de aprendizaje y laboratorios | SAES + LABSYS (inscripción); PDF de convocatoria; **autoría interna: no documentada públicamente** | [V7] (200), [V23] (200) |
-| **Departamento de Gestión Escolar · IPN ESIQIE** | Genera citas por avance/promedio, valida carga y **puede modificar la sección de laboratorio** del mismo grupo | SAES + LABSYS, convocatoria PDF | [V7] (200), [V23] (200) |
-| **Gestión Escolar · IPN CECyT 6 y 7** | Publica horarios grupales de dos turnos con salón, docente, TIT/AUX y bloques | PDFs por periodo (`horarios-2026-1.pdf`, `grupo-completo-vespertino.pdf`) | [V24] (200), [V28] (200) |
-| **Servicios Escolares · UDG** | Publica oferta académica y consulta de horario por docente y ciclo | **SIIAU / SIIAU Escolar** (`siphora.pcodigo`); **quién arma la rejilla: no documentado públicamente** | [V22] (200), [V25] (200) |
-| **Coordinación de Horarios · UABC FIAD** | Publica horarios por programa y «Horarios de salones» | **aSc EduPage / aSc TimeTables** (`fiad.edupage.org/timetable/`), PDFs por programa | [V9] (200), [V10] (200) |
-| **Dirección / Secretaría Académica · UAEM Temascaltepec** | Publica horario por aula y cuadre de horas por docente | PDF (`HORARIO_DE_CLASES_2024_salones_1.pdf`); **autoría: no documentada públicamente** | [V8] (200) |
-| **Dirección de Educación Superior · BUAP** | Programación académica (solo se verificó el portal que enlaza el PDF) | Portal `des.buap.mx`; PDF **no verificable (504)** → **no documentado públicamente** | [V4] (200); PDF 504 en sección final |
-| **Secretarías / Coordinación de Grupo · UNAM ENP 9** | Pre-inscripción escalonada por diagnóstico; asignación computarizada equilibrada; seriación, idiomas y optativas | `escolaresp9.enp.unam.mx` + guía PDF; **reglas internas de generación: no documentadas públicamente** | [V5] (200) |
-| **Consejo Técnico · UNAM CCH** | Aprueba el calendario del ciclo escolar 2026-2027 | PDF de Gaceta CCH; **armado de rejillas por plantel: no documentado públicamente** | [V6] (200), [V29] (200) |
-| **Planteles CECyTE (Guanajuato)** | Publican horario por grupo y croquis del plantel | Google Sites institucional + carpetas de Drive | [V19] (200) |
-| **Jefatura de Proyecto de Formación Técnica / Coordinación Académica / Dirección · CONALEP Coyoacán** | Publican horarios por semestre y turno con horas, docentes y **vacantes** | PDFs por semestre/turno | [V16] (200), [V17] (200) |
-| **Servicios Escolares + Formación Técnica + Dirección · CONALEP Magdalena Contreras** | Asignan **turno vespertino** a readmisiones/cambios de plantel; condicionan cambios de turno al espacio | Calendario de trámites especiales PDF (cadena de elaboración y autorización) | [V18] (200) |
-| **Dirección de turno · EPO 87 (Edomex)** | Fija entradas/salidas de matutino y vespertino con CCT distintos | Página pública del plantel | [V15] (200) |
-| **Director · Secundaria SEP** | Máxima autoridad; preside el Consejo Técnico Escolar; propone nombramientos | Acuerdo 98; **herramienta: no documentada públicamente** | [V20] (200) |
-| **Subdirector por turno · Secundaria SEP** | **Formula los horarios de todas las actividades escolares** y vigila control escolar | Acuerdo 98 art. 21 XII; **herramienta: no documentada públicamente** | [V20] (200) |
-| **Jefes locales de clase / Academias locales · Secundaria SEP** | Coordinación técnico-pedagógica por área o asignatura; vocales del CTE | Acuerdo 98 arts. 32, 39–43; **herramienta: no documentada públicamente** | [V20] (200) |
-| **SEP + Sindicato de Trabajadores de la Educación** | Designación y adscripción por scale_benchmarkfón; jornadas «oyendo el parecer del Sindicato» | Reglamento de Condiciones Generales de Trabajo del Personal de la SEP (marco laboral histórico); **incidencia en el horario semanal: no documentada públicamente** | [V20] (200), [V21] (200) |
-| **Personal escolar / aSc (donde se adopta)** | Sustituciones, reserva de salas y avisos | **aSc Suplencia / EduPage** (evidencia de producto comercial, no de adopción en secundarias públicas MX) | [V14] (200), [V12] (200), [V13] (200) |
+| **UNAM FI students** | Complete course-enrollment survey (to size offer); choose groups in their enrollment turn | Enrollment System via `ssa.ingenieria.unam.mx` / SIAE | [V3] (200), [V1] (200) |
+| **Academic Divisions · UNAM FI** | Program groups, adjust schedules "at any time," analyze no-seat cases to expand quotas or open groups, handle room/teacher clarifications | `ssa.ingenieria.unam.mx` (query), advisor directory; **authoring tool: not publicly documented** | [V1] (200), [V2] (200), [V3] (200) |
+| **Secretaría de Servicios Académicos / CAE · UNAM FI** | Publishes groups/schedules, assigned rooms, calendar, and guidelines; calculates enrollment number and turn | SSA portal, School Guide PDF; **grid authoring: not publicly documented** | [V3] (200), [V35] (200) |
+| **Secretaría de Servicios Escolares · UNAM FM** | Publishes group list with numeric `CUPO` by time block | PDF (`GrupoAsignHoraFecha.pdf`, 2017); **authoring: not publicly documented** | [V26] (200) |
+| **Coordination / Systems · UNAM FI Posgrado** | Publishes schedules with boolean quota indicator, room, and teacher | PDF (`Horarios.pdf`, 2026II); **authoring: not publicly documented** | [V27] (200) |
+| **Academic departments · IPN ESIQIE** | Define "occupancy" of learning units and labs | SAES + LABSYS (enrollment); call PDF; **internal authoring: not publicly documented** | [V7] (200), [V23] (200) |
+| **Departamento de Gestión Escolar · IPN ESIQIE** | Generates appointments by progress/GPA, validates load, and **may modify lab section** of same group | SAES + LABSYS, call PDF | [V7] (200), [V23] (200) |
+| **School Management · IPN CECyT 6 and 7** | Publishes group schedules for two shifts with room, teacher, TIT/AUX, and blocks | Period PDFs (`horarios-2026-1.pdf`, `grupo-completo-vespertino.pdf`) | [V24] (200), [V28] (200) |
+| **Servicios Escolares · UDG** | Publishes academic offer and teacher-schedule query by code and cycle | **SIIAU / SIIAU Escolar** (`siphora.pcodigo`); **who builds the grid: not publicly documented** | [V22] (200), [V25] (200) |
+| **Horario Coordination · UABC FIAD** | Publishes schedules by program and "Room schedules" | **aSc EduPage / aSc TimeTables** (`fiad.edupage.org/timetable/`), program PDFs | [V9] (200), [V10] (200) |
+| **Dirección / Secretaría Académica · UAEM Temascaltepec** | Publishes room schedule and teacher-hour balance | PDF (`HORARIO_DE_CLASES_2024_salones_1.pdf`); **authoring: not publicly documented** | [V8] (200) |
+| **Dirección de Educación Superior · BUAP** | Academic programming (only the portal linking the PDF was verified) | Portal `des.buap.mx`; PDF **not verifiable (504)** → **not publicly documented** | [V4] (200); PDF 504 in final section |
+| **Secretaries / Group Coordination · UNAM ENP 9** | Diagnostic-staggered pre-enrollment; balanced computerized assignment; prerequisites, languages, and electives | `escolaresp9.enp.unam.mx` + guide PDF; **internal generation rules: not publicly documented** | [V5] (200) |
+| **Technical Council · UNAM CCH** | Approves 2026-2027 school-cycle calendar | CCH Gazette PDF; **campus grid authoring: not publicly documented** | [V6] (200), [V29] (200) |
+| **CECyTE campuses (Guanajuato)** | Publish group schedules and campus map | Institutional Google Sites + Drive folders | [V19] (200) |
+| **Technical Training Project Head / Academic Coordination / Director · CONALEP Coyoacán** | Publish schedules by semester and shift with hours, teachers, and **vacancies** | Semester/shift PDFs | [V16] (200), [V17] (200) |
+| **School Services + Technical Training + Director · CONALEP Magdalena Contreras** | Assign **afternoon shift** to readmissions/campus changes; make shift changes subject to space | Special procedures calendar PDF (chain of preparation and authorization) | [V18] (200) |
+| **Shift Director · EPO 87 (Edomex)** | Sets morning and afternoon entry/exit times with different CCT codes | Public campus page | [V15] (200) |
+| **Principal · SEP middle school** | Highest authority; chairs School Technical Council; proposes appointments | Agreement 98; **tool: not publicly documented** | [V20] (200) |
+| **Vice principal per shift · SEP middle school** | **Formulates schedules for all school activities** and oversees school control | Agreement 98 art. 21 XII; **tool: not publicly documented** | [V20] (200) |
+| **Local class heads / Local academies · SEP middle school** | Technical-pedagogical coordination by area or subject; CTE members | Agreement 98 arts. 32, 39–43; **tool: not publicly documented** | [V20] (200) |
+| **SEP + Sindicato de Trabajadores de la Educación** | Appointment and assignment by seniority rules; workdays "after hearing the Union's opinion" | Reglamento de las Condiciones Generales de Trabajo del Personal de la SEP (historical labor framework); **impact on weekly timetable: not publicly documented** | [V20] (200), [V21] (200) |
+| **School staff / aSc (where adopted)** | Substitutions, room booking, and notices | **aSc Substitution / EduPage** (commercial product evidence, not evidence of adoption in Mexican public middle schools) | [V14] (200), [V12] (200), [V13] (200) |
 
 ---
 
-## Herramientas: evidencia pública vs. «no documentado públicamente»
+## Tools: public evidence vs. "not publicly documented"
 
-| Herramienta | Veredicto verificable | Fuente |
+| Tool | Verifiable verdict | Source |
 |---|---|---|
-| **aSc TimeTables / aSc EduPage** | **Sí hay evidencia institucional en México (nivel superior):** UABC FIAD enlaza `fiad.edupage.org/timetable/` con pie «Powered by aSc EduPage». También hay distribuidor mexicano y demostración de revendedor. **No se verificó uso en secundarias ni ENP/CONALEP.** | [V9], [V10], [V11], [V12], [V13], [V14] |
-| **SIIAU / SIIAU Escolar** | **Sí, como sistema de consulta pública** de oferta y «Horario del profesor» por código y ciclo en la UDG. **Su motor de programación interna: no documentado públicamente.** | [V22], [V25] |
-| **SAES + LABSYS** | **Sí, plataformas de inscripción** de ESIQIE (teoría y laboratorios compartidos). No son generadores de horarios. | [V7], [V23] |
-| **DEO (Control Escolar WEB, CECyTEM)** | **Solo fragmento indexado** (`DEO Rev. 587`); la URL devolvió 504 → **no verificado**. | 504 en sección final |
-| **Excel** | **No documentado públicamente como herramienta de autoría institucional.** Un revendedor mexicano de aSc lo usa como contraejemplo de mercado (*«Deja de hacer horarios en Excel»*) y otro documenta exportación a Excel. | [V12], [V13] |
-| **UNTIS** | **Sin evidencia de adopción en institución mexicana**; los resultados públicos corresponden a distribuidores de Chile/Latinoamérica. | búsqueda focalizada; sin fuente institucional MX |
-| **FET (Free Timetabling Software)** | **Sin evidencia de adopción en institución mexicana**; solo el proyecto de software libre (SourceForge / Microsoft Store). | búsqueda focalizada; sin fuente institucional MX |
-| **PDF / páginas web como artefacto de publicación** | **Sí, dominante en todas las fuentes verificadas**: UNAM FI/FM/Posgrado, IPN CECyT 6/7, UAEMEX, CONALEP, CCH Naucalpan, CECyTEG, EPO 87. | [V1], [V3], [V5], [V8], [V15]–[V19], [V24], [V26]–[V29] |
+| **aSc TimeTables / aSc EduPage** | **Institutional evidence exists in Mexico (higher education):** UABC FIAD links `fiad.edupage.org/timetable/` with footer "Powered by aSc EduPage". There is also a Mexican distributor and reseller demo. **No use verified in middle schools or ENP/CONALEP.** | [V9], [V10], [V11], [V12], [V13], [V14] |
+| **SIIAU / SIIAU Escolar** | **Yes, as a public query system** for academic offer and "Teacher schedule" by code and cycle at UDG. **Its internal scheduling engine: not publicly documented.** | [V22], [V25] |
+| **SAES + LABSYS** | **Yes, enrollment platforms** at ESIQIE (theory and shared labs). They are not timetable generators. | [V7], [V23] |
+| **DEO (Control Escolar WEB, CECyTEM)** | **Indexed snippet only** (`DEO Rev. 587`); URL returned 504 → **not verified**. | 504 in final section |
+| **Excel** | **Not publicly documented as an institutional authoring tool.** A Mexican aSc reseller uses it as a market counterexample (*"Stop making timetables in Excel"*) and another documents export to Excel. | [V12], [V13] |
+| **UNTIS** | **No evidence of adoption in a Mexican institution**; public results correspond to Chile/Latin America distributors. | focused search; no institutional MX source |
+| **FET (Free Timetabling Software)** | **No evidence of adoption in a Mexican institution**; only the free-software project (SourceForge / Microsoft Store). | focused search; no institutional MX source |
+| **PDF / web pages as publication artifact** | **Yes, dominant across verified sources**: UNAM FI/FM/Posgrado, IPN CECyT 6/7, UAEMEX, CONALEP, CCH Naucalpan, CECyTEG, EPO 87. | [V1], [V3], [V5], [V8], [V15]–[V19], [V24], [V26]–[V29] |
 
 ---
 
-## Fuentes no verificables (códigos HTTP)
+## Unverifiable sources (HTTP codes)
 
-Se intentaron abrir con `web_fetch` y **no se les extrajo contenido**; por eso **no se transcribe ningún fragmento de ellas** ni se usa para afirmar cifras o procesos.
+These URLs were attempted with `web_fetch` and **no content was extracted**; therefore **no fragments are transcribed from them** and they are not used to claim figures or processes.
 
-| URL exacta | HTTP | Motivo / alcance |
+| Exact URL | HTTP | Reason / scope |
 |---|---|---|
-| `https://des.buap.mx/sites/default/files/Programaci%C3%B3n%20Acad%C3%A9mica.pdf` | **504** | Timeout; no se pudo leer el documento de programación académica de BUAP |
+| `https://des.buap.mx/sites/default/files/Programaci%C3%B3n%20Acad%C3%A9mica.pdf` | **504** | Timeout; BUAP academic-programming document could not be read |
 | `https://secreacademica.cs.buap.mx/horarios/Primavera2025/PA_PRIMAVERA_2025_CUATRIMESTRAL.pdf` | **504** | Timeout |
-| `http://escolares.prepa2.unam.mx/AsuntosEscolares/doc/GUIA_REINSCRIPCION_2026-2027.pdf` | **504** | Timeout; no se cita su contenido, solo el resultado de búsqueda |
+| `http://escolares.prepa2.unam.mx/AsuntosEscolares/doc/GUIA_REINSCRIPCION_2026-2027.pdf` | **504** | Timeout; content not cited, only search result seen |
 | `http://enp3.unam.mx/paginaprincipal/reinscripcion.html` | **504** | Timeout |
-| `https://cecytem.edomex.gob.mx/reinscripcion` | **521** | Sitio no disponible; el fragmento de *Reinscripción* queda sin verificar |
-| `https://cecytem.mx/deo/gui/LogIn.jsp` | **504** | Timeout; no se confirma el contenido del sistema DEO |
-| `https://www.aefcm.gob.mx/convivencia/conoce_marco/archivos/acuerdo98.pdf` | **504** | Timeout (se usó la copia íntegra [V20]) |
+| `https://cecytem.edomex.gob.mx/reinscripcion` | **521** | Site unavailable; *Reinscripción* snippet remains unverified |
+| `https://cecytem.mx/deo/gui/LogIn.jsp` | **504** | Timeout; DEO system content not confirmed |
+| `https://www.aefcm.gob.mx/convivencia/conoce_marco/archivos/acuerdo98.pdf` | **504** | Timeout (full copy [V20] was used instead) |
 | `https://www.seg.gob.mx/unidad_de_transparencia/wp-content/uploads/sites/18/2025/04/Acuerdo-98-org-fun-Escs-Educacion-Secundaria.pdf` | **504** | Timeout |
 | `http://transparencia.setab.gob.mx/subsecretariadeeducacionbasica/Despacho/acuerdo98_sec_fed.pdf` | **504** | Timeout |
 | `https://sites.google.com/site/normatividadsep/acuerdo-98` | **504** | Timeout |
 | `https://www.coahuilatransparente.gob.mx/acuerdos/documentos_acuerdos/acuerdo98.pdf` | **504** | Timeout |
-| `https://dof.gob.mx/nota_detalle.php?codigo=5661846&fecha=19/08/2022` | **521** | No disponible; no se verifican las horas lectivas del Acuerdo 592 |
-| `https://educacionbasica.sep.gob.mx/wp-content/uploads/2023/01/Anexo-Secundaria-FINAL.pdf` | **504** | Timeout; no se cita la tabla de organización de jornada |
-| `https://educacionbasica.sep.gob.mx/segunda-sesion-ordinaria/` | **521** | No disponible |
-| `http://www.seiem.edu.mx/web/sites/seiem.gob.mx/pdf/CARGA%20HORARIA%20SECUNDARIA%202022%20PDF%20.pdf` | **504** | Timeout; no se transcribe carga horaria por asignatura |
-| `https://usicamm.sep.gob.mx/usicamm_dsk08/2026-2027/compilacion/EB/Acuerdo_PromocionHrsAdc_EB.pdf` | **504** | Timeout; no se verifican reglas vigentes de horas adicionales |
+| `https://dof.gob.mx/nota_detalle.php?codigo=5661846&fecha=19/08/2022` | **521** | Unavailable; Agreement 592 teaching hours not verified |
+| `https://educacionbasica.sep.gob.mx/wp-content/uploads/2023/01/Anexo-Secundaria-FINAL.pdf` | **504** | Timeout; workday-organization table not cited |
+| `https://educacionbasica.sep.gob.mx/segunda-sesion-ordinaria/` | **521** | Unavailable |
+| `http://www.seiem.edu.mx/web/sites/seiem.gob.mx/pdf/CARGA%20HORARIA%20SECUNDARIA%202022%20PDF%20.pdf` | **504** | Timeout; subject weekly-load table not transcribed |
+| `https://usicamm.sep.gob.mx/usicamm_dsk08/2026-2027/compilacion/EB/Acuerdo_PromocionHrsAdc_EB.pdf` | **504** | Timeout; current additional-hours rules not verified |
 | `https://www.gob.mx/cms/uploads/attachment/file/570784/Educacion_Secundaria.pdf` | **504** | Timeout |
-| `https://www.planeacion.sep.gob.mx/Doc/CalendarioEscolar/calendario_escolar_2026_2027.pdf` | **501** | Método no implementado por el servidor |
-| `http://transparencia.sepen.gob.mx/1/manuales/SEPEN_MANUAL_34_20170908.pdf` | **504** | Timeout; *Manual de Organización de la Escuela de Educación Secundaria* no leído |
+| `https://www.planeacion.sep.gob.mx/Doc/CalendarioEscolar/calendario_escolar_2026_2027.pdf` | **501** | Method not implemented by server |
+| `http://transparencia.sepen.gob.mx/1/manuales/SEPEN_MANUAL_34_20170908.pdf` | **504** | Timeout; *Manual de Organización de la Escuela de Educación Secundaria* not read |
 
-**Ya registradas como no verificables en [`docs/real-cases.md`](real-cases.md) y [`data/real/fuentes_capacidad.md`](../data/real/fuentes_capacidad.md)** (no reintentadas en esta sesión, se respetan sus códigos): ENP 8 Prepa 8 PDF (**504**), EPO 34 (**521**), EPO anexa a la Normal de Cuautitlán Izcalli (**521**), `consulta.siiau.udg.mx` (**504**), SIGED SEP (`escuelas.html`, `estadistica_educativa.html`, `sigedqa`: **521**), `webserver1.siiaa.siu.buap.mx` (**504**), fichas de disponibilidad de CONALEP (**403** y **404**), `principales_cifras_2024_2025.pdf` (**504**).
+**Already recorded as unverifiable in [`docs/real-cases.md`](real-cases.md) and [`data/real/fuentes_capacidad.md`](../data/real/fuentes_capacidad.md)** (not retried in this session, their codes are kept): ENP 8 Prepa 8 PDF (**504**), EPO 34 (**521**), EPO anexa a la Normal de Cuautitlán Izcalli (**521**), `consulta.siiau.udg.mx` (**504**), SIGED SEP (`escuelas.html`, `estadistica_educativa.html`, `sigedqa`: **521**), `webserver1.siiaa.siu.buap.mx` (**504**), CONALEP availability forms (**403** and **404**), `principales_cifras_2024_2025.pdf` (**504**).
 
 ---
 
-## Índice de fuentes verificadas (HTTP 200, contenido leído)
+## Verified-source index (HTTP 200, read content)
 
-**Leídas en esta investigación (22):**
+**Read in this investigation (22):**
 
-| ID | Documento | URL |
+| ID | Document | URL |
 |---|---|---|
 | [V1] | UNAM FI · SSA, *Horarios de Asignaturas* | `https://www.ssa.ingenieria.unam.mx/horarios.html` |
 | [V2] | UNAM FI · SSA, *Programación CTP intersemestral 2027-1* | `https://www.ssa.ingenieria.unam.mx/programacion_ctp.html` |
-| [V3] | UNAM FI · SSA, *Guía Escolar 2027-1* (actualización 4 sep 2026) | `https://escolar.ingenieria.unam.mx/_adicionales/escolar/Guia_2027-1%20(ACTUALIZACION%20POR%20ACUERDO%20DE%20CONSEJO%20TECNICO).pdf` |
-| [V4] | BUAP · DES, *Programación Académica* (portal que enlaza el PDF) | `https://des.buap.mx/?q=pdf/programaci%C3%B3n-acad%C3%A9mica` |
-| [V5] | UNAM · ENP 9 «Pedro de Alba», *Reinscripciones 2025-2026* | `https://www.prepa9.unam.mx/alumno/info/Reinscripcion2026.pdf` |
-| [V6] | UNAM · CCH, *Calendario escolar 2026-2027* (Gaceta) | `https://gaceta.cch.unam.mx/sites/default/files/2026-05/calendario-cch-2026-2027-gaceta.pdf` |
+| [V3] | UNAM FI · SSA, *Guía Escolar 2027-1* (updated 2026-09-04) | `https://escolar.ingenieria.unam.mx/_adicionales/escolar/Guia_2027-1%20(ACTUALIZACION%20POR%20ACUERDO%20DE%20CONSEJO%20TECNICO).pdf` |
+| [V4] | BUAP · DES, *Programación Académica* (portal linking PDF) | `https://des.buap.mx/?q=pdf/programaci%C3%B3n-acad%C3%A9mica` |
+| [V5] | UNAM · ENP 9 "Pedro de Alba", *Reinscripciones 2025-2026* | `https://www.prepa9.unam.mx/alumno/info/Reinscripcion2026.pdf` |
+| [V6] | UNAM · CCH, *Calendario escolar 2026-2027* (Gazette) | `https://gaceta.cch.unam.mx/sites/default/files/2026-05/calendario-cch-2026-2027-gaceta.pdf` |
 | [V7] | IPN · ESIQIE, *Convocatoria de reinscripciones 2026-2* | `https://www.ipn.mx/assets/files/esiqie/docs/inicio/banner/26-2/convocatoria-26-2.pdf` |
 | [V8] | UAEM · UAEM Temascaltepec, *Horario de clases 2024-A (salones)* | `https://cutemascaltepec.uaemex.mx/images/HORARIOS2024-A/HORARIO_DE_CLASES_2024_salones_1.pdf` |
 | [V9] | UABC · FIAD, *Horarios 2027-1* | `https://fiad.ens.uabc.mx/horarios/index.php` |
 | [V10] | UABC · FIAD, *Horarios de salones* (aSc EduPage) | `https://fiad.edupage.org/timetable/` |
-| [V11] | Distribuidor mexicano de aSc, *aSc TimeTables* | `https://software.com.mx/produto/asc-timetables/` |
-| [V12] | *aSc Horarios* (revendedor MX, mensaje contra Excel) | `https://aschorarios.com/` |
-| [V13] | aSc Applied Software Consultants, *Página principal (es)* | `https://www.asctimetables.com/timetables_es.html` |
-| [V14] | Demo del revendedor (`horariosmexico.edupage.org` → `aschorarios.edupage.org`) | `https://aschorarios.edupage.org/timetable/` |
+| [V11] | Mexican aSc distributor, *aSc TimeTables* | `https://software.com.mx/produto/asc-timetables/` |
+| [V12] | *aSc Horarios* (MX reseller, Excel-counterexample message) | `https://aschorarios.com/` |
+| [V13] | aSc Applied Software Consultants, *Home page (es)* | `https://www.asctimetables.com/timetables_es.html` |
+| [V14] | Reseller demo (`horariosmexico.edupage.org` → `aschorarios.edupage.org`) | `https://aschorarios.edupage.org/timetable/` |
 | [V15] | EPO No. 87 (Edomex), *Horarios de entrada y salida* | `https://epoem87.wixsite.com/prepa87/horarios-de-entrada-y-salida` |
 | [V16] | CONALEP CDMX · Coyoacán, *Horarios de clase 2026-2027* | `https://cdmx.conalep.edu.mx/coyoacan/horarios` |
 | [V17] | CONALEP CDMX · Coyoacán, *Horario 1.er semestre matutino 2027-1* | `https://cdmx.conalep.edu.mx/coyoacan/sites/default/files/2027-1/PRIMEROS/1-MAT.pdf` |
 | [V18] | CONALEP CDMX · Magdalena Contreras, *Calendario de trámites especiales 125-26* | `https://cdmx.conalep.edu.mx/magdacon/sites/default/files/2025-07/CALENDARIO%20TRAMITES%20ESPECIALES%2012526.pdf` |
-| [V19] | CECyTE Guanajuato, *Horario de clases* (por grupo + croquis) | `https://sites.google.com/cecyteg.edu.mx/horariodeclases/p%C3%A1gina-principal` |
-| [V20] | SEP, *Acuerdo número 98* (organización y funcionamiento de secundarias, DOF 1982) | `https://iebem.edu.mx/sites/iebem.edu.mx/files/ACUERDO%2098%20POR%20EL%20QUE%20SE%20ESTABLECE%20LA%20ORGANIZACION%20Y%20EL%20FUNCIONAMIENTO%20DE%20LAS%20ESCUELAS%20DE%20EDUCACION%20SECUNDARIA.pdf` |
-| [V21] | SEP, *Reglamento de las Condiciones Generales de Trabajo del Personal de la SEP* (marco laboral histórico) | `https://itsanjuan.edu.mx/images/Docentes/reglamento_docentes_itsjr.pdf` |
+| [V19] | CECyTE Guanajuato, *Horario de clases* (by group + campus map) | `https://sites.google.com/cecyteg.edu.mx/horariodeclases/p%C3%A1gina-principal` |
+| [V20] | SEP, *Acuerdo número 98* (organization and operation of secondary schools, DOF 1982) | `https://iebem.edu.mx/sites/iebem.edu.mx/files/ACUERDO%2098%20POR%20EL%20QUE%20SE%20ESTABLECE%20LA%20ORGANIZACION%20Y%20EL%20FUNCIONAMIENTO%20DE%20LAS%20ESCUELAS%20DE%20EDUCACION%20SECUNDARIA.pdf` |
+| [V21] | SEP, *Reglamento de las Condiciones Generales de Trabajo del Personal de la SEP* (historical labor framework) | `https://itsanjuan.edu.mx/images/Docentes/reglamento_docentes_itsjr.pdf` |
 | [V22] | UDG · SIIAU Escolar, *Horario del profesor* | `https://siiauescolar.siiau.udg.mx/wse/siphora.pcodigo` |
 
-**Ya verificadas en `real-cases.md` y `fuentes_capacidad.md` (13 adicionales, HTTP 200):**
+**Already verified in `real-cases.md` and `fuentes_capacidad.md` (13 additional, HTTP 200):**
 
-| ID | Documento | URL |
+| ID | Document | URL |
 |---|---|---|
 | [V23] | IPN · ESIQIE, *Convocatoria 2026-1* (CASOS F4) | `https://www.esiqie.ipn.mx/assets/files/esiqie/docs/inicio/banner/26-1/convocatoria-26-1.pdf` |
 | [V24] | IPN · CECyT 7, *Horarios grupales 2026-1* (CASOS F5) | `https://www.cecyt7.ipn.mx/assets/files/cecyt7/docs/estudiantes/horarios-guias/horarios-2026-1.pdf` |
@@ -320,12 +320,12 @@ Se intentaron abrir con `web_fetch` y **no se les extrajo contenido**; por eso *
 | [V30] | UNAM · DGDC, *Renta de espacios* (M2 F5) | `https://www.dgdc.unam.mx/assets/pdfs/renta-de-espacios.pdf` |
 | [V31] | UNAM · Facultad de Ciencias, *Auditorios y salas* (M2 F6) | `https://www.fciencias.unam.mx/vida-en-ciencias/instalaciones/cu/espacios/auditorios-y-salas` |
 | [V32] | IPN · Difusión Cultural, *Nuestros Espacios* (M2 F7) | `https://www.ipn.mx/cultura/espacios/` |
-| [V33] | SEP · DGB, *Anexo Instalaciones, Equipamiento y Material Didáctico* (RVOE 2025, plantilla vacía) (M2 F8) | `https://dgb.sep.gob.mx/storage/recursos/2025/01/FOvLdkK1Uv-Formato_Anexo_instalaciones_RVOE_2025.doc` |
+| [V33] | SEP · DGB, *Anexo Instalaciones, Equipamiento y Material Didáctico* (RVOE 2025, empty template) (M2 F8) | `https://dgb.sep.gob.mx/storage/recursos/2025/01/FOvLdkK1Uv-Formato_Anexo_instalaciones_RVOE_2025.doc` |
 | [V34] | UNAM · FI SSA, *Ubicación Salones y Laboratorios* (`Croquis_FI.pdf`) (M2 F9) | `https://www.ssa.ingenieria.unam.mx/rsc/salones/Croquis_FI.pdf` |
 | [V35] | UNAM · FI CAE, *CTP intersemestral 2027-1* (M2 F10) | `https://escolar.ingenieria.unam.mx/ctp/` |
 
 ---
 
-## Cierre
+## Closing
 
-En México el horario no nace de un algoritmo: nace de **una encuesta, una convocatoria, una cita de 60 minutos, una firma de autorización y un parche de último momento**. El Excel y los PDFs son apenas la superficie visible de un proceso donde la autoridad real está repartida entre divisiones, jefaturas, departamentos académicos, subdirectores y consejos técnicos. Nuestro modelo no reemplaza ese entramado; le ofrece algo que hoy falta casi en todas partes: **una puerta de validación que detecta los 30 conflictos antes de publicar y un frente de alternativas factibles para que el decisor elija con evidencia**. Hasta que un plantel comparta matrícula, aforo de aulas, disponibilidad docente y equipamiento de un mismo lugar, esa promesa se demuestra sobre datos sintéticos —y decirlo así, sin disfrazarlo, es parte del trabajo.
+In Mexico, a timetable is not born from an algorithm: it is born from **a survey, a call, a 60-minute appointment, an authorization signature, and a last-minute patch**. Excel and PDFs are only the visible surface of a process where real authority is distributed across divisions, project heads, academic departments, vice principals, and technical councils. Our model does not replace that structure; it offers something that is missing almost everywhere: **a validation gate that detects the 30 conflicts before publication and a feasible-alternatives front so the decision maker can choose with evidence**. Until a campus shares enrollment, room capacity, teacher availability, and equipment for the same place, that promise is demonstrated on synthetic data—and stating that plainly, without disguise, is part of the work.

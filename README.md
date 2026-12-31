@@ -1,61 +1,31 @@
 # No-Clash Schedules
 
-Build valid schedules for schools, hospitals, or exams, then choose from a **Pareto front** of trade-offs.
+Build valid schedules (school / hospital / exams) and choose a trade-off from a **Pareto front**.
 
-> **[🟢 Try the live demo](https://jabonsote.github.io/no-clash-schedules/)** — click a Pareto point, inspect the schedule, compare options, and pick a trade-off.
+**[🟢 Live demo](https://jabonsote.github.io/no-clash-schedules/)** — click a Pareto point, inspect the schedule, compare options.
 
 ## What it does
-- Builds a feasible timetable with **CP-SAT** (hard rules H01–H30: no clashes, capacity, availability, shifts, labs, accessibility, completeness).
-- Improves it with **LNS + NSGA-III/SMS-EMOA** and compares **MOEA/D** and **RVEA** under the same budget.
-- Shows multiple valid options (Pareto front) so a person can pick a trade-off (priorities or knee point), instead of one hidden "best" answer.
-- Includes a JSON kit (school / hospital shifts / exams) and shadow mode.
+- Builds a feasible timetable with **CP-SAT** (30 hard rules: no clashes, capacity, availability, shifts, labs, accessibility, completeness).
+- Improves it with **LNS + NSGA-III/SMS-EMOA** and compares **MOEA/D / RVEA** (same budget).
+- Shows multiple valid options so a person picks a trade-off (not one hidden “best”).
+- JSON kit + shadow mode.
 
 ## Real context
-- **Mexico (primary):** public cases from UNAM, IPN, CONALEP, CECyT (wave-based changes, short enrollment windows, unassigned slots like `VACANTE`, two-shift shared resources). See [`docs/real-cases.md`](docs/real-cases.md).
-- **Real data used:** 57 UNAM FI schedule rows (`data/real/unam_fi_horarios_2026_1_I.csv`) + 60 UNAM FM group-capacity rows (`data/real/unam_fm_cupo_grupos_2017.csv`) + source bridge (`data/real/mexico_bridge.json`). Public/anonymized. No single public source gives enrollment + room capacity + teacher availability + equipment for the same campus, so optimization runs on a **synthetic instance that simulates Mexican structure** (2 shifts, shared rooms/labs).
-- **Other countries:** university course timetabling (ITC) and nurse rostering (INRC) use the same pattern (hard constraints + optimization + human decision), with different local context.
+- Mexico public cases (UNAM/IPN/CONALEP/CECyT): schedule waves, short enrollment windows, unassigned slots (`VACANTE`), 2 shifts. See [`docs/real-cases.md`](docs/real-cases.md).
+- Real data (public/anonymized): 57 UNAM FI schedule rows + 60 UNAM FM group-capacity rows + [`data/real/mexico_bridge.json`](data/real/mexico_bridge.json). No single public source gives a complete campus dataset, so optimization uses a synthetic Mexican-structure instance.
 
-## Demo
-**[▶ Open the interactive demo (GitHub Pages)](https://jabonsote.github.io/no-clash-schedules/)** — explore the schedule, click Pareto points, compare options.
+## Evidence (synthetic, reproducible)
+- `data/results.json` (seed 42): baseline breaks hard rules; generated schedule passes all 30. One selected trade-off improves preference/room moves/load balance/room use/backup need but worsens student gaps — the Pareto front shows alternatives.
+- `data/benchmark_moea_31.json`: 31 runs/algorithm, same seed pool/budget, HV (2D). No clear winner (NSGA-III, SMS-EMOA, MOEA/D, RVEA) after Holm correction; medians overlap. One case/budget.
+- ML: LightGBM demand forecast beat last-value baseline on a time holdout; used only for capacity (not assignment).
 
-- Local interactive: `streamlit run noclash/app.py`
-- Static source: `site/index.html`
-
-![Pipeline](docs/pipeline.svg)
-
-![MOEA comparison](docs/moea-results.svg)
-
-## Quick start
+## Run
 ```bash
 pip install -r requirements.txt
-python3 -m noclash.pipeline      # build results
-streamlit run noclash/app.py     # open interactive demo
+python3 -m noclash.pipeline
+streamlit run noclash/app.py
 ```
-
-Run a kit example:
-```bash
-python3 -m noclash.kit noclash/kit/examples/school_template.json --out result.json
-```
-
-## Evidence (synthetic case, reproducible artifacts)
-- `data/results.json` (seed 42): baseline breaks hard rules; generated schedule passes all 30. In the selected solution, teacher preference, room changes, workload balance, room use, and backup-room need improve; student gaps get worse. The Pareto front shows other valid options.
-- `data/benchmark_moea_31.json`: 31 runs per algorithm, same starting point and budget, compared by HV (2D). No clear winner among NSGA-III, SMS-EMOA, MOEA/D, RVEA (results overlap; pairwise differences not significant after Holm correction). One synthetic case, one budget.
-- `data/seed_benchmark.json`: 10/10 seeds produce a valid schedule.
-- ML (`data/results.json`): demand forecast (LightGBM) beat the naive last-value baseline on a time holdout, so it is used only to set group capacity. It does not assign schedules.
-
-## How to review / use
-1. Run `streamlit run noclash/app.py`.
-2. Upload a JSON (or use `noclash/kit/examples/school_template.json`), run, and check rule violations.
-3. Click a point on the Pareto front to inspect that schedule; compare two options.
-4. Change priorities (decision maker) and export (JSON/CSV/ICS/HTML). Shadow mode tests changes without replacing the base schedule.
+Kit example: `python3 -m noclash.kit noclash/kit/examples/school_template.json --out result.json`
 
 ## Limits
-- Optimization case is synthetic (Mexican structure). Real public data is evidence only; no single public source gives one complete campus dataset.
-- MOEA comparison is on one synthetic case/budget (HV 2D, same reference/seed pool). No general winner claim.
-
-## Quality
-```bash
-python3 -m pytest -q
-python3 -m ruff check .
-```
-
+Synthetic optimization case. Real public data is fragmented evidence only. MOEA result is not a general winner claim.

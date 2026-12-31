@@ -307,7 +307,7 @@ def _recomendacion(
         + " ".join(brecha[i] for i in (1, 3, 4, 6))
     )
     partes.append(
-        "Conclusión clara: aquí no se inventa día, salón, aforo, matrícula ni "
+        "Conclusion: no day, room, capacity, enrollment, "
         "disponibilidad. Para que `optimizer.optimize()` trabaje con datos reales, "
         "un solo plantel debe entregar identificadores coherentes, matrícula real, "
         "aforo y equipamiento por aula de docencia y disponibilidad docente."

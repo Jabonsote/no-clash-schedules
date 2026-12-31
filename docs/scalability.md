@@ -1,105 +1,98 @@
-# Escalabilidad y límites clears
+# Scalability and clear limits
 
 ## Note
 
-Esta medición **replica planteles independientes sin acoplamiento entre ellos**. Sirve
-para observar cómo crecen el tamaño del modelo y el tiempo de cómputo al sumar
-unidades completas, pero **NO simula un plantel único gigante**, ni traslados entre
-sedes, ni docentes o aulas compartidas, ni contención de recursos entre planteles.
-Cualquier conclusión sobre "scale_benchmarkbilidad" queda acotada a ese experimento.
+This measurement **replicates independent campuses with no coupling between them**. It
+shows how model size and compute time grow when adding complete units, but it **does
+NOT simulate a single giant campus**, cross-campus travel, shared teachers or rooms, or
+resource contention between campuses. Any “scalability” conclusion is bounded to this
+experiment.
 
-## Método
+## Method
 
-- Instancia base: `generator.generate_instance(42)` (26 grupos, 61 sesiones, 11 aulas,
-  14 docentes, 220 alumnos, 15 cursos, 5 eventos, 140 registros históricos).
+- Base instance: `generator.generate_instance(42)` (26 groups, 61 sessions, 11 rooms,
+  14 teachers, 220 students, 15 courses, 5 events, 140 historical records).
 - `scale_benchmark.instancia_scale_benchmarkda(factor, seed=42)`:
-  - Para `factor == 1.0` devuelve la instancia base sin modificaciones.
-  - Para `factor > 1` construye `planteles = ceil(factor)` copias disjuntas con IDs
-    prefijados `P1-`, `P2-`, ... en `rooms`, `professors`, `courses`, `groups`,
-    `students`, `events`, `historical` y `baseline`; `SessionSpec.id` y
-    `Course.prerequisites` se remapean al mismo plantel.
-  - Fracción de grupos por plantel `j`: `min(1.0, factor - (j - 1))`; el recorte es
-    determinism (primeros `round(26 * fracción)` grupos ordenados por ID). Así,
-    `factor = 1.5` da P1=26 y P2=13 grupos (39 en total) y `factor = 2.0` da
-    P1=26 y P2=26 (52 en total).
-  - Los recursos (aulas, docentes, alumnos, cursos, eventos) de cada plantel se
-    replican completos y **nunca se comparten**; los eventos por grupo y el histórico
-    se acotan a los grupos conservados en ese plantel.
-  - Todo es serializable con `io.save_instance` / `io.load_instance` (round-trip exacto).
+  - For `factor == 1.0` returns the base instance unchanged.
+  - For `factor > 1` builds `planteles = ceil(factor)` disjoint copies with IDs
+    prefixed `P1-`, `P2-`, ... in `rooms`, `professors`, `courses`, `groups`,
+    `students`, `events`, `historical`, and `baseline`; `SessionSpec.id` and
+    `Course.prerequisites` are remapped to the same campus.
+  - Group fraction per campus `j`: `min(1.0, factor - (j - 1))`; trimming is
+    deterministic (first `round(26 * fraction)` groups ordered by ID). Thus,
+    `factor = 1.5` gives P1=26 and P2=13 groups (39 total) and `factor = 2.0` gives
+    P1=26 and P2=26 (52 total).
+  - Resources (rooms, teachers, students, courses, events) of each campus are fully
+    replicated and **never shared**; group events and history are limited to retained
+    groups in that campus.
+  - Everything is serializable with `io.save_instance` / `io.load_instance` (exact round-trip).
 - `scale_benchmark.benchmark_scale_benchmark(factores=(1.0, 1.5, 2.0), seed=42, time_limit=30.0)`:
-  ejecuta `optimizer.optimize` con la misma semilla y el mismo presupuesto por factor,
-  **sin pronóstico de demanda** (para comparar el mismo problema subyacente), y valida
-  la mejor solución del frente con `validator.validate()`.
-- La nota de cada `EscalaRun` incluye esta limitación y los contadores reales de
-  CP-SAT, LNS y NSGA-III/SMS-EMOA. No se interpolan ni inventan cifras.
+  runs `optimizer.optimize` with the same seed and same budget per factor,
+  **without demand forecasting** (to compare the same underlying problem), and validates
+  the best front solution with `validator.validate()`.
+- Each `EscalaRun` note includes this limitation and real CP-SAT, LNS, and NSGA-II
+  counters. No figures are interpolated or invented.
 
-## Resultados reales
+## Real results
 
-Leídos de `data/benchmark_scale_benchmark.json` (fecha UTC `2026-12-28T07:21:01+00:00`,
+Read from `data/benchmark_scale_benchmark.json` (UTC date `2026-12-28T07:21:01+00:00`,
 Python 3.12.2, OR-Tools 9.15.6755, NumPy 2.4.6, pymoo 0.6.1.6, Linux x86_64,
-semilla 42, `time_limit=30.0` por factor):
+seed 42, `time_limit=30.0` per factor):
 
-| Factor | Planteles | Grupos | Sesiones | Factible | Frente | Tiempo (s) | Violaciones mejor | Estado | LNS | NSGA-III/SMS-EMOA | Evaluaciones |
+| Factor | Campuses | Groups | Sessions | Feasible | Front | Time (s) | Best violations | Status | LNS | NSGA-II | Evaluations |
 |---:|---:|---:|---:|:---:|---:|---:|---:|:---|---:|---:|---:|
-| 1.0 | 1 | 26 | 61 | sí | 56 | 30.266 | 0 | `FEASIBLE` | 124 | 6 | 221 |
+| 1.0 | 1 | 26 | 61 | yes | 56 | 30.266 | 0 | `FEASIBLE` | 124 | 6 | 221 |
 | 1.5 | 2 | 39 | 93 | **no** | 0 | 27.593 | -1 (*) | `SIN_FACTIBLE/BASELINE_REPAIR` (`CP-SAT=BASELINE_REPAIR`) | 0 | 0 | 0 |
-| 2.0 | 2 | 52 | 122 | sí | 5 | 31.466 | 0 | `FEASIBLE` | 3 | 1 | 20 |
+| 2.0 | 2 | 52 | 122 | yes | 5 | 31.466 | 0 | `FEASIBLE` | 3 | 1 | 20 |
 
-(*) `-1` es el centinela de "sin solución que validar"; no significa una solución
-con 1 violación. Tiempo total de las tres corridas: 89.325 s. Las dos soluciones
-encontradas pasaron `validate()` con **0 violaciones** de las 30 reglas duras.
+(*) `-1` is the sentinel for “no solution to validate”; it does not mean a solution
+with 1 violation. Total time for the three runs: 89.325 s. Both found solutions passed
+`validate()` with **0 violations** across the 30 hard rules.
 
-## Qué cuello aparece
+## Where the bottleneck appears
 
-1. **CP-SAT para la semilla factible (cuello crítico y no monotónico).**
-   `optimize()` reserva hasta `min(0.7 * time_limit, 20.0)` s para
-   `build_cpsat_feasible`. El modelo incluye una función objetivo suave de costos de
-   posición, por lo que el solver puede dedicar el presupuesto a mejorar esa solución
-   en lugar de certificar saturación; `_solve_model` descarta estados `UNKNOWN`.
-   En esta corrida el factor 1.5 no alcanzó semilla factible dentro del presupuesto
-   pese a que `build_cpsat_feasible(instancia_scale_benchmarkda(1.5), seed=42, time_limit=30.0)`
-   sí devolvió una solución válida en 14.7 s en una prueba de diagnóstico: la
-   instancia no es infactible, **el límite de reloj de la fase de semilla sí lo es**.
-   En otra ejecución con idéntica semilla, factores y presupuesto, los tres factores
-   fueron factibles con frentes de 70, 8 y 1 soluciones (tiempos 29.806, 30.994 y
-   31.089 s). Esa variabilidad se reporta para no presentar una sola corrida como
-   garantía de scale_benchmarkbilidad.
-2. **LNS / NSGA-III/SMS-EMOA quedan sin presupuesto.** Cuando CP-SAT consume el presupuesto,
-   el número de evaluaciones cae (221 en factor 1.0 frente a 20 en factor 2.0), las
-   mejoras LNS de 124 a 3 y el frente de Pareto de 56 a 5 soluciones. El cuello
-   observable al crecer no es la factibilidad de la instancia, sino la **profundidad
-   de la exploración multiobjetivo** bajo un presupuesto fijo: queda menos tiempo para
-   proponer y validar vecindarios tras la fase CP-SAT.
-3. **Validador.** `validate()` se invoca en cada evaluación candidata y recorre las
-   30 reglas duras (varias con comparación por pares de reuniones). No se aisló su
-   tiempo con un cronómetro separado, por lo que **no se afirma** que sea el cuello
-   dominante; sí se mide que las 30 reglas se verifican por completo en la mejor
-   solución de cada corrida.
+1. **CP-SAT for the feasible seed (critical, non-monotonic bottleneck).**
+   `optimize()` reserves up to `min(0.7 * time_limit, 20.0)` s for
+   `build_cpsat_feasible`. The model includes a soft position-cost objective, so the
+   solver may spend budget improving that solution instead of certifying saturation;
+   `_solve_model` discards `UNKNOWN` states. In this run factor 1.5 did not reach a
+   feasible seed within budget even though `build_cpsat_feasible(instancia_scale_benchmarkda(1.5), seed=42, time_limit=30.0)`
+   did return a valid solution in 14.7 s in a diagnostic test: the instance is not
+   infeasible, **the seed-phase time limit is**. In another run with identical seed,
+   factors, and budget, all three factors were feasible with fronts of 70, 8, and 1
+   solutions (times 29.806, 30.994, and 31.089 s). That variability is reported to avoid
+   presenting one run as a scalability guarantee.
+2. **LNS / NSGA-II run out of budget.** When CP-SAT consumes the budget, evaluation
+   count drops (221 at factor 1.0 vs. 20 at factor 2.0), LNS improvements from 124 to 3,
+   and the Pareto front from 56 to 5 solutions. The observable bottleneck as size grows
+   is not instance feasibility but **multi-objective exploration depth** under a fixed
+   budget: less time remains to propose and validate neighborhoods after the CP-SAT phase.
+3. **Validator.** `validate()` is invoked on every candidate evaluation and traverses
+   all 30 hard rules (several with pairwise meeting comparison). Its time was not
+   isolated with a separate timer, so it is **not claimed** to be the dominant bottleneck;
+   it is measured that all 30 rules are fully checked on the best solution of each run.
 
-## Cuándo conviene descomponer
+## When to decompose
 
-- **Por plantel:** conviene cuando las sedes no comparten docentes, aulas ni alumnos
-  (exactamente el supuesto de este experimento). La descomposición es *exacta*:
-  resolver cada plantel por separado (incluso en paralelo) produce la misma calidad
-  que resolver la unión, con subsistemas pequeños y frente propio por sede. No es
-  válida si hay docentes que viajan entre sedes o aulas compartidas; ahí harían falta
-  restricciones de acoplamiento que este modelo **no implementa**.
-- **Por turno (M/V):** puede ayudar a acortar el modelo cuando el cuello es CP-SAT,
-  pero es **aproximada**: la regla H12 (buffer entre turnos en la misma sala) y la
-  carga semanal docente (H09) acoplan matutino y vespertino, así que requiere un
-  paso de reconciliación o relajación explícita. No se midió en este benchmark.
+- **By campus:** useful when sites do not share teachers, rooms, or students (exactly
+  this experiment's assumption). Decomposition is *exact*: solving each campus separately
+  (even in parallel) yields the same quality as solving the union, with smaller
+  subsystems and a per-site front. It is not valid when teachers travel between sites or
+  rooms are shared; that would require coupling constraints this model **does not implement**.
+- **By shift (M/V):** can help shrink the model when CP-SAT is the bottleneck, but it is
+  **approximate**: rule H12 (buffer between shifts in the same room) and weekly teacher
+  load (H09) couple morning and afternoon, so an explicit reconciliation or relaxation
+  step is required. Not measured in this benchmark.
 
-## Límites de la medición
+## Measurement limits
 
-- Datos 100 % sintéticos y reproducibles; ningún dato institucional real.
-- Sólo se midieron factores 1.0, 1.5 y 2.0 (hasta 2 planteles y 122 sesiones),
-  una sola semilla y un solo juego de hardware. No se infiere complejidad asintótica
-  ni comportamiento a 10 o 100 planteles.
-- Los tiempos dependen del reloj de pared y de la carga de la máquina; CP-SAT con
-  `num_workers=1` y límites temporales puede dar resultados distintos entre ejecuciones
-  aunque la semilla sea la misma. Para reproducir la tabla, usa
-  `python3 -m noclash.scale_benchmark` y lee el JSON generado.
-- No se incluye el pronóstico de demanda (`demand_ml`) en el benchmark, ni
-  contingencys, ni interacción entre sedes. Por tanto, estos números **no**
-  respaldan afirmaciones sobre un plantel único de gran tamaño ni sobre traslados
-  entre sedes.
+- 100% synthetic and reproducible data; no real institutional data.
+- Only factors 1.0, 1.5, and 2.0 were measured (up to 2 campuses and 122 sessions),
+  one seed and one hardware setup. No asymptotic complexity or behavior at 10 or 100
+  campuses is inferred.
+- Times depend on wall clock and machine load; CP-SAT with `num_workers=1` and time
+  limits can give different results across runs even with the same seed. To reproduce the
+  table, use `python3 -m noclash.scale_benchmark` and read the generated JSON.
+- Demand forecasting (`demand_ml`), contingencies, and cross-campus interaction are not
+  included in the benchmark. Therefore these numbers **do not** support claims about a
+  single large campus or cross-campus travel.

@@ -1,204 +1,194 @@
-# Comparación de MOEAs en pymoo (Nivel 5 · M1)
+# MOEA comparison in pymoo (Level 5 · M1)
 
-Este documento reporta una comparación **real** de cuatro algoritmos multiobjetivo de
-`pymoo` 0.6.1 sobre el dominio de horarios escolares: **NSGA-III/SMS-EMOA**, **NSGA-III/SMS-EMOAI**,
-**RVEA** y **MOEA/D**. No hay algoritmos simulados ni cifras interpoladas: las
-siguientes tablas reproducen exactamente `data/benchmark_moea.json`, generado con
+This document reports a **real** comparison of four multi-objective algorithms from
+`pymoo` 0.6.1 on the school timetabling domain: **NSGA-II**, **NSGA-III**,
+**RVEA**, and **MOEA/D**. No simulated algorithms and no interpolated figures: the
+tables below reproduce exactly `data/benchmark_moea.json`, generated with
 `python3 -m noclash.moea_benchmark`.
 
-## 1. Diseño experimental (común a los cuatro)
+## 1. Experimental design (common to all four)
 
-- **Instancia**: `generate_instance(seed=42)` — una sola preparatoria sintética de dos
- turnos (5 días × 8 bloques lectivos, 61 sesiones, 24 grupos, 14 docentes, 11 aulas),
- sin datos personales.
-- **Seis objetivos a minimizar** (`OBJECTIVE_NAMES` y `objective_vector` de
- `objectives.py`): `huecos_alumno`, `preferencias_docente`, `traslados`,
- `equidad_carga`, `eficiencia_salas`, `fragilidad`, todos normalizados a `[0, 1]`
- con cotas fijas de la instancia.
-- **Semilla común ya factible**: 9 horarios generados con
- `build_cpsat_feasible(seed=42)` + un LNS breve de 12 iteraciones (10 mejoras),
- cacheados en `POOL_SEMILLA_42` para `seed=42` y **revalidados con `validate()`
- en cada corrida** (0 violaciones). Para otras semillas el pool se calcula en vivo
- con CP-SAT + LNS. Los 9 individuos se entregan **idénticos** a los cuatro MOEAs
- (misma matriz de genes inicial). El cacheo elimina la dependencia del reloj de
- CP-SAT y de `PYTHONHASHSEED` en la semilla, haciendo reproducibles todas las
- métricas salvo `runtime_s`.
-- **Representación entera**: un gen entero por sesión, índice en `ctx.domains[sid]`,
- que es la lista enumerada de posiciones válidas `(day, block, room)`. El
- decodificador traduce cada gen a `(day, block, room)` y construye los `Meeting`.
-- **Operadores comunes**: `pop_size=21`, `UniformCrossover(prob=0.75)`, mutación
- entera elemento a elemento (`prob=0.85`, `prob_var=0.10`), semilla `42` en pymoo.
-- **Reparación y validación**: si un individuo decodificado viola restricciones, se
- repara acotadamente revirtiendo genes hacia la semilla factible más cercana hasta
- que `validate()` devuelve 0 violaciones (≤ 8 validaciones internas). Si la
- reparación falla, pymoo recibe un vector de penalización **solo como guía
- transitoria**; ese individuo nunca entra al frente. Cada solución del frente se
- revalida explícitamente con `validate()` antes de reportarla.
-- **Presupuesto igual**: 120 evaluaciones por algoritmo (9 de la semilla común +
- 111 del MOEA); el corte se produce al agotar el presupuesto o el límite de
- tiempo (`time_limit=30.0 s` para el benchmark completo).
+- **Instance**: `generate_instance(seed=42)` — one synthetic two-shift school
+  (5 days × 8 teaching blocks, 61 sessions, 24 groups, 14 teachers, 11 rooms),
+  no personal data.
+- **Six minimization objectives** (`OBJECTIVE_NAMES` and `objective_vector` from
+  `objectives.py`): `huecos_alumno`, `preferencias_docente`, `traslados`,
+  `equidad_carga`, `eficiencia_salas`, `fragilidad`, all normalized to `[0, 1]`
+  with fixed instance bounds.
+- **Common already-feasible seed**: 9 schedules generated with
+  `build_cpsat_feasible(seed=42)` + a short 12-iteration LNS (10 improvements),
+  cached in `POOL_SEMILLA_42` for `seed=42` and **revalidated with `validate()`
+  in each run** (0 violations). For other seeds the pool is computed live with
+  CP-SAT + LNS. The same 9 individuals are passed **identically** to all four
+  MOEAs (same initial gene matrix). Caching removes CP-SAT clock and
+  `PYTHONHASHSEED` dependence in the seed, making all metrics reproducible except
+  `runtime_s`.
+- **Integer representation**: one integer gene per session, index into
+  `ctx.domains[sid]`, the enumerated list of valid `(day, block, room)` positions.
+  The decoder maps each gene to `(day, block, room)` and builds `Meeting` objects.
+- **Common operators**: `pop_size=21`, `UniformCrossover(prob=0.75)`,
+  element-wise integer mutation (`prob=0.85`, `prob_var=0.10`), pymoo seed `42`.
+- **Repair and validation**: if a decoded individual violates constraints, it is
+  repaired by boundedly reverting genes toward the nearest feasible seed until
+  `validate()` returns 0 violations (≤ 8 internal validations). If repair fails,
+  pymoo receives a penalty vector **only as a transient guide**; that individual
+  never enters the front. Every front solution is explicitly revalidated with
+  `validate()` before reporting.
+- **Equal budget**: 120 evaluations per algorithm (9 from common seed + 111 from
+  MOEA); stop occurs when budget or time limit is exhausted (`time_limit=30.0 s`
+  for the full benchmark).
 
-### Parametrización exacta de cada algoritmo
+### Exact per-algorithm configuration
 
-| Algoritmo | Clase pymoo | Configuración relevante |
+| Algorithm | pymoo class | Relevant configuration |
 |---|---|---|
-| NSGA-III/SMS-EMOA | `pymoo.algorithms.moo.nsga2.NSGA2` | `pop_size=21`, sin referencias; supervivencia `RankAndCrowding` sobre los 6 objetivos (frente no dominado + distancia de hacinamiento 6D), `eliminate_duplicates=True`. |
-| NSGA-III/SMS-EMOAI | `pymoo.algorithms.moo.nsga3.NSGA3` | `ref_dirs=get_reference_directions("das-dennis", 6, n_partitions=2)` → 21 direcciones 6D, `pop_size=21` (igual a `len(ref_dirs)`), `ReferenceDirectionSurvival`, `eliminate_duplicates=True`. |
-| RVEA | `pymoo.algorithms.moo.rvea.RVEA` | Las mismas 21 direcciones Das-Dennis 6D, `pop_size=21`, `alpha=2.0`, `adapt_freq=0.1`, `APDSurvival` (adaptación angular de referencias), `eliminate_duplicates=True`. |
-| MOEA/D | `pymoo.algorithms.moo.moead.MOEAD` | Las mismas 21 direcciones, `pop_size=21`, `decomposition=PBI(theta=5.0)` (por defecto en pymoo para >2 objetivos), `n_neighbors=7`, `prob_neighbor_mating=0.9`. |
+| NSGA-II | `pymoo.algorithms.moo.nsga2.NSGA2` | `pop_size=21`, no references; `RankAndCrowding` survival over 6 objectives (non-dominated front + 6D crowding distance), `eliminate_duplicates=True`. |
+| NSGA-III | `pymoo.algorithms.moo.nsga3.NSGA3` | `ref_dirs=get_reference_directions("das-dennis", 6, n_partitions=2)` → 21 6D directions, `pop_size=21` (equal to `len(ref_dirs)`), `ReferenceDirectionSurvival`, `eliminate_duplicates=True`. |
+| RVEA | `pymoo.algorithms.moo.rvea.RVEA` | Same 21 Das-Dennis 6D directions, `pop_size=21`, `alpha=2.0`, `adapt_freq=0.1`, `APDSurvival` (angular reference adaptation), `eliminate_duplicates=True`. |
+| MOEA/D | `pymoo.algorithms.moo.moead.MOEAD` | Same 21 directions, `pop_size=21`, `decomposition=PBI(theta=5.0)` (pymoo default for >2 objectives), `n_neighbors=7`, `prob_neighbor_mating=0.9`. |
 
-Métricas: `front_size` = número de vectores de objetivos **únicos y no dominados**
-entre todos los factibles evaluados (usando `optimizer.dominates` y
-`optimizer.pareto_front`); `hv_2d` = `optimizer.hypervolume_2d` sobre el par fijo
-`('eficiencia_salas', 'fragilidad')` con punto de referencia `(1.1, 1.1)`;
-`spacing` = desviación estándar de la distancia de cada punto a su vecino más
-cercano en 6D (`optimizer._spacing`); `改进_lns` = mejoras LNS de la semilla
-compartida (10 en esta corrida).
+Metrics: `front_size` = number of **unique non-dominated** objective vectors among
+all evaluated feasible solutions (using `optimizer.dominates` and
+`optimizer.pareto_front`); `hv_2d` = `optimizer.hypervolume_2d` over the fixed pair
+`('eficiencia_salas', 'fragilidad')` with reference point `(1.1, 1.1)`;
+`spacing` = standard deviation of each point's distance to its nearest neighbor in
+6D (`optimizer._spacing`); `mejoras_lns` = LNS improvements of the shared seed (10 in
+this run).
 
-`hv_6d` se reporta deliberadamente como `None`: no hay un punto de referencia 6D
-acordado para este dominio y el cálculo exacto de hipervolumen en 6D es costoso y
-sensible a esa elección; inventarlo daría una comparación engañosa.
+`hv_6d` is intentionally reported as `None`: there is no agreed 6D reference point for
+this domain and exact 6D hypervolume is costly and sensitive to that choice;
+inventing it would produce a misleading comparison.
 
-## 2. Prueba estadística (31 ejecuciones) y frente consolidado
+## 2. Statistical test (31 runs) and consolidated front
 
-Una corrida no basta: puede ganar por suerte. Ejecutamos **31 repeticiones independientes por algoritmo** (124 corridas) con el mismo pool factible validado y presupuesto 120; solo cambia la semilla del MOEA (1..31). Reportamos mediana/IQR/min/max y construimos un **frente consolidado** (unión de frentes, filtrado por no dominancia).
+One run is not enough: it can win by luck. We ran **31 independent repetitions per algorithm** (124 runs) with the same validated feasible pool and 120 budget; only the MOEA seed changes (1..31). We report median/IQR/min/max and build a **consolidated front** (union of fronts, filtered by non-dominance).
 
-- Comando: `python3 -m noclash.moea_estadistico`
-- Salidas: `data/benchmark_moea_31.json`, `data/benchmark_moea_31_corridas.csv`, `data/benchmark_moea_31_frente_consolidado.csv`
+- Command: `python3 -m noclash.moea_estadistico`
+- Outputs: `data/benchmark_moea_31.json`, `data/benchmark_moea_31_corridas.csv`, `data/benchmark_moea_31_frente_consolidado.csv`
 
-**Resultado real (31/algoritmo, 124 corridas, todas válidas):**
+**Real result (31/algorithm, 124 runs, all valid):**
 
-| Algoritmo | HV mediana | HV IQR [q1, q3] | HV min–max | Spacing mediana | Frente mediano |
+| Algorithm | HV median | HV IQR [q1, q3] | HV min–max | Spacing median | Median front size |
 |---|---:|---:|---:|---:|---:|
-| NSGA-III/SMS-EMOA | 0.530573 | [0.530572, 0.530589] | 0.530572–0.530637 | 0.003503 | 8 |
-| NSGA-III/SMS-EMOAI | 0.530573 | [0.530572, 0.530590] | 0.530572–0.531156 | 0.003423 | 8 |
+| NSGA-II | 0.530573 | [0.530572, 0.530589] | 0.530572–0.530637 | 0.003503 | 8 |
+| NSGA-III | 0.530573 | [0.530572, 0.530590] | 0.530572–0.531156 | 0.003423 | 8 |
 | RVEA | 0.530600 | [0.530573, 0.530962] | 0.530572–0.531156 | 0.003412 | 9 |
 | MOEA/D | 0.530572 | [0.530572, 0.530578] | 0.530572–0.530612 | 0.003423 | 7 |
 
-**Frente consolidado no dominado:** 94 soluciones (unión de 124 corridas, filtrado por dominancia), HV_2D = 0.534738 (ref 1.1, 1.1).
+**Consolidated non-dominated front:** 94 solutions (union of 124 runs, dominance-filtered), HV_2D = 0.534738 (ref 1.1, 1.1).
 
-**Lectura cleara:** las medianas y los IQR se traslapan → **no hay ganador claro**. RVEA muestra una cola superior leve (max 0.531156) y frente mediano mayor, pero con esta instancia/presupuesto no alcanza para declararlo superior. El consolidado sí mejora el HV frente a corridas individuales porque reúne soluciones no dominadas de varias corridas. Limitación: una sola instancia sintética, HV en 2D.
+**Clear reading:** medians and IQRs overlap → **no clear winner**. RVEA shows a slight upper tail (max 0.531156) and larger median front, but with this instance/budget it is not enough to declare it superior. The consolidated front does improve HV over individual runs because it gathers non-dominated solutions from multiple runs. Limitation: one synthetic instance, 2D HV.
 
-## 3. Resultados reales (1 corrida comparativa)
+## 3. Real results (1 comparative run)
 
-Ejecución `seed=42, budget=120, time_limit=30.0`, pymoo `0.6.1.6`, OR-Tools
-`9.15.6755`, fecha UTC `2026-12-29T06:45:37+00:00`, tiempo total `11.580 s`,
-semilla común de **9 horarios factibles** (`10` mejoras LNS).
+Run `seed=42, budget=120, time_limit=30.0`, pymoo `0.6.1.6`, OR-Tools `9.15.6755`,
+UTC date `2026-12-29T06:45:37+00:00`, total time `11.580 s`, common seed of **9 feasible
+schedules** (`10` LNS improvements).
 
-| Algoritmo | Evaluaciones | `front_size` | `hv_2d` | `spacing` | `todas_validas` | `violaciones_max` | `runtime_s` |
+| Algorithm | Evaluations | `front_size` | `hv_2d` | `spacing` | `all_valid` | `max_violations` | `runtime_s` |
 |---|---:|---:|---:|---:|:---:|---:|---:|
-| NSGA-III/SMS-EMOA | 120 | 8 | **0.530573** | 0.004168 | True | 0 | 2.925 |
-| NSGA-III/SMS-EMOAI | 120 | 6 | 0.530573 | 0.003352 | True | 0 | 2.912 |
+| NSGA-II | 120 | 8 | **0.530573** | 0.004168 | True | 0 | 2.925 |
+| NSGA-III | 120 | 6 | 0.530573 | 0.003352 | True | 0 | 2.912 |
 | RVEA | 120 | 8 | 0.530572 | **0.001031** | True | 0 | 2.854 |
 | MOEA/D | 120 | 5 | 0.530573 | 0.003582 | True | 0 | 2.674 |
 
-Los cuatro agotaron exactamente el presupuesto (120 evaluaciones), produjeron un
-frente no vacío con **0 violaciones** en las 30 reglas duras y tardaron entre 2.6 y
-2.9 s cada uno. Con la semilla cacheada las métricas son reproducibles entre
-procesos y valores distintos de `PYTHONHASHSEED`; solo `runtime_s` varía (los
-tiempos de esta tabla corresponden a la ejecución exportada en el JSON).
+All four exhausted the exact budget (120 evaluations), produced a non-empty front with
+**0 violations** across the 30 hard rules, and took between 2.6 and 2.9 s each. With
+the cached seed, metrics are reproducible across processes and different
+`PYTHONHASHSEED` values; only `runtime_s` varies (times in this table correspond to the
+exported JSON run).
 
-## 4. Análisis clearo
+## 4. Clear analysis
 
-**No hay un ganador claro a 120 evaluaciones.** Los cuatro empatan en `hv_2d`
-hasta la sexta cifra decimal (0.530572–0.530573; `resumen.mejor_algoritmo_hv_2d`
-marca NSGA-III/SMS-EMOA por desempate de `max`, no por una ventaja real), mientras que
-`front_size` varía de 5 a 8 y `spacing` de `0.001031` a `0.004168`. En este
-presupuesto tan corto, los cuatro MOEAs exploran esencialmente la misma vecindad
-de la semilla CP-SAT/LNS: las 111 evaluaciones del MOEA equivalen a ~5 generaciones
-de `pop_size=21`, y la reparación por reversión a la semilla tiende a mantener a
-los individuos cerca de los horarios ya factibles. Por tanto:
+**There is no clear winner at 120 evaluations.** All four tie on `hv_2d` to the sixth
+decimal place (0.530572–0.530573; `resumen.mejor_algoritmo_hv_2d` marks NSGA-II by
+`max` tie-break, not by a real advantage), while `front_size` ranges from 5 to 8 and
+`spacing` from `0.001031` to `0.004168`. In this very short budget, all four MOEAs
+explore essentially the same neighborhood of the CP-SAT/LNS seed: 111 MOEA evaluations
+are ~5 generations at `pop_size=21`, and repair-by-reversion to the seed tends to keep
+individuals close to already-feasible schedules. Therefore:
 
-- **NSGA-III/SMS-EMOA** (sin referencias) y **RVEA** empataron en el frente más amplio
- (`front_size=8`), y NSGA-III/SMS-EMOA alcanzó el mayor `hv_2d` por 0.000001.
-- **RVEA** logró la distribución más uniforme (`spacing=0.001031`): la
- preservación angular adaptada (APD) ayudó a espaciar los 8 puntos del frente.
-- **NSGA-III/SMS-EMOAI** mantuvo 6 soluciones con `spacing=0.003352`, intermedia entre RVEA
- y NSGA-III/SMS-EMOA/MOEA/D; las 21 direcciones fijas no se tradujeron en mayor cobertura
- con tan pocas generaciones.
-- **MOEA/D** produjo el frente más pequeño (5) y el menor `runtime_s` (2.674 s):
- la descomposición PBI con solo ~5 pasos de vecindario no logró expandir más el
- frente en 6D dentro de este presupuesto.
+- **NSGA-II** (no references) and **RVEA** tied for the largest front (`front_size=8`),
+  and NSGA-II reached the highest `hv_2d` by 0.000001.
+- **RVEA** achieved the most uniform distribution (`spacing=0.001031`): angular APD
+  survival helped space the 8 front points.
+- **NSGA-III** kept 6 solutions with `spacing=0.003352`, between RVEA and
+  NSGA-II/MOEA/D; fixed 21 directions did not translate into higher coverage with so few
+  generations.
+- **MOEA/D** produced the smallest front (5) and lowest `runtime_s` (2.674 s): PBI
+  decomposition with only ~5 neighborhood steps did not expand the 6D front further in
+  this budget.
 
-Además, el frente debe interpretarse **en 6D**: `hv_2d` solo mide la proyección
-`eficiencia_salas` × `fragilidad`, por lo que un `hv_2d` idéntico no implica que
-los frentes sean iguales en los otros cuatro objetivos; de hecho `front_size` y
-`spacing` sí difieren entre algoritmos. En experimentos exploratorios con semillas
-LNS no cacheadas (reloj variable) se observaron valores de `hv_2d` entre ~0.511 y
-~0.530 y frentes de 5 a 14, lo que confirma que en este presupuesto la calidad
-depende más de la semilla factible inicial que de la elección de MOEA; dentro de
-**una** ejecución los cuatro algoritmos compiten sobre exactamente el mismo
-conjunto inicial.
+Also, the front must be interpreted **in 6D**: `hv_2d` only measures the
+`eficiencia_salas` × `fragilidad` projection, so identical `hv_2d` does not imply equal
+fronts on the other four objectives; `front_size` and `spacing` do differ across
+algorithms. In exploratory experiments with non-cached LNS seeds (variable clock),
+`hv_2d` values around ~0.511–~0.530 and fronts of 5 to 14 were observed, confirming
+that in this budget quality depends more on the initial feasible seed than on MOEA
+choice; within **one** run all four algorithms compete over exactly the same initial
+set.
 
-## 5. Por qué cada MOEA encaja (o no) con 6 objetivos discretos y restricciones duras
+## 5. Why each MOEA fits (or not) 6 discrete objectives and hard constraints
 
-- **NSGA-III/SMS-EMOA (sin referencias)**: no requiere parámetros de referencia y scale_benchmark bien
- en 2–3 objetivos; en 6D con `pop_size` pequeña, la densidad por hacinamiento
- pierde poder de resolución y favorece frentes irregulares. Útil como baseline
- sin hipótesis sobre la forma del frente.
-- **NSGA-III/SMS-EMOAI (ref_dirs)**: para ≥3 objetivos distribuye la población hacia
- direcciones de referencia, lo que ayuda a mantener cobertura en 6D; el coste es
- tener que elegir `n_partitions` (aquí 2 → 21 direcciones, igual a `pop_size`).
- Con `n_partitions=3` serían 56 direcciones y haría falta `pop_size ≥ 56`.
-- **RVEA (ref_dirs + APD)**: adapta las direcciones con el progreso de la búsqueda
- y usa scale_benchmarkdo angular; en presupuestos cortos puede explorar distinto que
- NSGA-III/SMS-EMOAI, pero su `adapt_freq` y `alpha` añaden sensibilidad a la parametrización.
-- **MOEA/D (descomposición)**: convierte el problema en subproblemas scale_benchmarkres
- ponderados por dirección; en pymoo 0.6.1 **no existe `default_ref_dirs` para
- más de 3 objetivos** (`default_ref_dirs` lanza `Exception`), por lo que hay que
- pasar `ref_dirs` explícitamente, y para >2 objetivos usa `PBI` por defecto.
- También advierte que no soporta restricciones nativamente (`assert not
- problem.has_constraints()`), así que las restricciones duras se gestionan
- exclusivamente fuera de pymoo mediante decodificación/reparación + `validate()`.
- Es una opción eficiente cuando se quiere cobertura dirigida por pesos.
+- **NSGA-II (no references)**: requires no reference parameters and scales well in 2–3
+  objectives; in 6D with small `pop_size`, crowding density loses resolution and favors
+  irregular fronts. Useful as a baseline with no assumption about front shape.
+- **NSGA-III (ref_dirs)**: for ≥3 objectives it distributes the population toward
+  reference directions, which helps maintain 6D coverage; cost is choosing
+  `n_partitions` (here 2 → 21 directions, equal to `pop_size`). With `n_partitions=3`
+  there would be 56 directions and `pop_size ≥ 56` would be needed.
+- **RVEA (ref_dirs + APD)**: adapts directions with search progress and uses angular
+  scaling; in short budgets it can explore differently than NSGA-III, but `adapt_freq`
+  and `alpha` add parameter sensitivity.
+- **MOEA/D (decomposition)**: converts the problem into scalar subproblems weighted by
+  direction; in pymoo 0.6.1 **there is no `default_ref_dirs` for more than 3 objectives**
+  (`default_ref_dirs` raises `Exception`), so `ref_dirs` must be passed explicitly, and
+  for >2 objectives it uses `PBI` by default. It also warns it does not natively support
+  constraints (`assert not problem.has_constraints()`), so hard constraints are handled
+  exclusively outside pymoo via decode/repair + `validate()`. It is efficient when
+  weight-directed coverage is desired.
 
-### Limitaciones de pymoo 0.6.1 encontradas
+### pymoo 0.6.1 limitations found
 
-1. `MOEAD._setup`: `default_ref_dirs` solo cubre 1–3 objetivos; para 6 objetivos
- es obligatorio proporcionar `ref_dirs`. Se reutilizaron las mismas 21
- direcciones Das-Dennis que NSGA-III/SMS-EMOAI/RVEA para hacer comparable la parametrización.
-2. `MOEAD` usa `LoopwiseAlgorithm` (evalúa un descendiente por paso, no una
- generación completa) y `NoDuplicateElimination`; con `("n_gen", ...)` el
- contador de generaciones no avanza como en los algoritmos genéticos, por lo que
- el **control real del presupuesto** se implementó en el `Problem` mediante una
- excepción interna `_BudgetExceeded` al alcanzar el límite de evaluaciones.
-3. Los cuatro algoritmos asumen variables continuas por defecto (`SBX`, `PM`); se
- configuraron `vars=[Integer(...)]`, `UniformCrossover` y mutación entera
- acotada al tamaño del dominio para respetar la representación discreta.
-4. `pymoo` no conoce las 30 reglas duras: la factibilidad se garantiza antes y
- después de cada evaluación con `validate()`; las penalizaciones nunca se
- reportan como soluciones.
+1. `MOEAD._setup`: `default_ref_dirs` only covers 1–3 objectives; for 6 objectives
+   `ref_dirs` is mandatory. The same 21 Das-Dennis directions as NSGA-III/RVEA were
+   reused for comparable configuration.
+2. `MOEAD` uses `LoopwiseAlgorithm` (evaluates one offspring per step, not a full
+   generation) and `NoDuplicateElimination`; with `("n_gen", ...)` generation counting
+   does not advance like genetic algorithms, so **real budget control** was implemented
+   in `Problem` via an internal `_BudgetExceeded` exception at evaluation limit.
+3. All four algorithms assume continuous variables by default (`SBX`, `PM`);
+   `vars=[Integer(...)]`, `UniformCrossover`, and bounded integer mutation were
+   configured to respect the discrete representation.
+4. `pymoo` does not know the 30 hard rules: feasibility is guaranteed before and after
+   each evaluation with `validate()`; penalties are never reported as solutions.
 
-## 6. Cuándo elegir cada uno
+## 6. When to choose each one
 
-| Situación | Recomendación |
+| Situation | Recommendation |
 |---|---|
-| Baseline rápido sin elegir referencias, 2–3 objetivos | **NSGA-III/SMS-EMOA** |
-| 4–10 objetivos con budget moderado y cobertura uniforme deseada | **NSGA-III/SMS-EMOAI** (elegir `n_partitions` acorde a `pop_size`) |
-| Objetivos con geometría angular desconocida y presupuesto mayor | **RVEA** (validar `alpha`/`adapt_freq`) |
-| Preferencias ponderadas / descomposición scale_benchmarkr y evaluaciones caras | **MOEA/D** (siempre con `ref_dirs` explícitas) |
-| Restricciones duras complejas como las de este dominio | **CP-SAT + LNS primero** (semilla factible); el MOEA afina sobre individuos ya factibles, nunca sustituye al validador |
+| Fast baseline without choosing references, 2–3 objectives | **NSGA-II** |
+| 4–10 objectives with moderate budget and desired uniform coverage | **NSGA-III** (choose `n_partitions` to match `pop_size`) |
+| Objectives with unknown angular geometry and larger budget | **RVEA** (validate `alpha`/`adapt_freq`) |
+| Weighted preferences / scalar decomposition and expensive evaluations | **MOEA/D** (always with explicit `ref_dirs`) |
+| Complex hard constraints like this domain | **CP-SAT + LNS first** (feasible seed); MOEA refines over already-feasible individuals, never replaces the validator |
 
-## 7. Límites
+## 7. Limits
 
-- Una **única instancia sintética** (`generate_instance(42)`), sin validación
- institucional ni datos reales; no se puede generalizar ninguna ventaja de un
- MOEA a otras preparatorias.
-- **Presupuesto corto** (120 evaluaciones ≈ 5 generaciones con `pop_size=21`):
- insuficiente para afirmar convergencia; los resultados reflejan exploración local
- alrededor de la semilla.
-- **HV 2D únicamente** sobre `('eficiencia_salas','fragilidad')`, `ref=(1.1,1.1)`;
- `hv_6d=None`. Un mejor `hv_2d` no implica dominar en los seis objetivos.
-- **Determinismo parcial**: para `seed=42` todas las métricas salvo `runtime_s`
- son reproducibles entre procesos porque la semilla CP-SAT/LNS está cacheada y
- revalidada; para otras semillas la semilla se calcula en vivo con límites de
- reloj en CP-SAT y puede variar. El presupuesto del MOEA es por evaluaciones.
- Ver `docs/determinism.md` (M3) para el análisis de determinismo del pipeline.
-- La reparación acotada consume validaciones internas adicionales no cargadas al
- presupuesto de evaluaciones de objetivos; se reportan en `MoeaRun.nota` para que
- el coste sea auditable.
+- A **single synthetic instance** (`generate_instance(42)`), no institutional
+  validation and no real data; no MOEA advantage can be generalized to other schools.
+- **Short budget** (120 evaluations ≈ 5 generations at `pop_size=21`): insufficient to
+  claim convergence; results reflect local exploration around the seed.
+- **2D HV only** over `('eficiencia_salas','fragilidad')`, `ref=(1.1,1.1)`;
+  `hv_6d=None`. Better `hv_2d` does not imply dominance across all six objectives.
+- **Partial determinism**: for `seed=42` all metrics except `runtime_s` are reproducible
+  across processes because the CP-SAT/LNS seed is cached and revalidated; for other
+  seeds the seed is computed live with CP-SAT clock limits and may vary. MOEA budget is
+  by evaluations. See `docs/determinism.md` (M3) for pipeline determinism analysis.
+- Bounded repair consumes extra internal validations not charged to the objective
+  evaluation budget; they are reported in `MoeaRun.nota` so cost is auditable.
 
-## 8. Reproducción
+## 8. Reproduction
 
 ```bash
 python3 -m noclash.moea_benchmark

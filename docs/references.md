@@ -1,471 +1,239 @@
-# Qué hay afuera, qué contamos nosotros y qué deberíamos copiar
+# What is out there, what we show, and what we should borrow
 
-> **Gancho.** Si un director de estudios busca «generador de horarios» hoy,
-> encuentra decenas de opciones: una aplicación libre con décadas de desarrollo,
-> un sistema universitario usado en competencias internacionales,
-> paquetes comerciales con millones de posibilidades evaluadas y, desde 2024,
-> artículos que meten modelos de lenguaje a armar horarios. Encontrar *un*
-> horario ya no es el problema difícil. El problema difícil —y la historia que
-> este repositorio sí cuenta— es poder responder: **«¿por qué este horario no
-> rompe ninguna regla, qué alternativas válidas existían y cómo sé que mañana
-> obtendré exactamente las mismas?»**
+> **Hook.** If a school coordinator searches for "timetable generator" today, they find dozens of options: a free application with decades of development, a university system used in international competitions, commercial packages evaluating millions of possibilities, and, since 2024, papers that use language models to build schedules. Finding *a* timetable is no longer the hard problem. The hard problem—and the story this repository tells—is being able to answer: **"Why does this timetable break no rules, what valid alternatives existed, and how do I know I will get exactly the same result tomorrow?"**
 >
-> **Conflicto.** Casi ninguna herramienta pública pone esas tres respuestas en
-> la misma mesa. Unas optimizan un puntaje agregado y entregan una sola tabla;
-> otras publican comparaciones de algoritmos sobre datos privados que nadie
-> puede descargar; las comerciales operan en producción real pero cierran su
-> motor y su bitácora. Y la literatura reciente crece en scale_benchmark y en modelos
-> neuronales justo donde este proyecto declara límites.
+> **Conflict.** Almost no public tool puts those three answers on the same table. Some optimize an aggregated score and return one table; others publish algorithm comparisons on private data nobody can download; commercial products run in real operations but keep their engine and logs closed. Recent literature grows in scale and neural models exactly where this project declares limits.
 >
-> **Qué se hizo.** Este documento recorre el paisaje externo con URLs
-> verificadas (consulta: **2026-12-29**), compara siete proyectos contra
-> No-Clash Schedules en ocho dimensiones, y separa con franqueza dos preguntas:
-> *en qué somos mejores* (porque elegimos medir eso) y *dónde otros ganan*
-> (porque llevan décadas o datos reales que aquí no existen). Cierra con un
-> backlog concreto de adaptaciones priorizadas por esfuerzo y valor.
+> **What was done.** This document maps the external landscape with verified URLs (checked: **2026-12-29**), compares seven projects against No-Clash Schedules across eight dimensions, and separates two questions honestly: *where we are better* (because we chose to measure that) and *where others win* (because they have decades of work or real data we do not have). It closes with a concrete adaptation backlog prioritized by effort and value.
 >
-> **Regla de oro:** aquí no se inventa cifra ni característica de terceros.
-> Cuando una propiedad no está documentada públicamente se escribe
-> «no documentado públicamente» o «no verificable desde fuente abierta», no
-> «no existe». Todas las cifras propias vienen de `data/results.json`,
-> `data/benchmark_moea.json`, `data/determinism_benchmark.json`,
-> `data/seed_benchmark.json`, `docs/moeas.md`, `docs/determinism.md`,
-> `docs/decisions.md` y `docs/kit.md`.
+> **Golden rule:** no figure or third-party feature is invented here. When a property is not publicly documented, the text says "not publicly documented" or "not verifiable from an open source," not "does not exist." All project figures come from `data/results.json`, `data/benchmark_moea.json`, `data/determinism_benchmark.json`, `data/seed_benchmark.json`, `docs/moeas.md`, `docs/determinism.md`, `docs/decisions.md`, and `docs/kit.md`.
 
-**Alcance de la investigación:** **14 proyectos y herramientas externas
-distintas verificadas** y **8 artículos de 2023–2026 verificados**, además de
-portales locales y documentación técnica de apoyo. Las fuentes que no pudieron
-abrirse por completo se listan al final, sin usarlas como evidencia.
+**Research scope:** **14 distinct verified external projects/tools** and **8 verified 2023–2026 papers**, plus local portals and supporting technical documentation. Sources that could not be fully opened are listed at the end and were not used as evidence.
 
 ---
 
-## 1. Qué hay afuera y por qué ninguno cuenta nuestra historia
+## 1. What is out there and why none tells our story
 
-### 1.1 Los gigantes abiertos: FET y UniTime
+### 1.1 The open giants: FET and UniTime
 
-La historia del horario escolar automático no empieza con un LLM. Empieza con
-**FET (Free Timetabling Software)** de Liviu Lalescu, que en su página oficial
-se describe como software libre para generar horarios de escuelas,
-preparatorias y universidades, bajo **GNU AGPL v3**, con versión `FET-7.14.2`
-publicada el 28 de diciembre de 2026. Su lista de características es una lección
-de realismo institucional: estructura flexible de años/grupos/subgrupos,
-constraints de tiempo (disponibilidades, «max gaps per day/week», «min resting
-hours», «max room/building changes», «break periods») y de espacio (salas
-preferidas, «home room», «max simultaneous in selected time slots»), cada una
-con **peso de 0.0 % a 100.0 %** (algunas solo admiten 100 %), entrada XML/CSV y
-exportación HTML/XML/CSV, localización al español y generación automática,
-sem automática o manual. El sitio enlaza además un ecosistema de visores,
-impresores y gestores de suplencias creados por terceros.
+The story of automatic school timetabling did not start with an LLM. It starts with **FET (Free Timetabling Software)** by Liviu Lalescu, described on its official page as free software for generating timetables for schools, high schools, and universities, under **GNU AGPL v3**, with version `FET-7.14.2` published on 2026-12-28. Its feature list is a lesson in institutional realism: flexible year/group/subgroup structure, time constraints (availability, "max gaps per day/week", "min resting hours", "max room/building changes", "break periods") and space constraints (preferred rooms, "home room", "max simultaneous in selected time slots"), each with **0.0% to 100.0% weight** (some allow only 100%), XML/CSV input and HTML/XML/CSV export, Spanish localization, and automatic/semi-automatic/manual generation. The site also links a third-party ecosystem of viewers, printers, and substitution managers.
 
-**UniTime** cuenta otra historia: la del campus complejo. Nació como esfuerzo
-colaborativo de universidades de Norteamérica y Europa, es un proyecto
-patrocinado por la Apereo Foundation y cubre *course timetabling*, exámenes,
-gestión de eventos y asignación de estudiantes a secciones, con múltiples
-gestores departamentales coordinados. Su biblioteca **CPSolver** (LGPL) se
-apoya en búsqueda local iterativa sobre **soluciones factibles aunque
-incompletas**: «todas las restricciones duras sobre variables asignadas deben
-cumplirse», lo que permite al usuario ver un avance significativo en vez de un
-horario completo pero inválido; también soporta el *minimal perturbation
-problem* para minimizar cambios. Fue finalista en las tres pistas de ITC 2007
-y ganó dos, y la versión 4.x de la aplicación se distribuye bajo **Apache 2.0**
-(3.x era GPL-3.0).
+**UniTime** tells another story: the complex campus. It started as a collaborative effort by universities in North America and Europe, is an Apereo Foundation sponsored project, and covers *course timetabling*, exams, event management, and student sectioning, with multiple departmental managers coordinated. Its **CPSolver** library (LGPL) relies on iterative local search over **feasible but incomplete solutions**: "all hard constraints on assigned variables must be satisfied," allowing users to see meaningful progress instead of a complete but invalid timetable; it also supports the *minimal perturbation problem* to minimize changes. It was a finalist in all three ITC 2007 tracks and won two, and application version 4.x is distributed under **Apache 2.0** (3.x was GPL-3.0).
 
-Ninguno de los dos publica un **frente de Pareto explícito de soluciones
-factibles con métricas de dominancia reproducibles**. FET pondera criterios;
-UniTime optimiza y ofrece soluciones parciales factibles y (según su
-documentación) coordinación multi-usuario. Son excelentes productos para
-*operar* una institución; no son un experimento auditable sobre compensaciones
-entre seis objetivos.
+Neither publishes an **explicit Pareto front of feasible solutions with reproducible dominance metrics**. FET weights criteria; UniTime optimizes and offers partial feasible solutions and (per its documentation) multi-user coordination. They are strong products for *operating* an institution; they are not an auditable experiment on trade-offs among six objectives.
 
-### 1.2 Los motores y quickstarts: OR-Tools, Timefold, Pyomo, PySCIPOpt
+### 1.2 Engines and quickstarts: OR-Tools, Timefold, Pyomo, PySCIPOpt
 
-**OR-Tools CP-SAT** (Apache 2.0) es el mismo solver que usa nuestro pipeline,
-pero como biblioteca general no como caso escolar: sus examples Python incluyen
-`shift_scheduling_sat.py`, `bus_driver_scheduling_sat.py` y
-`gate_scheduling_sat.py`, no un generador de horarios escolares con reglas de
-aforo, turnos o accesibilidad. En `sat_parameters.proto` se verifican los
-parámetros que hacen posible nuestro modo determinism (`num_workers`,
-`random_seed`, `max_deterministic_time`), y el *CP-SAT Primer* documenta LNS
-como «destroy and repair» sobre subproblemas. La ventaja de OR-Tools es madurez
-y scale_benchmark; su límite, que el frente multiobjetivo y la auditoría los tiene que
-construir quien modela.
+**OR-Tools CP-SAT** (Apache 2.0) is the same solver used by our pipeline, but as a general library rather than a school case: its Python examples include `shift_scheduling_sat.py`, `bus_driver_scheduling_sat.py`, and `gate_scheduling_sat.py`, not a school timetable generator with capacity, shift, or accessibility rules. In `sat_parameters.proto`, the parameters that enable our determinism mode are verifiable (`num_workers`, `random_seed`, `max_deterministic_time`), and the *CP-SAT Primer* documents LNS as "destroy and repair" over subproblems. OR-Tools' advantage is maturity and scale; its limit is that the multi-objective front and audit must be built by the modeler.
 
-**Timefold Solver** (Apache 2.0) es la continuación de Red Hat **OptaPlanner**
-(fork de abril de 2023 por el equipo original, según el propio proyecto). Tiene
-un quickstart de *School Timetabling* en Java/Quarkus con **3 restricciones
-duras** (conflicto de sala, de docente y de grupo de estudiantes) y **3
-blandas** (estabilidad de sala docente, eficiencia de tiempo docente, variedad
-de asignaturas), además de un quickstart de *Employee Shift Scheduling*, edición
-en caliente (*live coding*) y edición Enterprise opcional. Su punto fuerte es
-la integración con aplicaciones en producción y un modelo de puntuación
-(*score*) declarativo; no expone un frente de Pareto auditable de 6 objetivos.
+**Timefold Solver** (Apache 2.0) is the continuation of Red Hat **OptaPlanner** (forked in April 2023 by the original team, according to the project). It has a *School Timetabling* quickstart in Java/Quarkus with **3 hard constraints** (room conflict, teacher conflict, student-group conflict) and **3 soft constraints** (teacher room stability, teacher time efficiency, subject variety), plus an *Employee Shift Scheduling* quickstart, live coding, and optional Enterprise edition. Its strength is integration with production applications and a declarative *score* model; it does not expose an auditable Pareto front over 6 objectives.
 
-Como comparación de caja de herramientas, **Pyomo** (modelado algebraico
-abierto, con documentación sobre generación de soluciones alternativas
-casi óptimas) y **PySCIPOpt** (interfaz Python de SCIP, MIT) son librerías de
-formulación y resolución, no aplicaciones de horarios escolares; aparecen en
-investigación reciente (ver §1.4).
+As a toolbox comparison, **Pyomo** (open algebraic modeling, with documentation on near-optimal alternative solution generation) and **PySCIPOpt** (Python interface for SCIP, MIT) are modeling/solving libraries, not school timetabling applications; they appear in recent research (see §1.4).
 
-### 1.3 GitHub escolar y ecosistema hispanohablante
+### 1.3 School GitHub projects and Spanish-speaking ecosystem
 
-En GitHub el panorama es desigual: `UniTime/unitime` acumula 369 estrellas y
-actividad reciente, mientras el topic `school-timetabling` está poblado
-principalmente por proyectos pequeños. Dos examples verificados muestran
-propósitos distintos al nuestro:
+On GitHub the landscape is uneven: `UniTime/unitime` has 369 stars and recent activity, while the `school-timetabling` topic is mostly populated by small projects. Two verified examples show different purposes than ours:
 
-- **`rocristoi/openTimetables`** (2 estrellas, sin licencia declarada, último
-  push en dic. 2024): backend Python con OR-Tools para escuelas de Europa
-  Central y Oriental donde **los alumnos permanecen en un aula y rotan los
-  docentes**, con exportación a PDF. Es un buen recordatorio de que el modelo
-  de «docente que se mueve» no es universal.
-- **`bonafide-ngo/opentimetable-cloud`** (AGPL-3.0, actividad en dic. 2026):
-  no compite en el solver; resuelve *publicación y acceso* —integración con
-  bases de datos propias, API, Open Timetable Format (OTF), accesibilidad
-  WCAG 2.1 AA, SSO con Microsoft Entra ID y apps móviles.
+- **`rocristoi/openTimetables`** (2 stars, no declared license, last push Dec. 2024): Python backend with OR-Tools for Central/Eastern European schools where **students stay in one room and teachers rotate**, with PDF export. It is a good reminder that the "teacher moves" model is not universal.
+- **`bonafide-ngo/opentimetable-cloud`** (AGPL-3.0, activity Dec. 2026): does not compete on the solver; it solves *publication and access*—integration with own databases, API, Open Timetable Format (OTF), WCAG 2.1 AA accessibility, Microsoft Entra ID SSO, and mobile apps.
 
-En el mundo comercial hispanohablante y mexicano la lógica es otra: **aSc
-TimeTables** (aplicación eslovaca, versión 2027, «30 años de experiencia»,
-«200,000 escuelas» según su sitio global) evalúa «más de 5,000,000 de
-posibilidades», ofrece sustituciones, registro de clases, calendario, reserva
-de aulas, app móvil y un panel de IA que puede sugerir o aplicar cambios; la
-prueba es ilimitada pero deshabilita la exportación. Su cara mexicana,
-**aSc Horarios** (`aschorarios.com`, con teléfono y WhatsApp con prefijo +52 477
-y cursos de capacitación), traduce el dolor a palabras locales: «deja de hacer
-horarios en Excel», «empalmes de maestros», «un cambio arruina todo el trabajo».
-**Untis** (austriaca, >30,000 instituciones, ISO 27001, prueba de 3 meses)
-ofrece asistente de carga, criterios ponderados, generación de «diferentes
-horarios» para elegir, diagnóstico de inconsistencias y edición manual; en
-Chile, el distribuidor Alexia comercializa GP-Untis integrado con su Libro de
-Clases Digital y reclama hasta 70 puntos de diagnóstico y 10 versiones del
-horario (cifras del distribuidor, no verificadas en el motor).
+In the Spanish-speaking and Mexican commercial world, the logic is different: **aSc TimeTables** (Slovak application, 2027 version, "30 years of experience", "200,000 schools" per its global site) evaluates "more than 5,000,000 possibilities", offers substitutions, class register, calendar, room booking, mobile app, and an AI panel that can suggest or apply changes; the trial is unlimited but disables export. Its Mexican face, **aSc Horarios** (`aschorarios.com`, with +52 477 phone/WhatsApp and training courses), translates pain into local terms: "stop making timetables in Excel", "teacher overlaps", "one change ruins all the work". **Untis** (Austrian, >30,000 institutions, ISO 27001, 3-month trial) offers load assistant, weighted criteria, generation of "different timetables" to choose from, inconsistency diagnosis, and manual editing; in Chile, distributor Alexia sells GP-Untis integrated with its Digital Class Book and claims up to 70 diagnostic points and 10 timetable versions (distributor figures, not verified in the engine).
 
-Tres examples más completan el mapa local:
+Three more examples complete the local map:
 
-- **SyncroTime** (`syncrotime.com/es`), en línea, carga docentes, cursos, salas
-  y restricciones y ofrece «0 cruces», exportación a PDF/Excel y prueba de 7
-  días; su socio chileno **BE Academic** lo acompaña de **SyncroEdu**, que
-  valida normativa chilena concreta (Leyes 20.903, 21.625 y 19.070, regla
-  65/35, horas PIE del Decreto 170). Ese acoplamiento a *normativa de país* es
-  algo que nuestro modelo no tiene.
-- **SIIAU UDG** (Universidad de Guadalajara): no es un solver, es el sistema
-  integral de información y administración universitaria con catálogo de
-  materias, oferta académica y consulta de horario docente; es una de las capas
-  de datos reales contra las que una herramienta de optimización tendría que
-  conectarse.
-- **EsculEasy** (`softwarecontrolescolar.com.mx`): módulo de horarios escolares
-  ligado a grupos, materias, docentes y asistencia en control escolar mexicano.
+- **SyncroTime** (`syncrotime.com/es`), online, loads teachers, courses, rooms, and constraints and offers "0 clashes", PDF/Excel export, and a 7-day trial; its Chilean partner **BE Academic** pairs it with **SyncroEdu**, which validates specific Chilean regulations (Laws 20.903, 21.625, and 19.070, 65/35 rule, PIE hours from Decree 170). That coupling to *country regulation* is something our model does not have.
+- **SIIAU UDG** (Universidad de Guadalajara): not a solver, but the university's integrated information and administration system with course catalog, academic offer, and teacher-schedule query; it is one of the real data layers an optimization tool would need to connect to.
+- **EsculEasy** (`softwarecontrolescolar.com.mx`): school-timetable module tied to groups, subjects, teachers, and attendance in Mexican school-control software.
 
-### 1.4 Lo que publica la investigación 2023–2026
+### 1.4 What 2023–2026 research publishes
 
-La literatura confirma que nuestro comparador es actual, no un espantapájaros:
+The literature confirms our comparison is current, not a strawman:
 
-| Año | Trabajo (enlace verificado) | Qué aporta y cómo se relaciona con este repo |
+| Year | Work (verified link) | What it contributes and how it relates to this repo |
 |---|---|---|
-| 2023 | **Hafsa, Wattebled, Jacques & Jourdan**, *Solving a multiobjective professional timetabling problem using evolutionary algorithms at Mandarine Academy*, **International Transactions in Operational Research**, DOI `10.1111/itor.13276` | Modelo real de una empresa con **18 restricciones (duras/blandas)** y **5 objetivos (2 en competencia)**; compara **NSGA-II, NSGA-III, MOEA/D, IBEA y SPEA2**, con operadores propios y fase de ajuste, sobre datos reales del catálogo de la compañía publicados para la comunidad. Es el espejo académico de nuestro `moea_benchmark`, pero con datos privados de empresa y sin modo determinism declarado. |
-| 2024 | **Moreira & de Freitas**, *A CP-SAT Approach for Academic Resource Timetabling in Higher Education Institutions*, IEEE **ITHET**, DOI `10.1109/ithet61869.2024.10837617` | Modelo interactivo con OR-Tools CP-SAT probado en **11 instancias reales** de una universidad pública. Muestra que CP-SAT es ya la vía estándar en el mundo real; no entrega frente multiobjetivo. |
-| 2024 | **Abgaryan, Harutyunyan & Cazenave**, *LLMs can Schedule*, [arXiv:2408.06993](https://arxiv.org/abs/2408.06993) | Entrena LLMs con un dataset supervisado de **120k** instancias de *job shop scheduling* y reporta desempeño comparable a otros enfoques neuronales. Contexto para nuestro ADR-5: con datos y tarea adecuados el LLM puede calcular; aquí no hay ni dataset ni garantía de reglas duras. |
-| 2024 | **Opris, Dang, Neumann & Sudholt**, *Runtime Analyses of NSGA-III on Many-Objective Problems*, [arXiv:2404.11433](https://arxiv.org/abs/2404.11433) (GECCO 2024) | Análisis teórico de NSGA-III para un número arbitrario de objetivos; da guías para scale_benchmarkr **número de puntos de referencia y tamaño de población**. Respalda la discusión de `docs/moeas.md` sobre `n_partitions=2 → 21 direcciones` en 6D. |
-| 2025 | **Gu, Krish, Sohail, Thakur, Sabrina & Fan**, *From Integer Programming to Machine Learning: A Technical Review on Solving University Timetabling Problems*, **Computation** 13(1):10, DOI `10.3390/computation13010010` | Revisión de **95 modelos de programación entera (1990–2023)**: CPLEX es el solver más frecuente y OR-Tools CP-SAT aparece en 1 modelo; identifica los híbridos con ML como trabajo futuro. Sitúa nuestro híbrido CP-SAT + LightGBM con cautela dentro de la tendencia. |
-| 2025 | **Atias & Doychev**, *LLM Implementation for Multi-Objective University Timetabling: Technical Description*, IEEE **ICAI**, DOI `10.1109/icai67591.2025.11325059` | Evalúa **11 LLMs (1B–27B)** en CPU con una máquina de estados LangGraph sobre **5 dimensiones** de horario universitario; reporta mejor consistencia de Gemma3:12B frente a Llama. Es un intento real de *optimizar* con LLM, justo el rol que ADR-5 prohíbe aquí por falta de verificación de factibilidad. |
-| 2026 | **Oukhouya, Oukhouya & Azami Hassani**, *A three-phase constraint programming approach for school timetabling*, **Scientific African**, DOI `10.1016/j.sciaf.2026.e03806` | Descomposición secuencial en 3 fases con CP-SAT sobre instancias inspiradas en **colegios marroquíes reales** (de <13 aulas/9 grupos a ≥31 aulas/20 grupos). Demuestra el valor de descomponer el modelo cuando la instancia crece: una de las adaptaciones que recomendamos en §3. |
-| 2026 | **Antunes-Batista, Atta, Basto-Fernandes, Yevseyeva & Emmerich**, *Multiobjective Optimization Approaches for Room Allocation in University Course Timetabling*, **Procedia Computer Science** DOI `10.1016/j.procs.2026.03.037` / [arXiv:2612.17350](https://arxiv.org/abs/2612.17350) | **4 objetivos + 2 restricciones duras**; compara variantes de **NSGA-II, NSGA-III y MOEA/D** (jMetal + búsqueda local) frente a un ILP en **Pyomo + Gurobi** con datos reales de un semestre: **~10,000 alumnos, >26,000 sesiones, >120 aulas y >20 tipos de sala**. Referencia incómoda y valiosa: en scale_benchmark institucional real, ellos tienen datos que aquí no existen. |
+| 2023 | **Hafsa, Wattebled, Jacques & Jourdan**, *Solving a multiobjective professional timetabling problem using evolutionary algorithms at Mandarine Academy*, **International Transactions in Operational Research**, DOI `10.1111/itor.13276` | Real-company model with **18 constraints (hard/soft)** and **5 objectives (2 in conflict)**; compares **NSGA-II, NSGA-III, MOEA/D, IBEA, and SPEA2**, with custom operators and tuning phase, on real company-catalog data published for the community. Academic mirror of our `moea_benchmark`, but with private company data and no declared determinism mode. |
+| 2024 | **Moreira & de Freitas**, *A CP-SAT Approach for Academic Resource Timetabling in Higher Education Institutions*, IEEE **ITHET**, DOI `10.1109/ithet61869.2024.10837617` | Interactive OR-Tools CP-SAT model tested on **11 real instances** from a public university. Shows CP-SAT is already a standard real-world path; no multi-objective front. |
+| 2024 | **Abgaryan, Harutyunyan & Cazenave**, *LLMs can Schedule*, [arXiv:2408.06993](https://arxiv.org/abs/2408.06993) | Trains LLMs with a supervised dataset of **120k** *job shop scheduling* instances and reports performance comparable to other neural approaches. Context for our ADR-5: with enough data and the right task, an LLM can compute; here there is neither dataset nor hard-rule guarantee. |
+| 2024 | **Opris, Dang, Neumann & Sudholt**, *Runtime Analyses of NSGA-III on Many-Objective Problems*, [arXiv:2404.11433](https://arxiv.org/abs/2404.11433) (GECCO 2024) | Theoretical analysis of NSGA-III for an arbitrary number of objectives; gives guidance for scaling **reference-point count and population size**. Supports the `docs/moeas.md` discussion on `n_partitions=2 → 21 directions` in 6D. |
+| 2025 | **Gu, Krish, Sohail, Thakur, Sabrina & Fan**, *From Integer Programming to Machine Learning: A Technical Review on Solving University Timetabling Problems*, **Computation** 13(1):10, DOI `10.3390/computation13010010` | Review of **95 integer-programming models (1990–2023)**: CPLEX is the most frequent solver and OR-Tools CP-SAT appears in 1 model; identifies ML hybrids as future work. Places our CP-SAT + LightGBM hybrid cautiously within the trend. |
+| 2025 | **Atias & Doychev**, *LLM Implementation for Multi-Objective University Timetabling: Technical Description*, IEEE **ICAI**, DOI `10.1109/icai67591.2025.11325059` | Evaluates **11 LLMs (1B–27B)** on CPU with a LangGraph state machine over **5 timetable dimensions**; reports better consistency from Gemma3:12B vs. Llama. A real attempt to *optimize* with LLMs, exactly the role ADR-5 forbids here due to lack of feasibility verification. |
+| 2026 | **Oukhouya, Oukhouya & Azami Hassani**, *A three-phase constraint programming approach for school timetabling*, **Scientific African**, DOI `10.1016/j.sciaf.2026.e03806` | Sequential 3-phase decomposition with CP-SAT on instances inspired by **real Moroccan schools** (from <13 rooms/9 groups to ≥31 rooms/20 groups). Shows the value of decomposing the model as instances grow: one of the adaptations recommended in §3. |
+| 2026 | **Antunes-Batista, Atta, Basto-Fernandes, Yevseyeva & Emmerich**, *Multiobjective Optimization Approaches for Room Allocation in University Course Timetabling*, **Procedia Computer Science** DOI `10.1016/j.procs.2026.03.037` / [arXiv:2612.17350](https://arxiv.org/abs/2612.17350) | **4 objectives + 2 hard constraints**; compares **NSGA-II, NSGA-III, and MOEA/D** variants (jMetal + local search) against an ILP in **Pyomo + Gurobi** with real semester data: **~10,000 students, >26,000 sessions, >120 rooms, and >20 room types**. Valuable uncomfortable reference: at real institutional scale, they have data we do not. |
 
-**Reading of this map:** la academia ya compara MOEAs en horarios, ya
-usa CP-SAT + LNS y ya experimenta con LLM. Lo que no es habitual en un caso de
-estudio de portafolio es *cerrar el circuito de evidencia*: semilla factible
-común, presupuesto igual, validador independiente, modo bit a bit repetible y
-resultados negativos publicados. Esa —y no la novedad del algoritmo— es nuestra
-historia.
+**Reading of this map:** academia already compares MOEAs in timetabling, already uses CP-SAT + LNS, and already experiments with LLMs. What is unusual in a portfolio case study is *closing the evidence loop*: common feasible seed, equal budget, independent validator, bit-identical repeatable mode, and published negative results. That—not algorithm novelty—is our story.
 
 ---
 
-### 1.5 Comparison table (7 externos + este proyecto)
+### 1.5 Comparison table (7 external + this project)
 
-Las celdas describen **lo que está documentado y se pudo verificar**; «no
-verificable» significa que el software es cerrado o que la documentación pública
-no declara esa propiedad, **no** que la característica esté ausente.
+Cells describe **what is documented and could be verified**; "not verifiable" means the software is closed or public documentation does not declare that property, **not** that the feature is absent.
 
-| Proyecto | Restricciones duras | Multiobjetivo / Pareto | Reproducibilidad | Datos / procedencia | Explicabilidad | Despliegue | Licencia |
+| Project | Hard constraints | Multi-objective / Pareto | Reproducibility | Data / provenance | Explainability | Deployment | License |
 |---|---|---|---|---|---|---|---|
-| **FET 7.14.2** (Liviu Lalescu) | Catálogo muy amplio de constraints de tiempo y espacio; cada una con peso 0–100 % (algunas solo 100 %) | Criterios ponderados, generación automática/semiautomática/manual; **no documenta frente de Pareto** | No documentada públicamente | XML/CSV de entrada; HTML/XML/CSV de salida; sin dataset institucional incluido | Constraints nombradas en el archivo `.fet`; ecosistema externo (p. ej. `fetrunner` para aislar constraints difíciles) | Qt en Linux/Windows/macOS, `fet-cl`, GUI de administración y visores de terceros | **AGPL-3.0** |
-| **UniTime 4.x** | Cursos, exámenes, eventos y seccionamiento; su biblioteca **CPSolver** modela CSP/COP con restricciones duras sobre variables asignadas y opera sobre **soluciones factibles parciales** | Optimización por criterios institucionales y conflicto de alumnos; **no publica frente Pareto** | Datasets públicos de benchmark en el sitio oficial y resultados de ITC 2007; repetibilidad bit a bit no declarada | Interfaces XML; datasets públicos de course timetabling, student sectioning y exámenes | Soluciones parciales factibles visualizables (CPSolver), orientadas a gestores; documentación extensa | Web distribuida multi-departamental, integración con SIS, demo pública | **Apache 2.0** (4.x); CPSolver **LGPL**; 3.x **GPL-3.0** |
-| **aSc TimeTables 2027** | Motor cerrado; «evalúa >5,000,000 de posibilidades»; detección de empalmes de maestros, grupos y aulas | «Horario equilibrado» según criterios del usuario; **no documenta frente Pareto** | No verificable (propietario) | Datos cargados por el colegio; sin dataset público; prueba sin exportación | Interfaz de administración, diagnóstico de conflictos, módulo de sustituciones | Windows y online (EduPage), app móvil, registro de clases, calendario, reserva de aulas; soporte y cursos (en MX, `aschorarios.com`) | **Propietario** (licencia + mantenimiento tras 2 años) |
-| **Untis Timetabling** | Criterios y disponibilidades con pesos definidos por el coordinador; diagnóstico de inconsistencias | Genera «diferentes horarios» para elegir entre varios resultados; **no documenta frente Pareto ni métricas** | No verificable (propietario) | Asistente de alta de año escolar, materias, docentes, aulas y disponibilidades | Herramienta integrada de diagnóstico tras correcciones manuales; edición manual | Browser y Desktop, >30,000 instituciones, ISO 27001, apps móviles, módulos multi-semana y MultiUser | **Propietario** (prueba 3 meses, cotización) |
-| **Timefold Solver** (fork de OptaPlanner) | Quickstart escolar: **3 duras** (sala, docente, grupo) y **3 blandas**; constraints declarativas con nivel Hard/Soft | Maximización de *score* con jerarquía dura/blanda; **no frente multiobjetivo** | No se declara igualdad bit a bit en la documentación consultada | Quickstarts de código abierto; sin dataset escolar mexicano | constraints explícitas en código con nivel y descripción (`README` del quickstart) | Java/Kotlin + Quarkus, *live coding*, contenedor, edición Community y Enterprise | **Apache 2.0** (Solver) + Enterprise de pago |
-| **OR-Tools CP-SAT** (examples) | Modelado general: restricciones duras/blandas del problema que se programe; `shift_scheduling_sat.py` como ejemplo de turnos | Objetivo scale_benchmarkr / satisfacción; **sin frente Pareto nativo** | `sat_parameters.proto` documenta `num_workers`, `random_seed` y `max_deterministic_time` (tiempo determinism, no garantía bit a bit entre versiones) | Examples abiertos en GitHub; sin datos institucionales escolares | Logs del solver e INFO/INFEASIBLE; la explicación depende del modelado | Librería Python/C++/Java/.NET; sin interfaz para coordinación escolar | **Apache 2.0** |
-| **openTimetables** (`rocristoi`) | Backend Python + OR-Tools; modelo de aula fija y docentes rotativos (Europa Central/Oriental) | Generación automática de un horario; **no documenta Pareto** | No documentada públicamente | Datos de la escuela; sin dataset público; exportación PDF | Interfaz web simple de tablas | Aplicación web (`open-timetables.tech`), 2 estrellas, sin actividad desde dic. 2024 | **Sin licencia declarada** en GitHub |
-| **No-Clash Schedules** (este repositorio) | **30 reglas duras H01–H30** modeladas en CP-SAT y revalidadas por `validate()`; **0 violaciones** (línea base 485 → 0) | **6 objetivos en conflicto O1–O6**; frente no dominado auditable; **4 MOEAs con presupuesto igual** | Modo `evaluaciones`: **3/3 bit a bit idénticos** y estable con `PYTHONHASHSEED`; modo `reloj`: 1/3 (declarado) | Optimización **100 % sintética** (`seed=42`); ingesta/auditoría de **57 filas públicas reales anonimizadas** de UNAM FI, sin mezclar instituciones y sin alimentar al optimizador | `validator.counts` por regla, vectores de objetivos, `contingency` con diff de movimientos, `explainer` con sello de grounding | Streamlit (8 pestañas) y sitio estático autocontenido; CPU local, sin red ni claves | **MIT** |
+| **FET 7.14.2** (Liviu Lalescu) | Very broad catalog of time and space constraints; each with 0–100% weight (some only 100%) | Weighted criteria, automatic/semi-automatic/manual generation; **no documented Pareto front** | Not publicly documented | XML/CSV input; HTML/XML/CSV output; no included institutional dataset | Constraints named in `.fet` file; external ecosystem (e.g., `fetrunner` to isolate difficult constraints) | Qt on Linux/Windows/macOS, `fet-cl`, admin GUI, and third-party viewers | **AGPL-3.0** |
+| **UniTime 4.x** | Courses, exams, events, and sectioning; **CPSolver** models CSP/COP with hard constraints on assigned variables and operates on **partial feasible solutions** | Optimization by institutional criteria and student conflicts; **no published Pareto front** | Public benchmark datasets on official site and ITC 2007 results; bit-identical repeatability not declared | XML interfaces; public course timetabling, student sectioning, and exam datasets | Partial feasible solutions visualizable (CPSolver), manager-oriented; extensive documentation | Distributed multi-department web app, SIS integration, public demo | **Apache 2.0** (4.x); CPSolver **LGPL**; 3.x **GPL-3.0** |
+| **aSc TimeTables 2027** | Closed engine; "evaluates >5,000,000 possibilities"; detects teacher, group, and room clashes | "Balanced timetable" by user criteria; **no documented Pareto front** | Not verifiable (proprietary) | Data loaded by school; no public dataset; trial disables export | Administration UI, conflict diagnosis, substitution module | Windows and online (EduPage), mobile app, class register, calendar, room booking; support and courses (in MX, `aschorarios.com`) | **Proprietary** (license + maintenance after 2 years) |
+| **Untis Timetabling** | Criteria and availability with coordinator-defined weights; inconsistency diagnosis | Generates "different timetables" to choose among several results; **no documented Pareto front or metrics** | Not verifiable (proprietary) | School-year, subject, teacher, room, and availability setup assistant | Built-in diagnosis tool after manual corrections; manual editing | Browser and Desktop, >30,000 institutions, ISO 27001, mobile apps, multi-week and MultiUser modules | **Proprietary** (3-month trial, quote) |
+| **Timefold Solver** (OptaPlanner fork) | School quickstart: **3 hard** (room, teacher, group) and **3 soft**; declarative constraints with Hard/Soft level | Score maximization with hard/soft hierarchy; **no multi-objective front** | Bit-identical equality not declared in consulted documentation | Open-source quickstarts; no Mexican school dataset | Explicit constraints in code with level and description (`README` in quickstart) | Java/Kotlin + Quarkus, *live coding*, container, Community and Enterprise editions | **Apache 2.0** (Solver) + paid Enterprise |
+| **OR-Tools CP-SAT** (examples) | General modeling: hard/soft constraints of the programmed problem; `shift_scheduling_sat.py` as shift example | Scalar objective / satisfaction; **no native Pareto front** | `sat_parameters.proto` documents `num_workers`, `random_seed`, and `max_deterministic_time` (deterministic time, not bit-identical guarantee across versions) | Open examples on GitHub; no school institutional data | Solver logs and INFO/INFEASIBLE; explanation depends on modeling | Python/C++/Java/.NET library; no school-coordination UI | **Apache 2.0** |
+| **openTimetables** (`rocristoi`) | Python backend + OR-Tools; fixed-room / rotating-teacher model (Central/Eastern Europe) | Automatic generation of one timetable; **no documented Pareto** | Not publicly documented | School data; no public dataset; PDF export | Simple web table UI | Web app (`open-timetables.tech`), 2 stars, no activity since Dec. 2024 | **No declared license** on GitHub |
+| **No-Clash Schedules** (this repository) | **30 hard rules H01–H30** modeled in CP-SAT and revalidated by `validate()`; **0 violations** (baseline 485 → 0) | **6 conflicting objectives O1–O6**; auditable non-dominated front; **4 MOEAs with equal budget** | `evaluaciones` mode: **3/3 bit-identical** and stable with `PYTHONHASHSEED`; `reloj` mode: 1/3 (declared) | Optimization **100% synthetic** (`seed=42`); ingestion/audit of **57 real public anonymized rows** from UNAM FI, never mixing institutions and never feeding the optimizer | `validator.counts` per rule, objective vectors, `contingency` with move diff, `explainer` with grounding stamp | Streamlit (8 tabs) and self-contained static site; local CPU, no network or keys | **MIT** |
 
-**Por qué ninguno cuenta nuestra historia:** FET, UniTime, aSc y Untis resuelven
-*la operación*; OR-Tools, Timefold y Pyomo dan *el motor*; los papers comparan
-algoritmos pero no entregan un artefacto reproducible con procedencia pública
-mexicana. Ninguno reúne en un solo lugar la tríada **factibilidad certificada →
-frente Pareto multiobjetivo → repetibilidad bit a bit**, junto con la
-documentación explícita de lo que *no* se pudo hacer.
+**Why none tells our story:** FET, UniTime, aSc, and Untis solve *operations*; OR-Tools, Timefold, and Pyomo provide *the engine*; papers compare algorithms but do not deliver a reproducible artifact with Mexican public provenance. None puts the triad **certified feasibility → multi-objective Pareto front → bit-identical repeatability** in one place, together with explicit documentation of what *could not* be done.
 
 ---
 
-## 2. Por qué nuestro proyecto es mejor en X (con precisión)
+## 2. Why our project is better at X (with precision)
 
-> No somos «mejores» en generar horarios para una escuela real: no tenemos una
-> escuela real. Somos mejores en **la calidad de la evidencia**. Cada ventaja
-> de abajo es una decisión de diseño medible, con su alcance y su límite.
+> We are not "better" at generating timetables for a real school: we do not have a real school. We are better at **evidence quality**. Each advantage below is a measurable design choice, with scope and limits.
 
-### X1 · Frente de Pareto auditable con 30 reglas duras y 0 violaciones garantizadas
+### X1 · Auditable Pareto front with 30 hard rules and guaranteed 0 violations
 
-En la corrida base (`data/results.json`, `seed=42`, `time_limit=25.0 s`), la
-línea base artesanal simulada acumula **485 violaciones en 15 reglas** (H14 con
-310, H03 y H04 con 42 cada una) y el horario validado cierra en **0 violaciones
-sobre las 30 reglas H01–H30**, con `cpsat_status = "FEASIBLE"`. La regla de oro
-es arquitectónica: las duras van al solver **y** al validador antes y después
-de cada transformación; los objetivos se exploran solo sobre individuos
-factibles y una penalización nunca se reporta como solución.
+In the base run (`data/results.json`, `seed=42`, `time_limit=25.0 s`), the simulated handcrafted baseline accumulates **485 violations across 15 rules** (H14 with 310, H03 and H04 with 42 each) and the validated schedule closes at **0 violations across all 30 rules H01–H30**, with `cpsat_status = "FEASIBLE"`. The golden rule is architectural: hard rules go to the solver **and** to the validator before and after each transformation; objectives are explored only over feasible individuals and a penalty is never reported as a solution.
 
-El contraste es concreto, no retórico: el quickstart escolar de Timefold
-declara **3 duras + 3 blandas**, el estudio de Antunes-Batista et al. (2026)
-trabaja **2 duras + 4 objetivos** sobre el subproblema de asignación de aulas,
-y Hafsa et al. (2023) modelan **18 restricciones duras/blandas y 5 objetivos**
-sobre datos de una empresa. Nuestro modelo no es «más real»: es **más
-explícito en la frontera entre lo no negociable y lo negociable**, y publica el
-contador por regla para cualquier horario, incluido uno ajeno. Eso permite
-responder *«¿qué se rompió y dónde?»* sin abrir el motor.
+The contrast is concrete, not rhetorical: Timefold's school quickstart declares **3 hard + 3 soft**, Antunes-Batista et al. (2026) work with **2 hard + 4 objectives** on the room-allocation subproblem, and Hafsa et al. (2023) model **18 hard/soft constraints and 5 objectives** on a company dataset. Our model is not "more real": it is **more explicit about the boundary between non-negotiable and negotiable**, and publishes per-rule counts for any schedule, including an external one. That allows answering *"what broke and where?"* without opening the engine.
 
-### X2 · Comparación de 4 MOEAs con presupuesto igual y semilla común
+### X2 · 4-MOEA comparison with equal budget and common seed
 
-`docs/moeas.md` y `data/benchmark_moea.json` no dicen «NSGA-II gana». Dicen
-algo más útil para un reclutador: **se diseñó un experimento justo**. Los cuatro
-algoritmos de `pymoo` 0.6.1 (NSGA-II, NSGA-III, RVEA, MOEA/D) reciben
-**exactamente los mismos 9 horarios ya factibles** (CP-SAT + 12 iteraciones de
-LNS, revalidados), los mismos operadores enteros y **120 evaluaciones cada uno**
-(9 de la semilla + 111 del MOEA) sobre los 6 objetivos normalizados:
+`docs/moeas.md` and `data/benchmark_moea.json` do not say "NSGA-II wins." They say something more useful: **a fair experiment was designed**. The four `pymoo` 0.6.1 algorithms (NSGA-II, NSGA-III, RVEA, MOEA/D) receive **exactly the same 9 already-feasible schedules** (CP-SAT + 12 LNS iterations, revalidated), the same integer operators, and **120 evaluations each** (9 seed + 111 MOEA) over the 6 normalized objectives:
 
-| Algoritmo | Evaluaciones | `front_size` | `hv_2d` | `spacing` | `violaciones_max` |
+| Algorithm | Evaluations | `front_size` | `hv_2d` | `spacing` | `violaciones_max` |
 |---|---:|---:|---:|---:|---:|
 | NSGA-II | 120 | 8 | **0.530573** | 0.004168 | 0 |
 | NSGA-III | 120 | 6 | 0.530573 | 0.003352 | 0 |
 | RVEA | 120 | 8 | 0.530572 | **0.001031** | 0 |
 | MOEA/D | 120 | 5 | 0.530573 | 0.003582 | 0 |
 
-**Conclusión real:** no hay ganador claro a 120 evaluaciones; los cuatro
-empatan en hipervolumen 2D hasta la sexta cifra decimal y las diferencias están
-en amplitud y uniformidad del frente (RVEA logra el mejor `spacing`). El
-documento explica además por qué `hv_6d = None`: no hay punto de referencia 6D
-acordado y calcularlo daría una comparación engañosa, y documenta tres
-limitaciones concretas de `pymoo` 0.6.1 (MOEA/D exige `ref_dirs` explícitas
-para >3 objetivos, no soporta restricciones nativamente y usa
-`LoopwiseAlgorithm`, por lo que el presupuesto se corta desde el `Problem`).
-Frente a Hafsa et al. (2023) —que hacen tuning de cinco MOEAs—, aquí el valor
-está en el **diseño controlado y la nature of the tie**, no en una medalla.
+**Actual conclusion:** no clear winner at 120 evaluations; all four tie in 2D hypervolume to the sixth decimal and differences are in front breadth and uniformity (RVEA gets the best `spacing`). The document also explains why `hv_6d = None`: there is no agreed 6D reference point and computing one would produce a misleading comparison, and it documents three concrete `pymoo` 0.6.1 limitations (MOEA/D requires explicit `ref_dirs` for >3 objectives, does not support constraints natively, and uses `LoopwiseAlgorithm`, so budget is cut from the `Problem`). Compared with Hafsa et al. (2023)—who tune five MOEAs—the value here is in the **controlled design and the nature of the tie**, not in a medal.
 
-### X3 · Modo determinism 3/3 y presupuesto por evaluaciones
+### X3 · 3/3 determinism mode and evaluation-based budget
 
-`docs/determinism.md` demuestra por qué «fijar la semilla» no basta: el
-optimizador principal corta por `time.monotonic()`, así que con la misma semilla
-42 y el mismo límite nominal de 25 s produjo **1/3 repeticiones idénticas**
-(frentes de 3, 14 y 7 soluciones; `hv_2d` de 0.5134 a 0.5306). El modo aditivo
-`determinism` sustituye el reloj por **160 evaluaciones exactas**, ordena toda
-iteración del modelo CP-SAT (`sorted`) para eliminar la dependencia de
-`PYTHONHASHSEED`, usa `num_workers=1`, `random_seed` y
-`max_deterministic_time=1.0` (unidad determinism de OR-Tools, *no* segundos de
-pared) y cachea la semilla canónica:
+`docs/determinism.md` shows why "fixing the seed" is not enough: the main optimizer cuts by `time.monotonic()`, so with the same seed 42 and the same nominal 25 s limit it produced **1/3 identical repetitions** (fronts of 3, 14, and 7 solutions; `hv_2d` from 0.5134 to 0.5306). The additive `determinism` mode replaces wall clock with **160 exact evaluations**, sorts every CP-SAT model iteration (`sorted`) to remove `PYTHONHASHSEED` dependence, uses `num_workers=1`, `random_seed`, and `max_deterministic_time=1.0` (OR-Tools deterministic unit, *not* wall seconds), and caches the canonical seed:
 
-| Modo | Repeticiones idénticas a la primera | `front_size` | `hv_2d` |
+| Mode | Repetitions identical to first | `front_size` | `hv_2d` |
 |---|---:|---:|---:|
-| `evaluaciones` (160 eval.) | **3/3** | 18, 18, 18 | 0.5155098321033789 en las 3 |
+| `evaluaciones` (160 eval.) | **3/3** | 18, 18, 18 | 0.5155098321033789 in all 3 |
 | `reloj` (`time_limit=25.0`) | 1/3 | 3, 14, 7 | 0.513380… / 0.524878… / 0.530584… |
 
-Además se verificó estabilidad entre procesos con `PYTHONHASHSEED=1`, `42` y
-`777` (misma firma de semilla y mismos 18 vectores). La migración propuesta en
-el documento es **aditiva** y no rompe los tests existentes. Límite declarado:
-`max_deterministic_time` es reproducible para la misma versión de OR-Tools, no
-garantiza identidad bit a bit entre versiones del solver. Ninguno de los
-proyectos comparados en §1.5 publica una medición de este tipo.
+Stability across processes was also verified with `PYTHONHASHSEED=1`, `42`, and `777` (same seed signature and same 18 vectors). The migration proposed in the document is **additive** and does not break existing tests. Declared limit: `max_deterministic_time` is reproducible for the same OR-Tools version, not guaranteed bit-identical across solver versions. None of the projects compared in §1.5 publishes a measurement of this kind.
 
-### X4 · Procedencia pública mexicana sin inventar una institución
+### X4 · Mexican public provenance without inventing an institution
 
-Mientras la mayoría de los trabajos académicos usa datos privados o benchmarks
-históricos (Hafsa 2023, Moreira 2024, Oukhouya 2026, Antunes-Batista 2026),
-aquí se separó con nitidez **optimización** de **ingesta real**:
+While most academic work uses private data or historical benchmarks (Hafsa 2023, Moreira 2024, Oukhouya 2026, Antunes-Batista 2026), here **optimization** and **real ingestion** were cleanly separated:
 
-- El optimizador corre sobre una instancia **100 % sintética** (`seed=42`, 26
-  grupos, 61 sesiones, 220 alumnos, 14 docentes, 11 aulas, 30 reglas duras).
-- `data/real/` contiene **57 filas públicas reales anonimizadas** de la UNAM
-  Facultad de Ingeniería (semestre 2027-1, docentes `DOC-###`, sin PII de
-  alumnos), con URL, fecha de consulta, normalización documentada y auditoría
-  informativa de traslapes.
-- Nivel 6 añade el puente (`mexico_bridge.py`, `docs/mexico-data-bridge.md`):
-  cada fuente mexicana se analiza **por separado**, se publica `cobertura_agregada`
-  y `brecha_para_school_instance` (falta matrícula real por grupo, aforo del
-  mismo plantel, disponibilidad docente, equipamiento por aula, días completos)
-  y **no se construye una `SchoolInstance` falsa**.
+- The optimizer runs on a **100% synthetic** instance (`seed=42`, 26 groups, 61 sessions, 220 students, 14 teachers, 11 rooms, 30 hard rules).
+- `data/real/` contains **57 real public anonymized rows** from UNAM Facultad de Ingeniería (semester 2027-1, teachers `DOC-###`, no student PII), with URL, query date, documented normalization, and informative overlap audit.
+- Level 6 adds the bridge (`mexico_bridge.py`, `docs/mexico-data-bridge.md`): each Mexican source is analyzed **separately**, `cobertura_agregada` and `brecha_para_school_instance` are published (missing real enrollment per group, same-campus capacity, teacher availability, per-room equipment, complete days), and **no fake `SchoolInstance` is built**.
 
-La ventaja no es «tener datos reales de una prepa»: es **poder demostrar
-exactamente qué se verificó y qué falta** para que un plantel real alimente el
-modelo. Esa disciplina es la que permite a un reclutador confiar en las otras
-cifras.
+The advantage is not "having real data from a school": it is **being able to show exactly what was verified and what is missing** for a real campus to feed the model. That discipline is what makes the other figures trustworthy.
 
-### X5 · Kit reutilizable con la misma auditoría fuera de la escuela
+### X5 · Reusable kit with the same audit outside the school domain
 
-`docs/kit.md` y `noclash/kit/` separan el vocabulario del
-dominio del motor: dos plantillas —guardias hospitalarias en dos sedes y
-aplicación de exámenes en aulas— se resuelven con **0 violaciones en las 30
-reglas duras** y frentes de **46** y **43** soluciones (`seed=42`), con la misma
-validación y el mismo contrato de ML. El kit declara sus límites en vez de
-venderlos como virtud: bloques discretos de 9 posiciones, dos turnos fijos, un
-actor fijo por tarea, colchón de un recurso libre por sede. Ninguno de los
-proyectos de §1.5 ofrece un adaptador JSON genérico sobre un motor ya auditado
-con esa explicitud de supuestos.
+`docs/kit.md` and `noclash/kit/` separate domain vocabulary from the engine: two templates—hospital guard shifts across two sites and exam scheduling in rooms—are solved with **0 violations across all 30 hard rules** and fronts of **46** and **43** solutions (`seed=42`), with the same validation and the same ML contract. The kit declares its limits instead of selling them as strengths: discrete 9-position blocks, two fixed shifts, one fixed actor per task, one-free-resource buffer per site. None of the §1.5 projects offers a generic JSON adapter over an already-audited engine with that level of assumption explicitness.
 
 ### X6 · Negative results: DL discarded, RL and LLM outside the decision
 
-ADR-3 entrena un MLP NumPy de 2 capas sobre **320 muestras / 62 features / 130
-epochs** para estimar los objetivos y lo compite contra la media y LightGBM.
-Resultado: **no supera a LightGBM**, la pérdida de validación empeora al final
-(mientras la de entrenamiento baja, señal de sobreajuste) y
-`uses_dl = False` en las **10/10 semillas** de `data/seed_benchmark.json`.
-También se documenta por qué **no se usa RL** (reglas estáticas y discretas,
-sin simulador calibrado) y por qué el **LLM solo narra** cifras ya validadas con
-sello de `grounding` (ADR-4, ADR-5).
+ADR-3 trains a 2-layer NumPy MLP on **320 samples / 62 features / 130 epochs** to estimate objectives and compares it against mean and LightGBM. Result: **it does not beat LightGBM**, validation loss worsens at the end (while training loss drops, an overfitting signal), and `uses_dl = False` in **10/10 seeds** of `data/seed_benchmark.json`. It also documents why **RL is not used** (static and discrete rules, no calibrated simulator) and why the **LLM only narrates** already-validated figures with a `grounding` stamp (ADR-4, ADR-5).
 
-Esto no contradice a Abgaryan et al. (2024), que entrenan LLMs con 120k
-instancias de *job shop*, ni a Atias & Doychev (2025), que evalúan 11 LLMs en
-un marco multiobjetivo: la conclusión está acotada a **nuestro volumen de
-etiquetas y nuestro contrato de 0 violaciones**. La diferencia de portafolio
-está en publicar el experimento que falló con sus MAE en
-`data/results.json` en lugar de ocultarlo.
+This does not contradict Abgaryan et al. (2024), who train LLMs with 120k *job shop* instances, nor Atias & Doychev (2025), who evaluate 11 LLMs in a multi-objective framework: the conclusion is scoped to **our label volume and our 0-violation contract**. The portfolio difference is publishing the failed experiment with its MAEs in `data/results.json` instead of hiding it.
 
 ---
 
-## 3. Dónde otros ganan y qué adaptar
+## 3. Where others win and what to adapt
 
-> Aquí conviene bajar el ego a tierra. Un caso de estudio reproducible en CPU
-> con 61 sesiones sintéticas **no es un producto escolar**. Si mañana una
-> coordinación real pidiera desplegar esto, FET, UniTime, aSc, Untis y
-> Timefold ganarían en casi todo lo que no es evidencia del método.
+> Ego check: a reproducible case study on CPU with 61 synthetic sessions **is not a school product**. If a real coordination office asked to deploy this tomorrow, FET, UniTime, aSc, Untis, and Timefold would win in almost everything that is not method evidence.
 
-### 3.1 Dónde otros ganan (sin eufemismos)
+### 3.1 Where others win (no euphemisms)
 
-| Actor | Ventaja real verificada | Por qué nos supera hoy |
+| Actor | Verified real advantage | Why it beats us today |
 |---|---|---|
-| **FET** | Décadas de constraints institucionales (disponibilidad, descansos, gaps, cambios de edificio, salas preferidas), pesos 0–100 %, CSV/XML, español, GUI y ecosistema de visores/suplencias; versión 7.14.2 (28 dic 2026) | Nuestro catálogo de 30 reglas es fijo y está escrito para *una* preparatoria sintética; no hay perfil configurable por plantel ni UI de captura para administradores. |
-| **UniTime** | Sistema web distribuido para múltiples departamentos, cursos + exámenes + eventos + seccionamiento de alumnos; soluciones parciales factibles y datasets públicos de benchmark | Nosotros no modelamos seccionamiento de estudiantes ni coordinación multi-departamental; una sola instancia, un solo turno par de 5 días × 9 bloques. |
-| **Timefold / OptaPlanner** | Integración real en aplicaciones Java/Kotlin, ConstraintStreams, *live coding*, documentación, comunidad y edición Enterprise con soporte; quickstart escolar y de turnos | Nosotros ofrecemos JSON/Streamlit y sitio estático, sin API de producción, sin soporte ni operación multi-usuario. |
-| **aSc / Untis** | Despliegue masivo (>200,000 escuelas según aSc; >30,000 instituciones y ISO 27001 según Untis), apps móviles, sustituciones, registro de clases, publicación a familias, diagnóstico y edición manual; en México y Chile hay distribuidores, teléfono, WhatsApp y capacitación | Cero despliegue institucional, cero soporte, cero publicación a familias, cero integración con control escolar; el "usuario" de la demo es quien lee el portafolio. |
-| **SyncroTime / SyncroEdu (BE Academic)** | Acoplamiento a **normativa local** (en Chile: Ley 20.903, 21.625, 19.070, regla 65/35, horas PIE) y editor drag & drop con detección de topes | H01–H30 no incluyen normativa de ningún país ni regulación docente; la inspiración mexicana es documental, no un módulo legal. |
-| **OR-Tools / Pyomo / Gurobi en investigación** | Escala y madurez de solver: Antunes-Batista et al. (2026) resuelven asignación de aulas con ~10,000 alumnos y >26,000 sesiones; Oukhouya et al. (2026) descomponen colegios reales en 3 fases CP-SAT | Nuestra instancia tiene 61 sesiones y corre con `time_limit=25.0 s` en CPU; el scale_benchmarkdo medido (`scale_benchmark.py`) usa **planteles disjuntos**, no un plantel gigante ni recursos compartidos entre sedes. |
+| **FET** | Decades of institutional constraints (availability, rest, gaps, building changes, preferred rooms), 0–100% weights, CSV/XML, Spanish, GUI, and viewer/substitution ecosystem; version 7.14.2 (2026-12-28) | Our 30-rule catalog is fixed and written for *one* synthetic high school; no per-campus configurable profile and no admin capture UI. |
+| **UniTime** | Distributed web system for multiple departments, courses + exams + events + student sectioning; partial feasible solutions and public benchmark datasets | We do not model student sectioning or multi-department coordination; one instance, one pair of shifts, 5 days × 9 blocks. |
+| **Timefold / OptaPlanner** | Real integration in Java/Kotlin applications, ConstraintStreams, *live coding*, documentation, community, and Enterprise support edition; school and shift quickstarts | We offer JSON/Streamlit and a static site, with no production API, no support, and no multi-user operation. |
+| **aSc / Untis** | Massive deployment (>200,000 schools per aSc; >30,000 institutions and ISO 27001 per Untis), mobile apps, substitutions, class register, family publication, diagnosis, and manual editing; in Mexico and Chile there are distributors, phone, WhatsApp, and training | Zero institutional deployment, zero support, zero family publication, zero school-control integration; the demo "user" is the portfolio reader. |
+| **SyncroTime / SyncroEdu (BE Academic)** | Coupling to **local regulation** (in Chile: Law 20.903, 21.625, 19.070, 65/35 rule, PIE hours) and drag-and-drop editor with clash detection | H01–H30 include no country regulation or teacher-law module; Mexican inspiration is documentary, not a legal module. |
+| **OR-Tools / Pyomo / Gurobi in research** | Solver scale and maturity: Antunes-Batista et al. (2026) solve room allocation with ~10,000 students and >26,000 sessions; Oukhouya et al. (2026) decompose real schools in 3 CP-SAT phases | Our instance has 61 sessions and runs with `time_limit=25.0 s` on CPU; the measured scaling (`scale_benchmark.py`) uses **disjoint campuses**, not one giant campus nor shared resources across sites. |
 
-### 3.2 Backlog de adaptaciones (priorizado por valor ÷ esfuerzo)
+### 3.2 Adaptation backlog (prioritized by value ÷ effort)
 
-La lógica no es «copiar funciones hasta parecernos a aSc». Es tomar **ideas
-concretas y comprobables** de los proyectos anteriores sin romper el contrato
-congelado de `domain.py` nor the portfolio scope.
+The logic is not "copy features until we look like aSc." It is to take **concrete, verifiable ideas** from previous projects without breaking the frozen `domain.py` contract or the portfolio scope.
 
-| Prioridad | Adaptación (de quién) | Valor | Esfuerzo | Cómo encaja sin romper lo nuestro |
+| Priority | Adaptation (from whom) | Value | Effort | How it fits without breaking what we have |
 |---|---|---|---|---|
-| **P0 · 1** | **Perfiles de reglas por institución + constraints personalizadas** (FET, Timefold ConstraintStreams, SyncroEdu) | **Alto**: convierte las 30 reglas fijas en un perfil declarativo (obligatorias / activables / parámetros de umbral) y abre la puerta a normativa local | **Bajo–medio**: capa de configuración sobre `validator` y `optimizer`, sin tocar `domain.py` | Un perfil `prepa-general` reproduce exactamente H01–H30 con 0 violaciones; un perfil `plantel-X` activa/desactiva reglas admitidas y declara en el reporte qué perfil se usó. Nunca se relaja una regla en silencio: el perfil es parte de la evidencia. |
-| **P0 · 2** | **Importación masiva CSV/Excel + mapeo asistido** (FET CSV/XML, SyncroTime, `mexico_bridge.esquema_importacion`) | **Alto**: es el paso que hoy impide alimentar el optimizador con datos reales mexicanos | **Bajo**: `real_ingest.py` ya valida CSV, anonimiza a `DOC-###` y registra `Procedencia`; falta el adaptador de columnas y el reporte de brecha por campo | Reutilizar `esquema_importacion` y `brecha_para_school_instance` para generar un *preview* «campo → origen → disponible/falta» antes de correr `optimize()`. Sin mezclar filas de instituciones distintas. |
-| **P0 · 3** | **Modo sombra + bitácora de cambios** (diagnóstico e historial de Untis, suplencias de aSc, `contingency.py`) | **Alto**: permite a una coordinación comparar el frente contra el horario vigente *sin publicar nada*, y dejar registro de cada movimiento | **Bajo–medio**: `validator.validate()` ya audita horarios externos y `contingency.py` ya produce diff de movimientos | Correr el frente en modo sombra sobre un horario vigente anonimizado, reportar `counts` por regla y delta de los 6 objetivos; añadir fecha, perfil y semilla a la bitácora. La autoridad sigue siendo humana. |
-| **P1 · 4** | **Exportación y vistas para coordinación** (FET HTML/CSV, SyncroTime PDF/Excel, OpenTimetable Cloud OTF/SSO/WCAG) | **Medio**: hace que la alternativa elegida sea utilizable fuera de la demo | **Medio**: generadores de tablas por grupo/docente/aula, CSV para Excel y un visor accesible | Reutilizar `site/` y `build_site.py` como base de una exportación autocontenida; sin añadir dependencias externas en la página estática. |
-| **P1 · 5** | **Descomposición por turno/edificio cuando CP-SAT no halla semilla** (UniTime multi-departamento, Oukhouya 2026 en 3 fases CP-SAT) | **Medio–alto**: ataca el límite de factibilidad declarado en ADR-1 | **Medio–alto**: requiere coordinar submodelos y revalidar globalmente | Mantener `validate().valid == True` como puerta obligatoria; documentar que la descomposición no equivale a un solo plantel gigante. |
-| **P2 · 6** | **Escala con CP-SAT multi-worker / LNS nativa** (OR-Tools, Antunes-Batista 2026) | **Alto en producción, bajo en portafolio** | **Alto**: implicaría abandonar el modo 3/3 bit a bit o hacerlo opt-in | Explicitar el *trade-off* en vez de ocultarlo: modo determinism por evaluaciones para evidencia, modo multi-worker para scale_benchmark, con la misma auditoría H01–H30 en ambos. |
+| **P0 · 1** | **Per-institution rule profiles + custom constraints** (FET, Timefold ConstraintStreams, SyncroEdu) | **High**: turns fixed 30 rules into a declarative profile (mandatory / activatable / threshold parameters) and opens the door to local regulation | **Low–medium**: configuration layer over `validator` and `optimizer`, without touching `domain.py` | A `prepa-general` profile reproduces exactly H01–H30 with 0 violations; a `campus-X` profile enables/disables allowed rules and declares in the report which profile was used. A rule is never silently relaxed: the profile is part of the evidence. |
+| **P0 · 2** | **Bulk CSV/Excel import + assisted mapping** (FET CSV/XML, SyncroTime, `mexico_bridge.esquema_importacion`) | **High**: this is the step that currently prevents feeding the optimizer with real Mexican data | **Low**: `real_ingest.py` already validates CSV, anonymizes to `DOC-###`, and records `Procedencia`; missing pieces are column adapter and per-field gap report | Reuse `esquema_importacion` and `brecha_para_school_instance` to generate a *preview* "field → source → available/missing" before running `optimize()`. Never merge rows from different institutions. |
+| **P0 · 3** | **Shadow mode + change log** (Untis diagnosis/history, aSc substitutions, `contingency.py`) | **High**: lets coordination compare the front against the current timetable *without publishing anything*, and keep a record of each move | **Low–medium**: `validator.validate()` already audits external schedules and `contingency.py` already produces move diffs | Run the front in shadow mode over an anonymized current timetable, report `counts` per rule and delta of the 6 objectives; add date, profile, and seed to the log. Authority remains human. |
+| **P1 · 4** | **Coordination export and views** (FET HTML/CSV, SyncroTime PDF/Excel, OpenTimetable Cloud OTF/SSO/WCAG) | **Medium**: makes the chosen alternative usable outside the demo | **Medium**: table generators by group/teacher/room, CSV for Excel, and an accessible viewer | Reuse `site/` and `build_site.py` as the base for a self-contained export; no external dependencies in the static page. |
+| **P1 · 5** | **Decomposition by shift/building when CP-SAT finds no seed** (UniTime multi-department, Oukhouya 2026 3-phase CP-SAT) | **Medium–high**: addresses the feasibility limit declared in ADR-1 | **Medium–high**: requires coordinating submodels and revalidating globally | Keep `validate().valid == True` as a mandatory gate; document that decomposition is not equivalent to one giant campus. |
+| **P2 · 6** | **Scale with multi-worker CP-SAT / native LNS** (OR-Tools, Antunes-Batista 2026) | **High in production, low in portfolio** | **High**: would mean abandoning 3/3 bit-identical mode or making it opt-in | Make the *trade-off* explicit instead of hiding it: evaluation-based determinism mode for evidence, multi-worker mode for scale, with the same H01–H30 audit in both. |
 
-**Qué NO conviene copiar:** la IA que edita datos de aSc sin una capa de
-verificación (ADR-5: el LLM solo narra lo validado), las decenas de constraints
-heredadas de FET sin un perfil que las justifique (inflation de reglas sin
-evidencia mexicana), ni un marketplace de módulos de UNTIS antes de tener un
-solo plantel real con datos anonimizados autorizados.
+**What not to copy:** aSc's AI that edits data without a verification layer (ADR-5: LLM only narrates validated data), dozens of inherited FET constraints without a profile that justifies them (rule inflation without Mexican evidence), or an UNTIS module marketplace before having a single real campus with authorized anonymized data.
 
 ---
 
-## 4. Fuentes verificadas (consulta: 2026-12-29)
+## 4. Verified sources (checked: 2026-12-29)
 
-Todas las URLs devolvieron HTTP 200 (o respuesta válida de la API / GitHub
-API) al consultarlas. Para los artículos de Wiley, IEEE y Elsevier cuyas
-páginas de editorial bloquean el acceso automatizado, la verificación de
-título, año, autores, venue, DOI y resumen se hizo en **OpenAlex**; se incluye
-tanto el DOI como el registro de OpenAlex para que cualquier lector pueda
-contrastarlo.
+All URLs returned HTTP 200 (or a valid API/GitHub API response) when checked. For Wiley, IEEE, and Elsevier articles whose publisher pages block automated access, verification of title, year, authors, venue, DOI, and abstract was done in **OpenAlex**; both the DOI and OpenAlex record are included so any reader can cross-check.
 
-### Proyectos y documentación técnica
+### Projects and technical documentation
 
-1. FET — página principal (AGPL-3.0, versión 7.14.2, 28 dic 2026): https://lalescu.ro/liviu/fet/
-2. FET — características (constraints, pesos, formatos, idiomas): https://lalescu.ro/liviu/fet/features.html
-3. FET — herramientas y proyectos relacionados (AURORA, KHE, `fetrunner`, visores): https://lalescu.ro/liviu/fet/toolslinks.html
-4. UniTime — sitio oficial (componentes, Apereo, ITC 2019): https://www.unitime.org/
-5. UniTime — biblioteca CPSolver (búsqueda local sobre soluciones factibles parciales, LGPL): https://www.unitime.org/index.php?tab=1
-6. UniTime — licencias (Apache 2.0 en 4.x, GPL-3.0 en 3.x): https://www.unitime.org/uct_license.php
-7. UniTime — repositorio (GitHub API, 369 estrellas, Apache-2.0): https://github.com/UniTime/unitime
-8. aSc TimeTables — sitio global (versión 2027, 5,000,000 posibilidades, sustituciones, IA): https://www.asctimetables.com/
-9. aSc TimeTables — precios y prueba: https://www.asctimetables.com/a/des-prix
-10. aSc Horarios México — sitio en español con contacto local: https://aschorarios.com/
-11. Untis Timetabling — producto (criterios ponderados, varios resultados, diagnóstico): https://www.untis.com/en/timetabling-substitutions/timetabling
-12. Untis — plataforma (>30,000 instituciones, ISO 27001, prueba de 3 meses): https://www.untis.com/en
-13. Untis — ayuda en español: https://webhelp.untis.com/HTML/WebHelp/sp/untis/index.html
-14. Timefold Solver (Apache 2.0, continuación de OptaPlanner): https://timefold.ai/solver
-15. Timefold — quickstart *School Timetabling* (3 duras + 3 blandas): https://github.com/TimefoldAI/timefold-quickstarts/blob/stable/use-cases/school-timetabling/README.md
+1. FET — main page (AGPL-3.0, version 7.14.2, 2026-12-28): https://lalescu.ro/liviu/fet/
+2. FET — features (constraints, weights, formats, languages): https://lalescu.ro/liviu/fet/features.html
+3. FET — tools and related projects (AURORA, KHE, `fetrunner`, viewers): https://lalescu.ro/liviu/fet/toolslinks.html
+4. UniTime — official site (components, Apereo, ITC 2019): https://www.unitime.org/
+5. UniTime — CPSolver library (local search over partial feasible solutions, LGPL): https://www.unitime.org/index.php?tab=1
+6. UniTime — licenses (Apache 2.0 in 4.x, GPL-3.0 in 3.x): https://www.unitime.org/uct_license.php
+7. UniTime — repository (GitHub API, 369 stars, Apache-2.0): https://github.com/UniTime/unitime
+8. aSc TimeTables — global site (2027 version, 5,000,000 possibilities, substitutions, AI): https://www.asctimetables.com/
+9. aSc TimeTables — pricing and trial: https://www.asctimetables.com/a/des-prix
+10. aSc Horarios Mexico — Spanish site with local contact: https://aschorarios.com/
+11. Untis Timetabling — product (weighted criteria, multiple results, diagnosis): https://www.untis.com/en/timetabling-substitutions/timetabling
+12. Untis — platform (>30,000 institutions, ISO 27001, 3-month trial): https://www.untis.com/en
+13. Untis — Spanish help: https://webhelp.untis.com/HTML/WebHelp/sp/untis/index.html
+14. Timefold Solver (Apache 2.0, continuation of OptaPlanner): https://timefold.ai/solver
+15. Timefold — *School Timetabling* quickstart (3 hard + 3 soft): https://github.com/TimefoldAI/timefold-quickstarts/blob/stable/use-cases/school-timetabling/README.md
 16. Timefold — blog *OptaPlanner continues as Timefold*: https://timefold.ai/blog/optaplanner-fork
-17. OR-Tools — repositorio (GitHub API, Apache-2.0): https://github.com/google/or-tools
-18. OR-Tools — ejemplo `shift_scheduling_sat.py`: https://github.com/google/or-tools/blob/stable/examples/python/shift_scheduling_sat.py
+17. OR-Tools — repository (GitHub API, Apache-2.0): https://github.com/google/or-tools
+18. OR-Tools — example `shift_scheduling_sat.py`: https://github.com/google/or-tools/blob/stable/examples/python/shift_scheduling_sat.py
 19. OR-Tools — `sat_parameters.proto` (`num_workers`, `random_seed`, `max_deterministic_time`): https://github.com/google/or-tools/blob/stable/ortools/sat/sat_parameters.proto
-20. The CP-SAT Primer — capítulo de LNS: https://d-krupke.github.io/cpsat-primer/lns.html
-21. Pyomo — documentación oficial: https://pyomo.readthedocs.io/en/stable/
-22. PySCIPOpt — tutoriales oficiales: https://pyscipopt.readthedocs.io/en/latest/tutorials/
-23. `rocristoi/openTimetables` (Python + OR-Tools, aula fija / docentes rotativos): https://github.com/rocristoi/openTimetables
+20. The CP-SAT Primer — LNS chapter: https://d-krupke.github.io/cpsat-primer/lns.html
+21. Pyomo — official documentation: https://pyomo.readthedocs.io/en/stable/
+22. PySCIPOpt — official tutorials: https://pyscipopt.readthedocs.io/en/latest/tutorials/
+23. `rocristoi/openTimetables` (Python + OR-Tools, fixed room / rotating teachers): https://github.com/rocristoi/openTimetables
 24. `bonafide-ngo/opentimetable-cloud` (AGPL-3.0, OTF, SSO, WCAG 2.1 AA): https://github.com/bonafide-ngo/opentimetable-cloud
-25. `briansimpo/pytimetable` (framework MIT de programación basada en restricciones): https://github.com/briansimpo/pytimetable
-26. SyncroTime — generador en español: https://syncrotime.com/es/
-27. BE Academic (Chile) — SyncroEdu (normativa) + SyncroTime (horarios): https://beacademics.com/
-28. Alexia Educación (Chile) — distribuidor de GP-Untis: https://alexiaeducacion.cl/untis/
+25. `briansimpo/pytimetable` (MIT constraint-programming framework): https://github.com/briansimpo/pytimetable
+26. SyncroTime — Spanish generator: https://syncrotime.com/es/
+27. BE Academic (Chile) — SyncroEdu (regulation) + SyncroTime (timetables): https://beacademics.com/
+28. Alexia Educación (Chile) — GP-Untis distributor: https://alexiaeducacion.cl/untis/
 29. SIIAU — Universidad de Guadalajara: https://siiau.udg.mx/
-30. EsculEasy — módulo de horarios escolares: https://softwarecontrolescolar.com.mx/horarios-escolares/
+30. EsculEasy — school timetable module: https://softwarecontrolescolar.com.mx/horarios-escolares/
 
-### Artículos y benchmarks (2023–2026)
+### Papers and benchmarks (2023–2026)
 
-31. Hafsa, Wattebled, Jacques & Jourdan (2023), *International Transactions in Operational Research*, DOI: https://doi.org/10.1111/itor.13276 · registro y resumen: https://openalex.org/works/W4324153641
-32. Moreira & de Freitas (2024), IEEE ITHET, DOI: https://doi.org/10.1109/ithet61869.2024.10837617 · registro y resumen: https://openalex.org/works/W4406459954
+31. Hafsa, Wattebled, Jacques & Jourdan (2023), *International Transactions in Operational Research*, DOI: https://doi.org/10.1111/itor.13276 · record and abstract: https://openalex.org/works/W4324153641
+32. Moreira & de Freitas (2024), IEEE ITHET, DOI: https://doi.org/10.1109/ithet61869.2024.10837617 · record and abstract: https://openalex.org/works/W4406459954
 33. Abgaryan, Harutyunyan & Cazenave (2024), *LLMs can Schedule*: https://arxiv.org/abs/2408.06993
 34. Opris, Dang, Neumann & Sudholt (2024), *Runtime Analyses of NSGA-III on Many-Objective Problems*: https://arxiv.org/abs/2404.11433
 35. Gu et al. (2025), *Computation* 13(1):10, DOI: https://doi.org/10.3390/computation13010010
-36. Atias & Doychev (2025), IEEE ICAI, DOI: https://doi.org/10.1109/icai67591.2025.11325059 · registro y resumen: https://openalex.org/works/W7124179462
-37. Oukhouya, Oukhouya & Azami Hassani (2026), *Scientific African*, DOI: https://doi.org/10.1016/j.sciaf.2026.e03806 · registro y resumen: https://openalex.org/works/W7249370872
-38. Antunes-Batista et al. (2026), *Procedia Computer Science*, DOI: https://doi.org/10.1016/j.procs.2026.03.037 · preprint abierto: https://arxiv.org/abs/2612.17350 · registro: https://openalex.org/works/W7140220268
+36. Atias & Doychev (2025), IEEE ICAI, DOI: https://doi.org/10.1109/icai67591.2025.11325059 · record and abstract: https://openalex.org/works/W7124179462
+37. Oukhouya, Oukhouya & Azami Hassani (2026), *Scientific African*, DOI: https://doi.org/10.1016/j.sciaf.2026.e03806 · record and abstract: https://openalex.org/works/W7249370872
+38. Antunes-Batista et al. (2026), *Procedia Computer Science*, DOI: https://doi.org/10.1016/j.procs.2026.03.037 · open preprint: https://arxiv.org/abs/2612.17350 · record: https://openalex.org/works/W7140220268
 
-### Fuentes que no pudieron abrirse por completo
+### Sources that could not be fully opened
 
-Por transparencia, **no se usó ninguna de ellas como evidencia de características
-o cifras**; solo se mencionan como fragmentos indexados o se descartaron:
+For transparency, **none of these were used as evidence for features or figures**; they are listed only as indexed snippets or discarded:
 
-- `https://onlinelibrary.wiley.com/doi/full/10.1111/itor.13276` → **HTTP 403**
-  (verificación de bot); el artículo se verificó por DOI + OpenAlex (fuente 31).
-- `https://ieeexplore.ieee.org/document/10837617` y
-  `https://ieeexplore.ieee.org/document/11325059` → **HTTP 202** con cuerpo
-  vacío (challenge anti-bot); verificados por DOI + OpenAlex (fuentes 32 y 36).
-- `https://www.sciencedirect.com/science/article/pii/S2468227626006319` y
-  `https://www.sciencedirect.com/science/article/pii/S1877050926006290` →
-  **HTTP 403**; metadatos y resúmenes verificados por OpenAlex (fuentes 37 y 38).
-- `https://www.untis.at/en/products/untis-timetable-scheduling` → redirige a
-  **HTTP 404**; se usó la página vigente `untis.com` (fuente 11).
-- `https://www.grupologiclatam.com/productos/unticloud/` (UntiCloud, distribuidor
-  LATAM de Untis) → **timeout de conexión**; solo apareció en el índice de
-  búsqueda, por lo que **no se afirma ninguna característica suya**.
-- `https://api.crossref.org/works/...` y `https://export.arxiv.org/api/query`
-  devolvieron **HTTP 429** por límite de tasa; se usaron OpenAlex y las páginas
-  `arxiv.org/abs/...` (HTTP 200) en su lugar.
+- `https://onlinelibrary.wiley.com/doi/full/10.1111/itor.13276` → **HTTP 403** (bot verification); article verified by DOI + OpenAlex (source 31).
+- `https://ieeexplore.ieee.org/document/10837617` and `https://ieeexplore.ieee.org/document/11325059` → **HTTP 202** with empty body (anti-bot challenge); verified by DOI + OpenAlex (sources 32 and 36).
+- `https://www.sciencedirect.com/science/article/pii/S2468227626006319` and `https://www.sciencedirect.com/science/article/pii/S1877050926006290` → **HTTP 403**; metadata and abstracts verified by OpenAlex (sources 37 and 38).
+- `https://www.untis.at/en/products/untis-timetable-scheduling` → redirects to **HTTP 404**; current `untis.com` page was used (source 11).
+- `https://www.grupologiclatam.com/productos/unticloud/` (UntiCloud, LATAM Untis distributor) → **connection timeout**; only appeared in search index, so **no feature is claimed from it**.
+- `https://api.crossref.org/works/...` and `https://export.arxiv.org/api/query` returned **HTTP 429** rate limit; OpenAlex and `arxiv.org/abs/...` pages (HTTP 200) were used instead.
 
 ---
 
-## 5. Conclusión para quien lee esto en una entrevista
+## 5. Closing note for an interview reader
 
-Un generador de horarios puede ser un producto (aSc, UNTIS, FET, UniTime), un
-solver (OR-Tools, Timefold) o una línea de investigación (Hafsa 2023,
-Antunes-Batista 2026). Este repositorio eligió ser **un caso de estudio
-auditable**: demuestra que se pueden conciliar 30 reglas duras, 6 objetivos en
-conflicto, 4 MOEAs comparados con el mismo presupuesto y 3 repeticiones bit a
-bit idénticas, *y* que se puede decir en voz alta que el DL no funcionó, que los
-datos del optimizador son sintéticos y que un plantel real aún necesita recabar
-matrícula, aforo y disponibilidad antes de encender el motor.
+A timetable generator can be a product (aSc, UNTIS, FET, UniTime), a solver (OR-Tools, Timefold), or a research line (Hafsa 2023, Antunes-Batista 2026). This repository chose to be **an auditable case study**: it shows that 30 hard rules, 6 conflicting objectives, 4 MOEAs compared under the same budget, and 3 bit-identical repetitions can be reconciled, *and* it states out loud that DL did not work, that optimizer data is synthetic, and that a real campus still needs to collect enrollment, capacity, and availability before turning the engine on.
 
-La madurez de un portafolio no se mide por cuántas herramientas afirma superar,
-sino por si es capaz de señalar, con enlace verificable, **dónde otros ganan y
-qué tendría que adaptar para dejar de ser un caso de estudio**. Esa es la
-historia que cuenta este documento.
+Portfolio maturity is not measured by how many tools it claims to beat, but by whether it can point, with verifiable links, to **where others win and what it would need to adapt to stop being a case study**. That is the story this document tells.
