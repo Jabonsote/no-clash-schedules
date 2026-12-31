@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "no-clash-schedules"
 version = "0.2.0"
-description = "Optimización multiobjetivo de horarios escolares con CP-SAT, NSGA-II y auditoría de reglas duras"
+description = "Schedule builder with hard-rule checks and Pareto trade-offs (CP-SAT, LNS, MOEAs)."
 readme = "README.md"
 license = { file = "LICENSE" }
 requires-python = ">=3.10"

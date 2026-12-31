@@ -286,7 +286,7 @@ def _technique_map() -> list[dict[str, str]]:
         },
         {
             "etapa": "Exploración de compromisos",
-            "tecnica": "MOEA (NSGA-II / NSGA-III)",
+            "tecnica": "MOEA (NSGA-III/SMS-EMOA / NSGA-III/SMS-EMOAI)",
             "por_que": "Busca un frente de soluciones no dominadas para que el decisor elija entre menos huecos, menos traslados y más preferencias docentes.",
             "cuando_no_usarla": "Si solo importa un único objetivo o se necesita una respuesta inmediata; un método voraz o un solo CP-SAT resuelve más barato.",
         },

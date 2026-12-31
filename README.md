@@ -2,16 +2,11 @@
 
 Build valid schedules for schools, hospitals, or exams, then choose from a **Pareto front** of trade-offs.
 
-## Why
-Scheduling fails in real life because of hard conflicts (room/teacher/group clashes, capacity, availability, shifts) and conflicting goals (fewer student gaps vs. better room use vs. teacher preferences). This project makes those trade-offs explicit and auditable.
-
-**Hard rules (H01–H30):** no clashes, capacity limits, availability, shifts, labs, accessibility, completeness.
-
 ## What it does
-- Builds a feasible timetable with **CP-SAT**, then improves it with **LNS + NSGA-III/SMS-EMOA**. It also compares **MOEA/D** and **RVEA** under the same budget.
-- Returns multiple valid solutions (Pareto front), not one answer.
-- Lets a decision maker pick by priorities or knee point.
-- Includes a JSON kit (school / hospital shifts / exams) and **shadow mode**.
+- Builds a feasible timetable with **CP-SAT** (hard rules H01–H30: no clashes, capacity, availability, shifts, labs, accessibility, completeness).
+- Improves it with **LNS + NSGA-III/SMS-EMOAI/SMS-EMOA** and compares **MOEA/D** and **RVEA** under the same budget.
+- Shows multiple valid options (Pareto front) so a person can pick a trade-off (priorities or knee point), instead of one hidden "best" answer.
+- Includes a JSON kit (school / hospital shifts / exams) and shadow mode.
 
 ## Real context
 - **Mexico (primary):** public cases from UNAM, IPN, CONALEP, CECyT (wave-based changes, short enrollment windows, unassigned slots like `VACANTE`, two-shift shared resources). See [`docs/real-cases.md`](docs/real-cases.md).
@@ -38,16 +33,21 @@ Run a kit example:
 python3 -m noclash.kit noclash/kit/examples/school_template.json --out result.json
 ```
 
-## Evidence
-- `data/results.json` (seed 42): the baseline schedule breaks hard rules; the generated one passes all 30. It improves teacher preference, room changes, workload balance, room use, and backup-room need, but makes student gaps worse in that pick — so the Pareto front offers other valid trade-offs.
-- `data/benchmark_moea_31.json`: 31 runs per algorithm, same starting point and budget, compared by HV (2D). The statistical test shows no clear winner among NSGA-III, SMS-EMOA, MOEA/D, and RVEA (results overlap; pairwise differences are not significant after correction). One synthetic case.
-- ML: demand forecast (LightGBM) beat the naive “last known value” baseline on a time holdout, so it is used only to set group capacity (not to assign schedules).
+## Evidence (synthetic case, reproducible artifacts)
+- `data/results.json` (seed 42): baseline breaks hard rules; generated schedule passes all 30. In the selected solution, teacher preference, room changes, workload balance, room use, and backup-room need improve; student gaps get worse. The Pareto front shows other valid options.
+- `data/benchmark_moea_31.json`: 31 runs per algorithm, same starting point and budget, compared by HV (2D). No clear winner among NSGA-III/SMS-EMOAI, SMS-EMOA, MOEA/D, RVEA (results overlap; pairwise differences not significant after Holm correction). One synthetic case, one budget.
+- `data/seed_benchmark.json`: 10/10 seeds produce a valid schedule.
+- ML (`data/results.json`): demand forecast (LightGBM) beat the naive last-value baseline on a time holdout, so it is used only to set group capacity. It does not assign schedules.
 
-## For an institution
-1. Fill the JSON kit (groups, teachers, rooms, availability/preferences).
-2. Generate a schedule and review the rule check.
-3. Compare Pareto options and pick one.
-4. Test in shadow mode and export (JSON/CSV/ICS/HTML).
+## How to review / use
+1. Run `streamlit run noclash/app.py`.
+2. Upload a JSON (or use `noclash/kit/examples/school_template.json`), run, and check rule violations.
+3. Click a point on the Pareto front to inspect that schedule; compare two options.
+4. Change priorities (decision maker) and export (JSON/CSV/ICS/HTML). Shadow mode tests changes without replacing the base schedule.
+
+## Limits
+- Optimization case is synthetic (Mexican structure). Real public data is evidence only; no single public source gives one complete campus dataset.
+- MOEA comparison is on one synthetic case/budget (HV 2D, same reference/seed pool). No general winner claim.
 
 ## Quality
 ```bash

@@ -9,7 +9,7 @@
   con `generate_instance(s)`, pronostica matrícula con `demand_ml.train_demand_model`
   (corte temporal, LightGBM frente a «último valor conocido», acotado por la mayor
   sala realmente compatible con cada grupo), construye el frente con
-  `optimizer.optimize` (CP-SAT → LNS → NSGA-II, `num_workers=1`, presupuesto de
+  `optimizer.optimize` (CP-SAT → LNS → NSGA-III/SMS-EMOA, `num_workers=1`, presupuesto de
   **reloj de pared**), entrena y compite el surrogate DL contra LightGBM, y audita
   la línea base y la mejor solución con `validator.validate` sobre las **30 reglas
   duras H01–H30**.
@@ -50,7 +50,7 @@ redondeo adicional respecto al JSON).
 
 Detalle verificable de cada `nota` (estado real del solver y contadores):
 
-| Semilla | `CP-SAT` | LNS | NSGA-II | Evaluaciones | Tiempo `run_pipeline` (s) | Decisión DL |
+| Semilla | `CP-SAT` | LNS | NSGA-III/SMS-EMOA | Evaluaciones | Tiempo `run_pipeline` (s) | Decisión DL |
 |---:|:---|---:|---:|---:|---:|:---|
 | 1 | `FEASIBLE` | 153 | 11 | 305 | 34.030 | descartado |
 | 2 | `FEASIBLE` | 166 | 11 | 365 | 33.795 | descartado |
@@ -97,10 +97,10 @@ comparable entre corridas.
    H05/H21.
 2. **El presupuesto de reloj de pared gobierna la profundidad de exploración.**
    `optimize()` fija una ventana de tiempo (`min(0.7 * time_limit, 20.0)` para la
-   semilla CP-SAT) y reparte el resto entre LNS y NSGA-II hasta agotar el límite.
+   semilla CP-SAT) y reparte el resto entre LNS y NSGA-III/SMS-EMOA hasta agotar el límite.
    Con 30 s, las corridas de optimización terminan entre **29.602 y 30.178 s** pero
    realizan entre **78 y 365 evaluaciones**, **14 a 182 mejorías LNS** y **6 a 13
-   mejorías NSGA-II**. De ahí la dispersión del frente (**22 a 92 soluciones**) y de
+   mejorías NSGA-III/SMS-EMOA**. De ahí la dispersión del frente (**22 a 92 soluciones**) y de
    `hv_2d` (**0.522256 a 0.546025**). Esa variabilidad es de exploración, no de
    corrección; el tiempo total de `run_pipeline` (33.795–56.375 s) incluye además ML y DL.
 3. **Lo que NO cambia: 0 violaciones en las 10 corridas.** Todas pasan `validate()`

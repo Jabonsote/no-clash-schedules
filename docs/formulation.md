@@ -581,7 +581,7 @@ subproblema donde es competente y se descarta explícitamente donde no lo es.
 | Pronóstico de matrícula $\hat n_g$ | **ML tabular** (LightGBM; fallback `HistGradientBoostingRegressor`) sobre `HistoricalRecord` con corte temporal | Ajusta el parámetro de aforo para optativas; se acepta solo si baja el MAE frente al baseline en el corte temporal | Con poco historial (menos de 2–3 periodos), si no supera al baseline (`uses_model=False`, se usa baseline), o si no hay señal de demanda en los datos |
 | Factibilidad de restricciones duras | **CP-SAT** (`ortools.sat.python.cp_model`) con $x_{s,d,b,r}$ | Encuentra una semilla factible garantizada (o devuelve `None` si no la hay) | Con preferencias blandas masivas u objetivos no lineales difíciles de linealizar; tampoco para enumerar todo el frente de Pareto |
 | Reparación y mejora local | **LNS** (Large Neighborhood Search / vecindarios sobre horarios factibles) | Destructura y recompone vecindarios para mejorar objetivos sin romper lo que ya era válido | Para probar **infactibilidad global**: LNS es heurística y no es completa, solo explora desde una semilla factible |
-| Frente de Pareto multiobjetivo | **MOEA / NSGA-II** (`pymoo`) sobre individuos **ya factibles**, con reparación y revalidación | Genera ≥ 4 soluciones no dominadas y explora el frente en 6 dimensiones | **Nunca arrancar desde cero** con restricciones duras: una población inicial aleatoria viola H01–H30 y los operadores de cruce/mutación no respetan el dominio factible |
+| Frente de Pareto multiobjetivo | **MOEA / NSGA-III/SMS-EMOA** (`pymoo`) sobre individuos **ya factibles**, con reparación y revalidación | Genera ≥ 4 soluciones no dominadas y explora el frente en 6 dimensiones | **Nunca arrancar desde cero** con restricciones duras: una población inicial aleatoria viola H01–H30 y los operadores de cruce/mutación no respetan el dominio factible |
 | Surrogate de evaluación multiobjetivo | **DL: MLP 2 capas con retropropagación y Adam** (`dl_surrogate.py`, NumPy) | Entrena sobre horarios candidatos sintéticos generados por el optimizador para estimar los 6 objetivos normalizados y compite contra LightGBM y la media en el mismo corte de validación; si gana con margen ≥ 2 %, se adopta para prefiltrar evaluaciones del MOEA | Se descarta si no supera a LightGBM en validación (MAE reales en `data/results.json`, `uses_dl`); **nunca** para predecir reglas duras ni decidir asignaciones: el validador determinism es la única fuente de verdad |
 | Ajuste interactivo en bucle | **RL** | Solo con un simulador fiel del plantel, recompensas verificadas y un bucle continuo de ejecución real | Hoy **NO aplica**: no hay simulador calibrado ni entorno en línea; las reglas duras se resuelven mejor con CP-SAT |
 | Narración, explicación y ayuda a la interfaz | **LLM** | Explicar en lenguaje llano un `results.json` ya validado, redactar textos y responder preguntas sobre el método | **NUNCA calcular horarios, decidir asignaciones ni «inventar» violaciones**: solo narra a partir de datos validados por el código («el código calcula, el LLM solo narra») |
@@ -594,7 +594,7 @@ subproblema donde es competente y se descarta explícitamente donde no lo es.
    entran como objetivos del frente de Pareto. Nunca se «relaja» un aforo o un
    traslape para ganar un punto de objetivo.
 2. **Semilla factible antes del MOEA.** El flujo es
-   `CP-SAT → LNS → NSGA-II (con reparación) → validate() == 0`. Todo individuo
+   `CP-SAT → LNS → NSGA-III/SMS-EMOA (con reparación) → validate() == 0`. Todo individuo
    que entra o sale del MOEA pasa por validación; si una mutación rompe una
    dura, se repara o se descarta. El MOEA nunca tiene que aprender a cumplir la
    ley.
@@ -608,7 +608,7 @@ subproblema donde es competente y se descarta explícitamente donde no lo es.
 Conforme a ADR-3 (`docs/decisions.md`) y al `README.md`, el pipeline completo
 se ejecuta en **CPU local, sin GPU, sin CUDA/PyTorch y sin servicios externos**:
 
-- **Todo el cómputo es CPU.** CP-SAT (búsqueda combinatoria), LNS, NSGA-II,
+- **Todo el cómputo es CPU.** CP-SAT (búsqueda combinatoria), LNS, NSGA-III/SMS-EMOA,
   `validate()`, LightGBM y el experimento de DL corren en CPU de uno o pocos
   hilos; ninguna etapa usa aceleración por GPU.
 - **ML tabular y DL medido en CPU:** con 140 filas sintéticas de historial,

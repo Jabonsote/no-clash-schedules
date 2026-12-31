@@ -48,7 +48,7 @@ flowchart TD
     subgraph OPT["Capa de optimizacion"]
         CP["optimizer.build_cpsat_feasible · semilla factible H01-H30"]
         LNS["LNS · reparacion y mejora local"]
-        MOEA["NSGA-II / pymoo · frente no dominado"]
+        MOEA["NSGA-III/SMS-EMOA / pymoo · frente no dominado"]
     end
 
     subgraph AUD["Capa de auditoria y objetivos"]
@@ -98,7 +98,7 @@ flowchart TD
 generator.py (seed=42, datos sintéticos)
   → io.py (instancia serializable)
   → demand_ml.py (matrícula esperada ŉ_g, o fallback)
-  → optimizer.py: CP-SAT (semilla H01–H30) → LNS → NSGA-II (solo factibles)
+  → optimizer.py: CP-SAT (semilla H01–H30) → LNS → NSGA-III/SMS-EMOA (solo factibles)
   → validator.py + objectives.py (0 violaciones + vector de 6 objetivos)
   → pipeline.py → data/results.json
   → app.py (Streamlit)  |  build_site.py → site/ (GitHub Pages)
@@ -267,7 +267,7 @@ erDiagram
 | **1. Dominio** | `domain.py` (congelado) | Entidades inmutables, constantes de turno y contenedores de resultados | `SchoolInstance`, `Schedule`, `Meeting`, `Violation`, `ValidationReport`, `DAYS`, `TURNS`, `BLOCK_TIMES` |
 | **2. Datos** | `generator.py`, `io.py` | Instancia sintética determinism (`seed=42`) y serialización JSON/CSV | `generate_instance(seed=42)`, `save_instance`, `load_instance`, `save_schedule`, `load_schedule`, `schedule_to_rows`, `io.main()` |
 | **3. Pronóstico** | `demand_ml.py` | Matrícula esperada $\hat n_g$ por grupo con corte temporal y fallback | `train_demand_model(instance) -> DemandResult(mae_model, mae_baseline, uses_model, forecast, feature_importance, note, split_info)` |
-| **4. Optimización** | `optimizer.py` | Semilla factible CP-SAT, LNS y NSGA-II sobre factibles | `build_cpsat_feasible(instance, forecast=None, seed=42, time_limit=30.0) -> Schedule \| None`, `optimize(...) -> OptimizationResult(front, baselines, metrics, runtime_s, validated)`, `dominates`, `pareto_front`, `hypervolume_2d` |
+| **4. Optimización** | `optimizer.py` | Semilla factible CP-SAT, LNS y NSGA-III/SMS-EMOA sobre factibles | `build_cpsat_feasible(instance, forecast=None, seed=42, time_limit=30.0) -> Schedule \| None`, `optimize(...) -> OptimizationResult(front, baselines, metrics, runtime_s, validated)`, `dominates`, `pareto_front`, `hypervolume_2d` |
 | **5. Auditoría y evaluación** | `validator.py`, `objectives.py` | Única fuente de verdad de H01–H30 y de los 6 objetivos | `HARD_RULES`, `validate(instance, schedule, forecast=None) -> ValidationReport`, `OBJECTIVE_NAMES`, `evaluate`, `normalize`, `objective_vector`, `weighted_score` |
 | **6. Orquestación** | `pipeline.py` | Ejecuta todas las etapas y exporta un JSON autocontenido | `run_pipeline(seed=42, time_limit=25.0, dl_samples=320) -> PipelineResult`, `export_results`, `main()` |
 | **7. Presentación** | `app.py`, `build_site.py`, `site/` | Demo interactiva y página estática para GitHub Pages | Streamlit con 7 pestañas; `build_data_js()` escribe `window.HORARIOS_DATA` desde `data/results.json` |
@@ -277,7 +277,7 @@ erDiagram
 
 1. **Duras al solver y al validador; blandas al metaheurístico.** Nunca se
    relaja un aforo, un traslape o una accesibilidad para ganar un objetivo.
-2. **Semilla factible antes del MOEA.** CP-SAT → LNS → NSGA-II → `validate() ==
+2. **Semilla factible antes del MOEA.** CP-SAT → LNS → NSGA-III/SMS-EMOA → `validate() ==
    0`. El MOEA no aprende a cumplir la ley: nace y muere dentro de $\mathcal{F}$.
 3. **ML solo da parámetros.** Entrega $\hat n_g$; si no baja el MAE frente al
    baseline en el corte temporal, `uses_model=False` y se usa el baseline. Jamás

@@ -1,25 +1,25 @@
 cff-version: 1.2.0
-message: "Si usas este proyecto como referencia, cita este repositorio."
-title: "No-Clash Schedules: hard-constraint timetabling with Pareto trade-offs (No-Clash Schedules)"
+message: "If you use this software, please cite it as below."
+title: "No-Clash Schedules"
 type: software
 authors:
-  - family-names: "Autores del repositorio"
-    given-names: "No-Clash Schedules"
+  - given-names: Javier
+    family-names: Ramirez Gonzalez
+    email: javier.ramirez.gonzalez@uabc.edu.mx
+repository-code: "https://github.com/Jabonsote/no-clash-schedules"
+url: "https://github.com/Jabonsote/no-clash-schedules"
+license: MIT
 version: "0.2.0"
 date-released: "2026-12-29"
-license: MIT
-repository-code: "https://github.com/<tu-usuario>/No-Clash Schedules"
-abstract: >
-  Prototipo auditable para generar horarios con restricciones duras y
-  optimización multiobjetivo (CP-SAT + LNS + NSGA-II/III/RVEA/MOEA/D),
-  con evidencia reproducible, comparación estadística (31 corridas) y
-  kit replicable a otros dominios (hospital/exámenes). Demo técnica,
-  no sistema escolar en producción.
+abstract: >-
+  Portfolio demo for school timetable generation with hard-rule validation
+  and multi-objective trade-offs (CP-SAT + LNS + NSGA-III/SMS-EMOAI/SMS-EMOAI/SMS-EMOA,
+  compared with MOEA/D/RVEA), with reproducible artifacts and a reusable
+  JSON kit. Not a production school system.
 keywords:
   - timetabling
-  - optimization
-  - multi-objective
-  - NSGA-II
-  - CP-SAT
-  - scheduling
-  - Mexico
+  - multi-objective-optimization
+  - cp-sat
+  - nsga-iii
+  - pareto
+  - streamlit

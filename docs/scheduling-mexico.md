@@ -175,7 +175,7 @@ Los **6 objetivos en conflicto (O1–O6)** traducen los compromisos que los acto
 | `real_ingest.py` + `real_audit.py` | PDFs con `grupo, día, bloque, salón, docente, cupo` ([V1], [V3], [V8], [V17], [V26], [V27], [V28], [V29]) — **nunca mezclando instituciones** | Puente de datos públicos, con anonimización `DOC-###` |
 | `validator.py` (`HARD_RULES`, `validate()`) | Traslapes UNAM FI, cupo ENP/ESIQIE, laboratorio SAES/LABSYS, buffer entre turnos EPO 87 | Los tres niveles |
 | `demand_ml.py` (LightGBM con corte temporal + fallback) | Encuesta previa de asignaturas FI ([V3]) y cupo/ocupabilidad DINÁMICA ESIQIE ([V7]) como señales de demanda **si un plantel las compartiera** | Universidades y preparatorias con historial |
-| `optimizer.py` (CP-SAT → LNS → NSGA-II) | Generación de alternativas (`varias propuestas de horario` de ESIQIE [V7]) con puerta dura de factibilidad | Los tres niveles |
+| `optimizer.py` (CP-SAT → LNS → NSGA-III/SMS-EMOA) | Generación de alternativas (`varias propuestas de horario` de ESIQIE [V7]) con puerta dura de factibilidad | Los tres niveles |
 | `objectives.py` (O1–O6) | Huecos, caminatas entre edificios (croquis [V19], [V34]), carga docente ([V8]) y respaldo ante imprevistos ([V1]) | Los tres niveles |
 | `contingency.py` | Cambios de último momento ([V1], [V3]), modificación de sección de laboratorio por Gestión Escolar ([V7]), apertura de grupos por sin vacantes ([V3]) | Universidades y preparatorias |
 | `explainer.py`, `pipeline.py`, `app.py`, `build_site.py` | Trazabilidad de decisiones y evidencia auditable frente a convocatorias y PDFs | Portafolio / demo |

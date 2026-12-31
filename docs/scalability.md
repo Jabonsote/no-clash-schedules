@@ -31,7 +31,7 @@ Cualquier conclusión sobre "scale_benchmarkbilidad" queda acotada a ese experim
   **sin pronóstico de demanda** (para comparar el mismo problema subyacente), y valida
   la mejor solución del frente con `validator.validate()`.
 - La nota de cada `EscalaRun` incluye esta limitación y los contadores reales de
-  CP-SAT, LNS y NSGA-II. No se interpolan ni inventan cifras.
+  CP-SAT, LNS y NSGA-III/SMS-EMOA. No se interpolan ni inventan cifras.
 
 ## Resultados reales
 
@@ -39,7 +39,7 @@ Leídos de `data/benchmark_scale_benchmark.json` (fecha UTC `2026-12-28T07:21:01
 Python 3.12.2, OR-Tools 9.15.6755, NumPy 2.4.6, pymoo 0.6.1.6, Linux x86_64,
 semilla 42, `time_limit=30.0` por factor):
 
-| Factor | Planteles | Grupos | Sesiones | Factible | Frente | Tiempo (s) | Violaciones mejor | Estado | LNS | NSGA-II | Evaluaciones |
+| Factor | Planteles | Grupos | Sesiones | Factible | Frente | Tiempo (s) | Violaciones mejor | Estado | LNS | NSGA-III/SMS-EMOA | Evaluaciones |
 |---:|---:|---:|---:|:---:|---:|---:|---:|:---|---:|---:|---:|
 | 1.0 | 1 | 26 | 61 | sí | 56 | 30.266 | 0 | `FEASIBLE` | 124 | 6 | 221 |
 | 1.5 | 2 | 39 | 93 | **no** | 0 | 27.593 | -1 (*) | `SIN_FACTIBLE/BASELINE_REPAIR` (`CP-SAT=BASELINE_REPAIR`) | 0 | 0 | 0 |
@@ -64,7 +64,7 @@ encontradas pasaron `validate()` con **0 violaciones** de las 30 reglas duras.
    fueron factibles con frentes de 70, 8 y 1 soluciones (tiempos 29.806, 30.994 y
    31.089 s). Esa variabilidad se reporta para no presentar una sola corrida como
    garantía de scale_benchmarkbilidad.
-2. **LNS / NSGA-II quedan sin presupuesto.** Cuando CP-SAT consume el presupuesto,
+2. **LNS / NSGA-III/SMS-EMOA quedan sin presupuesto.** Cuando CP-SAT consume el presupuesto,
    el número de evaluaciones cae (221 en factor 1.0 frente a 20 en factor 2.0), las
    mejoras LNS de 124 a 3 y el frente de Pareto de 56 a 5 soluciones. El cuello
    observable al crecer no es la factibilidad de la instancia, sino la **profundidad

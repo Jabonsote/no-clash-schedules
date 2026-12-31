@@ -24,7 +24,7 @@
 
 <rect x="634" y="86" width="210" height="96" rx="12" fill="#111c2e" stroke="#334155"/>
 <text x="739" y="120" text-anchor="middle" fill="#60a5fa" font-size="14" font-weight="700">4. LNS + MOEAs</text>
-<text x="739" y="142" text-anchor="middle" fill="#cbd5e1" font-size="11">NSGA-III / SMS-EMOA</text>
+<text x="739" y="142" text-anchor="middle" fill="#cbd5e1" font-size="11">NSGA-III/SMS-EMOAI / SMS-EMOA</text>
 <text x="739" y="160" text-anchor="middle" fill="#cbd5e1" font-size="11">MOEA/D / RVEA (HV 2D)</text>
 
 <rect x="872" y="86" width="150" height="96" rx="12" fill="#111c2e" stroke="#334155"/>

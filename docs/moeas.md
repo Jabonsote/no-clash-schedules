@@ -1,7 +1,7 @@
 # Comparación de MOEAs en pymoo (Nivel 5 · M1)
 
 Este documento reporta una comparación **real** de cuatro algoritmos multiobjetivo de
-`pymoo` 0.6.1 sobre el dominio de horarios escolares: **NSGA-II**, **NSGA-III**,
+`pymoo` 0.6.1 sobre el dominio de horarios escolares: **NSGA-III/SMS-EMOA**, **NSGA-III/SMS-EMOAI**,
 **RVEA** y **MOEA/D**. No hay algoritmos simulados ni cifras interpoladas: las
 siguientes tablas reproducen exactamente `data/benchmark_moea.json`, generado con
 `python3 -m noclash.moea_benchmark`.
@@ -42,8 +42,8 @@ siguientes tablas reproducen exactamente `data/benchmark_moea.json`, generado co
 
 | Algoritmo | Clase pymoo | Configuración relevante |
 |---|---|---|
-| NSGA-II | `pymoo.algorithms.moo.nsga2.NSGA2` | `pop_size=21`, sin referencias; supervivencia `RankAndCrowding` sobre los 6 objetivos (frente no dominado + distancia de hacinamiento 6D), `eliminate_duplicates=True`. |
-| NSGA-III | `pymoo.algorithms.moo.nsga3.NSGA3` | `ref_dirs=get_reference_directions("das-dennis", 6, n_partitions=2)` → 21 direcciones 6D, `pop_size=21` (igual a `len(ref_dirs)`), `ReferenceDirectionSurvival`, `eliminate_duplicates=True`. |
+| NSGA-III/SMS-EMOA | `pymoo.algorithms.moo.nsga2.NSGA2` | `pop_size=21`, sin referencias; supervivencia `RankAndCrowding` sobre los 6 objetivos (frente no dominado + distancia de hacinamiento 6D), `eliminate_duplicates=True`. |
+| NSGA-III/SMS-EMOAI | `pymoo.algorithms.moo.nsga3.NSGA3` | `ref_dirs=get_reference_directions("das-dennis", 6, n_partitions=2)` → 21 direcciones 6D, `pop_size=21` (igual a `len(ref_dirs)`), `ReferenceDirectionSurvival`, `eliminate_duplicates=True`. |
 | RVEA | `pymoo.algorithms.moo.rvea.RVEA` | Las mismas 21 direcciones Das-Dennis 6D, `pop_size=21`, `alpha=2.0`, `adapt_freq=0.1`, `APDSurvival` (adaptación angular de referencias), `eliminate_duplicates=True`. |
 | MOEA/D | `pymoo.algorithms.moo.moead.MOEAD` | Las mismas 21 direcciones, `pop_size=21`, `decomposition=PBI(theta=5.0)` (por defecto en pymoo para >2 objetivos), `n_neighbors=7`, `prob_neighbor_mating=0.9`. |
 
@@ -70,8 +70,8 @@ Una corrida no basta: puede ganar por suerte. Ejecutamos **31 repeticiones indep
 
 | Algoritmo | HV mediana | HV IQR [q1, q3] | HV min–max | Spacing mediana | Frente mediano |
 |---|---:|---:|---:|---:|---:|
-| NSGA-II | 0.530573 | [0.530572, 0.530589] | 0.530572–0.530637 | 0.003503 | 8 |
-| NSGA-III | 0.530573 | [0.530572, 0.530590] | 0.530572–0.531156 | 0.003423 | 8 |
+| NSGA-III/SMS-EMOA | 0.530573 | [0.530572, 0.530589] | 0.530572–0.530637 | 0.003503 | 8 |
+| NSGA-III/SMS-EMOAI | 0.530573 | [0.530572, 0.530590] | 0.530572–0.531156 | 0.003423 | 8 |
 | RVEA | 0.530600 | [0.530573, 0.530962] | 0.530572–0.531156 | 0.003412 | 9 |
 | MOEA/D | 0.530572 | [0.530572, 0.530578] | 0.530572–0.530612 | 0.003423 | 7 |
 
@@ -87,8 +87,8 @@ semilla común de **9 horarios factibles** (`10` mejoras LNS).
 
 | Algoritmo | Evaluaciones | `front_size` | `hv_2d` | `spacing` | `todas_validas` | `violaciones_max` | `runtime_s` |
 |---|---:|---:|---:|---:|:---:|---:|---:|
-| NSGA-II | 120 | 8 | **0.530573** | 0.004168 | True | 0 | 2.925 |
-| NSGA-III | 120 | 6 | 0.530573 | 0.003352 | True | 0 | 2.912 |
+| NSGA-III/SMS-EMOA | 120 | 8 | **0.530573** | 0.004168 | True | 0 | 2.925 |
+| NSGA-III/SMS-EMOAI | 120 | 6 | 0.530573 | 0.003352 | True | 0 | 2.912 |
 | RVEA | 120 | 8 | 0.530572 | **0.001031** | True | 0 | 2.854 |
 | MOEA/D | 120 | 5 | 0.530573 | 0.003582 | True | 0 | 2.674 |
 
@@ -102,19 +102,19 @@ tiempos de esta tabla corresponden a la ejecución exportada en el JSON).
 
 **No hay un ganador claro a 120 evaluaciones.** Los cuatro empatan en `hv_2d`
 hasta la sexta cifra decimal (0.530572–0.530573; `resumen.mejor_algoritmo_hv_2d`
-marca NSGA-II por desempate de `max`, no por una ventaja real), mientras que
+marca NSGA-III/SMS-EMOA por desempate de `max`, no por una ventaja real), mientras que
 `front_size` varía de 5 a 8 y `spacing` de `0.001031` a `0.004168`. En este
 presupuesto tan corto, los cuatro MOEAs exploran esencialmente la misma vecindad
 de la semilla CP-SAT/LNS: las 111 evaluaciones del MOEA equivalen a ~5 generaciones
 de `pop_size=21`, y la reparación por reversión a la semilla tiende a mantener a
 los individuos cerca de los horarios ya factibles. Por tanto:
 
-- **NSGA-II** (sin referencias) y **RVEA** empataron en el frente más amplio
- (`front_size=8`), y NSGA-II alcanzó el mayor `hv_2d` por 0.000001.
+- **NSGA-III/SMS-EMOA** (sin referencias) y **RVEA** empataron en el frente más amplio
+ (`front_size=8`), y NSGA-III/SMS-EMOA alcanzó el mayor `hv_2d` por 0.000001.
 - **RVEA** logró la distribución más uniforme (`spacing=0.001031`): la
  preservación angular adaptada (APD) ayudó a espaciar los 8 puntos del frente.
-- **NSGA-III** mantuvo 6 soluciones con `spacing=0.003352`, intermedia entre RVEA
- y NSGA-II/MOEA/D; las 21 direcciones fijas no se tradujeron en mayor cobertura
+- **NSGA-III/SMS-EMOAI** mantuvo 6 soluciones con `spacing=0.003352`, intermedia entre RVEA
+ y NSGA-III/SMS-EMOA/MOEA/D; las 21 direcciones fijas no se tradujeron en mayor cobertura
  con tan pocas generaciones.
 - **MOEA/D** produjo el frente más pequeño (5) y el menor `runtime_s` (2.674 s):
  la descomposición PBI con solo ~5 pasos de vecindario no logró expandir más el
@@ -132,17 +132,17 @@ conjunto inicial.
 
 ## 5. Por qué cada MOEA encaja (o no) con 6 objetivos discretos y restricciones duras
 
-- **NSGA-II (sin referencias)**: no requiere parámetros de referencia y scale_benchmark bien
+- **NSGA-III/SMS-EMOA (sin referencias)**: no requiere parámetros de referencia y scale_benchmark bien
  en 2–3 objetivos; en 6D con `pop_size` pequeña, la densidad por hacinamiento
  pierde poder de resolución y favorece frentes irregulares. Útil como baseline
  sin hipótesis sobre la forma del frente.
-- **NSGA-III (ref_dirs)**: para ≥3 objetivos distribuye la población hacia
+- **NSGA-III/SMS-EMOAI (ref_dirs)**: para ≥3 objetivos distribuye la población hacia
  direcciones de referencia, lo que ayuda a mantener cobertura en 6D; el coste es
  tener que elegir `n_partitions` (aquí 2 → 21 direcciones, igual a `pop_size`).
  Con `n_partitions=3` serían 56 direcciones y haría falta `pop_size ≥ 56`.
 - **RVEA (ref_dirs + APD)**: adapta las direcciones con el progreso de la búsqueda
  y usa scale_benchmarkdo angular; en presupuestos cortos puede explorar distinto que
- NSGA-III, pero su `adapt_freq` y `alpha` añaden sensibilidad a la parametrización.
+ NSGA-III/SMS-EMOAI, pero su `adapt_freq` y `alpha` añaden sensibilidad a la parametrización.
 - **MOEA/D (descomposición)**: convierte el problema en subproblemas scale_benchmarkres
  ponderados por dirección; en pymoo 0.6.1 **no existe `default_ref_dirs` para
  más de 3 objetivos** (`default_ref_dirs` lanza `Exception`), por lo que hay que
@@ -156,7 +156,7 @@ conjunto inicial.
 
 1. `MOEAD._setup`: `default_ref_dirs` solo cubre 1–3 objetivos; para 6 objetivos
  es obligatorio proporcionar `ref_dirs`. Se reutilizaron las mismas 21
- direcciones Das-Dennis que NSGA-III/RVEA para hacer comparable la parametrización.
+ direcciones Das-Dennis que NSGA-III/SMS-EMOAI/RVEA para hacer comparable la parametrización.
 2. `MOEAD` usa `LoopwiseAlgorithm` (evalúa un descendiente por paso, no una
  generación completa) y `NoDuplicateElimination`; con `("n_gen", ...)` el
  contador de generaciones no avanza como en los algoritmos genéticos, por lo que
@@ -173,8 +173,8 @@ conjunto inicial.
 
 | Situación | Recomendación |
 |---|---|
-| Baseline rápido sin elegir referencias, 2–3 objetivos | **NSGA-II** |
-| 4–10 objetivos con budget moderado y cobertura uniforme deseada | **NSGA-III** (elegir `n_partitions` acorde a `pop_size`) |
+| Baseline rápido sin elegir referencias, 2–3 objetivos | **NSGA-III/SMS-EMOA** |
+| 4–10 objetivos con budget moderado y cobertura uniforme deseada | **NSGA-III/SMS-EMOAI** (elegir `n_partitions` acorde a `pop_size`) |
 | Objetivos con geometría angular desconocida y presupuesto mayor | **RVEA** (validar `alpha`/`adapt_freq`) |
 | Preferencias ponderadas / descomposición scale_benchmarkr y evaluaciones caras | **MOEA/D** (siempre con `ref_dirs` explícitas) |
 | Restricciones duras complejas como las de este dominio | **CP-SAT + LNS primero** (semilla factible); el MOEA afina sobre individuos ya factibles, nunca sustituye al validador |

@@ -1,35 +1,29 @@
-# Contribuir
+# Contributing
 
-Gracias por el interés. Este repo es un **prototipo de portafolio** (demo técnica), así que las contribuciones más útiles son las que mejoran la claridad, la reproducibilidad o la utilidad real.
+This is a small portfolio demo. Useful contributions improve clarity, reproducibility, or real bug fixes.
 
-## Antes de abrir un cambio
+## Before opening an issue
+- Read the [README](README.md) and [problem definition](docs/problem.md).
+- For bugs, include steps to reproduce, expected vs. actual behavior, and the command/output.
+- Do not add real personal data. Public data must be anonymized and documented in `data/real/README.md`.
 
-- Lee el [README](README.md) y la [definición del problema](docs/problem.md).
-- Respeta el contrato de dominio en `noclash/domain.py` y los contratos `CONTRATO*.md` (no romper APIs sin actualizar tests/docs).
-- No agregues datos personales reales. Los datos públicos deben ir anonimizados y con procedencia en `data/real/README.md`.
-
-## Desarrollo local
-
+## Local setup
 ```bash
-python -m venv .venv
+python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
-python -m pytest -q
-python -m ruff check .
-python -m noclash.build_site
+pip install -e ".[dev]"
+python3 -m pytest -q
+python3 -m ruff check .
 ```
 
-## Buenas prácticas del proyecto
-
-- **Reglas duras = validador determinism.** Nunca “arreglar” una violación relajando `validator.py` en silencio.
-- **Sin humo:** si un modelo (ML/DL/MOEA) no gana, se reporta el resultado negativo.
-- **Clear storytelling:** toda cifra en README/docs debe salir de un JSON/artefacto reproducible o declararse como sintética.
-- **Reproducibilidad:** fija semilla; documenta presupuesto (evaluaciones/tiempo) y limitaciones.
-- **Sin PII:** no nombres reales, correos, matrículas ni datos sensibles.
+## Project rules
+- **Hard rules = deterministic validator.** Do not hide a violation by relaxing `validator.py`.
+- **Traceable claims:** numbers in README/docs should come from a reproducible JSON/artifact or be labeled synthetic.
+- **No PII:** no real names, emails, IDs, or sensitive data.
 
 ## Pull requests
-
-1. Crea una rama desde `main`.
-2. Incluye tests para el comportamiento nuevo/corregido.
-3. Pasa `pytest -q` y `ruff check .`.
-4. Describe el cambio, el porqué y cómo se verificó (comandos/salida).
+1. Create a branch from `main`.
+2. Keep the change focused.
+3. Run tests/lint.
+4. Describe the change, why, and how it was verified.

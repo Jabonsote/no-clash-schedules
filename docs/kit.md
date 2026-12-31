@@ -17,7 +17,7 @@
 > resolución*. Usted escribe un JSON con sus recursos, actores, participantes,
 > tareas y ventanas prohibidas; el adaptador lo traduce a la `SchoolInstance`
 > del proyecto y corre exactamente la misma tubería madura: **CP-SAT → LNS →
-> NSGA-II + validador H01–H30 + ML de demanda si hay histórico**. Después
+> NSGA-III/SMS-EMOA + validador H01–H30 + ML de demanda si hay histórico**. Después
 > devuelve filas genéricas con el horario y el reporte de auditoría, sin que
 > usted toque una sola línea de código.
 >

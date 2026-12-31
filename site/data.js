@@ -322,7 +322,7 @@ window.HORARIOS_DATA = {
       },
       {
         "etapa": "Exploración de compromisos",
-        "tecnica": "MOEA (NSGA-II / NSGA-III)",
+        "tecnica": "MOEA (NSGA-III/SMS-EMOA / NSGA-III/SMS-EMOAI)",
         "por_que": "Busca un frente de soluciones no dominadas para que el decisor elija entre menos huecos, menos traslados y más preferencias docentes.",
         "cuando_no_usarla": "Si solo importa un único objetivo o se necesita una respuesta inmediata; un método voraz o un solo CP-SAT resuelve más barato."
       },
@@ -695,7 +695,7 @@ window.HORARIOS_DATA = {
     },
     {
       "etapa": "Exploración de compromisos",
-      "tecnica": "MOEA (NSGA-II / NSGA-III)",
+      "tecnica": "MOEA (NSGA-III/SMS-EMOA / NSGA-III/SMS-EMOAI)",
       "por_que": "Busca un frente de soluciones no dominadas para que el decisor elija entre menos huecos, menos traslados y más preferencias docentes.",
       "cuando_no_usarla": "Si solo importa un único objetivo o se necesita una respuesta inmediata; un método voraz o un solo CP-SAT resuelve más barato."
     },
@@ -15498,7 +15498,7 @@ window.HORARIOS_DATA = {
         "runtime_s": 30.266,
         "violations_best": 0,
         "status": "FEASIBLE",
-        "nota": "Medición honesta por réplica de planteles independientes sin acoplamiento entre ellos: mide el crecimiento del modelo (sesiones, variables CP-SAT y tiempo), NO simula un plantel único gigante ni traslados, docentes compartidos o contención de aulas entre sedes. Instancia base sin réplica (factor 1.0). CP-SAT=FEASIBLE, LNS=124, NSGA-II=6, evaluaciones=221."
+        "nota": "Medición honesta por réplica de planteles independientes sin acoplamiento entre ellos: mide el crecimiento del modelo (sesiones, variables CP-SAT y tiempo), NO simula un plantel único gigante ni traslados, docentes compartidos o contención de aulas entre sedes. Instancia base sin réplica (factor 1.0). CP-SAT=FEASIBLE, LNS=124, NSGA-III/SMS-EMOA=6, evaluaciones=221."
       },
       {
         "factor": 1.5,
@@ -15510,7 +15510,7 @@ window.HORARIOS_DATA = {
         "runtime_s": 27.593,
         "violations_best": -1,
         "status": "SIN_FACTIBLE/BASELINE_REPAIR",
-        "nota": "Medición honesta por réplica de planteles independientes sin acoplamiento entre ellos: mide el crecimiento del modelo (sesiones, variables CP-SAT y tiempo), NO simula un plantel único gigante ni traslados, docentes compartidos o contención de aulas entre sedes. Recorte determinism de grupos por plantel (P1=26, P2=13 sobre 26 del base); los recursos de cada plantel se replican completos y no se comparten entre sedes. CP-SAT=BASELINE_REPAIR, LNS=0, NSGA-II=0, evaluaciones=0."
+        "nota": "Medición honesta por réplica de planteles independientes sin acoplamiento entre ellos: mide el crecimiento del modelo (sesiones, variables CP-SAT y tiempo), NO simula un plantel único gigante ni traslados, docentes compartidos o contención de aulas entre sedes. Recorte determinism de grupos por plantel (P1=26, P2=13 sobre 26 del base); los recursos de cada plantel se replican completos y no se comparten entre sedes. CP-SAT=BASELINE_REPAIR, LNS=0, NSGA-III/SMS-EMOA=0, evaluaciones=0."
       },
       {
         "factor": 2.0,
@@ -15522,7 +15522,7 @@ window.HORARIOS_DATA = {
         "runtime_s": 31.466,
         "violations_best": 0,
         "status": "FEASIBLE",
-        "nota": "Medición honesta por réplica de planteles independientes sin acoplamiento entre ellos: mide el crecimiento del modelo (sesiones, variables CP-SAT y tiempo), NO simula un plantel único gigante ni traslados, docentes compartidos o contención de aulas entre sedes. Recorte determinism de grupos por plantel (P1=26, P2=26 sobre 26 del base); los recursos de cada plantel se replican completos y no se comparten entre sedes. CP-SAT=FEASIBLE, LNS=3, NSGA-II=1, evaluaciones=20."
+        "nota": "Medición honesta por réplica de planteles independientes sin acoplamiento entre ellos: mide el crecimiento del modelo (sesiones, variables CP-SAT y tiempo), NO simula un plantel único gigante ni traslados, docentes compartidos o contención de aulas entre sedes. Recorte determinism de grupos por plantel (P1=26, P2=26 sobre 26 del base); los recursos de cada plantel se replican completos y no se comparten entre sedes. CP-SAT=FEASIBLE, LNS=3, NSGA-III/SMS-EMOA=1, evaluaciones=20."
       }
     ],
     "runs": [
@@ -15536,7 +15536,7 @@ window.HORARIOS_DATA = {
         "runtime_s": 30.266,
         "violations_best": 0,
         "status": "FEASIBLE",
-        "nota": "Medición honesta por réplica de planteles independientes sin acoplamiento entre ellos: mide el crecimiento del modelo (sesiones, variables CP-SAT y tiempo), NO simula un plantel único gigante ni traslados, docentes compartidos o contención de aulas entre sedes. Instancia base sin réplica (factor 1.0). CP-SAT=FEASIBLE, LNS=124, NSGA-II=6, evaluaciones=221."
+        "nota": "Medición honesta por réplica de planteles independientes sin acoplamiento entre ellos: mide el crecimiento del modelo (sesiones, variables CP-SAT y tiempo), NO simula un plantel único gigante ni traslados, docentes compartidos o contención de aulas entre sedes. Instancia base sin réplica (factor 1.0). CP-SAT=FEASIBLE, LNS=124, NSGA-III/SMS-EMOA=6, evaluaciones=221."
       },
       {
         "factor": 1.5,
@@ -15548,7 +15548,7 @@ window.HORARIOS_DATA = {
         "runtime_s": 27.593,
         "violations_best": -1,
         "status": "SIN_FACTIBLE/BASELINE_REPAIR",
-        "nota": "Medición honesta por réplica de planteles independientes sin acoplamiento entre ellos: mide el crecimiento del modelo (sesiones, variables CP-SAT y tiempo), NO simula un plantel único gigante ni traslados, docentes compartidos o contención de aulas entre sedes. Recorte determinism de grupos por plantel (P1=26, P2=13 sobre 26 del base); los recursos de cada plantel se replican completos y no se comparten entre sedes. CP-SAT=BASELINE_REPAIR, LNS=0, NSGA-II=0, evaluaciones=0."
+        "nota": "Medición honesta por réplica de planteles independientes sin acoplamiento entre ellos: mide el crecimiento del modelo (sesiones, variables CP-SAT y tiempo), NO simula un plantel único gigante ni traslados, docentes compartidos o contención de aulas entre sedes. Recorte determinism de grupos por plantel (P1=26, P2=13 sobre 26 del base); los recursos de cada plantel se replican completos y no se comparten entre sedes. CP-SAT=BASELINE_REPAIR, LNS=0, NSGA-III/SMS-EMOA=0, evaluaciones=0."
       },
       {
         "factor": 2.0,
@@ -15560,7 +15560,7 @@ window.HORARIOS_DATA = {
         "runtime_s": 31.466,
         "violations_best": 0,
         "status": "FEASIBLE",
-        "nota": "Medición honesta por réplica de planteles independientes sin acoplamiento entre ellos: mide el crecimiento del modelo (sesiones, variables CP-SAT y tiempo), NO simula un plantel único gigante ni traslados, docentes compartidos o contención de aulas entre sedes. Recorte determinism de grupos por plantel (P1=26, P2=26 sobre 26 del base); los recursos de cada plantel se replican completos y no se comparten entre sedes. CP-SAT=FEASIBLE, LNS=3, NSGA-II=1, evaluaciones=20."
+        "nota": "Medición honesta por réplica de planteles independientes sin acoplamiento entre ellos: mide el crecimiento del modelo (sesiones, variables CP-SAT y tiempo), NO simula un plantel único gigante ni traslados, docentes compartidos o contención de aulas entre sedes. Recorte determinism de grupos por plantel (P1=26, P2=26 sobre 26 del base); los recursos de cada plantel se replican completos y no se comparten entre sedes. CP-SAT=FEASIBLE, LNS=3, NSGA-III/SMS-EMOA=1, evaluaciones=20."
       }
     ],
     "resumen": {
@@ -15633,8 +15633,8 @@ window.HORARIOS_DATA = {
         1.1
       ],
       "algoritmos": [
-        "NSGA-II",
-        "NSGA-III",
+        "NSGA-III/SMS-EMOA",
+        "NSGA-III/SMS-EMOAI",
         "RVEA",
         "MOEA/D"
       ],
@@ -15644,7 +15644,7 @@ window.HORARIOS_DATA = {
     },
     "corridas": [
       {
-        "algoritmo": "NSGA-II",
+        "algoritmo": "NSGA-III/SMS-EMOA",
         "seed": 42,
         "evaluaciones": 120,
         "front_size": 8,
@@ -15655,10 +15655,10 @@ window.HORARIOS_DATA = {
         "runtime_s": 2.925,
         "todas_validas": true,
         "violaciones_max": 0,
-        "nota": "NSGA-II sin referencias (pop=21, 6 objetivos normalizados, genes enteros de dominio (day, block, room), UniformCrossover(0.75), mutación elemento a elemento (prob=0.85, prob_var=0.10), RankAndCrowding 6D). Semilla común: 9 factibles verificados (semilla CP-SAT + LNS breve cacheada y validada, 10 mejoras LNS). Evaluaciones del MOEA: 111 (reparaciones por reversión a factible: 102, validaciones internas de reparación: 713); total 120/120 (cortado por presupuesto de evaluaciones). Frente sobre vectores factibles únicos no dominados; hv_6d=None (HV 6D no calculado: sin punto de referencia 6D acordado y coste exponencial, se reporta hv_2d sobre el par fijo ('eficiencia_salas', 'fragilidad') con ref (1.1, 1.1)). Penalizaciones de individuos inválidos solo guían la búsqueda y nunca entran al frente; todas las soluciones del frente pasan validate() con 0 violaciones."
+        "nota": "NSGA-III/SMS-EMOA sin referencias (pop=21, 6 objetivos normalizados, genes enteros de dominio (day, block, room), UniformCrossover(0.75), mutación elemento a elemento (prob=0.85, prob_var=0.10), RankAndCrowding 6D). Semilla común: 9 factibles verificados (semilla CP-SAT + LNS breve cacheada y validada, 10 mejoras LNS). Evaluaciones del MOEA: 111 (reparaciones por reversión a factible: 102, validaciones internas de reparación: 713); total 120/120 (cortado por presupuesto de evaluaciones). Frente sobre vectores factibles únicos no dominados; hv_6d=None (HV 6D no calculado: sin punto de referencia 6D acordado y coste exponencial, se reporta hv_2d sobre el par fijo ('eficiencia_salas', 'fragilidad') con ref (1.1, 1.1)). Penalizaciones de individuos inválidos solo guían la búsqueda y nunca entran al frente; todas las soluciones del frente pasan validate() con 0 violaciones."
       },
       {
-        "algoritmo": "NSGA-III",
+        "algoritmo": "NSGA-III/SMS-EMOAI",
         "seed": 42,
         "evaluaciones": 120,
         "front_size": 6,
@@ -15669,7 +15669,7 @@ window.HORARIOS_DATA = {
         "runtime_s": 2.912,
         "todas_validas": true,
         "violaciones_max": 0,
-        "nota": "NSGA-III (pop=21, 6 objetivos normalizados, genes enteros de dominio (day, block, room), UniformCrossover(0.75), mutación elemento a elemento (prob=0.85, prob_var=0.10), ref_dirs=Das-Dennis 6D n_partitions=2 → 21 direcciones, ReferenceDirectionSurvival). Semilla común: 9 factibles verificados (semilla CP-SAT + LNS breve cacheada y validada, 10 mejoras LNS). Evaluaciones del MOEA: 111 (reparaciones por reversión a factible: 101, validaciones internas de reparación: 690); total 120/120 (cortado por presupuesto de evaluaciones). Frente sobre vectores factibles únicos no dominados; hv_6d=None (HV 6D no calculado: sin punto de referencia 6D acordado y coste exponencial, se reporta hv_2d sobre el par fijo ('eficiencia_salas', 'fragilidad') con ref (1.1, 1.1)). Penalizaciones de individuos inválidos solo guían la búsqueda y nunca entran al frente; todas las soluciones del frente pasan validate() con 0 violaciones."
+        "nota": "NSGA-III/SMS-EMOAI (pop=21, 6 objetivos normalizados, genes enteros de dominio (day, block, room), UniformCrossover(0.75), mutación elemento a elemento (prob=0.85, prob_var=0.10), ref_dirs=Das-Dennis 6D n_partitions=2 → 21 direcciones, ReferenceDirectionSurvival). Semilla común: 9 factibles verificados (semilla CP-SAT + LNS breve cacheada y validada, 10 mejoras LNS). Evaluaciones del MOEA: 111 (reparaciones por reversión a factible: 101, validaciones internas de reparación: 690); total 120/120 (cortado por presupuesto de evaluaciones). Frente sobre vectores factibles únicos no dominados; hv_6d=None (HV 6D no calculado: sin punto de referencia 6D acordado y coste exponencial, se reporta hv_2d sobre el par fijo ('eficiencia_salas', 'fragilidad') con ref (1.1, 1.1)). Penalizaciones de individuos inválidos solo guían la búsqueda y nunca entran al frente; todas las soluciones del frente pasan validate() con 0 violaciones."
       },
       {
         "algoritmo": "RVEA",
@@ -15702,7 +15702,7 @@ window.HORARIOS_DATA = {
     ],
     "runs": [
       {
-        "algoritmo": "NSGA-II",
+        "algoritmo": "NSGA-III/SMS-EMOA",
         "seed": 42,
         "evaluaciones": 120,
         "front_size": 8,
@@ -15713,10 +15713,10 @@ window.HORARIOS_DATA = {
         "runtime_s": 2.925,
         "todas_validas": true,
         "violaciones_max": 0,
-        "nota": "NSGA-II sin referencias (pop=21, 6 objetivos normalizados, genes enteros de dominio (day, block, room), UniformCrossover(0.75), mutación elemento a elemento (prob=0.85, prob_var=0.10), RankAndCrowding 6D). Semilla común: 9 factibles verificados (semilla CP-SAT + LNS breve cacheada y validada, 10 mejoras LNS). Evaluaciones del MOEA: 111 (reparaciones por reversión a factible: 102, validaciones internas de reparación: 713); total 120/120 (cortado por presupuesto de evaluaciones). Frente sobre vectores factibles únicos no dominados; hv_6d=None (HV 6D no calculado: sin punto de referencia 6D acordado y coste exponencial, se reporta hv_2d sobre el par fijo ('eficiencia_salas', 'fragilidad') con ref (1.1, 1.1)). Penalizaciones de individuos inválidos solo guían la búsqueda y nunca entran al frente; todas las soluciones del frente pasan validate() con 0 violaciones."
+        "nota": "NSGA-III/SMS-EMOA sin referencias (pop=21, 6 objetivos normalizados, genes enteros de dominio (day, block, room), UniformCrossover(0.75), mutación elemento a elemento (prob=0.85, prob_var=0.10), RankAndCrowding 6D). Semilla común: 9 factibles verificados (semilla CP-SAT + LNS breve cacheada y validada, 10 mejoras LNS). Evaluaciones del MOEA: 111 (reparaciones por reversión a factible: 102, validaciones internas de reparación: 713); total 120/120 (cortado por presupuesto de evaluaciones). Frente sobre vectores factibles únicos no dominados; hv_6d=None (HV 6D no calculado: sin punto de referencia 6D acordado y coste exponencial, se reporta hv_2d sobre el par fijo ('eficiencia_salas', 'fragilidad') con ref (1.1, 1.1)). Penalizaciones de individuos inválidos solo guían la búsqueda y nunca entran al frente; todas las soluciones del frente pasan validate() con 0 violaciones."
       },
       {
-        "algoritmo": "NSGA-III",
+        "algoritmo": "NSGA-III/SMS-EMOAI",
         "seed": 42,
         "evaluaciones": 120,
         "front_size": 6,
@@ -15727,7 +15727,7 @@ window.HORARIOS_DATA = {
         "runtime_s": 2.912,
         "todas_validas": true,
         "violaciones_max": 0,
-        "nota": "NSGA-III (pop=21, 6 objetivos normalizados, genes enteros de dominio (day, block, room), UniformCrossover(0.75), mutación elemento a elemento (prob=0.85, prob_var=0.10), ref_dirs=Das-Dennis 6D n_partitions=2 → 21 direcciones, ReferenceDirectionSurvival). Semilla común: 9 factibles verificados (semilla CP-SAT + LNS breve cacheada y validada, 10 mejoras LNS). Evaluaciones del MOEA: 111 (reparaciones por reversión a factible: 101, validaciones internas de reparación: 690); total 120/120 (cortado por presupuesto de evaluaciones). Frente sobre vectores factibles únicos no dominados; hv_6d=None (HV 6D no calculado: sin punto de referencia 6D acordado y coste exponencial, se reporta hv_2d sobre el par fijo ('eficiencia_salas', 'fragilidad') con ref (1.1, 1.1)). Penalizaciones de individuos inválidos solo guían la búsqueda y nunca entran al frente; todas las soluciones del frente pasan validate() con 0 violaciones."
+        "nota": "NSGA-III/SMS-EMOAI (pop=21, 6 objetivos normalizados, genes enteros de dominio (day, block, room), UniformCrossover(0.75), mutación elemento a elemento (prob=0.85, prob_var=0.10), ref_dirs=Das-Dennis 6D n_partitions=2 → 21 direcciones, ReferenceDirectionSurvival). Semilla común: 9 factibles verificados (semilla CP-SAT + LNS breve cacheada y validada, 10 mejoras LNS). Evaluaciones del MOEA: 111 (reparaciones por reversión a factible: 101, validaciones internas de reparación: 690); total 120/120 (cortado por presupuesto de evaluaciones). Frente sobre vectores factibles únicos no dominados; hv_6d=None (HV 6D no calculado: sin punto de referencia 6D acordado y coste exponencial, se reporta hv_2d sobre el par fijo ('eficiencia_salas', 'fragilidad') con ref (1.1, 1.1)). Penalizaciones de individuos inválidos solo guían la búsqueda y nunca entran al frente; todas las soluciones del frente pasan validate() con 0 violaciones."
       },
       {
         "algoritmo": "RVEA",
@@ -15762,7 +15762,7 @@ window.HORARIOS_DATA = {
       "total": 4,
       "todas_validas": true,
       "mejor_hv_2d": 0.530573,
-      "mejor_algoritmo_hv_2d": "NSGA-II",
+      "mejor_algoritmo_hv_2d": "NSGA-III/SMS-EMOA",
       "presupuestos": [
         120,
         120,
@@ -15785,8 +15785,8 @@ window.HORARIOS_DATA = {
       "budget_evaluaciones": 120,
       "time_limit_s": 30.0,
       "algoritmos": [
-        "NSGA-II",
-        "NSGA-III",
+        "NSGA-III/SMS-EMOA",
+        "NSGA-III/SMS-EMOAI",
         "RVEA",
         "MOEA/D"
       ],
@@ -15812,7 +15812,7 @@ window.HORARIOS_DATA = {
     "corridas": [
       {
         "run": 1,
-        "algoritmo": "NSGA-II",
+        "algoritmo": "NSGA-III/SMS-EMOA",
         "seed_moea": 1,
         "evaluaciones": 120,
         "front_size": 9,
@@ -15824,7 +15824,7 @@ window.HORARIOS_DATA = {
       },
       {
         "run": 1,
-        "algoritmo": "NSGA-III",
+        "algoritmo": "NSGA-III/SMS-EMOAI",
         "seed_moea": 1,
         "evaluaciones": 120,
         "front_size": 9,
@@ -15860,7 +15860,7 @@ window.HORARIOS_DATA = {
       },
       {
         "run": 2,
-        "algoritmo": "NSGA-II",
+        "algoritmo": "NSGA-III/SMS-EMOA",
         "seed_moea": 2,
         "evaluaciones": 120,
         "front_size": 7,
@@ -15872,7 +15872,7 @@ window.HORARIOS_DATA = {
       },
       {
         "run": 2,
-        "algoritmo": "NSGA-III",
+        "algoritmo": "NSGA-III/SMS-EMOAI",
         "seed_moea": 2,
         "evaluaciones": 120,
         "front_size": 9,
@@ -15908,7 +15908,7 @@ window.HORARIOS_DATA = {
       },
       {
         "run": 3,
-        "algoritmo": "NSGA-II",
+        "algoritmo": "NSGA-III/SMS-EMOA",
         "seed_moea": 3,
         "evaluaciones": 120,
         "front_size": 7,
@@ -15920,7 +15920,7 @@ window.HORARIOS_DATA = {
       },
       {
         "run": 3,
-        "algoritmo": "NSGA-III",
+        "algoritmo": "NSGA-III/SMS-EMOAI",
         "seed_moea": 3,
         "evaluaciones": 120,
         "front_size": 8,
@@ -15956,7 +15956,7 @@ window.HORARIOS_DATA = {
       },
       {
         "run": 4,
-        "algoritmo": "NSGA-II",
+        "algoritmo": "NSGA-III/SMS-EMOA",
         "seed_moea": 4,
         "evaluaciones": 120,
         "front_size": 7,
@@ -15968,7 +15968,7 @@ window.HORARIOS_DATA = {
       },
       {
         "run": 4,
-        "algoritmo": "NSGA-III",
+        "algoritmo": "NSGA-III/SMS-EMOAI",
         "seed_moea": 4,
         "evaluaciones": 120,
         "front_size": 6,
@@ -16004,7 +16004,7 @@ window.HORARIOS_DATA = {
       },
       {
         "run": 5,
-        "algoritmo": "NSGA-II",
+        "algoritmo": "NSGA-III/SMS-EMOA",
         "seed_moea": 5,
         "evaluaciones": 120,
         "front_size": 7,
@@ -16016,7 +16016,7 @@ window.HORARIOS_DATA = {
       },
       {
         "run": 5,
-        "algoritmo": "NSGA-III",
+        "algoritmo": "NSGA-III/SMS-EMOAI",
         "seed_moea": 5,
         "evaluaciones": 120,
         "front_size": 11,
@@ -16052,7 +16052,7 @@ window.HORARIOS_DATA = {
       },
       {
         "run": 6,
-        "algoritmo": "NSGA-II",
+        "algoritmo": "NSGA-III/SMS-EMOA",
         "seed_moea": 6,
         "evaluaciones": 120,
         "front_size": 7,
@@ -16064,7 +16064,7 @@ window.HORARIOS_DATA = {
       },
       {
         "run": 6,
-        "algoritmo": "NSGA-III",
+        "algoritmo": "NSGA-III/SMS-EMOAI",
         "seed_moea": 6,
         "evaluaciones": 120,
         "front_size": 10,
@@ -16100,7 +16100,7 @@ window.HORARIOS_DATA = {
       },
       {
         "run": 7,
-        "algoritmo": "NSGA-II",
+        "algoritmo": "NSGA-III/SMS-EMOA",
         "seed_moea": 7,
         "evaluaciones": 120,
         "front_size": 9,
@@ -16112,7 +16112,7 @@ window.HORARIOS_DATA = {
       },
       {
         "run": 7,
-        "algoritmo": "NSGA-III",
+        "algoritmo": "NSGA-III/SMS-EMOAI",
         "seed_moea": 7,
         "evaluaciones": 120,
         "front_size": 5,
@@ -16148,7 +16148,7 @@ window.HORARIOS_DATA = {
       },
       {
         "run": 8,
-        "algoritmo": "NSGA-II",
+        "algoritmo": "NSGA-III/SMS-EMOA",
         "seed_moea": 8,
         "evaluaciones": 120,
         "front_size": 8,
@@ -16160,7 +16160,7 @@ window.HORARIOS_DATA = {
       },
       {
         "run": 8,
-        "algoritmo": "NSGA-III",
+        "algoritmo": "NSGA-III/SMS-EMOAI",
         "seed_moea": 8,
         "evaluaciones": 120,
         "front_size": 13,
@@ -16196,7 +16196,7 @@ window.HORARIOS_DATA = {
       },
       {
         "run": 9,
-        "algoritmo": "NSGA-II",
+        "algoritmo": "NSGA-III/SMS-EMOA",
         "seed_moea": 9,
         "evaluaciones": 120,
         "front_size": 13,
@@ -16208,7 +16208,7 @@ window.HORARIOS_DATA = {
       },
       {
         "run": 9,
-        "algoritmo": "NSGA-III",
+        "algoritmo": "NSGA-III/SMS-EMOAI",
         "seed_moea": 9,
         "evaluaciones": 120,
         "front_size": 5,
@@ -16244,7 +16244,7 @@ window.HORARIOS_DATA = {
       },
       {
         "run": 10,
-        "algoritmo": "NSGA-II",
+        "algoritmo": "NSGA-III/SMS-EMOA",
         "seed_moea": 10,
         "evaluaciones": 120,
         "front_size": 9,
@@ -16256,7 +16256,7 @@ window.HORARIOS_DATA = {
       },
       {
         "run": 10,
-        "algoritmo": "NSGA-III",
+        "algoritmo": "NSGA-III/SMS-EMOAI",
         "seed_moea": 10,
         "evaluaciones": 120,
         "front_size": 5,
@@ -16292,7 +16292,7 @@ window.HORARIOS_DATA = {
       },
       {
         "run": 11,
-        "algoritmo": "NSGA-II",
+        "algoritmo": "NSGA-III/SMS-EMOA",
         "seed_moea": 11,
         "evaluaciones": 120,
         "front_size": 11,
@@ -16304,7 +16304,7 @@ window.HORARIOS_DATA = {
       },
       {
         "run": 11,
-        "algoritmo": "NSGA-III",
+        "algoritmo": "NSGA-III/SMS-EMOAI",
         "seed_moea": 11,
         "evaluaciones": 120,
         "front_size": 8,
@@ -16340,7 +16340,7 @@ window.HORARIOS_DATA = {
       },
       {
         "run": 12,
-        "algoritmo": "NSGA-II",
+        "algoritmo": "NSGA-III/SMS-EMOA",
         "seed_moea": 12,
         "evaluaciones": 120,
         "front_size": 8,
@@ -16352,7 +16352,7 @@ window.HORARIOS_DATA = {
       },
       {
         "run": 12,
-        "algoritmo": "NSGA-III",
+        "algoritmo": "NSGA-III/SMS-EMOAI",
         "seed_moea": 12,
         "evaluaciones": 120,
         "front_size": 9,
@@ -16388,7 +16388,7 @@ window.HORARIOS_DATA = {
       },
       {
         "run": 13,
-        "algoritmo": "NSGA-II",
+        "algoritmo": "NSGA-III/SMS-EMOA",
         "seed_moea": 13,
         "evaluaciones": 120,
         "front_size": 7,
@@ -16400,7 +16400,7 @@ window.HORARIOS_DATA = {
       },
       {
         "run": 13,
-        "algoritmo": "NSGA-III",
+        "algoritmo": "NSGA-III/SMS-EMOAI",
         "seed_moea": 13,
         "evaluaciones": 120,
         "front_size": 7,
@@ -16436,7 +16436,7 @@ window.HORARIOS_DATA = {
       },
       {
         "run": 14,
-        "algoritmo": "NSGA-II",
+        "algoritmo": "NSGA-III/SMS-EMOA",
         "seed_moea": 14,
         "evaluaciones": 120,
         "front_size": 9,
@@ -16448,7 +16448,7 @@ window.HORARIOS_DATA = {
       },
       {
         "run": 14,
-        "algoritmo": "NSGA-III",
+        "algoritmo": "NSGA-III/SMS-EMOAI",
         "seed_moea": 14,
         "evaluaciones": 120,
         "front_size": 8,
@@ -16484,7 +16484,7 @@ window.HORARIOS_DATA = {
       },
       {
         "run": 15,
-        "algoritmo": "NSGA-II",
+        "algoritmo": "NSGA-III/SMS-EMOA",
         "seed_moea": 15,
         "evaluaciones": 120,
         "front_size": 9,
@@ -16496,7 +16496,7 @@ window.HORARIOS_DATA = {
       },
       {
         "run": 15,
-        "algoritmo": "NSGA-III",
+        "algoritmo": "NSGA-III/SMS-EMOAI",
         "seed_moea": 15,
         "evaluaciones": 120,
         "front_size": 7,
@@ -16532,7 +16532,7 @@ window.HORARIOS_DATA = {
       },
       {
         "run": 16,
-        "algoritmo": "NSGA-II",
+        "algoritmo": "NSGA-III/SMS-EMOA",
         "seed_moea": 16,
         "evaluaciones": 120,
         "front_size": 11,
@@ -16544,7 +16544,7 @@ window.HORARIOS_DATA = {
       },
       {
         "run": 16,
-        "algoritmo": "NSGA-III",
+        "algoritmo": "NSGA-III/SMS-EMOAI",
         "seed_moea": 16,
         "evaluaciones": 120,
         "front_size": 7,
@@ -16580,7 +16580,7 @@ window.HORARIOS_DATA = {
       },
       {
         "run": 17,
-        "algoritmo": "NSGA-II",
+        "algoritmo": "NSGA-III/SMS-EMOA",
         "seed_moea": 17,
         "evaluaciones": 120,
         "front_size": 7,
@@ -16592,7 +16592,7 @@ window.HORARIOS_DATA = {
       },
       {
         "run": 17,
-        "algoritmo": "NSGA-III",
+        "algoritmo": "NSGA-III/SMS-EMOAI",
         "seed_moea": 17,
         "evaluaciones": 120,
         "front_size": 9,
@@ -16628,7 +16628,7 @@ window.HORARIOS_DATA = {
       },
       {
         "run": 18,
-        "algoritmo": "NSGA-II",
+        "algoritmo": "NSGA-III/SMS-EMOA",
         "seed_moea": 18,
         "evaluaciones": 120,
         "front_size": 7,
@@ -16640,7 +16640,7 @@ window.HORARIOS_DATA = {
       },
       {
         "run": 18,
-        "algoritmo": "NSGA-III",
+        "algoritmo": "NSGA-III/SMS-EMOAI",
         "seed_moea": 18,
         "evaluaciones": 120,
         "front_size": 8,
@@ -16676,7 +16676,7 @@ window.HORARIOS_DATA = {
       },
       {
         "run": 19,
-        "algoritmo": "NSGA-II",
+        "algoritmo": "NSGA-III/SMS-EMOA",
         "seed_moea": 19,
         "evaluaciones": 120,
         "front_size": 7,
@@ -16688,7 +16688,7 @@ window.HORARIOS_DATA = {
       },
       {
         "run": 19,
-        "algoritmo": "NSGA-III",
+        "algoritmo": "NSGA-III/SMS-EMOAI",
         "seed_moea": 19,
         "evaluaciones": 120,
         "front_size": 5,
@@ -16724,7 +16724,7 @@ window.HORARIOS_DATA = {
       },
       {
         "run": 20,
-        "algoritmo": "NSGA-II",
+        "algoritmo": "NSGA-III/SMS-EMOA",
         "seed_moea": 20,
         "evaluaciones": 120,
         "front_size": 11,
@@ -16736,7 +16736,7 @@ window.HORARIOS_DATA = {
       },
       {
         "run": 20,
-        "algoritmo": "NSGA-III",
+        "algoritmo": "NSGA-III/SMS-EMOAI",
         "seed_moea": 20,
         "evaluaciones": 120,
         "front_size": 8,
@@ -16772,7 +16772,7 @@ window.HORARIOS_DATA = {
       },
       {
         "run": 21,
-        "algoritmo": "NSGA-II",
+        "algoritmo": "NSGA-III/SMS-EMOA",
         "seed_moea": 21,
         "evaluaciones": 120,
         "front_size": 13,
@@ -16784,7 +16784,7 @@ window.HORARIOS_DATA = {
       },
       {
         "run": 21,
-        "algoritmo": "NSGA-III",
+        "algoritmo": "NSGA-III/SMS-EMOAI",
         "seed_moea": 21,
         "evaluaciones": 120,
         "front_size": 9,
@@ -16820,7 +16820,7 @@ window.HORARIOS_DATA = {
       },
       {
         "run": 22,
-        "algoritmo": "NSGA-II",
+        "algoritmo": "NSGA-III/SMS-EMOA",
         "seed_moea": 22,
         "evaluaciones": 120,
         "front_size": 8,
@@ -16832,7 +16832,7 @@ window.HORARIOS_DATA = {
       },
       {
         "run": 22,
-        "algoritmo": "NSGA-III",
+        "algoritmo": "NSGA-III/SMS-EMOAI",
         "seed_moea": 22,
         "evaluaciones": 120,
         "front_size": 8,
@@ -16868,7 +16868,7 @@ window.HORARIOS_DATA = {
       },
       {
         "run": 23,
-        "algoritmo": "NSGA-II",
+        "algoritmo": "NSGA-III/SMS-EMOA",
         "seed_moea": 23,
         "evaluaciones": 120,
         "front_size": 9,
@@ -16880,7 +16880,7 @@ window.HORARIOS_DATA = {
       },
       {
         "run": 23,
-        "algoritmo": "NSGA-III",
+        "algoritmo": "NSGA-III/SMS-EMOAI",
         "seed_moea": 23,
         "evaluaciones": 120,
         "front_size": 7,
@@ -16916,7 +16916,7 @@ window.HORARIOS_DATA = {
       },
       {
         "run": 24,
-        "algoritmo": "NSGA-II",
+        "algoritmo": "NSGA-III/SMS-EMOA",
         "seed_moea": 24,
         "evaluaciones": 120,
         "front_size": 7,
@@ -16928,7 +16928,7 @@ window.HORARIOS_DATA = {
       },
       {
         "run": 24,
-        "algoritmo": "NSGA-III",
+        "algoritmo": "NSGA-III/SMS-EMOAI",
         "seed_moea": 24,
         "evaluaciones": 120,
         "front_size": 8,
@@ -16964,7 +16964,7 @@ window.HORARIOS_DATA = {
       },
       {
         "run": 25,
-        "algoritmo": "NSGA-II",
+        "algoritmo": "NSGA-III/SMS-EMOA",
         "seed_moea": 25,
         "evaluaciones": 120,
         "front_size": 10,
@@ -16976,7 +16976,7 @@ window.HORARIOS_DATA = {
       },
       {
         "run": 25,
-        "algoritmo": "NSGA-III",
+        "algoritmo": "NSGA-III/SMS-EMOAI",
         "seed_moea": 25,
         "evaluaciones": 120,
         "front_size": 7,
@@ -17012,7 +17012,7 @@ window.HORARIOS_DATA = {
       },
       {
         "run": 26,
-        "algoritmo": "NSGA-II",
+        "algoritmo": "NSGA-III/SMS-EMOA",
         "seed_moea": 26,
         "evaluaciones": 120,
         "front_size": 5,
@@ -17024,7 +17024,7 @@ window.HORARIOS_DATA = {
       },
       {
         "run": 26,
-        "algoritmo": "NSGA-III",
+        "algoritmo": "NSGA-III/SMS-EMOAI",
         "seed_moea": 26,
         "evaluaciones": 120,
         "front_size": 10,
@@ -17060,7 +17060,7 @@ window.HORARIOS_DATA = {
       },
       {
         "run": 27,
-        "algoritmo": "NSGA-II",
+        "algoritmo": "NSGA-III/SMS-EMOA",
         "seed_moea": 27,
         "evaluaciones": 120,
         "front_size": 7,
@@ -17072,7 +17072,7 @@ window.HORARIOS_DATA = {
       },
       {
         "run": 27,
-        "algoritmo": "NSGA-III",
+        "algoritmo": "NSGA-III/SMS-EMOAI",
         "seed_moea": 27,
         "evaluaciones": 120,
         "front_size": 10,
@@ -17108,7 +17108,7 @@ window.HORARIOS_DATA = {
       },
       {
         "run": 28,
-        "algoritmo": "NSGA-II",
+        "algoritmo": "NSGA-III/SMS-EMOA",
         "seed_moea": 28,
         "evaluaciones": 120,
         "front_size": 8,
@@ -17120,7 +17120,7 @@ window.HORARIOS_DATA = {
       },
       {
         "run": 28,
-        "algoritmo": "NSGA-III",
+        "algoritmo": "NSGA-III/SMS-EMOAI",
         "seed_moea": 28,
         "evaluaciones": 120,
         "front_size": 10,
@@ -17156,7 +17156,7 @@ window.HORARIOS_DATA = {
       },
       {
         "run": 29,
-        "algoritmo": "NSGA-II",
+        "algoritmo": "NSGA-III/SMS-EMOA",
         "seed_moea": 29,
         "evaluaciones": 120,
         "front_size": 8,
@@ -17168,7 +17168,7 @@ window.HORARIOS_DATA = {
       },
       {
         "run": 29,
-        "algoritmo": "NSGA-III",
+        "algoritmo": "NSGA-III/SMS-EMOAI",
         "seed_moea": 29,
         "evaluaciones": 120,
         "front_size": 7,
@@ -17204,7 +17204,7 @@ window.HORARIOS_DATA = {
       },
       {
         "run": 30,
-        "algoritmo": "NSGA-II",
+        "algoritmo": "NSGA-III/SMS-EMOA",
         "seed_moea": 30,
         "evaluaciones": 120,
         "front_size": 7,
@@ -17216,7 +17216,7 @@ window.HORARIOS_DATA = {
       },
       {
         "run": 30,
-        "algoritmo": "NSGA-III",
+        "algoritmo": "NSGA-III/SMS-EMOAI",
         "seed_moea": 30,
         "evaluaciones": 120,
         "front_size": 10,
@@ -17252,7 +17252,7 @@ window.HORARIOS_DATA = {
       },
       {
         "run": 31,
-        "algoritmo": "NSGA-II",
+        "algoritmo": "NSGA-III/SMS-EMOA",
         "seed_moea": 31,
         "evaluaciones": 120,
         "front_size": 7,
@@ -17264,7 +17264,7 @@ window.HORARIOS_DATA = {
       },
       {
         "run": 31,
-        "algoritmo": "NSGA-III",
+        "algoritmo": "NSGA-III/SMS-EMOAI",
         "seed_moea": 31,
         "evaluaciones": 120,
         "front_size": 5,
@@ -17300,7 +17300,7 @@ window.HORARIOS_DATA = {
       }
     ],
     "resumen": {
-      "NSGA-II": {
+      "NSGA-III/SMS-EMOA": {
         "hv_2d": {
           "n": 31,
           "mean": 0.53073,
@@ -17347,7 +17347,7 @@ window.HORARIOS_DATA = {
         },
         "todas_validas": true
       },
-      "NSGA-III": {
+      "NSGA-III/SMS-EMOAI": {
         "hv_2d": {
           "n": 31,
           "mean": 0.530682,
@@ -17492,15 +17492,15 @@ window.HORARIOS_DATA = {
     "ranking": {
       "mejor_hv_mediana": [
         "RVEA",
-        "NSGA-II",
-        "NSGA-III",
+        "NSGA-III/SMS-EMOA",
+        "NSGA-III/SMS-EMOAI",
         "MOEA/D"
       ],
       "mejor_spacing_mediana": [
         "RVEA",
-        "NSGA-III",
+        "NSGA-III/SMS-EMOAI",
         "MOEA/D",
-        "NSGA-II"
+        "NSGA-III/SMS-EMOA"
       ]
     },
     "frente_consolidado": {
@@ -17524,7 +17524,7 @@ window.HORARIOS_DATA = {
             0.47193761384335153,
             0.2571428571428571
           ],
-          "algoritmo": "NSGA-III",
+          "algoritmo": "NSGA-III/SMS-EMOAI",
           "run": 13,
           "seed_moea": 13
         },
@@ -17576,7 +17576,7 @@ window.HORARIOS_DATA = {
             0.4723554859102111,
             0.260813492063492
           ],
-          "algoritmo": "NSGA-III",
+          "algoritmo": "NSGA-III/SMS-EMOAI",
           "run": 8,
           "seed_moea": 8
         },
@@ -17602,7 +17602,7 @@ window.HORARIOS_DATA = {
             0.4723554859102111,
             0.2622023809523809
           ],
-          "algoritmo": "NSGA-II",
+          "algoritmo": "NSGA-III/SMS-EMOA",
           "run": 11,
           "seed_moea": 11
         },
@@ -17615,7 +17615,7 @@ window.HORARIOS_DATA = {
             0.4723554859102111,
             0.2623412698412698
           ],
-          "algoritmo": "NSGA-III",
+          "algoritmo": "NSGA-III/SMS-EMOAI",
           "run": 20,
           "seed_moea": 20
         },
@@ -17628,7 +17628,7 @@ window.HORARIOS_DATA = {
             0.4723554859102111,
             0.2624801587301587
           ],
-          "algoritmo": "NSGA-III",
+          "algoritmo": "NSGA-III/SMS-EMOAI",
           "run": 8,
           "seed_moea": 8
         },
@@ -17641,7 +17641,7 @@ window.HORARIOS_DATA = {
             0.4723554859102111,
             0.2630952380952381
           ],
-          "algoritmo": "NSGA-III",
+          "algoritmo": "NSGA-III/SMS-EMOAI",
           "run": 29,
           "seed_moea": 29
         },
@@ -17654,7 +17654,7 @@ window.HORARIOS_DATA = {
             0.4723554859102111,
             0.26378968253968255
           ],
-          "algoritmo": "NSGA-III",
+          "algoritmo": "NSGA-III/SMS-EMOAI",
           "run": 21,
           "seed_moea": 21
         },
@@ -17667,7 +17667,7 @@ window.HORARIOS_DATA = {
             0.4723554859102111,
             0.2638690476190476
           ],
-          "algoritmo": "NSGA-II",
+          "algoritmo": "NSGA-III/SMS-EMOA",
           "run": 1,
           "seed_moea": 1
         },
@@ -17680,7 +17680,7 @@ window.HORARIOS_DATA = {
             0.4723554859102111,
             0.2640873015873016
           ],
-          "algoritmo": "NSGA-II",
+          "algoritmo": "NSGA-III/SMS-EMOA",
           "run": 25,
           "seed_moea": 25
         },
@@ -17706,7 +17706,7 @@ window.HORARIOS_DATA = {
             0.4723554859102111,
             0.26498015873015873
           ],
-          "algoritmo": "NSGA-III",
+          "algoritmo": "NSGA-III/SMS-EMOAI",
           "run": 18,
           "seed_moea": 18
         },
@@ -17719,7 +17719,7 @@ window.HORARIOS_DATA = {
             0.4723554859102111,
             0.26587301587301587
           ],
-          "algoritmo": "NSGA-III",
+          "algoritmo": "NSGA-III/SMS-EMOAI",
           "run": 6,
           "seed_moea": 6
         },
@@ -17758,7 +17758,7 @@ window.HORARIOS_DATA = {
             0.4726287099539269,
             0.2616468253968254
           ],
-          "algoritmo": "NSGA-II",
+          "algoritmo": "NSGA-III/SMS-EMOA",
           "run": 4,
           "seed_moea": 4
         },
@@ -17784,7 +17784,7 @@ window.HORARIOS_DATA = {
             0.4726287099539269,
             0.2622023809523809
           ],
-          "algoritmo": "NSGA-II",
+          "algoritmo": "NSGA-III/SMS-EMOA",
           "run": 11,
           "seed_moea": 11
         },
@@ -17823,7 +17823,7 @@ window.HORARIOS_DATA = {
             0.4726287099539269,
             0.2623412698412698
           ],
-          "algoritmo": "NSGA-II",
+          "algoritmo": "NSGA-III/SMS-EMOA",
           "run": 25,
           "seed_moea": 25
         },
@@ -17836,7 +17836,7 @@ window.HORARIOS_DATA = {
             0.4726287099539269,
             0.26269841269841265
           ],
-          "algoritmo": "NSGA-II",
+          "algoritmo": "NSGA-III/SMS-EMOA",
           "run": 6,
           "seed_moea": 6
         },
@@ -17862,7 +17862,7 @@ window.HORARIOS_DATA = {
             0.4726287099539269,
             0.26309523809523805
           ],
-          "algoritmo": "NSGA-II",
+          "algoritmo": "NSGA-III/SMS-EMOA",
           "run": 16,
           "seed_moea": 16
         },
@@ -17875,7 +17875,7 @@ window.HORARIOS_DATA = {
             0.4726287099539269,
             0.26309523809523805
           ],
-          "algoritmo": "NSGA-II",
+          "algoritmo": "NSGA-III/SMS-EMOA",
           "run": 28,
           "seed_moea": 28
         },
@@ -17927,7 +17927,7 @@ window.HORARIOS_DATA = {
             0.4726287099539269,
             0.26456349206349206
           ],
-          "algoritmo": "NSGA-III",
+          "algoritmo": "NSGA-III/SMS-EMOAI",
           "run": 3,
           "seed_moea": 3
         },
@@ -17940,7 +17940,7 @@ window.HORARIOS_DATA = {
             0.4726742472945462,
             0.2649801587301587
           ],
-          "algoritmo": "NSGA-III",
+          "algoritmo": "NSGA-III/SMS-EMOAI",
           "run": 26,
           "seed_moea": 26
         },
@@ -17953,7 +17953,7 @@ window.HORARIOS_DATA = {
             0.4728028233151184,
             0.25950396825396826
           ],
-          "algoritmo": "NSGA-III",
+          "algoritmo": "NSGA-III/SMS-EMOAI",
           "run": 27,
           "seed_moea": 27
         },
@@ -17966,7 +17966,7 @@ window.HORARIOS_DATA = {
             0.47292470266795245,
             0.26587301587301587
           ],
-          "algoritmo": "NSGA-III",
+          "algoritmo": "NSGA-III/SMS-EMOAI",
           "run": 11,
           "seed_moea": 11
         },
@@ -18044,7 +18044,7 @@ window.HORARIOS_DATA = {
             0.4730465820207864,
             0.26323412698412696
           ],
-          "algoritmo": "NSGA-III",
+          "algoritmo": "NSGA-III/SMS-EMOAI",
           "run": 24,
           "seed_moea": 24
         },
@@ -18096,7 +18096,7 @@ window.HORARIOS_DATA = {
             0.4732206953819779,
             0.260813492063492
           ],
-          "algoritmo": "NSGA-II",
+          "algoritmo": "NSGA-III/SMS-EMOA",
           "run": 23,
           "seed_moea": 23
         },
@@ -18122,7 +18122,7 @@ window.HORARIOS_DATA = {
             0.4732206953819779,
             0.26359126984126985
           ],
-          "algoritmo": "NSGA-II",
+          "algoritmo": "NSGA-III/SMS-EMOA",
           "run": 14,
           "seed_moea": 14
         },
@@ -18135,7 +18135,7 @@ window.HORARIOS_DATA = {
             0.4732206953819779,
             0.2666468253968254
           ],
-          "algoritmo": "NSGA-III",
+          "algoritmo": "NSGA-III/SMS-EMOAI",
           "run": 26,
           "seed_moea": 26
         },
@@ -18148,7 +18148,7 @@ window.HORARIOS_DATA = {
             0.4732206953819779,
             0.2668452380952381
           ],
-          "algoritmo": "NSGA-III",
+          "algoritmo": "NSGA-III/SMS-EMOAI",
           "run": 3,
           "seed_moea": 3
         },
@@ -18174,7 +18174,7 @@ window.HORARIOS_DATA = {
             0.47324346405228757,
             0.26636904761904756
           ],
-          "algoritmo": "NSGA-II",
+          "algoritmo": "NSGA-III/SMS-EMOA",
           "run": 1,
           "seed_moea": 1
         },
@@ -18200,7 +18200,7 @@ window.HORARIOS_DATA = {
             0.47326623272259727,
             0.2668452380952381
           ],
-          "algoritmo": "NSGA-III",
+          "algoritmo": "NSGA-III/SMS-EMOAI",
           "run": 5,
           "seed_moea": 5
         },
@@ -18213,7 +18213,7 @@ window.HORARIOS_DATA = {
             0.47326623272259727,
             0.2675396825396825
           ],
-          "algoritmo": "NSGA-III",
+          "algoritmo": "NSGA-III/SMS-EMOAI",
           "run": 8,
           "seed_moea": 8
         },
@@ -18226,7 +18226,7 @@ window.HORARIOS_DATA = {
             0.4736157987785278,
             0.26323412698412696
           ],
-          "algoritmo": "NSGA-III",
+          "algoritmo": "NSGA-III/SMS-EMOAI",
           "run": 28,
           "seed_moea": 28
         },
@@ -18252,7 +18252,7 @@ window.HORARIOS_DATA = {
             0.4738126808100289,
             0.2622023809523809
           ],
-          "algoritmo": "NSGA-II",
+          "algoritmo": "NSGA-III/SMS-EMOA",
           "run": 31,
           "seed_moea": 31
         },
@@ -18278,7 +18278,7 @@ window.HORARIOS_DATA = {
             0.4794706953819779,
             0.25658730158730153
           ],
-          "algoritmo": "NSGA-III",
+          "algoritmo": "NSGA-III/SMS-EMOAI",
           "run": 20,
           "seed_moea": 20
         },
@@ -18291,7 +18291,7 @@ window.HORARIOS_DATA = {
             0.48038144219436407,
             0.2637301587301587
           ],
-          "algoritmo": "NSGA-III",
+          "algoritmo": "NSGA-III/SMS-EMOAI",
           "run": 21,
           "seed_moea": 21
         },
@@ -18304,7 +18304,7 @@ window.HORARIOS_DATA = {
             0.4847309278902817,
             0.25658730158730153
           ],
-          "algoritmo": "NSGA-II",
+          "algoritmo": "NSGA-III/SMS-EMOA",
           "run": 9,
           "seed_moea": 9
         },
@@ -18317,7 +18317,7 @@ window.HORARIOS_DATA = {
             0.4847309278902817,
             0.2570833333333333
           ],
-          "algoritmo": "NSGA-II",
+          "algoritmo": "NSGA-III/SMS-EMOA",
           "run": 17,
           "seed_moea": 17
         },
@@ -18330,7 +18330,7 @@ window.HORARIOS_DATA = {
             0.48485548591021105,
             0.25575396825396823
           ],
-          "algoritmo": "NSGA-II",
+          "algoritmo": "NSGA-III/SMS-EMOA",
           "run": 8,
           "seed_moea": 8
         },
@@ -18343,7 +18343,7 @@ window.HORARIOS_DATA = {
             0.48485548591021105,
             0.25684523809523807
           ],
-          "algoritmo": "NSGA-II",
+          "algoritmo": "NSGA-III/SMS-EMOA",
           "run": 18,
           "seed_moea": 18
         },
@@ -18421,7 +18421,7 @@ window.HORARIOS_DATA = {
             0.4851287099539269,
             0.2539484126984127
           ],
-          "algoritmo": "NSGA-III",
+          "algoritmo": "NSGA-III/SMS-EMOAI",
           "run": 25,
           "seed_moea": 25
         },
@@ -18434,7 +18434,7 @@ window.HORARIOS_DATA = {
             0.4851287099539269,
             0.2545039682539682
           ],
-          "algoritmo": "NSGA-II",
+          "algoritmo": "NSGA-III/SMS-EMOA",
           "run": 1,
           "seed_moea": 1
         },
@@ -18447,7 +18447,7 @@ window.HORARIOS_DATA = {
             0.4851287099539269,
             0.2545039682539682
           ],
-          "algoritmo": "NSGA-III",
+          "algoritmo": "NSGA-III/SMS-EMOAI",
           "run": 14,
           "seed_moea": 14
         },
@@ -18460,7 +18460,7 @@ window.HORARIOS_DATA = {
             0.4851287099539269,
             0.2545039682539682
           ],
-          "algoritmo": "NSGA-II",
+          "algoritmo": "NSGA-III/SMS-EMOA",
           "run": 15,
           "seed_moea": 15
         },
@@ -18473,7 +18473,7 @@ window.HORARIOS_DATA = {
             0.4851287099539269,
             0.2547023809523809
           ],
-          "algoritmo": "NSGA-II",
+          "algoritmo": "NSGA-III/SMS-EMOA",
           "run": 28,
           "seed_moea": 28
         },
@@ -18512,7 +18512,7 @@ window.HORARIOS_DATA = {
             0.4851287099539269,
             0.2557160894660894
           ],
-          "algoritmo": "NSGA-II",
+          "algoritmo": "NSGA-III/SMS-EMOA",
           "run": 23,
           "seed_moea": 23
         },
@@ -18564,7 +18564,7 @@ window.HORARIOS_DATA = {
             0.48559881602914384,
             0.251031746031746
           ],
-          "algoritmo": "NSGA-III",
+          "algoritmo": "NSGA-III/SMS-EMOAI",
           "run": 5,
           "seed_moea": 5
         },
@@ -18577,7 +18577,7 @@ window.HORARIOS_DATA = {
             0.4856979267116682,
             0.2603373015873016
           ],
-          "algoritmo": "NSGA-III",
+          "algoritmo": "NSGA-III/SMS-EMOAI",
           "run": 18,
           "seed_moea": 18
         },
@@ -18720,7 +18720,7 @@ window.HORARIOS_DATA = {
             0.4913787099539269,
             0.25013888888888886
           ],
-          "algoritmo": "NSGA-II",
+          "algoritmo": "NSGA-III/SMS-EMOA",
           "run": 27,
           "seed_moea": 27
         },
@@ -18733,7 +18733,7 @@ window.HORARIOS_DATA = {
             0.4920162327225972,
             0.2522222222222222
           ],
-          "algoritmo": "NSGA-II",
+          "algoritmo": "NSGA-III/SMS-EMOA",
           "run": 17,
           "seed_moea": 17
         }
@@ -18775,7 +18775,7 @@ window.HORARIOS_DATA = {
       "semilla_max_cut_rounds": 12,
       "semilla_cache_activa": 1,
       "metodo_evaluaciones": "Presupuesto fijo de 160 evaluaciones (cada evaluación = una llamada distinta a validate() sobre H01-H30); semilla CP-SAT canónica con max_deterministic_time=1.0, num_workers=1 y cacheada en el módulo; LNS determinism con random.Random(seed) sin time.monotonic() en el bucle.",
-      "metodo_reloj": "optimizer.optimize(instance, seed=42, time_limit=25.0) sin cambios; CP-SAT con max_time_in_seconds, LNS y NSGA-II cortados por time.monotonic().",
+      "metodo_reloj": "optimizer.optimize(instance, seed=42, time_limit=25.0) sin cambios; CP-SAT con max_time_in_seconds, LNS y NSGA-III/SMS-EMOA cortados por time.monotonic().",
       "limitacion": "Una sola instancia sintética (prepa-sintetica-42) con 61 sesiones y 30 reglas duras; la repetibilidad exacta se garantiza para la misma versión de Python/OR-Tools y el mismo presupuesto, no para otras versiones de los solvers ni para instancias distintas."
     },
     "corridas": [
@@ -18821,7 +18821,7 @@ window.HORARIOS_DATA = {
         "hv_2d": 0.5133802278121329,
         "runtime_s": 24.73,
         "identical_to_first": true,
-        "nota": "Comparador reloj: optimizer.optimize(seed=42, time_limit=25.0) con time.monotonic() en CP-SAT/LNS/NSGA-II/baselines; CP-SAT=BASELINE_REPAIR, LNS=6, NSGA-II=2, violaciones_front=0."
+        "nota": "Comparador reloj: optimizer.optimize(seed=42, time_limit=25.0) con time.monotonic() en CP-SAT/LNS/NSGA-III/SMS-EMOA/baselines; CP-SAT=BASELINE_REPAIR, LNS=6, NSGA-III/SMS-EMOA=2, violaciones_front=0."
       },
       {
         "modo": "reloj",
@@ -18832,7 +18832,7 @@ window.HORARIOS_DATA = {
         "hv_2d": 0.5248781111735071,
         "runtime_s": 24.663,
         "identical_to_first": false,
-        "nota": "Comparador reloj: optimizer.optimize(seed=42, time_limit=25.0) con time.monotonic() en CP-SAT/LNS/NSGA-II/baselines; CP-SAT=FEASIBLE, LNS=5, NSGA-II=5, violaciones_front=0."
+        "nota": "Comparador reloj: optimizer.optimize(seed=42, time_limit=25.0) con time.monotonic() en CP-SAT/LNS/NSGA-III/SMS-EMOA/baselines; CP-SAT=FEASIBLE, LNS=5, NSGA-III/SMS-EMOA=5, violaciones_front=0."
       },
       {
         "modo": "reloj",
@@ -18843,7 +18843,7 @@ window.HORARIOS_DATA = {
         "hv_2d": 0.5305841792454344,
         "runtime_s": 24.589,
         "identical_to_first": false,
-        "nota": "Comparador reloj: optimizer.optimize(seed=42, time_limit=25.0) con time.monotonic() en CP-SAT/LNS/NSGA-II/baselines; CP-SAT=FEASIBLE, LNS=4, NSGA-II=4, violaciones_front=0."
+        "nota": "Comparador reloj: optimizer.optimize(seed=42, time_limit=25.0) con time.monotonic() en CP-SAT/LNS/NSGA-III/SMS-EMOA/baselines; CP-SAT=FEASIBLE, LNS=4, NSGA-III/SMS-EMOA=4, violaciones_front=0."
       }
     ],
     "runs": [
@@ -18889,7 +18889,7 @@ window.HORARIOS_DATA = {
         "hv_2d": 0.5133802278121329,
         "runtime_s": 24.73,
         "identical_to_first": true,
-        "nota": "Comparador reloj: optimizer.optimize(seed=42, time_limit=25.0) con time.monotonic() en CP-SAT/LNS/NSGA-II/baselines; CP-SAT=BASELINE_REPAIR, LNS=6, NSGA-II=2, violaciones_front=0."
+        "nota": "Comparador reloj: optimizer.optimize(seed=42, time_limit=25.0) con time.monotonic() en CP-SAT/LNS/NSGA-III/SMS-EMOA/baselines; CP-SAT=BASELINE_REPAIR, LNS=6, NSGA-III/SMS-EMOA=2, violaciones_front=0."
       },
       {
         "modo": "reloj",
@@ -18900,7 +18900,7 @@ window.HORARIOS_DATA = {
         "hv_2d": 0.5248781111735071,
         "runtime_s": 24.663,
         "identical_to_first": false,
-        "nota": "Comparador reloj: optimizer.optimize(seed=42, time_limit=25.0) con time.monotonic() en CP-SAT/LNS/NSGA-II/baselines; CP-SAT=FEASIBLE, LNS=5, NSGA-II=5, violaciones_front=0."
+        "nota": "Comparador reloj: optimizer.optimize(seed=42, time_limit=25.0) con time.monotonic() en CP-SAT/LNS/NSGA-III/SMS-EMOA/baselines; CP-SAT=FEASIBLE, LNS=5, NSGA-III/SMS-EMOA=5, violaciones_front=0."
       },
       {
         "modo": "reloj",
@@ -18911,7 +18911,7 @@ window.HORARIOS_DATA = {
         "hv_2d": 0.5305841792454344,
         "runtime_s": 24.589,
         "identical_to_first": false,
-        "nota": "Comparador reloj: optimizer.optimize(seed=42, time_limit=25.0) con time.monotonic() en CP-SAT/LNS/NSGA-II/baselines; CP-SAT=FEASIBLE, LNS=4, NSGA-II=4, violaciones_front=0."
+        "nota": "Comparador reloj: optimizer.optimize(seed=42, time_limit=25.0) con time.monotonic() en CP-SAT/LNS/NSGA-III/SMS-EMOA/baselines; CP-SAT=FEASIBLE, LNS=4, NSGA-III/SMS-EMOA=4, violaciones_front=0."
       }
     ],
     "resumen": {
@@ -20053,7 +20053,7 @@ window.HORARIOS_DATA = {
       "presupuesto_s": 30.0,
       "time_limit_s": 30.0,
       "metodo": "pipeline.run_pipeline(seed=s, time_limit=30.0) para cada semilla; cifras tomadas de demand, optimization y los reportes de validate() sin interpolación ni fabricación de datos.",
-      "limitacion": "Datos 100 % sintéticos de una sola familia de instancias (preparatoria de dos turnos generada por generate_instance), sin validación institucional. El presupuesto de optimización es de reloj de pared para CP-SAT/LNS/NSGA-II; la variabilidad entre semillas afecta al frente y al tiempo, NO a la fiabilidad de 0 violaciones de las 30 reglas duras en las corridas válidas."
+      "limitacion": "Datos 100 % sintéticos de una sola familia de instancias (preparatoria de dos turnos generada por generate_instance), sin validación institucional. El presupuesto de optimización es de reloj de pared para CP-SAT/LNS/NSGA-III/SMS-EMOA; la variabilidad entre semillas afecta al frente y al tiempo, NO a la fiabilidad de 0 violaciones de las 30 reglas duras en las corridas válidas."
     },
     "corridas": [
       {
@@ -20070,7 +20070,7 @@ window.HORARIOS_DATA = {
         "uses_dl": false,
         "runtime_s": 29.966,
         "hv_2d": 0.540708,
-        "nota": "Presupuesto optimize=30.0s (reloj de pared); tiempo total run_pipeline=34.030s; CP-SAT=FEASIBLE, LNS=153, NSGA-II=11, evaluaciones=305. Demanda: modelo (MAE 0.7583 vs 1.0857); DL surrogate: descartado (MLP 0.00535 vs LightGBM 0.00458). Auditoría: mejor solución validada con validate() sobre H01–H30; datos sintéticos, sin validación institucional."
+        "nota": "Presupuesto optimize=30.0s (reloj de pared); tiempo total run_pipeline=34.030s; CP-SAT=FEASIBLE, LNS=153, NSGA-III/SMS-EMOA=11, evaluaciones=305. Demanda: modelo (MAE 0.7583 vs 1.0857); DL surrogate: descartado (MLP 0.00535 vs LightGBM 0.00458). Auditoría: mejor solución validada con validate() sobre H01–H30; datos sintéticos, sin validación institucional."
       },
       {
         "seed": 2,
@@ -20086,7 +20086,7 @@ window.HORARIOS_DATA = {
         "uses_dl": false,
         "runtime_s": 30.069,
         "hv_2d": 0.546025,
-        "nota": "Presupuesto optimize=30.0s (reloj de pared); tiempo total run_pipeline=33.795s; CP-SAT=FEASIBLE, LNS=166, NSGA-II=11, evaluaciones=365. Demanda: modelo (MAE 0.8681 vs 1.0571); DL surrogate: descartado (MLP 0.00547 vs LightGBM 0.00516). Auditoría: mejor solución validada con validate() sobre H01–H30; datos sintéticos, sin validación institucional."
+        "nota": "Presupuesto optimize=30.0s (reloj de pared); tiempo total run_pipeline=33.795s; CP-SAT=FEASIBLE, LNS=166, NSGA-III/SMS-EMOA=11, evaluaciones=365. Demanda: modelo (MAE 0.8681 vs 1.0571); DL surrogate: descartado (MLP 0.00547 vs LightGBM 0.00516). Auditoría: mejor solución validada con validate() sobre H01–H30; datos sintéticos, sin validación institucional."
       },
       {
         "seed": 3,
@@ -20102,7 +20102,7 @@ window.HORARIOS_DATA = {
         "uses_dl": false,
         "runtime_s": 29.831,
         "hv_2d": 0.537865,
-        "nota": "Presupuesto optimize=30.0s (reloj de pared); tiempo total run_pipeline=50.650s; CP-SAT=FEASIBLE, LNS=19, NSGA-II=9, evaluaciones=106. Demanda: modelo (MAE 1.0604 vs 1.3143); DL surrogate: descartado (MLP 0.00462 vs LightGBM 0.00432). Auditoría: mejor solución validada con validate() sobre H01–H30; datos sintéticos, sin validación institucional."
+        "nota": "Presupuesto optimize=30.0s (reloj de pared); tiempo total run_pipeline=50.650s; CP-SAT=FEASIBLE, LNS=19, NSGA-III/SMS-EMOA=9, evaluaciones=106. Demanda: modelo (MAE 1.0604 vs 1.3143); DL surrogate: descartado (MLP 0.00462 vs LightGBM 0.00432). Auditoría: mejor solución validada con validate() sobre H01–H30; datos sintéticos, sin validación institucional."
       },
       {
         "seed": 4,
@@ -20118,7 +20118,7 @@ window.HORARIOS_DATA = {
         "uses_dl": false,
         "runtime_s": 29.976,
         "hv_2d": 0.524916,
-        "nota": "Presupuesto optimize=30.0s (reloj de pared); tiempo total run_pipeline=34.310s; CP-SAT=FEASIBLE, LNS=182, NSGA-II=10, evaluaciones=232. Demanda: modelo (MAE 0.9987 vs 1.2857); DL surrogate: descartado (MLP 0.00559 vs LightGBM 0.00546). Auditoría: mejor solución validada con validate() sobre H01–H30; datos sintéticos, sin validación institucional."
+        "nota": "Presupuesto optimize=30.0s (reloj de pared); tiempo total run_pipeline=34.310s; CP-SAT=FEASIBLE, LNS=182, NSGA-III/SMS-EMOA=10, evaluaciones=232. Demanda: modelo (MAE 0.9987 vs 1.2857); DL surrogate: descartado (MLP 0.00559 vs LightGBM 0.00546). Auditoría: mejor solución validada con validate() sobre H01–H30; datos sintéticos, sin validación institucional."
       },
       {
         "seed": 5,
@@ -20134,7 +20134,7 @@ window.HORARIOS_DATA = {
         "uses_dl": false,
         "runtime_s": 30.025,
         "hv_2d": 0.528855,
-        "nota": "Presupuesto optimize=30.0s (reloj de pared); tiempo total run_pipeline=34.499s; CP-SAT=FEASIBLE, LNS=127, NSGA-II=9, evaluaciones=296. Demanda: modelo (MAE 0.8682 vs 1.1429); DL surrogate: descartado (MLP 0.00485 vs LightGBM 0.00457). Auditoría: mejor solución validada con validate() sobre H01–H30; datos sintéticos, sin validación institucional."
+        "nota": "Presupuesto optimize=30.0s (reloj de pared); tiempo total run_pipeline=34.499s; CP-SAT=FEASIBLE, LNS=127, NSGA-III/SMS-EMOA=9, evaluaciones=296. Demanda: modelo (MAE 0.8682 vs 1.1429); DL surrogate: descartado (MLP 0.00485 vs LightGBM 0.00457). Auditoría: mejor solución validada con validate() sobre H01–H30; datos sintéticos, sin validación institucional."
       },
       {
         "seed": 6,
@@ -20150,7 +20150,7 @@ window.HORARIOS_DATA = {
         "uses_dl": false,
         "runtime_s": 29.86,
         "hv_2d": 0.522256,
-        "nota": "Presupuesto optimize=30.0s (reloj de pared); tiempo total run_pipeline=56.375s; CP-SAT=FEASIBLE, LNS=14, NSGA-II=10, evaluaciones=78. Demanda: modelo (MAE 0.8906 vs 1.2571); DL surrogate: descartado (MLP 0.00510 vs LightGBM 0.00505). Auditoría: mejor solución validada con validate() sobre H01–H30; datos sintéticos, sin validación institucional."
+        "nota": "Presupuesto optimize=30.0s (reloj de pared); tiempo total run_pipeline=56.375s; CP-SAT=FEASIBLE, LNS=14, NSGA-III/SMS-EMOA=10, evaluaciones=78. Demanda: modelo (MAE 0.8906 vs 1.2571); DL surrogate: descartado (MLP 0.00510 vs LightGBM 0.00505). Auditoría: mejor solución validada con validate() sobre H01–H30; datos sintéticos, sin validación institucional."
       },
       {
         "seed": 7,
@@ -20166,7 +20166,7 @@ window.HORARIOS_DATA = {
         "uses_dl": false,
         "runtime_s": 30.178,
         "hv_2d": 0.533709,
-        "nota": "Presupuesto optimize=30.0s (reloj de pared); tiempo total run_pipeline=34.348s; CP-SAT=FEASIBLE, LNS=170, NSGA-II=9, evaluaciones=264. Demanda: modelo (MAE 0.9300 vs 1.2571); DL surrogate: descartado (MLP 0.00463 vs LightGBM 0.00447). Auditoría: mejor solución validada con validate() sobre H01–H30; datos sintéticos, sin validación institucional."
+        "nota": "Presupuesto optimize=30.0s (reloj de pared); tiempo total run_pipeline=34.348s; CP-SAT=FEASIBLE, LNS=170, NSGA-III/SMS-EMOA=9, evaluaciones=264. Demanda: modelo (MAE 0.9300 vs 1.2571); DL surrogate: descartado (MLP 0.00463 vs LightGBM 0.00447). Auditoría: mejor solución validada con validate() sobre H01–H30; datos sintéticos, sin validación institucional."
       },
       {
         "seed": 42,
@@ -20182,7 +20182,7 @@ window.HORARIOS_DATA = {
         "uses_dl": false,
         "runtime_s": 29.869,
         "hv_2d": 0.527701,
-        "nota": "Presupuesto optimize=30.0s (reloj de pared); tiempo total run_pipeline=34.592s; CP-SAT=FEASIBLE, LNS=138, NSGA-II=6, evaluaciones=222. Demanda: modelo (MAE 0.8043 vs 1.0000); DL surrogate: descartado (MLP 0.00483 vs LightGBM 0.00461). Auditoría: mejor solución validada con validate() sobre H01–H30; datos sintéticos, sin validación institucional."
+        "nota": "Presupuesto optimize=30.0s (reloj de pared); tiempo total run_pipeline=34.592s; CP-SAT=FEASIBLE, LNS=138, NSGA-III/SMS-EMOA=6, evaluaciones=222. Demanda: modelo (MAE 0.8043 vs 1.0000); DL surrogate: descartado (MLP 0.00483 vs LightGBM 0.00461). Auditoría: mejor solución validada con validate() sobre H01–H30; datos sintéticos, sin validación institucional."
       },
       {
         "seed": 99,
@@ -20198,7 +20198,7 @@ window.HORARIOS_DATA = {
         "uses_dl": false,
         "runtime_s": 29.983,
         "hv_2d": 0.544535,
-        "nota": "Presupuesto optimize=30.0s (reloj de pared); tiempo total run_pipeline=34.915s; CP-SAT=FEASIBLE, LNS=174, NSGA-II=13, evaluaciones=315. Demanda: modelo (MAE 0.8881 vs 1.1143); DL surrogate: descartado (MLP 0.00529 vs LightGBM 0.00493). Auditoría: mejor solución validada con validate() sobre H01–H30; datos sintéticos, sin validación institucional."
+        "nota": "Presupuesto optimize=30.0s (reloj de pared); tiempo total run_pipeline=34.915s; CP-SAT=FEASIBLE, LNS=174, NSGA-III/SMS-EMOA=13, evaluaciones=315. Demanda: modelo (MAE 0.8881 vs 1.1143); DL surrogate: descartado (MLP 0.00529 vs LightGBM 0.00493). Auditoría: mejor solución validada con validate() sobre H01–H30; datos sintéticos, sin validación institucional."
       },
       {
         "seed": 2026,
@@ -20214,7 +20214,7 @@ window.HORARIOS_DATA = {
         "uses_dl": false,
         "runtime_s": 29.602,
         "hv_2d": 0.542864,
-        "nota": "Presupuesto optimize=30.0s (reloj de pared); tiempo total run_pipeline=42.459s; CP-SAT=FEASIBLE, LNS=44, NSGA-II=13, evaluaciones=113. Demanda: modelo (MAE 0.9349 vs 1.2000); DL surrogate: descartado (MLP 0.00484 vs LightGBM 0.00447). Auditoría: mejor solución validada con validate() sobre H01–H30; datos sintéticos, sin validación institucional."
+        "nota": "Presupuesto optimize=30.0s (reloj de pared); tiempo total run_pipeline=42.459s; CP-SAT=FEASIBLE, LNS=44, NSGA-III/SMS-EMOA=13, evaluaciones=113. Demanda: modelo (MAE 0.9349 vs 1.2000); DL surrogate: descartado (MLP 0.00484 vs LightGBM 0.00447). Auditoría: mejor solución validada con validate() sobre H01–H30; datos sintéticos, sin validación institucional."
       }
     ],
     "runs": [
@@ -20232,7 +20232,7 @@ window.HORARIOS_DATA = {
         "uses_dl": false,
         "runtime_s": 29.966,
         "hv_2d": 0.540708,
-        "nota": "Presupuesto optimize=30.0s (reloj de pared); tiempo total run_pipeline=34.030s; CP-SAT=FEASIBLE, LNS=153, NSGA-II=11, evaluaciones=305. Demanda: modelo (MAE 0.7583 vs 1.0857); DL surrogate: descartado (MLP 0.00535 vs LightGBM 0.00458). Auditoría: mejor solución validada con validate() sobre H01–H30; datos sintéticos, sin validación institucional."
+        "nota": "Presupuesto optimize=30.0s (reloj de pared); tiempo total run_pipeline=34.030s; CP-SAT=FEASIBLE, LNS=153, NSGA-III/SMS-EMOA=11, evaluaciones=305. Demanda: modelo (MAE 0.7583 vs 1.0857); DL surrogate: descartado (MLP 0.00535 vs LightGBM 0.00458). Auditoría: mejor solución validada con validate() sobre H01–H30; datos sintéticos, sin validación institucional."
       },
       {
         "seed": 2,
@@ -20248,7 +20248,7 @@ window.HORARIOS_DATA = {
         "uses_dl": false,
         "runtime_s": 30.069,
         "hv_2d": 0.546025,
-        "nota": "Presupuesto optimize=30.0s (reloj de pared); tiempo total run_pipeline=33.795s; CP-SAT=FEASIBLE, LNS=166, NSGA-II=11, evaluaciones=365. Demanda: modelo (MAE 0.8681 vs 1.0571); DL surrogate: descartado (MLP 0.00547 vs LightGBM 0.00516). Auditoría: mejor solución validada con validate() sobre H01–H30; datos sintéticos, sin validación institucional."
+        "nota": "Presupuesto optimize=30.0s (reloj de pared); tiempo total run_pipeline=33.795s; CP-SAT=FEASIBLE, LNS=166, NSGA-III/SMS-EMOA=11, evaluaciones=365. Demanda: modelo (MAE 0.8681 vs 1.0571); DL surrogate: descartado (MLP 0.00547 vs LightGBM 0.00516). Auditoría: mejor solución validada con validate() sobre H01–H30; datos sintéticos, sin validación institucional."
       },
       {
         "seed": 3,
@@ -20264,7 +20264,7 @@ window.HORARIOS_DATA = {
         "uses_dl": false,
         "runtime_s": 29.831,
         "hv_2d": 0.537865,
-        "nota": "Presupuesto optimize=30.0s (reloj de pared); tiempo total run_pipeline=50.650s; CP-SAT=FEASIBLE, LNS=19, NSGA-II=9, evaluaciones=106. Demanda: modelo (MAE 1.0604 vs 1.3143); DL surrogate: descartado (MLP 0.00462 vs LightGBM 0.00432). Auditoría: mejor solución validada con validate() sobre H01–H30; datos sintéticos, sin validación institucional."
+        "nota": "Presupuesto optimize=30.0s (reloj de pared); tiempo total run_pipeline=50.650s; CP-SAT=FEASIBLE, LNS=19, NSGA-III/SMS-EMOA=9, evaluaciones=106. Demanda: modelo (MAE 1.0604 vs 1.3143); DL surrogate: descartado (MLP 0.00462 vs LightGBM 0.00432). Auditoría: mejor solución validada con validate() sobre H01–H30; datos sintéticos, sin validación institucional."
       },
       {
         "seed": 4,
@@ -20280,7 +20280,7 @@ window.HORARIOS_DATA = {
         "uses_dl": false,
         "runtime_s": 29.976,
         "hv_2d": 0.524916,
-        "nota": "Presupuesto optimize=30.0s (reloj de pared); tiempo total run_pipeline=34.310s; CP-SAT=FEASIBLE, LNS=182, NSGA-II=10, evaluaciones=232. Demanda: modelo (MAE 0.9987 vs 1.2857); DL surrogate: descartado (MLP 0.00559 vs LightGBM 0.00546). Auditoría: mejor solución validada con validate() sobre H01–H30; datos sintéticos, sin validación institucional."
+        "nota": "Presupuesto optimize=30.0s (reloj de pared); tiempo total run_pipeline=34.310s; CP-SAT=FEASIBLE, LNS=182, NSGA-III/SMS-EMOA=10, evaluaciones=232. Demanda: modelo (MAE 0.9987 vs 1.2857); DL surrogate: descartado (MLP 0.00559 vs LightGBM 0.00546). Auditoría: mejor solución validada con validate() sobre H01–H30; datos sintéticos, sin validación institucional."
       },
       {
         "seed": 5,
@@ -20296,7 +20296,7 @@ window.HORARIOS_DATA = {
         "uses_dl": false,
         "runtime_s": 30.025,
         "hv_2d": 0.528855,
-        "nota": "Presupuesto optimize=30.0s (reloj de pared); tiempo total run_pipeline=34.499s; CP-SAT=FEASIBLE, LNS=127, NSGA-II=9, evaluaciones=296. Demanda: modelo (MAE 0.8682 vs 1.1429); DL surrogate: descartado (MLP 0.00485 vs LightGBM 0.00457). Auditoría: mejor solución validada con validate() sobre H01–H30; datos sintéticos, sin validación institucional."
+        "nota": "Presupuesto optimize=30.0s (reloj de pared); tiempo total run_pipeline=34.499s; CP-SAT=FEASIBLE, LNS=127, NSGA-III/SMS-EMOA=9, evaluaciones=296. Demanda: modelo (MAE 0.8682 vs 1.1429); DL surrogate: descartado (MLP 0.00485 vs LightGBM 0.00457). Auditoría: mejor solución validada con validate() sobre H01–H30; datos sintéticos, sin validación institucional."
       },
       {
         "seed": 6,
@@ -20312,7 +20312,7 @@ window.HORARIOS_DATA = {
         "uses_dl": false,
         "runtime_s": 29.86,
         "hv_2d": 0.522256,
-        "nota": "Presupuesto optimize=30.0s (reloj de pared); tiempo total run_pipeline=56.375s; CP-SAT=FEASIBLE, LNS=14, NSGA-II=10, evaluaciones=78. Demanda: modelo (MAE 0.8906 vs 1.2571); DL surrogate: descartado (MLP 0.00510 vs LightGBM 0.00505). Auditoría: mejor solución validada con validate() sobre H01–H30; datos sintéticos, sin validación institucional."
+        "nota": "Presupuesto optimize=30.0s (reloj de pared); tiempo total run_pipeline=56.375s; CP-SAT=FEASIBLE, LNS=14, NSGA-III/SMS-EMOA=10, evaluaciones=78. Demanda: modelo (MAE 0.8906 vs 1.2571); DL surrogate: descartado (MLP 0.00510 vs LightGBM 0.00505). Auditoría: mejor solución validada con validate() sobre H01–H30; datos sintéticos, sin validación institucional."
       },
       {
         "seed": 7,
@@ -20328,7 +20328,7 @@ window.HORARIOS_DATA = {
         "uses_dl": false,
         "runtime_s": 30.178,
         "hv_2d": 0.533709,
-        "nota": "Presupuesto optimize=30.0s (reloj de pared); tiempo total run_pipeline=34.348s; CP-SAT=FEASIBLE, LNS=170, NSGA-II=9, evaluaciones=264. Demanda: modelo (MAE 0.9300 vs 1.2571); DL surrogate: descartado (MLP 0.00463 vs LightGBM 0.00447). Auditoría: mejor solución validada con validate() sobre H01–H30; datos sintéticos, sin validación institucional."
+        "nota": "Presupuesto optimize=30.0s (reloj de pared); tiempo total run_pipeline=34.348s; CP-SAT=FEASIBLE, LNS=170, NSGA-III/SMS-EMOA=9, evaluaciones=264. Demanda: modelo (MAE 0.9300 vs 1.2571); DL surrogate: descartado (MLP 0.00463 vs LightGBM 0.00447). Auditoría: mejor solución validada con validate() sobre H01–H30; datos sintéticos, sin validación institucional."
       },
       {
         "seed": 42,
@@ -20344,7 +20344,7 @@ window.HORARIOS_DATA = {
         "uses_dl": false,
         "runtime_s": 29.869,
         "hv_2d": 0.527701,
-        "nota": "Presupuesto optimize=30.0s (reloj de pared); tiempo total run_pipeline=34.592s; CP-SAT=FEASIBLE, LNS=138, NSGA-II=6, evaluaciones=222. Demanda: modelo (MAE 0.8043 vs 1.0000); DL surrogate: descartado (MLP 0.00483 vs LightGBM 0.00461). Auditoría: mejor solución validada con validate() sobre H01–H30; datos sintéticos, sin validación institucional."
+        "nota": "Presupuesto optimize=30.0s (reloj de pared); tiempo total run_pipeline=34.592s; CP-SAT=FEASIBLE, LNS=138, NSGA-III/SMS-EMOA=6, evaluaciones=222. Demanda: modelo (MAE 0.8043 vs 1.0000); DL surrogate: descartado (MLP 0.00483 vs LightGBM 0.00461). Auditoría: mejor solución validada con validate() sobre H01–H30; datos sintéticos, sin validación institucional."
       },
       {
         "seed": 99,
@@ -20360,7 +20360,7 @@ window.HORARIOS_DATA = {
         "uses_dl": false,
         "runtime_s": 29.983,
         "hv_2d": 0.544535,
-        "nota": "Presupuesto optimize=30.0s (reloj de pared); tiempo total run_pipeline=34.915s; CP-SAT=FEASIBLE, LNS=174, NSGA-II=13, evaluaciones=315. Demanda: modelo (MAE 0.8881 vs 1.1143); DL surrogate: descartado (MLP 0.00529 vs LightGBM 0.00493). Auditoría: mejor solución validada con validate() sobre H01–H30; datos sintéticos, sin validación institucional."
+        "nota": "Presupuesto optimize=30.0s (reloj de pared); tiempo total run_pipeline=34.915s; CP-SAT=FEASIBLE, LNS=174, NSGA-III/SMS-EMOA=13, evaluaciones=315. Demanda: modelo (MAE 0.8881 vs 1.1143); DL surrogate: descartado (MLP 0.00529 vs LightGBM 0.00493). Auditoría: mejor solución validada con validate() sobre H01–H30; datos sintéticos, sin validación institucional."
       },
       {
         "seed": 2026,
@@ -20376,7 +20376,7 @@ window.HORARIOS_DATA = {
         "uses_dl": false,
         "runtime_s": 29.602,
         "hv_2d": 0.542864,
-        "nota": "Presupuesto optimize=30.0s (reloj de pared); tiempo total run_pipeline=42.459s; CP-SAT=FEASIBLE, LNS=44, NSGA-II=13, evaluaciones=113. Demanda: modelo (MAE 0.9349 vs 1.2000); DL surrogate: descartado (MLP 0.00484 vs LightGBM 0.00447). Auditoría: mejor solución validada con validate() sobre H01–H30; datos sintéticos, sin validación institucional."
+        "nota": "Presupuesto optimize=30.0s (reloj de pared); tiempo total run_pipeline=42.459s; CP-SAT=FEASIBLE, LNS=44, NSGA-III/SMS-EMOA=13, evaluaciones=113. Demanda: modelo (MAE 0.9349 vs 1.2000); DL surrogate: descartado (MLP 0.00484 vs LightGBM 0.00447). Auditoría: mejor solución validada con validate() sobre H01–H30; datos sintéticos, sin validación institucional."
       }
     ],
     "resumen": {

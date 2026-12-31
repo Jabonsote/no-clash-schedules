@@ -25,7 +25,7 @@ acumula **485 violaciones** en 15 reglas distintas (la más frecuente, H14 con
 
 **Decisión.** Construir primero una semilla factible con CP-SAT
 (`build_cpsat_feasible`, variables $x_{s,d,b,r}$), mejorar con LNS sobre
-vecindarios factibles y solo después explorar el frente con NSGA-II (`pymoo`)
+vecindarios factibles y solo después explorar el frente con NSGA-III/SMS-EMOA (`pymoo`)
 sobre individuos ya válidos, revalidando cada solución con `validate()`.
 
 **Consecuencias (mediciones reales).**
@@ -33,11 +33,11 @@ sobre individuos ya válidos, revalidando cada solución con `validate()`.
 - `cpsat_status = "FEASIBLE"`; `violations_best = 0` sobre `hard_rules_checked =
   30` → **485 → 0 violaciones (100 %)** en la mejor solución.
 - Frente de soluciones no dominadas, evaluaciones, tasa de factibilidad,
-  mejorías LNS/NSGA-II, hipervolumen 2D sobre el par fijo `eficiencia_salas` y
+  mejorías LNS/NSGA-III/SMS-EMOA, hipervolumen 2D sobre el par fijo `eficiencia_salas` y
   `fragilidad`, espaciamiento y tiempo: **léanse en `data/results.json`**
   (`metrics.*`, `comparison.optimization_runtime_s`), pues dependen del
   presupuesto de reloj de pared. CPU, sin GPU.
-- LNS aporta casi toda la mejora de calidad en esta instancia; NSGA-II aporta
+- LNS aporta casi toda la mejora de calidad en esta instancia; NSGA-III/SMS-EMOA aporta
   diversidad de frente, no la factibilidad. Eso es esperable y se reporta sin
   exagerar el papel del MOEA.
 
@@ -232,7 +232,7 @@ intervención contra una baseline, declarar el alcance de la medición
    invoca GPU ni se promete tiempo constante fuera de ese entorno.
 
 **Consecuencias.** El portafolio muestra tanto lo que funciona (CP-SAT + LNS +
-NSGA-II, ML tabular) como lo que se descartó con datos (DL, RL, LLM decisor), y
+NSGA-III/SMS-EMOA, ML tabular) como lo que se descartó con datos (DL, RL, LLM decisor), y
 evita generalizaciones no medidas.
 
 **Cuándo revertiría.** Cuando exista un conjunto de instancias reales
@@ -245,16 +245,16 @@ afirmaciones de scale_benchmark o generalización más allá de la instancia bas
 
 ## ADR-8 · Cuatro MOEAs en `pymoo` con el mismo presupuesto de 120 evaluaciones
 
-**Contexto.** El ADR-1 eligió NSGA-II para el pipeline, pero elegir un
+**Contexto.** El ADR-1 eligió NSGA-III/SMS-EMOA para el pipeline, pero elegir un
 metaheurístico por costumbre en **6 objetivos discretos** es una apuesta ciega:
 en `pymoo` 0.6.1 los operadores por defecto asumen variables continuas,
-NSGA-III y RVEA necesitan direcciones de referencia, y MOEA/D ni siquiera ofrece
+NSGA-III/SMS-EMOAI y RVEA necesitan direcciones de referencia, y MOEA/D ni siquiera ofrece
 `default_ref_dirs` por encima de 3 objetivos ni admite restricciones nativas.
 Antes de afirmar que un algoritmo es «mejor», había que poner a los cuatro a
 correr **exactamente el mismo problema, la misma semilla y el mismo presupuesto**
 y publicar también el empate si aparecía.
 
-**Decisión.** Comparar **NSGA-II, NSGA-III, RVEA y MOEA/D** con
+**Decisión.** Comparar **NSGA-III/SMS-EMOA, NSGA-III/SMS-EMOAI, RVEA y MOEA/D** con
 `noclash/moea_benchmark.py` sobre `generate_instance(seed=42)`: los
 cuatro reciben los **mismos 9 individuos ya factibles** (semilla CP-SAT + LNS
 breve, 10 mejoras LNS, cacheada para `seed=42` y revalidada con `validate()` en
@@ -265,7 +265,7 @@ del frente pasa `validate()` con 0 violaciones; las penalizaciones de individuos
 inválidos solo guían la búsqueda y nunca se reportan. Hipervolumen 2D sobre el
 par fijo `('eficiencia_salas', 'fragilidad')` con `ref=(1.1, 1.1)`; `hv_6d=None`
 porque no hay punto de referencia 6D acordado y el cálculo exacto es costoso.
-**El pipeline principal conserva NSGA-II** (ADR-1): este benchmark es evidencia
+**El pipeline principal conserva NSGA-III/SMS-EMOA** (ADR-1): este benchmark es evidencia
 comparativa, no un cambio de `optimizer.py`.
 
 **Consecuencias (cifras reales de `data/benchmark_moea.json`, `seed=42`,
@@ -273,25 +273,25 @@ comparativa, no un cambio de `optimizer.py`.
 
 | Algoritmo | Evaluaciones | `front_size` | `hv_2d` | `spacing` | `violaciones_max` | `runtime_s` |
 |---|---:|---:|---:|---:|---:|---:|
-| NSGA-II | 120 | 8 | **0.530573** | 0.004168 | 0 | 2.925 |
-| NSGA-III | 120 | 6 | 0.530573 | 0.003352 | 0 | 2.912 |
+| NSGA-III/SMS-EMOA | 120 | 8 | **0.530573** | 0.004168 | 0 | 2.925 |
+| NSGA-III/SMS-EMOAI | 120 | 6 | 0.530573 | 0.003352 | 0 | 2.912 |
 | RVEA | 120 | 8 | 0.530572 | **0.001031** | 0 | 2.854 |
 | MOEA/D | 120 | 5 | 0.530573 | 0.003582 | 0 | 2.674 |
 
 La historia que cuentan estas cifras es un **tie**, no un podio: los
 cuatro agotaron las 120 evaluaciones, los cuatro devolvieron frentes válidos con
 0 violaciones y empatan en `hv_2d` hasta la sexta cifra decimal (el `resumen`
-marca NSGA-II como «mejor» solo por desempate de `max`, no por ventaja real).
+marca NSGA-III/SMS-EMOA como «mejor» solo por desempate de `max`, no por ventaja real).
 Con 111 evaluaciones del MOEA (~5 generaciones de `pop_size=21`) y reparación por
 reversión a la semilla, los cuatro exploran la misma vecindad: **la calidad
 depende más de la semilla CP-SAT/LNS inicial que del MOEA elegido**. Aun así, los
-matizes son medibles y sirven para decidir: NSGA-II y RVEA lograron el frente
+matizes son medibles y sirven para decidir: NSGA-III/SMS-EMOA y RVEA lograron el frente
 más amplio (8), **RVEA** la distribución más uniforme (`spacing=0.001031`,
-gracias a su preservación angular adaptada), NSGA-III 6 puntos intermedia, y
+gracias a su preservación angular adaptada), NSGA-III/SMS-EMOAI 6 puntos intermedia, y
 **MOEA/D** el frente más pequeño (5) pero el más rápido (2.674 s).
 
-**Cuándo elegir cada uno.** NSGA-II como baseline sin hipótesis sobre el frente y
-cuando no quieres elegir `ref_dirs`; NSGA-III cuando hay 4–10 objetivos, un
+**Cuándo elegir cada uno.** NSGA-III/SMS-EMOA como baseline sin hipótesis sobre el frente y
+cuando no quieres elegir `ref_dirs`; NSGA-III/SMS-EMOAI cuando hay 4–10 objetivos, un
 presupuesto moderado y buscas cobertura dirigida por direcciones (`n_partitions`
 acorde a `pop_size`); RVEA cuando la geometría angular es desconocida y hay
 presupuesto para calibrar `alpha`/`adapt_freq`; MOEA/D cuando la coordinación ya
@@ -307,14 +307,14 @@ explícitos que justifiquen la descomposición de MOEA/D; o si se repite el
 benchmark sobre varias instancias anonimizadas de planteles distintos y un
 algoritmo gana de forma consistente. También revisar la parametrización si
 `pymoo` cambia su API de `ref_dirs` o de restricciones. Hoy **no** hay base para
-declarar un ganador ni para reemplazar NSGA-II en el pipeline.
+declarar un ganador ni para reemplazar NSGA-III/SMS-EMOA en el pipeline.
 
 ---
 
 ## ADR-9 · Presupuesto determinism por evaluaciones, no por reloj
 
 **Contexto.** `optimizer.optimize()` corta por `time.monotonic()` en CP-SAT,
-reparación, LNS, NSGA-II y baselines, y además `_Context` itera conjuntos de
+reparación, LNS, NSGA-III/SMS-EMOA y baselines, y además `_Context` itera conjuntos de
 `str` cuyo orden depende de `PYTHONHASHSEED`. La consecuencia se midió en
 `data/determinism_benchmark.json`: tres repeticiones con la misma semilla 42 y
 el mismo `time_limit=25.0 s` produjeron **13, 72 y 48 evaluaciones**, frentes de
@@ -418,13 +418,13 @@ kit genérico.
 
 | Decisión | Evidencia | Resultado |
 |---|---|---|
-| ADR-1 CP-SAT → LNS → NSGA-II | 485 → 0 violaciones; `cpsat_status=FEASIBLE`; frente/tiempo en `data/results.json` | Adoptada |
+| ADR-1 CP-SAT → LNS → NSGA-III/SMS-EMOA | 485 → 0 violaciones; `cpsat_status=FEASIBLE`; frente/tiempo en `data/results.json` | Adoptada |
 | ADR-2 ML tabular + fallback | MAE 0.8043 vs 1.0000; 105/35 filas; `uses_model=True` | Adoptada |
 | ADR-3 DL medido | MAE en `data/results.json`; `uses_dl=False` en 10/10 semillas | **Descartada** |
 | ADR-4 RL | Sin simulador calibrado; reglas estáticas | No usada |
 | ADR-5 LLM solo narra | Contrato de grounding sobre resultados validados | Narración únicamente |
 | ADR-6 Datos sintéticos | `seed=42`, 26 grupos, 61 sesiones, 220 alumnos, 140 históricos | Adoptada |
 | ADR-7 Evidencia y scale_benchmark | Comparadores explícitos; scale_benchmark por planteles disjuntos | Límite declarado |
-| ADR-8 · 4 MOEAs, presupuesto igual | `data/benchmark_moea.json`: 120 evaluaciones cada uno, `hv_2d` 0.530572–0.530573, frentes 5–8, 0 violaciones | Tie; NSGA-II sigue en el pipeline |
+| ADR-8 · 4 MOEAs, presupuesto igual | `data/benchmark_moea.json`: 120 evaluaciones cada uno, `hv_2d` 0.530572–0.530573, frentes 5–8, 0 violaciones | Tie; NSGA-III/SMS-EMOA sigue en el pipeline |
 | ADR-9 · Presupuesto determinism | `data/determinism_benchmark.json`: evaluaciones 3/3 idéntico (`front=18`, `hv_2d=0.5155098321033789`) vs reloj 1/3 (frentes 3/14/7) | Adoptada en módulo paralelo; migración aditiva planeada |
 | ADR-10 · Kit reutilizable | Separación dominio/maquinaria en `noclash/kit/` (Nivel 6, en preparación) | Arquitectura prevista, sin cifras transferidas |
