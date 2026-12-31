@@ -303,46 +303,46 @@
     },
     "technique_map": [
       {
-        "etapa": "Pronóstico de matrícula",
-        "tecnica": "ML tabular (LightGBM con corte temporal)",
-        "por_que": "Aprende patrones de demanda por semestre, área, turno y matrícula previa, y se compara contra una baseline en el último periodo.",
-        "cuando_no_usarla": "Si hay pocos periodos, la señal es ruida o el modelo no baja el error al menos un 2 % frente al último valor conocido; entonces se usa la baseline sin disfrazarla."
+        "stage": "Demand forecast",
+        "technique": "Tabular ML (LightGBM, time split)",
+        "why_use": "Learns demand patterns by semester/area/shift/prior enrollment; compared against a last-period baseline.",
+        "when_not_to_use": "Do not use as the final decision when data is scarce/noisy, no time validation, or it cannot beat the baseline."
       },
       {
-        "etapa": "Construcción de un horario factible",
-        "tecnica": "CP-SAT (programación por restricciones con OR-Tools)",
-        "por_que": "Resuelve de una vez las decenas de reglas duras (aulas, docentes, laboratorios, turnos y eventos) y garantiza una semilla válida.",
-        "cuando_no_usarla": "Si la instancia crece tanto que el solver agota el tiempo sin solución o las reglas cambian en cada corrida; ahí conviene descomponer o relajar restricciones."
+        "stage": "Construcción de un horario factible",
+        "technique": "CP-SAT (programación por restricciones con OR-Tools)",
+        "why_use": "Resuelve de una vez las decenas de reglas duras (aulas, docentes, laboratorios, turnos y eventos) y garantiza una semilla válida.",
+        "when_not_to_use": "Si la instancia crece tanto que el solver agota el tiempo sin solución o las reglas cambian en cada corrida; ahí conviene descomponer o relajar restricciones."
       },
       {
-        "etapa": "Reparación y mejora local",
-        "tecnica": "LNS (búsqueda de vecindarios grandes)",
-        "por_que": "Desarma y reasigna grupos de sesiones manteniendo la factibilidad para mejorar objetivos sin romper ninguna regla dura.",
-        "cuando_no_usarla": "Si no hay todavía un horario factible que reparar o revalidar cada movimiento cuesta más que la mejora obtenida."
+        "stage": "Reparación y mejora local",
+        "technique": "LNS (búsqueda de vecindarios grandes)",
+        "why_use": "Desarma y reasigna grupos de sesiones manteniendo la factibilidad para mejorar objetivos sin romper ninguna regla dura.",
+        "when_not_to_use": "Si no hay todavía un horario factible que reparar o revalidar cada movimiento cuesta más que la mejora obtenida."
       },
       {
-        "etapa": "Exploración de compromisos",
-        "tecnica": "MOEA (NSGA-III/SMS-EMOA)",
-        "por_que": "Busca un frente de soluciones no dominadas para que el decisor elija entre menos huecos, menos traslados y más preferencias docentes.",
-        "cuando_no_usarla": "Si solo importa un único objetivo o se necesita una respuesta inmediata; un método voraz o un solo CP-SAT resuelve más barato."
+        "stage": "Exploración de compromisos",
+        "technique": "MOEA (NSGA-III/SMS-EMOA)",
+        "why_use": "Busca un frente de soluciones no dominadas para que el decisor elija entre menos huecos, menos traslados y más preferencias docentes.",
+        "when_not_to_use": "Si solo importa un único objetivo o se necesita una respuesta inmediata; un método voraz o un solo CP-SAT resuelve más barato."
       },
       {
-        "etapa": "Surrogate de evaluación multiobjetivo (DL medido)",
-        "tecnica": "DL: MLP 2 capas con retropropagación y Adam (NumPy)",
-        "por_que": "Entrena sobre horarios candidatos reales del optimizador para estimar los 6 objetivos y se compite contra LightGBM y la media en un corte de validación; si gana con margen, acelera el filtrado del MOEA.",
-        "cuando_no_usarla": "Cuando no supera a LightGBM en el corte de validación (medición real en data/results.json) o no hay suficientes instancias etiquetadas; entonces se usa cómputo exacto y se documenta el resultado negativo."
+        "stage": "Surrogate de evaluación multiobjetivo (DL medido)",
+        "technique": "DL: MLP 2 capas con retropropagación y Adam (NumPy)",
+        "why_use": "Entrena sobre horarios candidatos reales del optimizador para estimar los 6 objetivos y se compite contra LightGBM y la media en un corte de validación; si gana con margen, acelera el filtrado del MOEA.",
+        "when_not_to_use": "Cuando no supera a LightGBM en el corte de validación (medición real en data/results.json) o no hay suficientes instancias etiquetadas; entonces se usa cómputo exacto y se documenta el resultado negativo."
       },
       {
-        "etapa": "Política secuencial de asignación",
-        "tecnica": "RL (aprendizaje por refuerzo)",
-        "por_que": "Aprendería a decidir asignación tras asignación con retroalimentación de restricciones y objetivos en entornos dinámicos.",
-        "cuando_no_usarla": "Cuando las reglas son conocidas y estáticas y el espacio es discreto: requiere miles de episodios y no da garantías de factibilidad, a diferencia de CP-SAT."
+        "stage": "Política secuencial de asignación",
+        "technique": "RL (aprendizaje por refuerzo)",
+        "why_use": "Aprendería a decidir asignación tras asignación con retroalimentación de restricciones y objetivos en entornos dinámicos.",
+        "when_not_to_use": "Cuando las reglas son conocidas y estáticas y el espacio es discreto: requiere miles de episodios y no da garantías de factibilidad, a diferencia de CP-SAT."
       },
       {
-        "etapa": "Explicación y apoyo al decisor",
-        "tecnica": "LLM (lenguaje natural, solo narración)",
-        "por_que": "Traduce el frente de Pareto, las violaciones y los compromisos a español llano para que el usuario entienda los resultados.",
-        "cuando_no_usarla": "Nunca para calcular horarios ni certificar factibilidad: puede inventar reglas o números. El código calcula, el LLM solo narra."
+        "stage": "Explicación y apoyo al decisor",
+        "technique": "LLM (lenguaje natural, solo narración)",
+        "why_use": "Traduce el frente de Pareto, las violaciones y los compromisos a español llano para que el usuario entienda los resultados.",
+        "when_not_to_use": "Nunca para calcular horarios ni certificar factibilidad: puede inventar reglas o números. El código calcula, el LLM solo narra."
       }
     ]
   },
@@ -676,46 +676,46 @@
   },
   "technique_map": [
     {
-      "etapa": "Pronóstico de matrícula",
-      "tecnica": "ML tabular (LightGBM con corte temporal)",
-      "por_que": "Aprende patrones de demanda por semestre, área, turno y matrícula previa, y se compara contra una baseline en el último periodo.",
-      "cuando_no_usarla": "Si hay pocos periodos, la señal es ruida o el modelo no baja el error al menos un 2 % frente al último valor conocido; entonces se usa la baseline sin disfrazarla."
+      "stage": "Demand forecast",
+      "technique": "Tabular ML (LightGBM, time split)",
+      "why_use": "Learns demand patterns by semester/area/shift/prior enrollment; compared against a last-period baseline.",
+      "when_not_to_use": "Do not use as the final decision when data is scarce/noisy, no time validation, or it cannot beat the baseline."
     },
     {
-      "etapa": "Construcción de un horario factible",
-      "tecnica": "CP-SAT (programación por restricciones con OR-Tools)",
-      "por_que": "Resuelve de una vez las decenas de reglas duras (aulas, docentes, laboratorios, turnos y eventos) y garantiza una semilla válida.",
-      "cuando_no_usarla": "Si la instancia crece tanto que el solver agota el tiempo sin solución o las reglas cambian en cada corrida; ahí conviene descomponer o relajar restricciones."
+      "stage": "Construcción de un horario factible",
+      "technique": "CP-SAT (programación por restricciones con OR-Tools)",
+      "why_use": "Resuelve de una vez las decenas de reglas duras (aulas, docentes, laboratorios, turnos y eventos) y garantiza una semilla válida.",
+      "when_not_to_use": "Si la instancia crece tanto que el solver agota el tiempo sin solución o las reglas cambian en cada corrida; ahí conviene descomponer o relajar restricciones."
     },
     {
-      "etapa": "Reparación y mejora local",
-      "tecnica": "LNS (búsqueda de vecindarios grandes)",
-      "por_que": "Desarma y reasigna grupos de sesiones manteniendo la factibilidad para mejorar objetivos sin romper ninguna regla dura.",
-      "cuando_no_usarla": "Si no hay todavía un horario factible que reparar o revalidar cada movimiento cuesta más que la mejora obtenida."
+      "stage": "Reparación y mejora local",
+      "technique": "LNS (búsqueda de vecindarios grandes)",
+      "why_use": "Desarma y reasigna grupos de sesiones manteniendo la factibilidad para mejorar objetivos sin romper ninguna regla dura.",
+      "when_not_to_use": "Si no hay todavía un horario factible que reparar o revalidar cada movimiento cuesta más que la mejora obtenida."
     },
     {
-      "etapa": "Exploración de compromisos",
-      "tecnica": "MOEA (NSGA-III/SMS-EMOA)",
-      "por_que": "Busca un frente de soluciones no dominadas para que el decisor elija entre menos huecos, menos traslados y más preferencias docentes.",
-      "cuando_no_usarla": "Si solo importa un único objetivo o se necesita una respuesta inmediata; un método voraz o un solo CP-SAT resuelve más barato."
+      "stage": "Exploración de compromisos",
+      "technique": "MOEA (NSGA-III/SMS-EMOA)",
+      "why_use": "Busca un frente de soluciones no dominadas para que el decisor elija entre menos huecos, menos traslados y más preferencias docentes.",
+      "when_not_to_use": "Si solo importa un único objetivo o se necesita una respuesta inmediata; un método voraz o un solo CP-SAT resuelve más barato."
     },
     {
-      "etapa": "Surrogate de evaluación multiobjetivo (DL medido)",
-      "tecnica": "DL: MLP 2 capas con retropropagación y Adam (NumPy)",
-      "por_que": "Entrena sobre horarios candidatos reales del optimizador para estimar los 6 objetivos y se compite contra LightGBM y la media en un corte de validación; si gana con margen, acelera el filtrado del MOEA.",
-      "cuando_no_usarla": "Cuando no supera a LightGBM en el corte de validación (medición real en data/results.json) o no hay suficientes instancias etiquetadas; entonces se usa cómputo exacto y se documenta el resultado negativo."
+      "stage": "Surrogate de evaluación multiobjetivo (DL medido)",
+      "technique": "DL: MLP 2 capas con retropropagación y Adam (NumPy)",
+      "why_use": "Entrena sobre horarios candidatos reales del optimizador para estimar los 6 objetivos y se compite contra LightGBM y la media en un corte de validación; si gana con margen, acelera el filtrado del MOEA.",
+      "when_not_to_use": "Cuando no supera a LightGBM en el corte de validación (medición real en data/results.json) o no hay suficientes instancias etiquetadas; entonces se usa cómputo exacto y se documenta el resultado negativo."
     },
     {
-      "etapa": "Política secuencial de asignación",
-      "tecnica": "RL (aprendizaje por refuerzo)",
-      "por_que": "Aprendería a decidir asignación tras asignación con retroalimentación de restricciones y objetivos en entornos dinámicos.",
-      "cuando_no_usarla": "Cuando las reglas son conocidas y estáticas y el espacio es discreto: requiere miles de episodios y no da garantías de factibilidad, a diferencia de CP-SAT."
+      "stage": "Política secuencial de asignación",
+      "technique": "RL (aprendizaje por refuerzo)",
+      "why_use": "Aprendería a decidir asignación tras asignación con retroalimentación de restricciones y objetivos en entornos dinámicos.",
+      "when_not_to_use": "Cuando las reglas son conocidas y estáticas y el espacio es discreto: requiere miles de episodios y no da garantías de factibilidad, a diferencia de CP-SAT."
     },
     {
-      "etapa": "Explicación y apoyo al decisor",
-      "tecnica": "LLM (lenguaje natural, solo narración)",
-      "por_que": "Traduce el frente de Pareto, las violaciones y los compromisos a español llano para que el usuario entienda los resultados.",
-      "cuando_no_usarla": "Nunca para calcular horarios ni certificar factibilidad: puede inventar reglas o números. El código calcula, el LLM solo narra."
+      "stage": "Explicación y apoyo al decisor",
+      "technique": "LLM (lenguaje natural, solo narración)",
+      "why_use": "Traduce el frente de Pareto, las violaciones y los compromisos a español llano para que el usuario entienda los resultados.",
+      "when_not_to_use": "Nunca para calcular horarios ni certificar factibilidad: puede inventar reglas o números. El código calcula, el LLM solo narra."
     }
   ],
   "hard_rules": {

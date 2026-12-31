@@ -79,7 +79,7 @@
           <h3>Who is affected</h3>
           <ul class="actor-list">
             <li><strong>Students</strong><span>Need continuity (fewer gaps), no clashes, no building jumps between consecutive blocks, and accessible rooms when required.</span></li>
-            <li><strong>Teachers</strong><span>Have availability, preferences/avoided blocks, daily/weekly load limits, and a home building.</span></li>
+            <li><strong>Teachers</strong><span>Availability, preferences/avoided blocks, load limits, home building.</span></li>
             <li><strong>Academic coordination</strong><span>Must fit groups, core/elective courses, and expected enrollment without leaving sessions unassigned.</span></li>
             <li><strong>Operations/maintenance</strong><span>Reserve block 4 for lunch/cleaning, keep backup rooms, and limit lab use.</span></li>
             <li><strong>Administration/events</strong><span>Block spaces/shifts for meetings, exams, or tutoring.</span></li>
@@ -295,33 +295,33 @@
       <div class="domain-grid">
         <article class="card domain-card domain-prepa">
           <div class="domain-icon">P</div>
-          <p class="card-kicker">Dominio 1 · Preparatoria</p>
-          <h3>Dos turnos, 30 reglas, 6 objetivos</h3>
-          <p class="muted">61 sesiones, 26 groups, 220 students, 11 rooms. CP-SAT garantiza legalidad; LNS/NSGA-III/SMS-EMOA buscan compromisos.</p>
+          <p class="card-kicker">Domain 1 · School</p>
+          <h3>Two shifts, 30 rules, 6 objectives</h3>
+          <p class="muted">61 sessions, 26 groups, 220 students, 11 rooms. CP-SAT enforces hard rules; MOEAs explore trade-offs.</p>
           <div class="domain-metrics">
             <span class="dm"><strong id="dmSeeds">10/10</strong><small>valid seeds</small></span>
-            <span class="dm"><strong id="dmFront">42</strong><small>soluciones Pareto</small></span>
+            <span class="dm"><strong id="dmFront">42</strong><small>Pareto options</small></span>
             <span class="dm"><strong>0</strong><small>rule violations</small></span>
           </div>
         </article>
         <article class="card domain-card domain-hospital">
           <div class="domain-icon">H</div>
-          <p class="card-kicker">Dominio 2 · Guardias hospitalarias</p>
-          <h3>Mismo motor, otras reglas</h3>
-          <p class="muted">8 tasks, 14 sessions, 2 sites. Same engine, hospital profile.</p>
+          <p class="card-kicker">Domain 2 · Hospital shifts</p>
+          <h3>Same engine, different rules</h3>
+          <p class="muted">8 tasks, 14 sessions, 2 sites.</p>
           <div class="domain-metrics">
-            <span class="dm"><strong>46</strong><small>soluciones Pareto</small></span>
+            <span class="dm"><strong>46</strong><small>Pareto options</small></span>
             <span class="dm"><strong>0</strong><small>rule violations</small></span>
-            <span class="dm"><strong>14</strong><small>sesiones exportadas</small></span>
+            <span class="dm"><strong>14</strong><small>sessions</small></span>
           </div>
         </article>
         <article class="card domain-card domain-exam">
           <div class="domain-icon">E</div>
           <p class="card-kicker">Domain 3 · Exams</p>
           <h3>One JSON, one command</h3>
-          <p class="muted">10 tasks, 10 sessions, 9 rooms. Adapt the schema.</p>
+          <p class="muted">10 tasks, 10 sessions, 9 rooms.</p>
           <div class="domain-metrics">
-            <span class="dm"><strong>43</strong><small>soluciones Pareto</small></span>
+            <span class="dm"><strong>43</strong><small>Pareto options</small></span>
             <span class="dm"><strong>0</strong><small>rule violations</small></span>
             <span class="dm"><strong>1</strong><small>comando CLI</small></span>
           </div>
@@ -376,7 +376,7 @@
     <section class="wrap section optional-section" id="scale_benchmark" hidden>
       <div class="section-head">
         <p class="eyebrow">Appendix</p>
-        <h2>Escalabilidad medida</h2>
+        <h2>Measured scalability</h2>
         <p class="muted">Model/solver growth when replicating independent campuses.</p>
       </div>
       <div id="scale_benchmarkBody"></div>
@@ -418,29 +418,30 @@ streamlit run streamlit_app.py</pre>
   (function () {
     "use strict";
     const DATA = (typeof window.HORARIOS_DATA === "object" && window.HORARIOS_DATA !== null) ? window.HORARIOS_DATA : {};
-    const OBJECTIVE_NAMES = ["huecos_alumno", "preferencias_docente", "traslados", "equidad_carga", "eficiencia_salas", "fragilidad"];
+    const OBJECTIVE_NAMES = ["huecos_alumno", "preferencias_docente", "traslados", "equidad_carga", "eficiencia_salas", "fragility"];
     const OBJ_LABELS = {
-      huecos_alumno: "Huecos alumno", preferencias_docente: "Preferencias docente",
-      traslados: "Traslados", equidad_carga: "Equidad de carga",
-      eficiencia_salas: "Eficiencia salas", fragilidad: "Fragilidad"
+      huecos_alumno: "Student gaps", preferencias_docente: "Teacher preferences",
+      traslados: "Room changes", equidad_carga: "Equidad de carga",
+      eficiencia_salas: "Room efficiency", fragilidad: "Fragility"
     };
     const OBJ_PLAIN = {
       huecos_alumno: "Huecos entre clases para los students",
       preferencias_docente: "Preferencias de horario de los docentes",
-      traslados: "Traslados entre edificios",
-      equidad_carga: "Reparto equitativo de la teacher load",
-      eficiencia_salas: "Desperdicio de aforo de rooms y laboratorios ociosos (se minimiza)",
-      fragilidad: "Fragilidad del horario ante cambios"
+      traslados: "Building/room changes",
+      equidad_carga: "Balanced teacher load",
+      eficiencia_salas: "Room-capacity waste / idle labs (minimized)",
+      fragilidad: "Schedule fragility under changes"
     };
     const OBJ_CONFLICT = {
-      huecos_alumno: "Juntar materias reduce huecos, pero puede saturar rooms y chocar con preferencias.",
-      preferencias_docente: "Cumplir más preferencias puede alargar la jornada de los students.",
-      traslados: "Evitar cambios de edificio limita qué rooms puede usar cada group.",
-      equidad_carga: "Repartir carga de forma pareja puede obligar a horarios menos compactos.",
-      eficiencia_salas: "Reducir el desperdicio de aforo puede concentrar sesiones y aumentar traslados.",
-      fragilidad: "Dejar holgura para ausencias aumenta el desperdicio de aforo."
+      huecos_alumno: "Fewer gaps can conflict with room use/preferences.",
+      preferencias_docente: "More preferences can create worse student gaps.",
+      traslados: "Fewer moves can limit room choice.",
+      equidad_carga: "Balanced load can make schedules less compact.",
+      eficiencia_salas: "Better room use can increase moves.",
+      fragilidad: "More slack can waste room capacity."
     };
-    const DAYS = ["Lun", "Mar", "Mié", "Jue", "Vie"];
+    const DAYS = ["Mon", "Tue", "Wed", "Thu", "Fri"];
+    const DAY_ES = {"Lun":"Mon","Mar":"Tue","Mié":"Wed","Mie":"Wed","Jue":"Thu","Vie":"Fri"};
     const BLOCK_TIMES = {
       0: ["07:00", "07:50"], 1: ["08:00", "08:50"], 2: ["09:00", "09:50"], 3: ["10:00", "10:50"],
       4: ["11:00", "11:50"], 5: ["13:00", "13:50"], 6: ["14:00", "14:50"], 7: ["15:00", "15:50"], 8: ["16:00", "16:50"]
@@ -448,22 +449,19 @@ streamlit run streamlit_app.py</pre>
     const PALETTE = ["#2dd4bf", "#f59e0b", "#60a5fa", "#a78bfa", "#fb7185", "#4ade80", "#fbbf24", "#38bdf8"];
     const SVG_NS = document.getElementById("pipelineSvg").namespaceURI;
     const TECHNIQUE_DEFAULT = [
-      { name: "CP-SAT (OR-Tools)", role: "Seed factible", when_use: "Constraints duras, lógica combinatoria y garantía de factibilidad", when_not: "Goals difusos o ventanas de tiempo muy cortas" },
-      { name: "LNS / vecindarios", role: "Mejora local", when_use: "Partir de un horario ya válido y renovar submuestras", when_not: "Como único método sin semilla factible o si se exige optimalidad" },
-      { name: "NSGA-III/SMS-EMOA / NSGA-III/SMS-EMOAI", role: "Pareto front", when_use: "Seis objetivos en conflicto sin una única solución óptima", when_not: "Un solo objetivo o si no se puede validar cada individuo" },
-      { name: "LightGBM (ML tabular)", role: "Pronóstico de matrícula", when_use: "Historial con señal predictiva y corte temporal validado", when_not: "Si no baja el MAE frente al baseline: se usa el fallback" },
-      { name: "Deep Learning (DL)", role: "DL: MLP medido y descartado frente a LightGBM (MAE reales en results.json)", when_use: "Solo si supera a LightGBM por ≥ 2 % en el corte de validación", when_not: "Con 320 horarios candisynthetic data sobreajusta: MAE 0.00512 frente a 0.00487 de LightGBM" },
-      { name: "Aprendizaje por refuerzo (RL)", role: "No aplicado", when_use: "Entornos interactivos y simulador barato de episodios", when_not: "Constraints duras innegociables y factibilidad demostrable" },
-      { name: "LLM", role: "Solo narración", when_use: "Explicar resultados y documentar el modelo", when_not: "Calcular horarios o validar reglas: el código calcula y valida" }
+      { name: "CP-SAT (OR-Tools)", role: "Feasible seed", when_use: "Hard constraints; feasibility guarantee.", when_not: "When you need trade-off options." },
+      { name: "LNS", role: "Local search", when_use: "Destroy-repair on a feasible seed.", when_not: "When neighborhood can't represent feasible space." },
+      { name: "NSGA-III / SMS-EMOA / MOEA/D / RVEA", role: "Pareto front", when_use: "Compare MOEA families under same budget.", when_not: "No feasible reference / no comparable HV." },
+      { name: "Validator (30 rules)", role: "Deterministic audit", when_use: "Always, before showing/exporting.", when_not: "Never skip." }
     ];
-    const STAGES = ["Synthetic instance · seed 42", "Demand forecast (ML / baseline)", "CP-SAT · feasible seed", "LNS + MOEAs · Pareto front", "Validator · rule check", "Demo + audit"];
+    const STAGES = ["Synthetic instance (seed 42)", "Demand estimate (ML/baseline)", "CP-SAT feasible seed", "LNS + MOEAs (Pareto front)", "Validator (30 rules)", "Demo + audit"];
     const DIAGRAM_STAGES = [
-      { title: "Ingesta", sub: "Synthetic instance · seed 42", color: "#38bdf8", step: "01" },
-      { title: "ML demanda", sub: "Matrícula esperada · MAE vs baseline", color: "#a78bfa", step: "02" },
-      { title: "CP-SAT", sub: "Seed factible · 0 violations duras", color: "#f59e0b", step: "03" },
-      { title: "LNS / NSGA-III/SMS-EMOA", sub: "Frente Pareto · 6 objetivos", color: "#2dd4bf", step: "04" },
-      { title: "Validador", sub: "Deterministic H01–H30 check", color: "#4ade80", step: "05" },
-      { title: "Explanation / Contingencia", sub: "Narración verificada · reparación mínima", color: "#fb7185", step: "06" }
+      { title: "Input", sub: "Synthetic instance · seed 42", color: "#38bdf8", step: "01" },
+      { title: "Demand (ML)", sub: "Expected enrollment · MAE vs baseline", color: "#a78bfa", step: "02" },
+      { title: "CP-SAT", sub: "Feasible seed · 0 hard-rule violations", color: "#f59e0b", step: "03" },
+      { title: "LNS / MOEAs", sub: "Pareto front · 6 objectives", color: "#2dd4bf", step: "04" },
+      { title: "Validator", sub: "Deterministic H01–H30 check", color: "#4ade80", step: "05" },
+      { title: "Explain / repair", sub: "Grounded narrative · minimal repair", color: "#fb7185", step: "06" }
     ];
 
     function el(tag, attrs, text) {
@@ -639,7 +637,7 @@ streamlit run streamlit_app.py</pre>
         session_id: String(m.session_id || ""), group_name: String(m.group_name || m.group_id || ""),
         subject: String(subject), professor_name: String(m.professor_name || m.professor_id || ""),
         room_name: String(m.room_name || m.room_id || ""), building: String(m.building || ""),
-        day, day_name: String(m.day_name || DAYS[day] || day), block, duration,
+        day, day_name: String(DAY_ES[m.day_name] || DAYS[day] || m.day_name || day), block, duration,
         start: String(m.start || times[0]), end: String(m.end || endTimes[1]),
         turno: String(m.turno || (block <= 3 ? "M" : "V")),
         preference_ok: (m.preference_ok === true ? true : (m.preference_ok === false ? false : null)),
@@ -688,7 +686,7 @@ streamlit run streamlit_app.py</pre>
       const afterV = violationCount(bestVal);
       const checked = bestVal.hard_checked !== undefined ? num(bestVal.hard_checked) : Object.keys(view.hard_rules).length;
       const runtime = num(view.metrics.runtime_s !== undefined ? view.metrics.runtime_s : view.metrics.tiempo_s);
-      addKpi(parent, "Hard rules verificadas", checked ? String(checked) : "—", afterV === 0 && checked ? "0 rule violations in selected solution" : "deterministic check");
+      addKpi(parent, "Hard rules passed", checked ? String(checked) : "—", afterV === 0 && checked ? "Selected solution: 0 rule violations" : "deterministic check");
       addKpi(parent, "Violations before → after", hasResults ? beforeV + " → " + afterV : "—", "manual baseline vs. selected solution");
       addKpi(parent, "Pareto front", view.front.length ? view.front.length + " alternativas" : "—", "non-dominated (6 objectives)");
       addKpi(parent, "Tiempo de cómputo", runtime ? fmt(runtime, 1) + " s" : "—", "reproducible run (seed 42)");
@@ -748,7 +746,7 @@ streamlit run streamlit_app.py</pre>
         g.appendChild(svgEl("text", {
           x: p.x + 22, y: p.y + 26, fill: stage.color, "font-size": 11,
           "font-weight": 700, "letter-spacing": "0.1em"
-        }, "ETAPA " + stage.step));
+        }, "STEP " + stage.step));
         g.appendChild(svgEl("text", {
           x: p.x + 22, y: p.y + 52, fill: "#f1f5f9", "font-size": 18, "font-weight": 700
         }, stage.title));
@@ -775,11 +773,11 @@ streamlit run streamlit_app.py</pre>
       const m = view.metrics;
       const chips = [
         ["Front size", view.front.length ? String(view.front.length) : "—"],
-        ["Tasa de factibilidad", m.feasible_rate !== undefined ? fmt(num(m.feasible_rate) * 100, 1) + " %" : "—"],
-        ["Tiempo de optimización", m.runtime_s !== undefined ? fmt(m.runtime_s, 2) + " s" : "—"],
-        ["Seeds válidas", (view.semillas && view.semillas.resumen && view.semillas.resumen.validas) ? (view.semillas.resumen.validas + "/" + (view.semillas.resumen.total||10)) : "10/10"],
-        ["Corridas MOEA (estadística)", (view.moea_estadistico && view.moea_estadistico.meta) ? (String(view.moea_estadistico.meta.total_corridas) + ' (' + view.moea_estadistico.meta.runs_por_algoritmo + '/alg.)') : '124 (31/alg.)'],
-        ["MOEAs comparados", (view.moea && (view.moea.corridas||view.moea.runs)) ? String((view.moea.corridas||view.moea.runs).length) : "4"]
+        ["Feasibility rate", m.feasible_rate !== undefined ? fmt(num(m.feasible_rate) * 100, 1) + " %" : "—"],
+        ["Optimization time", m.runtime_s !== undefined ? fmt(m.runtime_s, 2) + " s" : "—"],
+        ["Valid seeds", (view.semillas && view.semillas.resumen && view.semillas.resumen.validas) ? (view.semillas.resumen.validas + "/" + (view.semillas.resumen.total||10)) : "10/10"],
+        ["MOEA runs (stats)", (view.moea_estadistico && view.moea_estadistico.meta) ? (String(view.moea_estadistico.meta.total_corridas) + ' (' + view.moea_estadistico.meta.runs_por_algoritmo + '/alg.)') : '124 (31/alg.)'],
+        ["MOEAs compared", (view.moea && (view.moea.corridas||view.moea.runs)) ? String((view.moea.corridas||view.moea.runs).length) : "4"]
       ];
       metricsBox.replaceChildren();
       chips.forEach(([label, value]) => {
@@ -860,23 +858,27 @@ streamlit run streamlit_app.py</pre>
       const turns = Array.from(new Set(meetings.map((m) => m.turno))).sort();
       const professors = Array.from(new Set(meetings.map((m) => m.professor_name).filter(Boolean))).sort();
 
-      function addOption(select, value, label) {
+      function addOption(select, value, label, selected) {
         const opt = el("option", { value }, label);
+        if (selected) opt.selected = true;
         select.appendChild(opt);
       }
-      addOption(turnoSelect, "All", "All shifts");
+      turnoSelect.replaceChildren();
+      docenteSelect.replaceChildren();
+      addOption(turnoSelect, "All", "All shifts", true);
       turns.forEach((t) => addOption(turnoSelect, t, t === "M" ? "Morning (M)" : (t === "V" ? "Afternoon (V)" : t)));
-      addOption(docenteSelect, "All", "All teachers");
+      addOption(docenteSelect, "All", "All teachers", true);
       professors.forEach((p) => addOption(docenteSelect, p, p));
 
       const cellMap = {};
       function draw() {
-        const turn = turnoSelect.value;
-        const prof = docenteSelect.value;
+        const turn = turnoSelect ? turnoSelect.value : "All";
+        const prof = docenteSelect ? docenteSelect.value : "All";
         const filtered = meetings.filter((m) =>
           (turn === "All" || m.turno === turn) && (prof === "All" || m.professor_name === prof)
         );
-        count.textContent = filtered.length + " / " + meetings.length + " sessions";
+        if (count) count.textContent = filtered.length + " / " + meetings.length + " sessions";
+        if (!filtered.length) { grid.replaceChildren(); const msg=el('p',{class:'muted',style:'padding:16px'}, 'No sessions for this filter.'); grid.appendChild(msg); renderLegend(filtered); return; }
         Object.keys(cellMap).forEach((k) => delete cellMap[k]);
         filtered.forEach((m) => {
           for (let b = m.block; b < m.block + m.duration; b++) {
@@ -899,8 +901,8 @@ streamlit run streamlit_app.py</pre>
           const tr = el("tr", { class: rowClass });
           const label = "B" + b + " · " + (BLOCK_TIMES[b] ? BLOCK_TIMES[b][0] + "–" + BLOCK_TIMES[b][1] : "");
           tr.appendChild(el("td", { class: "block-col" }, label));
-          DAYS.forEach((d) => {
-            const items = cellMap[d + "|" + b] || [];
+          DAYS.forEach((d, dayIdx) => {
+            const items = cellMap[dayIdx + "|" + b] || [];
             let cell;
             if (b === 4) {
               cell = el("td", { class: "cell lunch", colspan: "5", role: "cell" }, "Block 4 · break / cleaning (no classes)");
@@ -910,6 +912,10 @@ streamlit run streamlit_app.py</pre>
               cell = el("td", { class: "cell has-class", role: "cell", tabindex: "0" });
               cell.style.backgroundColor = hexAlpha(color, 0.28);
               cell.style.borderLeft = "3px solid " + color;
+              const hasBad = items.some(m=>m.preference_ok===false);
+              const hasOk = items.some(m=>m.preference_ok===true);
+              if (hasBad) { cell.style.boxShadow = "inset 0 0 0 2px rgba(158,45,36,.25)"; }
+              else if (hasOk) { cell.style.boxShadow = "inset 0 0 0 2px rgba(12,91,60,.18)"; }
               const prefBadge = (m)=> m.preference_ok===true ? " · pref ✓" : (m.preference_ok===false ? " · pref ✕" : "");
               cell.appendChild(el("span", { class: "cell-title" }, items.length > 1 ? items.length + " sessions" : first.subject + prefBadge(first)));
               cell.appendChild(el("span", { class: "cell-meta" }, items.length > 1
@@ -1030,10 +1036,10 @@ streamlit run streamlit_app.py</pre>
         deltaBox.replaceChildren();
         const beforeO = objectivesOf('baseline'); const afterO = objectivesOf('best');
         const rows = [
-          ['Huecos alumno', beforeO.huecos_alumno, afterO.huecos_alumno],
-          ['Traslados', beforeO.traslados, afterO.traslados],
-          ['Equidad carga', beforeO.equidad_carga, afterO.equidad_carga],
-          ['Fragilidad', beforeO.fragilidad, afterO.fragilidad]
+          ['Student gaps', beforeO.huecos_alumno, afterO.huecos_alumno],
+          ['Room changes', beforeO.traslados, afterO.traslados],
+          ['Load balance', beforeO.equidad_carga, afterO.equidad_carga],
+          ['Fragility', beforeO.fragilidad, afterO.fragilidad]
         ];
         rows.forEach(([label,bv,av]) => {
           const row = el('div',{class:'delta-row'});
@@ -1117,8 +1123,8 @@ streamlit run streamlit_app.py</pre>
         }
         svg.appendChild(svgEl("line", { x1: left, y1: bottom, x2: right, y2: bottom, stroke: "#64748b", "stroke-width": 1.5 }));
         svg.appendChild(svgEl("line", { x1: left, y1: top, x2: left, y2: bottom, stroke: "#64748b", "stroke-width": 1.5 }));
-        svg.appendChild(svgEl("text", { x: (left + right) / 2, y: 422, "text-anchor": "middle", fill: "#e2e8f0", "font-size": 13, "font-weight": 600 }, OBJ_LABELS[xSelect.value] + " (menor es mejor)"));
-        svg.appendChild(svgEl("text", { x: 24, y: (top + bottom) / 2, "text-anchor": "middle", fill: "#e2e8f0", "font-size": 13, "font-weight": 600, transform: "rotate(-90 24 " + ((top + bottom) / 2) + ")" }, OBJ_LABELS[ySelect.value] + " (menor es mejor)"));
+        svg.appendChild(svgEl("text", { x: (left + right) / 2, y: 422, "text-anchor": "middle", fill: "#e2e8f0", "font-size": 13, "font-weight": 600 }, OBJ_LABELS[xSelect.value] + " (lower is better)"));
+        svg.appendChild(svgEl("text", { x: 24, y: (top + bottom) / 2, "text-anchor": "middle", fill: "#e2e8f0", "font-size": 13, "font-weight": 600, transform: "rotate(-90 24 " + ((top + bottom) / 2) + ")" }, OBJ_LABELS[ySelect.value] + " (lower is better)"));
 
         view.front.forEach((entry, idx) => {
           const v = vectors[idx];
@@ -1168,7 +1174,7 @@ streamlit run streamlit_app.py</pre>
       const banner = document.getElementById("auditBanner");
       banner.className = "audit-banner" + (afterV > 0 ? " has-issues" : "");
       banner.textContent = afterV === 0
-        ? "✅ Semáforo en verde: " + checked + " hard rules verificadas · 0 rule violations in selected solution (línea base: " + beforeV + ")."
+        ? "✅ Audit: " + checked + " hard rules checked · 0 0 rule violations (baseline: " + beforeV + ")."
         : "⚠️ La best solution registrada presenta " + afterV + " violations; revisa el detalle antes de usarla.";
 
       const bestCounts = countsOf(bestVal);
@@ -1287,7 +1293,7 @@ streamlit run streamlit_app.py</pre>
       const seal = el("div", { class: "seal " + (valida === false ? "is-warn" : "is-ok") });
       seal.textContent = valida === false
         ? "⚠️ Sin reparación válida: el resolutor reporta el diagnóstico sin inventar un horario."
-        : "✅ Sello de validez: solución reparada verificada contra las " + (Object.keys(view.hard_rules).length || 30) + " hard rules y con todas las sesiones cubiertas.";
+        : "✅ Sello de validez: solución reparada verificada contra las " + (Object.keys(view.hard_rules).length || 30) + " hard rules y con todas las sessions covered.";
       parent.appendChild(seal);
 
       const incidentCard = el("div", { class: "card incident-card" });
@@ -1463,7 +1469,7 @@ streamlit run streamlit_app.py</pre>
       note.appendChild(el("strong", null, "Scope: "));
       note.appendChild(document.createTextNode(String(
         (asObj(findKey(raw, ["meta"])).metodo) ||
-        "Réplica de planteles independientes con recursos disjuntos; no simula un solo plantel gigante ni contención entre sedes."
+        "Réplica de planteles independientes con recursos disjuntos; no simula un solo plantel gigante ni contención entre sites."
       )));
       parent.appendChild(note);
     }
@@ -1859,11 +1865,11 @@ streamlit run streamlit_app.py</pre>
       const semRes = asObj(sem.resumen);
       const semMeta = asObj(sem.meta);
       const hardRules = num(detMeta.hard_rules, 30);
-      const budget = num(asObj(moea.meta).budget, runs.length ? num(runs[0].evaluaciones) : 0);
+      const budget = num(asObj(moea.meta).budget, runs.length ? num(runs[0].runs) : 0);
 
       if (runs.length) {
         const card = el("div", { class: "card table-card" });
-        card.appendChild(el("h3", null, "Cuatro MOEAs a presupuesto igual (" + String(budget || "—") + " evaluaciones)"));
+        card.appendChild(el("h3", null, "Cuatro MOEAs a presupuesto igual (" + String(budget || "—") + " runs)"));
         card.appendChild(el("p", { class: "muted" },
           "Misma instancia, misma semilla factible y mismos operadores. A este presupuesto corto no hay ganador claro: " +
           "los cuatro entregan 0 violations y casi el mismo hipervolumen, así que conservamos NSGA-III/SMS-EMOA por simplicidad " +
@@ -1874,7 +1880,7 @@ streamlit run streamlit_app.py</pre>
           { text: String(r.front_size !== undefined ? r.front_size : "—"), cls: "num" },
           { text: r.hv_2d !== undefined && r.hv_2d !== null ? fmt(r.hv_2d, 6) : "—", cls: "num" },
           { text: r.spacing !== undefined && r.spacing !== null ? fmt(r.spacing, 6) : "—", cls: "num" },
-          { text: String(r.evaluaciones !== undefined ? r.evaluaciones : "—"), cls: "num" },
+          { text: String(r.runs !== undefined ? r.runs : "—"), cls: "num" },
           { text: num(r.violations_max) === 0 ? "0" : String(r.violations_max), cls: num(r.violations_max) === 0 ? "good" : "bad" }
         ]);
         card.appendChild(makeSimpleTable(["Algoritmo", "Idea", "Frente", "HV 2D", "Spacing", "Evals.", "Viol."], rows));
@@ -1884,29 +1890,29 @@ streamlit run streamlit_app.py</pre>
       }
 
       if (detRuns.length) {
-        const evalsText = String(detRes.evaluaciones_identicas_primera !== undefined ? detRes.evaluaciones_identicas_primera : "—") +
-          "/" + String(detRes.evaluaciones_total !== undefined ? detRes.evaluaciones_total : "—") + " idénticos";
+        const evalsText = String(detRes.runs_identicas_primera !== undefined ? detRes.runs_identicas_primera : "—") +
+          "/" + String(detRes.runs_total !== undefined ? detRes.runs_total : "—") + " idénticos";
         const clockText = String(detRes.reloj_identicas_primera !== undefined ? detRes.reloj_identicas_primera : "—") +
           "/" + String(detRes.reloj_total !== undefined ? detRes.reloj_total : "—") + " idénticos";
         const detCard = el("div", { class: "card" });
         detCard.appendChild(el("h3", null, "Repetibilidad: contar trabajo vs mirar el reloj"));
         detCard.appendChild(el("p", { class: "muted" },
-          "Tres repeticiones por modo con la misma semilla. Contar evaluaciones aísla el algoritmo del reloj de la máquina; " +
-          "cortar por tiempo de pared cambia cuántas evaluaciones alcanzan a ocurrir."));
+          "Tres repeticiones por modo con la misma semilla. Contar runs aísla el algoritmo del reloj de la máquina; " +
+          "cortar por tiempo de pared cambia cuántas runs alcanzan a ocurrir."));
         const pair = el("div", { class: "det-pair" });
         function detBox(title, score, subset, ok) {
           const box = el("div", { class: "det-box " + (ok ? "is-ok" : "is-warn") });
           box.appendChild(el("span", { class: "det-label" }, title));
           box.appendChild(el("strong", null, score));
           box.appendChild(el("div", { class: "muted det-detail" },
-            "Runs: " + subset.map((r) => (r.evaluaciones !== undefined ? String(r.evaluaciones) : "—")).join(" · ") +
+            "Runs: " + subset.map((r) => (r.runs !== undefined ? String(r.runs) : "—")).join(" · ") +
             " · Frente: " + subset.map((r) => (r.front_size !== undefined ? String(r.front_size) : "—")).join(" · ")));
           return box;
         }
         const byMode = (mode) => detRuns.filter((r) => String(r.modo).toLowerCase() === mode);
         pair.appendChild(detBox(
-          "Por evaluaciones (" + String(num(detMeta.presupuesto_evaluaciones) || "—") + " fijas)",
-          evalsText, byMode("evaluaciones"), true
+          "Por runs (" + String(num(detMeta.presupuesto_runs) || "—") + " fijas)",
+          evalsText, byMode("runs"), true
         ));
         pair.appendChild(detBox(
           "Por reloj (" + String(num(detMeta.time_limit_reloj_s) || "—") + " s)",
@@ -1914,7 +1920,7 @@ streamlit run streamlit_app.py</pre>
         ));
         detCard.appendChild(pair);
         detCard.appendChild(el("p", { class: "traceability" },
-          "Idéntico compara bit a bit evaluaciones, frente y vectores de objetivos; todas las soluciones pasan validate() con 0 violations."));
+          "Idéntico compara bit a bit runs, frente y vectores de objetivos; todas las soluciones pasan validate() con 0 violations."));
         parent.appendChild(detCard);
       }
 
@@ -1925,15 +1931,15 @@ streamlit run streamlit_app.py</pre>
         const violMejor = Array.isArray(semRes.violations_mejor) ? semRes.violations_mejor : [];
         const allZero = violMejor.length > 0 && violMejor.every((v) => num(v) === 0);
         const card = el("div", { class: "card" });
-        card.appendChild(el("h3", null, total + " semillas, valid schedules in delivered solutions"));
+        card.appendChild(el("h3", null, total + " seeds: valid schedules in delivered solutions"));
         card.appendChild(el("p", { class: "muted" },
-          "Repetimos el pipeline completo en " + total + " semillas: la best solution siempre pasa el validador de las " +
-          String(hardRules) + " hard rules, aunque el frente y el tiempo varían porque el optimizador corta por reloj."));
+          "Full pipeline repeated on " + total + " seeds. The selected solution passes the " +
+          String(hardRules) + " hard rules in all runs; front and runtime vary (time-budget stop)."));
         const stats = el("div", { class: "mini-stats" });
         [
-          ["Seeds válidas", validas + "/" + total],
-          ["Violations en la best solution", allZero ? "0 en las " + total : (violMejor.length ? violMejor.join(", ") : "—")],
-          ["Presupuesto por corrida", String(semMeta.time_limit_s || semMeta.presupuesto_s || "—") + " s"]
+          ["Valid seeds", validas + "/" + total],
+          ["Best-solution violations", allZero ? "0 en las " + total : (violMejor.length ? violMejor.join(", ") : "—")],
+          ["Budget per run", String(semMeta.time_limit_s || semMeta.presupuesto_s || "—") + " s"]
         ].forEach(([label, value]) => {
           const box = el("div", { class: "mini-stat" });
           box.appendChild(el("span", { class: "muted" }, label));
@@ -1949,7 +1955,7 @@ streamlit run streamlit_app.py</pre>
           : Object.keys(kit).filter((k) => ["guardias", "examenes", "guardias_y_examenes"].includes(k));
         if (domains.length) {
           const card = el("div", { class: "card" });
-          card.appendChild(el("h3", null, "Kit reutilizable: dominios con datos medidos"));
+          card.appendChild(el("h3", null, "Reusable kit: measured example domains"));
           const chips = el("div", { class: "chips" });
           domains.forEach((d) => chips.appendChild(el("span", { class: "chip" }, d)));
           card.appendChild(chips);
@@ -1966,9 +1972,9 @@ streamlit run streamlit_app.py</pre>
         map.forEach((item) => {
           if (item && typeof item === "object") rows.push({
             name: String(item.name || item.tecnica || item.technique || ""),
-            role: String(item.role || item.etapa || ""),
-            when_use: String(item.when_use || item.por_que || item.cuando_usar || ""),
-            when_not: String(item.when_not || item.cuando_no_usarla || item.cuando_no || "")
+            role: String(item.role || item.etapa || item.stage || ""),
+            when_use: String(item.when_use || item.why_use || item.por_que || item.cuando_usar || ""),
+            when_not: String(item.when_not || item.when_not_to_use || item.cuando_no_usarla || item.cuando_no || "")
           });
         });
       } else if (map && typeof map === "object") {

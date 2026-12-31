@@ -104,7 +104,7 @@ class ColumnaMapeada:
 
 @dataclass
 class VistaPreviaImportacion:
-    """Semáforo antes de optimizar: mapeo, cobertura real, muestra sin PII y brecha."""
+    """Pre-run check: mapping, real coverage, no-PII sample, and gaps."""
 
     filas_leidas: int
     mapeo: list[ColumnaMapeada]
@@ -259,21 +259,21 @@ def _recomendacion(
     partes: list[str] = []
     if filas_leidas == 0:
         partes.append(
-            "Semáforo en rojo: el archivo está vacío o no tiene encabezados legibles. "
+            "Red: file is empty or headers are not readable. "
             "Trae tu Excel/CSV exportado con la primera fila de nombres de columnas y "
             "vuelve a mirar el semáforo antes de correr nada."
         )
     elif faltantes_criticos:
         campos = ", ".join(f"`{campo}`" for campo in faltantes_criticos)
         partes.append(
-            "Semáforo en rojo: este archivo todavía no pasa al optimizador. Faltan o "
+            "Red: file is not ready. Missing or unresolved critical fields. "
             f"están vacíos los campos críticos {campos}. Sin ellos no se puede formar "
             "una sesión de clase (día y bloque) ni asociarla a un grupo y una "
             "asignatura; no rellenamos nada por invento."
         )
     else:
         partes.append(
-            "Semáforo en verde para la vista previa: `materia`, `grupo`, `dia` y "
+            "Green for preview: subject, group, day and time are confirmed. "
             f"`bloque` están mapeados con datos en las {filas_leidas} filas leídas. "
             "Eso permite revisar tu archivo, no todavía optimizar un plantel real."
         )
@@ -397,7 +397,7 @@ def main() -> None:
 
     semaforo = "ROJO (bloqueante)" if vista.bloqueante else "VERDE (vista previa OK)"
     print(f"Archivo: {args.archivo}")
-    print(f"Semáforo: {semaforo} | filas leídas: {vista.filas_leidas}")
+    print(f"Status: {semaforo} | rows: {vista.filas_leidas}")
     print("\nCampo → origen → estado → cobertura")
     for columna in vista.mapeo:
         cobertura = vista.cobertura.get(columna.destino, 0.0)

@@ -52,12 +52,12 @@ SEED = 42
 TIME_LIMIT = 25.0
 CONTINGENCIA_TIME_LIMIT = 10.0
 OBJ_LABELS = {
-    "huecos_alumno": "Huecos alumno",
-    "preferencias_docente": "Preferencias docente",
-    "traslados": "Traslados",
+    "huecos_alumno": "Student gaps",
+    "preferencias_docente": "Teacher preferences",
+    "traslados": "Room changes",
     "equidad_carga": "Equidad de carga",
-    "eficiencia_salas": "Eficiencia salas",
-    "fragilidad": "Fragilidad",
+    "eficiencia_salas": "Room efficiency",
+    "fragilidad": "Fragility",
 }
 PALETTE = ["#2dd4bf", "#f59e0b", "#60a5fa", "#a78bfa", "#fb7185", "#4ade80", "#fbbf24", "#38bdf8"]
 
@@ -70,16 +70,16 @@ TECHNIQUE_MAP_DEFAULT = [
         "cuando_no_usarla": "Si hay pocos periodos, la señal es ruida o el modelo no baja el error al menos un 2 % frente al último valor conocido; entonces se usa la baseline sin disfrazarla.",
     },
     {
-        "etapa": "Construcción de un horario factible",
+        "etapa": "Construcción de un schedule factible",
         "tecnica": "CP-SAT (programación por restricciones con OR-Tools)",
         "por_que": "Resuelve de una vez las decenas de reglas duras (aulas, docentes, laboratorios, turnos y eventos) y garantiza una semilla válida.",
-        "cuando_no_usarla": "Si la instancia crece tanto que el solver agota el tiempo sin solución o las reglas cambian en cada corrida; ahí conviene descomponer o relajar restricciones.",
+        "cuando_no_usarla": "Si la instancia crece tanto que el solver agota el tiempo sin solution o las reglas cambian en cada corrida; ahí conviene descomponer o relajar restricciones.",
     },
     {
         "etapa": "Reparación y mejora local",
         "tecnica": "LNS (búsqueda de vecindarios grandes)",
-        "por_que": "Desarma y reasigna grupos de sesiones manteniendo la factibilidad para mejorar objetivos sin romper ninguna regla dura.",
-        "cuando_no_usarla": "Si no hay todavía un horario factible que reparar o revalidar cada movimiento cuesta más que la mejora obtenida.",
+        "por_que": "Desarma y reasigna grupos de sessions manteniendo la factibilidad para mejorar objetivos sin romper ninguna regla dura.",
+        "cuando_no_usarla": "Si no hay todavía un schedule factible que reparar o revalidar cada movimiento cuesta más que la mejora obtenida.",
     },
     {
         "etapa": "Exploración de compromisos",
@@ -90,7 +90,7 @@ TECHNIQUE_MAP_DEFAULT = [
     {
         "etapa": "Surrogate de evaluación multiobjetivo (DL medido)",
         "tecnica": "DL: MLP medido y descartado frente a LightGBM (MAE reales en results.json)",
-        "por_que": "Entrena sobre horarios candidatos sintéticos generados por el optimizador para estimar los 6 objetivos y compite contra LightGBM y la media en un corte de validación; si gana con margen, acelera el filtrado del MOEA.",
+        "por_que": "Entrena sobre schedules candidatos sintéticos generados por el optimizador para estimar los 6 objetivos y compite contra LightGBM y la media en un corte de validación; si gana con margen, acelera el filtrado del MOEA.",
         "cuando_no_usarla": "Cuando no supera a LightGBM en el corte de validación (MAE reales en data/results.json) o no hay suficientes instancias etiquetadas; entonces se usa cómputo exacto y se documenta el resultado negativo.",
     },
     {
@@ -102,8 +102,8 @@ TECHNIQUE_MAP_DEFAULT = [
     {
         "etapa": "Explicación y apoyo al decisor",
         "tecnica": "LLM (lenguaje natural, solo narración)",
-        "por_que": "Traduce el frente de Pareto, las violaciones y los compromisos a español llano para que el usuario entienda los resultados.",
-        "cuando_no_usarla": "Nunca para calcular horarios ni certificar factibilidad: puede inventar reglas o números. El código calcula y valida; el LLM solo narra.",
+        "por_que": "Traduce el frente de Pareto, las violations y los compromisos a español llano para que el usuario entienda los resultados.",
+        "cuando_no_usarla": "Nunca para calcular schedules ni certificar factibilidad: puede inventar reglas o números. El código calcula y valida; el LLM solo narra.",
     },
 ]
 
@@ -112,7 +112,7 @@ STAGES = [
     "Pronóstico de demanda (ML / baseline)",
     "CP-SAT · semilla factible",
     "LNS + NSGA-III/SMS-EMOAII/SMS-EMOA · Pareto front",
-    "Validador · 0 violaciones",
+    "Validador · 0 violations",
     "Demo + auditoría",
 ]
 
@@ -147,13 +147,13 @@ def cached_contingency(
     seed: int,
     time_limit: float,
 ) -> dict[str, Any]:
-    """Repara la mejor solución ante un incidente y devuelve el resultado serializado."""
+    """Repara la mejor solution ante un incidente y devuelve el resultado serializado."""
     if contingency_module is None:
         return {"error": "módulo noclash.contingency no disponible"}
     result = cached_pipeline(seed, time_limit)
     schedule = _best_schedule(result)
     if schedule is None:
-        return {"error": "no hay solución factible sobre la que aplicar el incidente"}
+        return {"error": "no hay solution factible sobre la que aplicar el incidente"}
     incidente = contingency_module.Incidente(
         tipo=tipo,
         dia=int(dia),
@@ -236,7 +236,7 @@ def _load_optional_json(filename: str) -> dict[str, Any] | None:
 
 
 def _best_schedule(result: Any) -> Any | None:
-    """Devuelve la mejor solución del frente según weighted_score."""
+    """Devuelve la mejor solution del frente según weighted_score."""
     front = getattr(getattr(result, "optimization", None), "front", None) or []
     if not front:
         return None
@@ -549,7 +549,7 @@ def _render_weekly_grid(meetings: list[dict[str, Any]], view: dict[str, Any]) ->
                 first = items[0]
                 label = f"{first['subject'][:22]} · {first['room_name'][:10]}"
                 if len(items) > 1:
-                    label = f"{len(items)} sesiones"
+                    label = f"{len(items)} sessions"
                 z_row.append(0 if block in domain.MORNING_BLOCKS else 1)
                 t_row.append(label)
                 c_row.append(" || ".join(
@@ -607,7 +607,7 @@ def _render_weekly_grid(meetings: list[dict[str, Any]], view: dict[str, Any]) ->
         font={"color": "#e2e8f0", "family": "system-ui, sans-serif"},
         margin={"l": 10, "r": 10, "t": 10, "b": 10},
         height=520,
-        yaxis={"autorange": "reversed", "title": "Bloque · horario"},
+        yaxis={"autorange": "reversed", "title": "Bloque · schedule"},
         xaxis={"title": "Día"},
     )
     try:
@@ -624,11 +624,11 @@ def _show_tab_resumen(view: dict[str, Any]) -> None:
     st.markdown(
         "### El problema, en lenguaje llano\n"
         "Una preparatoria de **dos turnos** (matutino y vespertino) debe asignar cada sesión de cada grupo "
-        "a un día (Lunes a Viernes), un bloque horario y un aula, sin violar reglas innegociables: "
+        "a un día (Lunes a Viernes), un bloque schedule y un aula, sin violar reglas innegociables: "
         "que no se traslapen docentes, grupos ni salas, que el aula tenga aforo y equipo suficiente, "
         "que los laboratorios se respeten en bloques contiguos, que nadie salte de edificio entre bloques "
         "seguidos y que los eventos institucionales se respeten. El bloque 4 se reserva para comida y limpieza.\n\n"
-        "El punto difícil es que **no existe un único horario óptimo**: bajar los huecos de los alumnos "
+        "El punto difícil es que **no existe un único schedule óptimo**: bajar los huecos de los alumnos "
         "puede empeorar la preferencia de los docentes o la eficiencia de las aulas. Por eso se construye "
         "un **frente de Pareto** de alternativas válidas y se audita cada una contra las reglas duras."
     )
@@ -640,7 +640,7 @@ def _show_tab_resumen(view: dict[str, Any]) -> None:
     if badges:
         st.markdown(badges, unsafe_allow_html=True)
 
-    st.markdown("#### Antes vs después: objetivos crudos y violaciones")
+    st.markdown("#### Antes vs después: objetivos crudos y violations")
     before_obj = _objectives_of(view, "baseline")
     after_obj = _objectives_of(view, "best")
     before_val = _validation_of(view, "baseline")
@@ -657,7 +657,7 @@ def _show_tab_resumen(view: dict[str, Any]) -> None:
             {
                 "Objetivo (minimizar)": OBJ_LABELS[name],
                 "Línea base artesanal": round(b, 3),
-                "Mejor solución": round(a, 3),
+                "Selected solution": round(a, 3),
                 "Cambio": round(delta, 3),
                 "Cambio %": round(pct, 1),
             }
@@ -666,7 +666,7 @@ def _show_tab_resumen(view: dict[str, Any]) -> None:
         {
             "Objetivo (minimizar)": "Violaciones de reglas duras",
             "Línea base artesanal": before_viol,
-            "Mejor solución": after_viol,
+            "Selected solution": after_viol,
             "Cambio": after_viol - before_viol,
             "Cambio %": round((after_viol - before_viol) / before_viol * 100, 1) if before_viol else 0.0,
         }
@@ -676,13 +676,13 @@ def _show_tab_resumen(view: dict[str, Any]) -> None:
     col_a, col_b = st.columns(2)
     with col_a:
         st.markdown(
-            f"**Línea base simulada:** horario artesanal *greedy first-fit* sin validar · "
-            f"**{before_viol}** violaciones · válido: `{before_val.get('valid', False)}`"
+            f"**Línea base simulada:** schedule artesanal *greedy first-fit* sin validar · "
+            f"**{before_viol}** violations · válido: `{before_val.get('valid', False)}`"
         )
     with col_b:
         st.markdown(
-            f"**Solución entregada:** verificada por el validador · "
-            f"**{after_viol}** violaciones · válido: `{after_val.get('valid', False)}`"
+            f"**Solution entregada:** verificada por el validador · "
+            f"**{after_viol}** violations · válido: `{after_val.get('valid', False)}`"
         )
 
     st.markdown("#### Tarjeta de ML de demanda")
@@ -723,7 +723,7 @@ def _show_tab_resumen(view: dict[str, Any]) -> None:
         if pairs:
             st.bar_chart(pd.DataFrame(pairs, columns=["Variable", "Importancia"]).set_index("Variable"))
 
-    st.markdown("#### Tarjeta de DL: surrogate evaluado sobre horarios candidatos sintéticos generados por el optimizador")
+    st.markdown("#### Tarjeta de DL: surrogate evaluado sobre schedules candidatos sintéticos generados por el optimizador")
     dl = as_dict(view.get("dl"))
     if dl:
         state = "Se adopta el MLP" if dl.get("uses_dl") else "MLP descartado frente a LightGBM"
@@ -736,7 +736,7 @@ def _show_tab_resumen(view: dict[str, Any]) -> None:
             f"{html.escape(str(dl.get('note') or ''))}<br>"
             f'<span style="color:#94a3b8;font-size:0.85rem;">'
             f"{html.escape(str(dl.get('backend', '')))} · {html.escape(str(dl.get('split_info', '')))} · "
-            f"{html.escape(str(dl.get('n_samples', 0)))} horarios candidatos · "
+            f"{html.escape(str(dl.get('n_samples', 0)))} schedules candidatos · "
             f"{html.escape(str(dl.get('epochs', 0)))} épocas</span></div>",
             unsafe_allow_html=True,
         )
@@ -756,7 +756,7 @@ def _render_schedule_compare(view: dict[str, Any], a: dict[str, Any], b: dict[st
     ma = _solution_meetings(view, a)
     mb = _solution_meetings(view, b)
     if not ma or not mb:
-        st.info("Selecciona soluciones con horario disponible para comparar (la demo usa la mejor solución exportada).")
+        st.info("Select soluciones con schedule disponible para comparar (la demo usa la mejor solution exportada).")
         return
     def key(m):
         return (m.get("group_name"), m.get("subject"), m.get("day"), m.get("block"), m.get("room_name"), m.get("professor_name"))
@@ -766,7 +766,7 @@ def _render_schedule_compare(view: dict[str, Any], a: dict[str, Any], b: dict[st
     c1,c2,c3 = st.columns(3)
     c1.metric("Sesiones iguales", str(same))
     c2.metric("Sesiones diferentes (A)", str(moved))
-    c3.metric("Total sesiones", str(max(len(ma),len(mb))))
+    c3.metric("Total sessions", str(max(len(ma),len(mb))))
     ca, cb = st.columns(2)
     with ca:
         st.markdown(f"**{label_a}**")
@@ -912,7 +912,7 @@ def _show_improvement(view: dict[str, Any]) -> None:
     st.dataframe(pd.DataFrame(rows), width="stretch", hide_index=True)
 
 
-def _show_tab_horario(view: dict[str, Any]) -> None:
+def _show_tab_schedule(view: dict[str, Any]) -> None:
     front = view.get("front") or []
     if not front:
         st.info("No hay soluciones en el frente de Pareto para mostrar.")
@@ -924,23 +924,23 @@ def _show_tab_horario(view: dict[str, Any]) -> None:
     idx_default = int(view.get("selected_front_idx", 0))
     idx_default = max(0, min(idx_default, len(front)-1))
     chosen = st.selectbox(
-        "Solución del frente de Pareto",
+        "Solution del frente de Pareto",
         options=list(range(len(front))),
         index=idx_default,
         format_func=lambda i: _front_label(front[i]),
-        key="horario_solution",
+        key="schedule_solution",
     )
     view["selected_front_idx"] = chosen
-    compare = st.toggle("Comparar con otra solución", value=False)
+    compare = st.toggle("Compare con otra solution", value=False)
     other = chosen
     if compare:
-        other = st.selectbox("Comparar contra", options=list(range(len(front))), index=0 if chosen!=0 else min(1,len(front)-1), format_func=lambda i: _front_label(front[i]), key="horario_compare")
-        st.caption("Comparación lado a lado (misma rejilla/semana). Útil para ver el trade-off como solución concreta.")
+        other = st.selectbox("Compare contra", options=list(range(len(front))), index=0 if chosen!=0 else min(1,len(front)-1), format_func=lambda i: _front_label(front[i]), key="schedule_compare")
+        st.caption("Comparison lado a lado (misma rejilla/semana). Útil para ver el trade-off como solution concreta.")
         _render_schedule_compare(view, front[chosen], front[other], _front_label(front[chosen]), _front_label(front[other]))
         st.divider()
     all_meetings = _solution_meetings(view, front[chosen])
     if not all_meetings:
-        st.info("Esta solución no incluye detalle de reuniones. Selecciona otra o ejecuta el pipeline en vivo.")
+        st.info("Esta solution no incluye detalle de reuniones. Select otra o ejecuta el pipeline en vivo.")
         return
 
     turns = sorted({m["turno"] for m in all_meetings if m["turno"]})
@@ -968,7 +968,7 @@ def _show_tab_horario(view: dict[str, Any]) -> None:
     ]
     st.caption(
         f"Lun–Vie × bloques 0..8 · matutino 0–3 · bloque 4 comida/limpieza · vespertino 5–8 · "
-        f"{len(filtered)} de {len(all_meetings)} sesiones visibles"
+        f"{len(filtered)} de {len(all_meetings)} sessions visibles"
     )
     selection, cell_map = _render_weekly_grid(filtered, view)
     try:
@@ -989,7 +989,7 @@ def _show_tab_horario(view: dict[str, Any]) -> None:
                         {
                             "Día": m["day_name"],
                             "Bloque": m["block"],
-                            "Horario": f"{m['start']}–{m['end']}",
+                            "Schedule": f"{m['start']}–{m['end']}",
                             "Grupo": m["group_name"],
                             "Materia": m["subject"],
                             "Docente": m["professor_name"],
@@ -1009,7 +1009,7 @@ def _show_tab_horario(view: dict[str, Any]) -> None:
             {
                 "Día": m["day_name"],
                 "Bloque": m["block"],
-                "Horario": f"{m['start']}–{m['end']}",
+                "Schedule": f"{m['start']}–{m['end']}",
                 "Turno": m["turno"],
                 "Grupo": m["group_name"],
                 "Materia": m["subject"],
@@ -1024,7 +1024,7 @@ def _show_tab_horario(view: dict[str, Any]) -> None:
     st.download_button(
         "Descargar reuniones (CSV)",
         data=_csv_safe_frame(table).to_csv(index=False).encode("utf-8-sig"),
-        file_name="horario_semanal.csv",
+        file_name="schedule_semanal.csv",
         mime="text/csv",
     )
 
@@ -1142,7 +1142,7 @@ def _front_table(front: list[dict[str, Any]]) -> pd.DataFrame:
                 "Estrategia": str(entry.get("strategy", "")),
                 **{OBJ_LABELS[name]: round(v, 4) for name, v in zip(OBJECTIVE_NAMES, _objective_vector(entry))},
                 "weighted_score": round(_to_float(entry.get("weighted_score")), 4),
-                "Evaluaciones": entry.get("evaluations", 0),
+                "Runs": entry.get("evaluations", 0),
             }
             for i, entry in enumerate(front)
         ]
@@ -1178,7 +1178,7 @@ def _show_tab_pareto(view: dict[str, Any]) -> None:
             if d < best_d: best_d, best_i = d, i
         view['selected_front_idx'] = best_i
         st.session_state['selected_front_idx'] = best_i
-        st.success(f"Selected solution #{front[best_i].get('idx', best_i+1)} ({front[best_i].get('strategy','')}). Showing its schedule below; you can also open “Horario semanal” / “Decision Maker”.")
+        st.success(f"Selected solution #{front[best_i].get('idx', best_i+1)} ({front[best_i].get('strategy','')}). Showing its schedule below; you can also open “Schedule semanal” / “Decision Maker”.")
         # quick preview
         sol = front[best_i]
         vec = _objective_vector(sol)
@@ -1190,7 +1190,7 @@ def _show_tab_pareto(view: dict[str, Any]) -> None:
             st.markdown("##### Selected solution schedule (preview)")
             _render_weekly_grid(meetings, view)
         else:
-            st.info("This exported front entry has no meeting-level schedule; open Horario semanal to view the best exported schedule.")
+            st.info("This exported front entry has no meeting-level schedule; open Schedule semanal to view the best exported schedule.")
     st.markdown("#### Coordenadas paralelas (6 objetivos normalizados)")
     st.plotly_chart(_parcoords(front), width="stretch")
     st.markdown("#### Tabla del frente")
@@ -1249,9 +1249,9 @@ def _show_tab_reglas(view: dict[str, Any]) -> None:
     hard_checked = after_val.get("hard_checked") or len(rules)
 
     if after_viol == 0:
-        st.success(f"✅ Semáforo en verde: {hard_checked} reglas duras verificadas · 0 violaciones en la mejor solución.")
+        st.success(f"✅ {hard_checked} hard rules checked — selected solution has 0 rule violations.")
     else:
-        st.warning(f"La mejor solución registrada tiene {after_viol} violaciones; revisa la auditoría.")
+        st.warning(f"La mejor solution registrada tiene {after_viol} violations; revisa la auditoría.")
 
     rows = []
     all_codes = sorted(set(rules.keys()) | set(best_counts.keys()) | set(baseline_counts.keys()))
@@ -1265,13 +1265,13 @@ def _show_tab_reglas(view: dict[str, Any]) -> None:
                 "Código": code,
                 "Regla dura": rules.get(code, "(regla no documentada en resultados)"),
                 "Línea base": before_status,
-                "Mejor solución": status,
+                "Selected solution": status,
             }
         )
     st.markdown("#### Catálogo de reglas duras y semáforo")
     st.dataframe(pd.DataFrame(rows), width="stretch", hide_index=True)
 
-    st.markdown("#### Violaciones de la línea base simulada, agrupadas por código")
+    st.markdown("#### Baseline violations (by rule)")
     violations = before_val.get("violations") or []
     grouped: dict[str, list[dict[str, Any]]] = {}
     for violation in violations:
@@ -1288,7 +1288,7 @@ def _show_tab_reglas(view: dict[str, Any]) -> None:
     ]
     if group_rows:
         st.dataframe(pd.DataFrame(group_rows), width="stretch", hide_index=True)
-        with st.expander("Detalle completo de violaciones de la línea base"):
+        with st.expander("Baseline violation details"):
             detail = pd.DataFrame(
                 [
                     {
@@ -1302,11 +1302,11 @@ def _show_tab_reglas(view: dict[str, Any]) -> None:
             )
             st.dataframe(detail, width="stretch", hide_index=True)
     else:
-        st.info(f"No se registraron violaciones detalladas (total declarado: {before_viol}).")
+        st.info(f"No se registraron violations detalladas (total declarado: {before_viol}).")
 
     st.markdown(
         '<div class="hp-card"><b>Trazabilidad:</b> el código calcula y valida; el LLM solo narra. '
-        "Cada solución del frente pasa por el validador determinism antes de mostrarse; "
+        "Cada solution del frente pasa por el validador determinism antes de mostrarse; "
         "ninguna explicación en esta interfaz sustituye a una comprobación de reglas.</div>",
         unsafe_allow_html=True,
     )
@@ -1315,8 +1315,8 @@ def _show_tab_reglas(view: dict[str, Any]) -> None:
 def _display_technique_text(value: str) -> str:
     """Corrige textos heredados de results.json para que no contradigan la medición real."""
     return value.replace(
-        "horarios candidatos reales del optimizador",
-        "horarios candidatos sintéticos generados por el optimizador",
+        "schedules candidatos reales del optimizador",
+        "schedules candidatos sintéticos generados por el optimizador",
     )
 
 
@@ -1375,7 +1375,7 @@ def _show_bloque_moea_determinismo() -> None:
     st.markdown("[Detalle de los 4 MOEAs](../docs/moeas.md) · [Análisis de determinismo](../docs/determinism.md)")
 
     if moea_runs:
-        st.markdown("##### Comparación a presupuesto igual")
+        st.markdown("##### Comparison a presupuesto igual")
         st.dataframe(
             pd.DataFrame(
                 [
@@ -1385,8 +1385,8 @@ def _show_bloque_moea_determinismo() -> None:
                         "Frente": r.get("front_size", "—"),
                         "HV 2D": round(_to_float(r["hv_2d"]), 6) if r.get("hv_2d") is not None else "—",
                         "Spacing": round(_to_float(r["spacing"]), 6) if r.get("spacing") is not None else "—",
-                        "Evaluaciones": r.get("evaluaciones", "—"),
-                        "Violaciones máx.": r.get("violaciones_max", "—"),
+                        "Runs": r.get("evaluaciones", "—"),
+                        "Violaciones máx.": r.get("violations_max", "—"),
                     }
                     for r in moea_runs
                 ]
@@ -1397,7 +1397,7 @@ def _show_bloque_moea_determinismo() -> None:
 
     if det_runs:
         mode_rows: list[dict[str, Any]] = []
-        for mode, label in (("evaluaciones", "Evaluaciones"), ("reloj", "Reloj")):
+        for mode, label in (("evaluaciones", "Runs"), ("reloj", "Reloj")):
             subset = [r for r in det_runs if r.get("modo") == mode]
             if not subset:
                 continue
@@ -1408,7 +1408,7 @@ def _show_bloque_moea_determinismo() -> None:
                     "Idénticos a la 1ª": f"{ident_eval}/{total_eval}" if mode == "evaluaciones" and total_eval else (
                         f"{ident_reloj}/{total_reloj}" if total_reloj else "—"
                     ),
-                    "Evaluaciones por rep.": ", ".join(str(r.get("evaluaciones", "—")) for r in subset),
+                    "Runs per rep.": ", ".join(str(r.get("evaluaciones", "—")) for r in subset),
                     "Frente por rep.": ", ".join(str(r.get("front_size", "—")) for r in subset),
                     "Tiempo (s)": ", ".join(f"{_to_float(r.get('runtime_s')):.2f}" for r in subset),
                 }
@@ -1416,7 +1416,7 @@ def _show_bloque_moea_determinismo() -> None:
         if mode_rows:
             st.caption(
                 "Contraste medido con 3 repeticiones por modo "
-                "(seed=42, mismas 30 reglas duras y 0 violaciones en el frente)."
+                "(seed=42, mismas 30 reglas duras y 0 violations en el frente)."
             )
             st.dataframe(pd.DataFrame(mode_rows), width="stretch", hide_index=True)
 
@@ -1497,7 +1497,7 @@ def _show_tab_metodo(view: dict[str, Any]) -> None:
 
 
 def _format_slot(value: Any, session_id: str = "", meetings_by_id: dict[str, dict[str, Any]] | None = None) -> str:
-    """Formatea un espacio horario (antes/después) en texto legible."""
+    """Formatea un espacio schedule (antes/después) en texto legible."""
     if value is None or value == "":
         return "—"
     if isinstance(value, str):
@@ -1600,11 +1600,11 @@ def _show_contingency_block(
     valida = payload.get("valida")
     if valida is True:
         st.success(
-            f"✅ Sello de validez: solución reparada verificada contra las {len(HARD_RULES) or 30} "
+            f"✅ Sello de validez: solution reparada verificada contra las {len(HARD_RULES) or 30} "
             "reglas duras · cubre todas las SessionSpec"
         )
     elif valida is False:
-        st.warning("⚠️ Sello de validez: no se obtuvo una reparación válida; se reporta el diagnóstico sin inventar horario.")
+        st.warning("⚠️ Sello de validez: no se obtuvo una reparación válida; se reporta el diagnóstico sin inventar schedule.")
     else:
         st.info("Sello de validez: no declarado en el archivo cargado.")
 
@@ -1616,10 +1616,10 @@ def _show_contingency_block(
     m3.metric("Docentes afectados", str(_affected_count(afectados.get("docentes"))))
     m4.metric("Aulas afectadas", str(_affected_count(afectados.get("aulas"))))
     if payload.get("tiempo_s") is not None:
-        st.caption(f"Tiempo de reparación: {_to_float(payload['tiempo_s']):.3f} s · sesiones afectadas: {afectados.get('sesiones', '—')}")
+        st.caption(f"Tiempo de reparación: {_to_float(payload['tiempo_s']):.3f} s · sessions afectadas: {afectados.get('sessions', '—')}")
 
     if cambios:
-        st.markdown("##### Diff de sesiones movidas (antes → después)")
+        st.markdown("##### Diff de sessions movidas (antes → después)")
         rows = [
             {
                 "Sesión": str(c.get("session_id", "")),
@@ -1631,7 +1631,7 @@ def _show_contingency_block(
         ]
         st.dataframe(pd.DataFrame(rows), width="stretch", hide_index=True)
     else:
-        st.info("Sin sesiones movidas (el incidente no requirió reasignación o no hay diff registrado).")
+        st.info("Sin sessions movidas (el incidente no requirió reasignación o no hay diff registrado).")
 
     with st.expander("Detalle de alumnos, docentes y aulas afectados"):
         for label, key in (("Alumnos", "alumnos"), ("Docentes", "docentes"), ("Aulas", "aulas")):
@@ -1646,11 +1646,11 @@ def _show_contingency_block(
 
 
 def _show_tab_decisor(view: dict[str, Any]) -> None:
-    """Tomador de decisiones (DM): elige prioridad y recomienda una solución del frente."""
+    """Tomador de decisiones (DM): elige prioridad y recomienda una solution del frente."""
     st.markdown("#### Tomador de decisiones (Decision Maker)")
     st.markdown(
         '<div class="hp-hero"><h3>¿Qué importa más para tu plantel?</h3>'
-        '<p>En optimización multiobjetivo no hay un horario “perfecto”: hay compromisos. '
+        '<p>En optimización multiobjetivo no hay un schedule “perfecto”: hay compromisos. '
         'Aquí el <b>tomador de decisiones</b> define prioridades (a priori / interactivo), '
         'el sistema recomienda una opción del frente de Pareto (a posteriori) y tú decides.</p></div>',
         unsafe_allow_html=True,
@@ -1727,7 +1727,7 @@ def _show_tab_decisor(view: dict[str, Any]) -> None:
 
     st.markdown(
         f'<div class="hp-card"><b>Recomendación ({html.escape(chosen_label)}):</b> '
-        f'solución #{html.escape(str(chosen.get("idx","?")))} · estrategia {html.escape(str(chosen.get("strategy","")))} '
+        f'solution #{html.escape(str(chosen.get("idx","?")))} · estrategia {html.escape(str(chosen.get("strategy","")))} '
         f'· score ponderado = {sum(wnorm[n]*chosen_vec[i] for i,n in enumerate(OBJECTIVE_NAMES)):.4f}'
         f'<br><span style="color:#94a3b8">El DM (coordinación) puede aceptar esta recomendación o elegir otra del frente.</span></div>',
         unsafe_allow_html=True,
@@ -1752,7 +1752,7 @@ def _show_tab_decisor(view: dict[str, Any]) -> None:
         # barra de progreso visual
         prog = pd.DataFrame({"Objetivo":[OBJ_LABELS[n] for n in OBJECTIVE_NAMES], "Valor (↓)":[chosen_vec[j] for j,n in enumerate(OBJECTIVE_NAMES)], "Peso":[wnorm[n] for n in OBJECTIVE_NAMES]})
         fig = go.Figure()
-        fig.add_trace(go.Bar(x=prog["Objetivo"], y=prog["Valor (↓)"], name="Valor solución elegida", marker_color="#2dd4bf"))
+        fig.add_trace(go.Bar(x=prog["Objetivo"], y=prog["Valor (↓)"], name="Valor solution elegida", marker_color="#2dd4bf"))
         fig.add_trace(go.Bar(x=prog["Objetivo"], y=prog["Peso"], name="Peso DM (normalizado)", marker_color="#f59e0b", opacity=0.55))
         fig.update_layout(barmode="group", plot_bgcolor="#0b1220", paper_bgcolor="#0b1220", font={"color":"#e2e8f0"}, height=360, margin={"l":30,"r":20,"t":20,"b":40}, legend={"orientation":"h"})
         chart_ph.plotly_chart(fig, width="stretch")
@@ -1760,7 +1760,7 @@ def _show_tab_decisor(view: dict[str, Any]) -> None:
             time.sleep(0.25)
 
     # comparar elegido vs baseline/best original
-    st.markdown("#### Por qué esta opción (comparada con la línea base)")
+    st.markdown("#### Why this option (vs. baseline)")
     base = as_dict(view.get("baseline", {}).get("raw_objectives")) or {}
     chosen_raw = as_dict(chosen.get("raw_objectives")) or {}
     cmp_rows = []
@@ -1772,17 +1772,17 @@ def _show_tab_decisor(view: dict[str, Any]) -> None:
 
     st.markdown(
         '<div class="hp-card"><b>Nota clara:</b> la recomendación depende de los pesos/método elegidos por el DM. '
-        'El sistema no “decide solo”: genera opciones factibles (0 violaciones) y explica el trade-off; la decisión final es humana.</div>',
+        'El sistema no “decide solo”: genera opciones factibles (0 violations) y explica el trade-off; la decisión final es humana.</div>',
         unsafe_allow_html=True,
     )
 
 
 def _show_tab_contingencys(view: dict[str, Any]) -> None:
-    """Pestaña de contingencys: caso de demostración simulado y simulación en vivo sobre la solución sintética."""
+    """Pestaña de contingencys: caso de demostración simulado y simulación en vivo sobre la solution sintética."""
     st.markdown("#### Contingencias: reparación mínima con sello de validez")
     st.caption(
-        "Un incidente (docente ausente, aula fuera de servicio o evento extra) rompe el horario vigente. "
-        "El resolutor fija las sesiones no afectadas y reasigna el mínimo con CP-SAT; "
+        "Un incidente (docente ausente, aula fuera de servicio o evento extra) rompe el schedule vigente. "
+        "El resolutor fija las sessions no afectadas y reasigna el mínimo con CP-SAT; "
         "solo devuelve una reparación si supera el validador completo."
     )
     meetings = [_normalize_meeting(m) for m in (view.get("best_meetings") or []) if isinstance(m, dict)]
@@ -1791,13 +1791,13 @@ def _show_tab_contingencys(view: dict[str, Any]) -> None:
     if demo is not None:
         _show_contingency_block(
             _contingency_payload(demo),
-            "Contingencia simulada · caso de demostración sobre la solución sintética · data/contingency_demo.json",
+            "Contingencia simulada · caso de demostración sobre la solution sintética · data/contingency_demo.json",
             meetings_by_id,
         )
     else:
         st.info("Aún no existe `data/contingency_demo.json`; puedes simular un incidente en vivo abajo.")
 
-    st.markdown("#### Simular un incidente en vivo sobre la mejor solución")
+    st.markdown("#### Simular un incidente en vivo sobre la mejor solution")
     if contingency_module is None:
         st.warning(
             "El módulo `noclash.contingency` aún no está disponible en esta corrida. "
@@ -2053,7 +2053,7 @@ def _show_bloque_mexico_bridge() -> None:
     st.markdown("#### México: lo que sí se publica y lo que falta")
     st.markdown(
         "Revisamos documentos públicos mexicanos **uno por uno**, sin mezclar dependencias como si "
-        "fueran un mismo plantel: hay horarios con salón y grupo, cupo numérico por grupo y aforos "
+        "fueran un mismo plantel: hay schedules con salón y grupo, cupo numérico por grupo y aforos "
         "de auditorios, pero no una sola fuente con matrícula real por grupo, aforo de aulas de "
         "docencia y disponibilidad docente a la vez. Por eso **no construimos una `SchoolInstance` "
         "falsa**: abajo está lo verificable por institución y la brecha concreta."
@@ -2259,10 +2259,10 @@ def main() -> None:
         '<div class="hp-badge">DM: tomador de decisiones</div>',
         unsafe_allow_html=True,
     )
-    st.caption("Horarios válidos (0 violaciones) + menú Pareto para que un humano elija el compromiso. Portafolio técnico, no producción.")
+    st.caption("Schedules válidos (0 violations) + menú Pareto para que un humano elija el compromiso. Portafolio técnico, no producción.")
 
     k1, k2, k3, k4, k5 = st.columns(5)
-    k1.metric("Reglas duras verificadas", str(hard_checked), delta="0 violaciones" if after_viol == 0 else None)
+    k1.metric("Reglas duras verificadas", str(hard_checked), delta="0 violations" if after_viol == 0 else None)
     k2.metric("Violaciones antes → después", f"{before_viol} → {after_viol}")
     k3.metric("Frente de Pareto", f"{n_front} alternativas")
     k4.metric("Tiempo de cómputo", f"{runtime:.1f} s")
@@ -2272,7 +2272,7 @@ def main() -> None:
         [
             "Resumen",
             "Cargar y ejecutar",
-            "Horario semanal",
+            "Schedule semanal",
             "Frente de Pareto",
             "Tomador de decisiones",
             "Reglas y auditoría",
@@ -2287,7 +2287,7 @@ def main() -> None:
     with tabs[1]:
         _show_tab_cargar_ejecutar(view)
     with tabs[2]:
-        _show_tab_horario(view)
+        _show_tab_schedule(view)
     with tabs[3]:
         _show_tab_pareto(view)
     with tabs[4]:
