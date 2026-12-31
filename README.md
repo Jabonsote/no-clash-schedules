@@ -2,6 +2,8 @@
 
 Build valid schedules for schools, hospitals, or exams, then choose from a **Pareto front** of trade-offs.
 
+> **[🟢 Try the live demo](https://jabonsote.github.io/no-clash-schedules/)** — click a Pareto point, inspect the schedule, compare options, and pick a trade-off.
+
 ## What it does
 - Builds a feasible timetable with **CP-SAT** (hard rules H01–H30: no clashes, capacity, availability, shifts, labs, accessibility, completeness).
 - Improves it with **LNS + NSGA-III/SMS-EMOA** and compares **MOEA/D** and **RVEA** under the same budget.
